@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARAULES IMPRESCINDIBLES - nivell 3</title>
+<style>
+  :root{
+    --bg:#fef6e4; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+    --accent:#e11d48; --accent2:#10b981; --accent3:#f59e0b; --accent4:#8b5cf6;
+    --err:#dc2626; --ok:#16a34a;
+    --border:#fde68a; --radius:18px; --fs:22px;
+    --font: "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif;
+  }
+  [data-theme="dark"]{
+    --bg:#1a1a2e; --card:#16213e; --text:#f3f4f6; --muted:#9ca3af;
+    --border:#374151; --accent:#fb7185; --accent2:#34d399; --accent3:#fbbf24; --accent4:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--font); font-size:var(--fs); line-height:1.5;
+    background-image: radial-gradient(circle at 10% 20%, rgba(225,29,72,.06) 0, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(139,92,246,.06) 0, transparent 40%);
+  }
+  header{
+    background: linear-gradient(135deg, var(--accent), var(--accent4));
+    color:#fff; padding:14px 20px; display:flex; flex-wrap:wrap; gap:10px;
+    align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10;
+    box-shadow:0 4px 14px rgba(0,0,0,.15);
+  }
+  h1{font-size:1.3rem; margin:0; text-shadow:0 1px 3px rgba(0,0,0,.25)}
+  header .muted{color:#fff; opacity:.9}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  button, select, input[type=text]{
+    font-family:inherit; font-size:.85rem; border-radius:12px;
+    border:2px solid var(--border); background:var(--card); color:var(--text);
+    padding:8px 14px; cursor:pointer; transition:transform .1s, box-shadow .1s;
+  }
+  button:hover{border-color:var(--accent); transform:translateY(-1px)}
+  button.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  button.ok{background:var(--accent2); color:#fff; border-color:var(--accent2)}
+  header button{background:rgba(255,255,255,.92); color:#1f2937; border-color:transparent}
+  header select{background:rgba(255,255,255,.92); color:#1f2937; border-color:transparent}
+  main{max-width:1000px; margin:0 auto; padding:18px}
+  .panel{
+    background:var(--card); border:3px solid var(--border);
+    border-radius:var(--radius); padding:20px; margin-bottom:18px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+  }
+  .row{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .muted{color:var(--muted); font-size:.85rem}
+  .exercise-badge{
+    display:inline-block; background:var(--accent4); color:#fff;
+    padding:4px 14px; border-radius:999px; font-size:.85rem; margin-bottom:8px;
+    box-shadow:0 2px 6px rgba(139,92,246,.3);
+  }
+  .word-display{
+    font-size:3rem; font-weight:800; letter-spacing:.06em;
+    margin:14px 0; text-align:center; word-break:break-word;
+    color:var(--accent); text-shadow:2px 2px 0 rgba(0,0,0,.06);
+  }
+  .word-display.small{font-size:2rem}
+  .prompt{text-align:center; color:var(--muted); margin:8px 0; font-size:1rem}
+  .answer-area{margin-top:16px; text-align:center}
+  .answer-area input[type=text]{
+    width:min(100%, 460px); font-size:1.4rem; padding:14px; text-align:center;
+    border-radius:14px; border:3px solid var(--border);
+  }
+  .answer-area input[type=text]:focus{outline:none; border-color:var(--accent)}
+  .answer-area input.letter{
+    width:70px; height:70px; font-size:1.8rem; text-align:center; padding:0;
+    display:inline-block; margin:4px; border-radius:14px; border:3px solid var(--accent3);
+  }
+  .feedback{margin-top:14px; text-align:center; font-weight:700; min-height:1.6em; font-size:1.05rem}
+  .feedback.ok{color:var(--ok)}
+  .feedback.err{color:var(--err)}
+  .hidden-letter{display:inline-block; min-width:34px; border-bottom:4px solid var(--accent3); margin:0 3px}
+  .progress{height:14px; background:var(--border); border-radius:999px; overflow:hidden; margin:10px 0}
+  .progress > div{height:100%; background:linear-gradient(90deg, var(--accent2), var(--accent3)); width:0%; transition:width .3s}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px}
+  .student-chip{
+    display:flex; align-items:center; gap:10px; padding:12px 14px;
+    border:3px solid var(--border); border-radius:16px; cursor:pointer;
+    background:linear-gradient(135deg, #fff, #fff8f0);
+  }
+  [data-theme="dark"] .student-chip{background:linear-gradient(135deg, #1f2937, #253245)}
+  .student-chip.active{border-color:var(--accent); background:linear-gradient(135deg, #fff0f4, #ffe4ec)}
+  [data-theme="dark"] .student-chip.active{background:linear-gradient(135deg, #3b1f2e, #4a2538)}
+  .student-chip .name{font-weight:700}
+  .student-chip .score{color:var(--muted); font-size:.8rem}
+  .icon-btn{background:transparent; border:none; padding:6px 10px; font-size:1.1rem}
+  .hidden{display:none !important}
+  .exercise-nav{display:flex; flex-wrap:wrap; gap:8px}
+  .exercise-nav button.active{background:var(--accent); color:#fff; border-color:var(--accent); box-shadow:0 3px 10px rgba(225,29,72,.35)}
+  .exercise-nav button{font-size:.8rem; padding:8px 12px}
+  .stats{display:flex; gap:18px; flex-wrap:wrap; font-size:.9rem}
+  .stats b{font-size:1.2rem; color:var(--accent3)}
+  .stats .stat-ok b{color:var(--ok)}
+  .stats .stat-err b{color:var(--err)}
+  .mode-box{display:flex; flex-direction:column; gap:8px}
+  label{font-size:.95rem}
+  .custom-word-list{max-height:240px; overflow:auto; border:2px solid var(--border); border-radius:12px; padding:12px}
+  .custom-word-list label{display:inline-flex; align-items:center; gap:6px; margin:4px 12px 4px 0}
+  .divider{height:2px; background:var(--border); margin:16px 0}
+  .error-mark{color:var(--err); font-weight:800; text-decoration:underline wavy}
+  .review-word{
+    display:inline-block; margin:5px; padding:8px 12px; border-radius:10px;
+    border:2px solid var(--accent3); font-weight:700; background:#fffbe6;
+  }
+  [data-theme="dark"] .review-word{background:#3a2f10}
+  .icon-emoji{font-size:2rem; text-align:center; display:block; margin:6px 0; filter:drop-shadow(0 2px 4px rgba(0,0,0,.1))}
+  .word-vertical-wrap{text-align:center; margin:14px auto; padding:14px; background:linear-gradient(135deg, #fff7ed, #fef3c7); border-radius:16px; display:inline-block; border:3px solid var(--accent3)}
+  [data-theme="dark"] .word-vertical-wrap{background:linear-gradient(135deg, #2a2416, #3a2f10)}
+  .word-vertical{display:flex; flex-direction:column; align-items:center; gap:2px}
+  .word-vertical span{
+    font-size:2rem; font-weight:800; line-height:1.1; color:var(--accent);
+    text-shadow:1px 1px 0 rgba(0,0,0,.06);
+  }
+  .mode-switch{display:flex; gap:8px; margin:10px 0; flex-wrap:wrap}
+  .mode-switch button{font-size:.8rem; padding:8px 14px}
+  .mode-switch button.active{background:var(--accent4); color:#fff; border-color:var(--accent4)}
+  .word-cycle-info{
+    text-align:center; font-size:.9rem; color:var(--muted); margin:6px 0;
+    background:#f3f4f6; display:inline-block; padding:4px 14px; border-radius:999px;
+  }
+  [data-theme="dark"] .word-cycle-info{background:#374151}
+  .legend{font-size:.8rem; color:var(--muted); text-align:center; margin-top:8px}
+  @media (max-width:640px){
+    .word-display{font-size:2rem}
+    .answer-area input.letter{width:54px; height:54px; font-size:1.4rem}
+    header{flex-direction:column; align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row" style="gap:10px">
+    <h1>📚 PARAULES IMPRESCINDIBLES - nivell 3</h1>
+    <span class="muted" id="headerStudent">Sense alumne</span>
+  </div>
+  <div class="toolbar">
+    <select id="studentSelect" title="Alumne actiu"></select>
+    <button id="btnSettings" title="Personalització">⚙️</button>
+    <button id="btnExport" title="Exportar">⬇️ Exportar</button>
+    <button id="btnImport" title="Importar">⬆️ Importar</button>
+    <input type="file" id="fileImport" accept="application/json" class="hidden">
+    <button id="btnSave" title="Guardar">💾 Guardar</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- PANELL D'ALUMNES -->
+  <section class="panel" id="panelStudents">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0; font-size:1.1rem">👦👧 Alumnes</h2>
+      <button id="btnNewStudent">➕ Nou alumne</button>
+    </div>
+    <div class="grid" id="studentGrid" style="margin-top:12px"></div>
+    <p class="muted" style="margin-bottom:0">Cada alumne té el seu propi progrés desat en aquest navegador.</p>
+  </section>
+
+  <!-- PANELL PRINCIPAL D'EXERCICIS -->
+  <section class="panel" id="panelExercise">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="exercise-badge" id="exerciseLabel">LECTURA</div>
+        <div class="muted" id="wordCounter"></div>
+      </div>
+      <div class="stats">
+        <div class="stat-ok">✔ Encerts: <b id="statOk">0</b></div>
+        <div class="stat-err">✘ Errors: <b id="statErr">0</b></div>
+        <div>🔥 Ratxa: <b id="statStreak">0</b></div>
+      </div>
+    </div>
+
+    <div class="progress"><div id="progressBar"></div></div>
+
+    <!-- Selector de mode: per paraula (tots els exercicis) o per exercici (totes les paraules) -->
+    <div class="mode-switch" id="modeSwitch">
+      <button id="modePerWord" class="active">🔁 Per paraula (tots els exercicis)</button>
+      <button id="modePerExercise">📋 Per exercici (totes les paraules)</button>
+    </div>
+
+    <div class="exercise-nav" id="exerciseNav" style="margin:12px 0"></div>
+
+    <div id="exerciseContent"></div>
+  </section>
+
+  <!-- PANELL DE REVISIÓ D'ERRORS -->
+  <section class="panel hidden" id="panelReview">
+    <h2 style="margin-top:0; font-size:1.1rem">🔄 Paraules per repassar</h2>
+    <p class="muted">Aquestes són les paraules on has tingut més errors. Fes-hi una ullada abans de continuar.</p>
+    <div id="reviewContent"></div>
+  </section>
+
+</main>
+
+<!-- MODAL DE PERSONALITZACIÓ -->
+<div id="modalSettings" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:50; padding:14px;">
+  <div class="panel" style="max-width:600px; width:100%; max-height:90vh; overflow:auto; margin:0;">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0; font-size:1.1rem">⚙️ Personalització</h2>
+      <button id="btnCloseSettings">✕</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="mode-box">
+      <label>Tema
+        <select id="selTheme">
+          <option value="light">Clar</option>
+          <option value="dark">Fosc</option>
+        </select>
+      </label>
+      <label>Mida de lletra (<span id="fsVal">22</span>px)
+        <input type="range" id="selFontSize" min="16" max="32" value="22">
+      </label>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="font-size:1rem; margin:0 0 8px">Exercicis actius</h3>
+    <div id="exerciseToggles" class="mode-box"></div>
+
+    <div class="divider"></div>
+    <h3 style="font-size:1rem; margin:0 0 8px">Paraules personalitzades</h3>
+    <p class="muted" style="margin-top:0">Pots afegir o treure paraules de la llista.</p>
+    <div class="row" style="margin-bottom:8px">
+      <input type="text" id="newWordInput" placeholder="Escriu una paraula...">
+      <button id="btnAddWord" class="primary">Afegir</button>
+      <button id="btnResetWords">Restaurar llista original</button>
+    </div>
+    <div class="custom-word-list" id="customWordList"></div>
+
+    <div class="divider"></div>
+    <div class="row" style="justify-content:flex-end">
+      <button id="btnCloseSettings2" class="primary">Fet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DADES INICIALS
+   ========================================================= */
+const DEFAULT_WORDS = [
+  "abans","abella","acabar","això","ajudar","aquell","avall","àvia","avorrit","avui",
+  "baix","baixar","bec","cançó","canviar","cinc","classe","colze","davant","de seguida",
+  "després","dissabte","divisió","excursió","faig","ganivet","gegant","habitació","havia",
+  "hi havia","hivern","joc","joguina","jugar","llavors","lluny","mare","marxar","molt",
+  "mig","novembre","núvol","ocell","onze","ovella","pagès","passeig","plaça","platja",
+  "problema","provar","pujar","quadrat","quatre","quedar","queixal","quinze","revés",
+  "seguir","treball","trobar","vacances","vaig","veig","vent","verd","vint","vuit","zero"
+];
+
+const EXERCISES = [
+  { id:"lectura",      label:"📖 LECTURA",              emoji:"📖" },
+  { id:"copiaMin",     label:"✏️ COPIAR minúscules",    emoji:"✏️" },
+  { id:"copiaMaj",     label:"🔠 COPIAR MAJÚSCULES",    emoji:"🔠" },
+  { id:"guions",       label:"🔤 LLETRES AMB GUIÓ",     emoji:"🔤" },
+  { id:"reves",        label:"↩️ ESCRIURE AL REVÉS",    emoji:"↩️" },
+  { id:"amagadaVocal", label:"🔍 LLETRA AMAGADA (VOCAL)", emoji:"🔍" },
+  { id:"amagadaCons",  label:"🔎 LLETRA AMAGADA (CONSONANT)", emoji:"🔎" },
+  { id:"copiaErrors",  label:"🖍️ COPIA (majúscules on t'equivoques)", emoji:"🖍️" },
+  { id:"vertical",     label:"📜 PARAULA EN VERTICAL",  emoji:"📜" }
+];
+
+const VOWELS = "aeiouàèéíòóúü";
+
+/* =========================================================
+   ESTAT GLOBAL
+   ========================================================= */
+const STORAGE_KEY = "vocabulari_app_v2";
+
+let state = {
+  students: {},
+  activeStudentId: null,
+  settings: {
+    theme: "light",
+    fontSize: 22,
+    activeExercises: EXERCISES.map(e => e.id),
+    words: [...DEFAULT_WORDS]
+  },
+  mode: "perWord",        // "perWord" o "perExercise"
+  currentExercise: "lectura",
+  currentWordIndex: 0,
+  currentExerciseIndex: 0, // per al mode perExercise
+  session: { ok: 0, err: 0, streak: 0 }
+};
+
+/* =========================================================
+   PERSISTÈNCIA
+   ========================================================= */
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn("No s'ha pogut desar", e); }
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      if(!state.students) state.students = {};
+      if(!state.settings) state.settings = {};
+      if(!state.settings.words || !state.settings.words.length) state.settings.words = [...DEFAULT_WORDS];
+      if(!state.settings.activeExercises) state.settings.activeExercises = EXERCISES.map(e=>e.id);
+      if(!state.mode) state.mode = "perWord";
+    }
+  }catch(e){ console.warn("No s'ha pogut carregar", e); }
+}
+
+/* =========================================================
+   UTILITATS
+   ========================================================= */
+function uid(){ return "s_" + Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4); }
+function getWords(){ return state.settings.words; }
+function getActiveExercises(){ return EXERCISES.filter(e => state.settings.activeExercises.includes(e.id)); }
+function getStudent(){ return state.activeStudentId ? state.students[state.activeStudentId] : null; }
+function ensureStudentProgress(student){
+  if(!student.progress) student.progress = {};
+  if(!student.stats) student.stats = { ok:0, err:0, streak:0 };
+  return student;
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, s=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[s]));
+}
+
+/* =========================================================
+   RENDER: CAPÇALERA I ALUMNES
+   ========================================================= */
+function renderHeader(){
+  const sel = document.getElementById("studentSelect");
+  sel.innerHTML = "";
+  const students = Object.values(state.students);
+  if(students.length === 0){
+    const opt = document.createElement("option");
+    opt.textContent = "— Cap alumne —";
+    sel.appendChild(opt);
+  }else{
+    students.forEach(s=>{
+      const opt = document.createElement("option");
+      opt.value = s.id;
+      opt.textContent = s.name;
+      if(s.id === state.activeStudentId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+  const st = getStudent();
+  document.getElementById("headerStudent").textContent = st ? "Alumne: " + st.name : "Sense alumne";
+}
+
+function renderStudents(){
+  const grid = document.getElementById("studentGrid");
+  grid.innerHTML = "";
+  const students = Object.values(state.students);
+  if(students.length === 0){
+    grid.innerHTML = '<p class="muted">Encara no hi ha cap alumne. Crea\'n un per començar.</p>';
+    return;
+  }
+  students.forEach(s=>{
+    const div = document.createElement("div");
+    div.className = "student-chip" + (s.id === state.activeStudentId ? " active" : "");
+    div.innerHTML = `
+      <div style="flex:1">
+        <div class="name">${escapeHtml(s.name)}</div>
+        <div class="score">✔ ${s.stats?.ok||0} · ✘ ${s.stats?.err||0}</div>
+      </div>
+      <button class="icon-btn" title="Esborrar" data-del="${s.id}">🗑️</button>
+    `;
+    div.addEventListener("click", (e)=>{
+      if(e.target.dataset.del) return;
+      selectStudent(s.id);
+    });
+    div.querySelector("[data-del]").addEventListener("click", (e)=>{
+      e.stopPropagation();
+      if(confirm(`Esborrar l'alumne "${s.name}" i tot el seu progrés?`)){
+        delete state.students[s.id];
+        if(state.activeStudentId === s.id) state.activeStudentId = null;
+        saveState(); renderAll();
+      }
+    });
+    grid.appendChild(div);
+  });
+}
+
+function selectStudent(id){
+  state.activeStudentId = id;
+  state.session = { ok:0, err:0, streak:0 };
+  saveState();
+  renderAll();
+}
+
+function newStudent(){
+  const name = prompt("Nom de l'alumne:");
+  if(!name || !name.trim()) return;
+  const id = uid();
+  state.students[id] = { id, name: name.trim(), progress:{}, stats:{ ok:0, err:0, streak:0 } };
+  state.activeStudentId = id;
+  saveState();
+  renderAll();
+}
+
+/* =========================================================
+   MODE SWITCH
+   ========================================================= */
+function renderModeSwitch(){
+  document.getElementById("modePerWord").className = state.mode === "perWord" ? "active" : "";
+  document.getElementById("modePerExercise").className = state.mode === "perExercise" ? "active" : "";
+}
+document.getElementById("modePerWord").addEventListener("click", ()=>{
+  state.mode = "perWord";
+  state.currentWordIndex = 0;
+  saveState();
+  renderModeSwitch();
+  renderExercise();
+});
+document.getElementById("modePerExercise").addEventListener("click", ()=>{
+  state.mode = "perExercise";
+  state.currentExerciseIndex = 0;
+  saveState();
+  renderModeSwitch();
+  renderExercise();
+});
+
+/* =========================================================
+   RENDER: EXERCICIS
+   ========================================================= */
+function renderExerciseNav(){
+  const nav = document.getElementById("exerciseNav");
+  nav.innerHTML = "";
+  if(state.mode === "perWord"){
+    // En mode per paraula no cal navegació per exercici (es fan tots en cadena)
+    nav.style.display = "none";
+    return;
+  }
+  nav.style.display = "flex";
+  getActiveExercises().forEach(ex=>{
+    const btn = document.createElement("button");
+    btn.textContent = ex.label;
+    btn.className = ex.id === state.currentExercise ? "active" : "";
+    btn.addEventListener("click", ()=>{
+      state.currentExercise = ex.id;
+      state.currentExerciseIndex = 0;
+      saveState();
+      renderExercise();
+    });
+    nav.appendChild(btn);
+  });
+}
+
+function renderExercise(){
+  const st = getStudent();
+  const content = document.getElementById("exerciseContent");
+  if(!st){
+    content.innerHTML = '<p class="muted">Selecciona o crea un alumne per començar els exercicis.</p>';
+    document.getElementById("exerciseLabel").textContent = "—";
+    document.getElementById("wordCounter").textContent = "";
+    document.getElementById("progressBar").style.width = "0%";
+    updateStats();
+    return;
+  }
+  ensureStudentProgress(st);
+  const words = getWords();
+  if(words.length === 0){
+    content.innerHTML = '<p class="muted">No hi ha paraules a la llista. Afegeix-ne a la personalització.</p>';
+    return;
+  }
+
+  const activeEx = getActiveExercises();
+  if(activeEx.length === 0){
+    content.innerHTML = '<p class="muted">Activa algun exercici a la personalització ⚙️.</p>';
+    return;
+  }
+
+  if(state.mode === "perWord"){
+    // Tots els exercicis per a cada paraula
+    if(state.currentWordIndex >= words.length) state.currentWordIndex = 0;
+    const word = words[state.currentWordIndex];
+    const exIdx = state.currentExerciseIndex;
+    if(exIdx >= activeEx.length){
+      // Hem acabat tots els exercicis d'aquesta paraula → següent paraula
+      state.currentWordIndex++;
+      state.currentExerciseIndex = 0;
+      if(state.currentWordIndex >= words.length) state.currentWordIndex = 0;
+      saveState();
+      return renderExercise();
+    }
+    const ex = activeEx[exIdx];
+    document.getElementById("exerciseLabel").textContent =
+      `${ex.label}  (${exIdx+1}/${activeEx.length})`;
+    document.getElementById("wordCounter").textContent =
+      `Paraula ${state.currentWordIndex+1} de ${words.length}`;
+    const pct = ((state.currentWordIndex) / words.length) * 100;
+    document.getElementById("progressBar").style.width = pct + "%";
+    content.innerHTML = "";
+    renderExerciseContent(ex, word, true);
+  }else{
+    // Un exercici amb totes les paraules
+    if(!activeEx.find(e=>e.id === state.currentExercise)){
+      state.currentExercise = activeEx[0].id;
+    }
+    const ex = activeEx.find(e=>e.id === state.currentExercise);
+    if(state.currentExerciseIndex >= words.length) state.currentExerciseIndex = 0;
+    const word = words[state.currentExerciseIndex];
+    document.getElementById("exerciseLabel").textContent = ex.label;
+    document.getElementById("wordCounter").textContent =
+      `Paraula ${state.currentExerciseIndex+1} de ${words.length}`;
+    const pct = ((state.currentExerciseIndex) / words.length) * 100;
+    document.getElementById("progressBar").style.width = pct + "%";
+    content.innerHTML = "";
+    renderExerciseContent(ex, word, false);
+  }
+  updateStats();
+}
+
+function renderExerciseContent(ex, word, chain){
+  const content = document.getElementById("exerciseContent");
+  const wrapper = document.createElement("div");
+  switch(ex.id){
+    case "lectura":      renderLectura(wrapper, word, chain); break;
+    case "copiaMin":     renderCopia(wrapper, word, false, chain); break;
+    case "copiaMaj":     renderCopia(wrapper, word, true, chain); break;
+    case "guions":       renderGuions(wrapper, word, chain); break;
+    case "reves":        renderReves(wrapper, word, chain); break;
+    case "amagadaVocal": renderAmagada(wrapper, word, "vocal", chain); break;
+    case "amagadaCons":  renderAmagada(wrapper, word, "consonant", chain); break;
+    case "copiaErrors":  renderCopiaErrors(wrapper, word, chain); break;
+    case "vertical":     renderVertical(wrapper, word, chain); break;
+  }
+  content.appendChild(wrapper);
+}
+
+/* ---------- Exercici: LECTURA ---------- */
+function renderLectura(container, word, chain){
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji";
+  emoji.textContent = "📖👀";
+  container.appendChild(emoji);
+
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = "Llegeix la paraula en veu alta. Quan estiguis a punt, prem Continuar.";
+  container.appendChild(p);
+
+  const disp = document.createElement("div");
+  disp.className = "word-display";
+  disp.textContent = word;
+  container.appendChild(disp);
+
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.textContent = chain ? "Continuar ➜" : "Següent paraula ➜";
+  btn.style.margin = "10px auto";
+  btn.style.display = "block";
+  btn.addEventListener("click", ()=> nextStep(true));
+  container.appendChild(btn);
+}
+
+/* ---------- Exercici: COPIAR ---------- */
+function renderCopia(container, word, upper, chain){
+  const target = upper ? word.toUpperCase() : word.toLowerCase();
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji";
+  emoji.textContent = upper ? "🔠✏️" : "✏️📝";
+  container.appendChild(emoji);
+
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = upper ? "Copia la paraula en MAJÚSCULES:" : "Copia la paraula en minúscules:";
+  container.appendChild(p);
+
+  const disp = document.createElement("div");
+  disp.className = "word-display small";
+  disp.textContent = target;
+  container.appendChild(disp);
+
+  const area = document.createElement("div");
+  area.className = "answer-area";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "Escriu aquí...";
+  input.autocomplete = "off";
+  area.appendChild(input);
+  container.appendChild(area);
+
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+  container.appendChild(fb);
+
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.textContent = "Comprovar";
+  btn.style.display = "block";
+  btn.style.margin = "8px auto";
+  container.appendChild(btn);
+
+  input.focus();
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
+
+  let checked = false;
+  btn.addEventListener("click", ()=>{
+    if(checked) return;
+    const val = input.value.trim();
+    const correct = val === target;
+    checked = true;
+    if(correct){
+      fb.textContent = "✔ Correcte!";
+      fb.className = "feedback ok";
+      recordResult(true, word);
+    }else{
+      fb.textContent = "✘ Incorrecte. Hauria de ser: " + target;
+      fb.className = "feedback err";
+      recordResult(false, word);
+    }
+    btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    btn.onclick = ()=> nextStep(true);
+  });
+}
+
+/* ---------- Exercici: LLETRES AMB GUIÓ ---------- */
+function renderGuions(container, word, chain){
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji";
+  emoji.textContent = "🔤➖";
+  container.appendChild(emoji);
+
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = "Escriu les lletres de la paraula separades per un guió ( - ):";
+  container.appendChild(p);
+
+  const disp = document.createElement("div");
+  disp.className = "word-display small";
+  disp.textContent = word;
+  container.appendChild(disp);
+
+  const area = document.createElement("div");
+  area.className = "answer-area";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "p.ex. a-b-a-n-s";
+  input.autocomplete = "off";
+  area.appendChild(input);
+  container.appendChild(area);
+
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+  container.appendChild(fb);
+
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.textContent = "Comprovar";
+  btn.style.display = "block";
+  btn.style.margin = "8px auto";
+  container.appendChild(btn);
+
+  input.focus();
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
+
+  const expected = [...word].join("-");
+  let checked = false;
+  btn.addEventListener("click", ()=>{
+    if(checked) return;
+    checked = true;
+    const val = input.value.trim().toLowerCase();
+    const correct = val === expected.toLowerCase();
+    if(correct){
+      fb.textContent = "✔ Correcte!";
+      fb.className = "feedback ok";
+      recordResult(true, word);
+    }else{
+      fb.textContent = "✘ Incorrecte. Hauria de ser: " + expected;
+      fb.className = "feedback err";
+      recordResult(false, word);
+    }
+    btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    btn.onclick = ()=> nextStep(true);
+  });
+}
+
+/* ---------- Exercici: AL REVÉS ---------- */
+function renderReves(container, word, chain){
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji";
+  emoji.textContent = "↩️🔁";
+  container.appendChild(emoji);
+
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = "Llegeix la paraula, memoritza-la i escriu-la al REVÉS:";
+  container.appendChild(p);
+
+  const disp = document.createElement("div");
+  disp.className = "word-display";
+  disp.textContent = word;
+  container.appendChild(disp);
+
+  const hideBtn = document.createElement("button");
+  hideBtn.textContent = "🙈 Amagar paraula";
+  hideBtn.style.display = "block";
+  hideBtn.style.margin = "0 auto 10px";
+  hideBtn.addEventListener("click", ()=>{
+    disp.textContent = "????????";
+    hideBtn.disabled = true;
+    input.focus();
+  });
+  container.appendChild(hideBtn);
+
+  const area = document.createElement("div");
+  area.className = "answer-area";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "Paraula al revés...";
+  input.autocomplete = "off";
+  area.appendChild(input);
+  container.appendChild(area);
+
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+  container.appendChild(fb);
+
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.textContent = "Comprovar";
+  btn.style.display = "block";
+  btn.style.margin = "8px auto";
+  container.appendChild(btn);
+
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
+
+  const expected = [...word].reverse().join("");
+  let checked = false;
+  btn.addEventListener("click", ()=>{
+    if(checked) return;
+    checked = true;
+    disp.textContent = word;
+    const val = input.value.trim().toLowerCase();
+    const correct = val === expected.toLowerCase();
+    if(correct){
+      fb.textContent = "✔ Correcte!";
+      fb.className = "feedback ok";
+      recordResult(true, word);
+    }else{
+      fb.textContent = "✘ Incorrecte. Hauria de ser: " + expected;
+      fb.className = "feedback err";
+      recordResult(false, word);
+    }
+    btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    btn.onclick = ()=> nextStep(true);
+  });
+}
+
+/* ---------- Exercici: LLETRA AMAGADA ---------- */
+function renderAmagada(container, word, type, chain){
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji";
+  emoji.textContent = type === "vocal" ? "🔍🅰️" : "🔎🔤";
+  container.appendChild(emoji);
+
+  const chars = [...word];
+  const isVowel = c => VOWELS.includes(c.toLowerCase());
+  let candidates = chars.map((c,i)=>({c,i}))
+    .filter(o => type==="vocal" ? isVowel(o.c) : (!isVowel(o.c) && /[a-zàèéíòóúüç]/i.test(o.c)));
+
+  if(candidates.length === 0){
+    container.innerHTML = '<p class="prompt">Aquesta paraula no té ' + (type==="vocal"?"vocals":"consonants") + '. Prem continuar.</p>';
+    const b = document.createElement("button");
+    b.className = "primary"; b.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    b.style.display="block"; b.style.margin="10px auto";
+    b.addEventListener("click", ()=> nextStep(true));
+    container.appendChild(b);
+    return;
+  }
+
+  const chosen = candidates[Math.floor(Math.random()*candidates.length)];
+  const upperCase = Math.random() < 0.5;
+  const hiddenChar = upperCase ? chosen.c.toUpperCase() : chosen.c.toLowerCase();
+
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = `Falta una ${type==="vocal"?"VOCAL":"CONSONANT"} (${upperCase?"MAJÚSCULA":"minúscula"}). Escriu-la:`;
+  container.appendChild(p);
+
+  const disp = document.createElement("div");
+  disp.className = "word-display";
+  chars.forEach((c,i)=>{
+    const span = document.createElement("span");
+    if(i === chosen.i){
+      span.innerHTML = `<span class="hidden-letter">&nbsp;&nbsp;&nbsp;</span>`;
+    }else{
+      span.textContent = c;
+    }
+    disp.appendChild(span);
+  });
+  container.appendChild(disp);
+
+  const area = document.createElement("div");
+  area.className = "answer-area";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "letter";
+  input.maxLength = 1;
+  input.autocomplete = "off";
+  area.appendChild(input);
+  container.appendChild(area);
+
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+  container.appendChild(fb);
+
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.textContent = "Comprovar";
+  btn.style.display = "block";
+  btn.style.margin = "8px auto";
+  container.appendChild(btn);
+
+  input.focus();
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
+
+  let checked = false;
+  btn.addEventListener("click", ()=>{
+    if(checked) return;
+    checked = true;
+    const val = input.value.trim();
+    const correct = val === hiddenChar;
+    disp.innerHTML = "";
+    disp.textContent = word;
+    if(correct){
+      fb.textContent = "✔ Correcte! La lletra era: " + hiddenChar;
+      fb.className = "feedback ok";
+      recordResult(true, word);
+    }else{
+      fb.textContent = `✘ Incorrecte. La lletra era: ${hiddenChar}`;
+      fb.className = "feedback err";
+      recordResult(false, word);
+    }
+    btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    btn.onclick = ()=> nextStep(true);
+  });
+}
+
+/* ---------- Exercici: COPIAR AMB ERRORS EN MAJÚSCULA ---------- */
+function renderCopiaErrors(container, word, chain){
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji";
+  emoji.textContent = "🖍️🔠";
+  container.appendChild(emoji);
+
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = "Copia la paraula en minúscules. Si t'equivoques en una lletra, escriu-la en MAJÚSCULA.";
+  container.appendChild(p);
+
+  const disp = document.createElement("div");
+  disp.className = "word-display small";
+  disp.textContent = word.toLowerCase();
+  container.appendChild(disp);
+
+  const area = document.createElement("div");
+  area.className = "answer-area";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "Escriu la paraula...";
+  input.autocomplete = "off";
+  area.appendChild(input);
+  container.appendChild(area);
+
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+  container.appendChild(fb);
+
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.textContent = "Comprovar";
+  btn.style.display = "block";
+  btn.style.margin = "8px auto";
+  container.appendChild(btn);
+
+  input.focus();
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
+
+  let checked = false;
+  btn.addEventListener("click", ()=>{
+    if(checked) return;
+    checked = true;
+    const target = word.toLowerCase();
+    const val = input.value.trim();
+    let allOk = true;
+    let feedbackHtml = "";
+    const maxLen = Math.max(target.length, val.length);
+    for(let i=0;i<maxLen;i++){
+      const t = target[i] || "";
+      const v = val[i] || "";
+      if(t.toLowerCase() === v.toLowerCase()){
+        if(v !== v.toLowerCase()){
+          allOk = false;
+          feedbackHtml += `<span class="error-mark">${v}</span>`;
+        }else{
+          feedbackHtml += v;
+        }
+      }else{
+        allOk = false;
+        feedbackHtml += `<span class="error-mark">${v || "_"}</span>`;
+      }
+    }
+    if(allOk && val === target){
+      fb.innerHTML = "✔ Perfecte!";
+      fb.className = "feedback ok";
+      recordResult(true, word);
+    }else{
+      fb.innerHTML = `✘ Revisa: ${feedbackHtml}<br><span class="muted">Paraula correcta: ${target}</span>`;
+      fb.className = "feedback err";
+      recordResult(false, word);
+    }
+    btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    btn.onclick = ()=> nextStep(true);
+  });
+}
+
+/* ---------- Exercici: PARAULA EN VERTICAL (CAPGIRADA) ---------- */
+function renderVertical(container, word, chain){
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji";
+  emoji.textContent = "📜👀";
+  container.appendChild(emoji);
+
+  const p = document.createElement("p");
+  p.className = "prompt";
+  p.textContent = "Llegeix la paraula en vertical (de dalt a baix) i després escriu-la normal:";
+  container.appendChild(p);
+
+  const wrap = document.createElement("div");
+  wrap.className = "word-vertical-wrap";
+  const vert = document.createElement("div");
+  vert.className = "word-vertical";
+  [...word].forEach(ch=>{
+    const s = document.createElement("span");
+    s.textContent = ch;
+    vert.appendChild(s);
+  });
+  wrap.appendChild(vert);
+  container.appendChild(wrap);
+
+  const area = document.createElement("div");
+  area.className = "answer-area";
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = "Escriu la paraula...";
+  input.autocomplete = "off";
+  area.appendChild(input);
+  container.appendChild(area);
+
+  const fb = document.createElement("div");
+  fb.className = "feedback";
+  container.appendChild(fb);
+
+  const btn = document.createElement("button");
+  btn.className = "primary";
+  btn.textContent = "Comprovar";
+  btn.style.display = "block";
+  btn.style.margin = "8px auto";
+  container.appendChild(btn);
+
+  input.focus();
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
+
+  let checked = false;
+  btn.addEventListener("click", ()=>{
+    if(checked) return;
+    checked = true;
+    const val = input.value.trim().toLowerCase();
+    const correct = val === word.toLowerCase();
+    if(correct){
+      fb.textContent = "✔ Correcte!";
+      fb.className = "feedback ok";
+      recordResult(true, word);
+    }else{
+      fb.textContent = "✘ Incorrecte. Hauria de ser: " + word;
+      fb.className = "feedback err";
+      recordResult(false, word);
+    }
+    btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    btn.onclick = ()=> nextStep(true);
+  });
+}
+
+/* =========================================================
+   LÒGICA DE RESULTATS I PROGRÉS
+   ========================================================= */
+function recordResult(correct, word){
+  const st = getStudent();
+  if(!st) return;
+  ensureStudentProgress(st);
+  state.session.streak = correct ? state.session.streak + 1 : 0;
+  if(correct){
+    state.session.ok++;
+    st.stats.ok++;
+  }else{
+    state.session.err++;
+    st.stats.err++;
+    if(word){
+      const key = word.toLowerCase();
+      if(!st.progress[key]) st.progress[key] = { ok:0, err:0 };
+      st.progress[key].err++;
+    }
+  }
+  if(correct && word){
+    const key = word.toLowerCase();
+    if(!st.progress[key]) st.progress[key] = { ok:0, err:0 };
+    st.progress[key].ok++;
+  }
+  st.stats.streak = state.session.streak;
+  saveState();
+  updateStats();
+  renderReview();
+}
+
+function updateStats(){
+  const st = getStudent();
+  document.getElementById("statOk").textContent = st ? st.stats.ok : 0;
+  document.getElementById("statErr").textContent = st ? st.stats.err : 0;
+  document.getElementById("statStreak").textContent = st ? (st.stats.streak||0) : 0;
+}
+
+function nextStep(success){
+  const words = getWords();
+  const activeEx = getActiveExercises();
+  if(state.mode === "perWord"){
+    state.currentExerciseIndex++;
+    if(state.currentExerciseIndex >= activeEx.length){
+      state.currentExerciseIndex = 0;
+      state.currentWordIndex++;
+      if(state.currentWordIndex >= words.length) state.currentWordIndex = 0;
+    }
+  }else{
+    state.currentExerciseIndex++;
+    if(state.currentExerciseIndex >= words.length) state.currentExerciseIndex = 0;
+  }
+  saveState();
+  renderExercise();
+}
+
+/* =========================================================
+   REVISIÓ D'ERRORS
+   ========================================================= */
+function renderReview(){
+  const st = getStudent();
+  const panel = document.getElementById("panelReview");
+  const content = document.getElementById("reviewContent");
+  if(!st || !st.progress){
+    panel.classList.add("hidden");
+    return;
+  }
+  const entries = Object.entries(st.progress)
+    .filter(([w,d]) => d.err > 0)
+    .sort((a,b) => b[1].err - a[1].err)
+    .slice(0,12);
+  if(entries.length === 0){
+    panel.classList.add("hidden");
+    return;
+  }
+  panel.classList.remove("hidden");
+  content.innerHTML = "";
+  entries.forEach(([word, data])=>{
+    const span = document.createElement("span");
+    span.className = "review-word";
+    span.innerHTML = `${word} <span class="muted" style="font-size:.8rem">(✘ ${data.err})</span>`;
+    content.appendChild(span);
+  });
+}
+
+/* =========================================================
+   RENDER GENERAL
+   ========================================================= */
+function renderAll(){
+  applySettings();
+  renderHeader();
+  renderStudents();
+  renderModeSwitch();
+  renderExerciseNav();
+  renderExercise();
+  renderReview();
+  updateStats();
+  renderSettingsModal();
+}
+
+/* =========================================================
+   PERSONALITZACIÓ
+   ========================================================= */
+function applySettings(){
+  const s = state.settings;
+  document.documentElement.setAttribute("data-theme", s.theme || "light");
+  document.documentElement.style.setProperty("--fs", (s.fontSize||22) + "px");
+}
+
+function renderSettingsModal(){
+  const s = state.settings;
+  document.getElementById("selTheme").value = s.theme || "light";
+  document.getElementById("selFontSize").value = s.fontSize || 22;
+  document.getElementById("fsVal").textContent = s.fontSize || 22;
+
+  const toggles = document.getElementById("exerciseToggles");
+  toggles.innerHTML = "";
+  EXERCISES.forEach(ex=>{
+    const label = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = s.activeExercises.includes(ex.id);
+    cb.addEventListener("change", ()=>{
+      if(cb.checked){
+        if(!s.activeExercises.includes(ex.id)) s.activeExercises.push(ex.id);
+      }else{
+        s.activeExercises = s.activeExercises.filter(id => id !== ex.id);
+      }
+      saveState();
+      renderExerciseNav();
+      renderExercise();
+    });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(" " + ex.label));
+    toggles.appendChild(label);
+  });
+
+  const list = document.getElementById("customWordList");
+  list.innerHTML = "";
+  s.words.forEach((w, idx)=>{
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="checkbox" checked> ${escapeHtml(w)} `;
+    const del = document.createElement("button");
+    del.textContent = "✕";
+    del.className = "icon-btn";
+    del.title = "Treure";
+    del.addEventListener("click", (e)=>{
+      e.preventDefault();
+      s.words.splice(idx,1);
+      saveState();
+      renderSettingsModal();
+      renderExercise();
+    });
+    label.appendChild(del);
+    list.appendChild(label);
+  });
+}
+
+function addWord(){
+  const input = document.getElementById("newWordInput");
+  const val = input.value.trim();
+  if(!val) return;
+  if(state.settings.words.includes(val)){
+    alert("Aquesta paraula ja existeix.");
+    return;
+  }
+  state.settings.words.push(val);
+  input.value = "";
+  saveState();
+  renderSettingsModal();
+  renderExercise();
+}
+
+/* =========================================================
+   IMPORT / EXPORT
+   ========================================================= */
+function exportData(){
+  const data = JSON.stringify(state, null, 2);
+  const blob = new Blob([data], { type:"application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const name = getStudent() ? getStudent().name.replace(/\s+/g,"_") : "vocabulari";
+  a.href = url;
+  a.download = `vocabulari_${name}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(file){
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const parsed = JSON.parse(e.target.result);
+      if(!parsed.students && !parsed.settings){
+        alert("El fitxer no té el format esperat.");
+        return;
+      }
+      state = Object.assign(state, parsed);
+      if(!state.students) state.students = {};
+      if(!state.settings) state.settings = {};
+      if(!state.settings.words || !state.settings.words.length) state.settings.words = [...DEFAULT_WORDS];
+      if(!state.settings.activeExercises) state.settings.activeExercises = EXERCISES.map(e=>e.id);
+      if(!state.mode) state.mode = "perWord";
+      saveState();
+      renderAll();
+      alert("Dades importades correctament.");
+    }catch(err){
+      alert("Error en importar: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+/* =========================================================
+   ESDEVENIMENTS
+   ========================================================= */
+document.getElementById("btnNewStudent").addEventListener("click", newStudent);
+
+document.getElementById("studentSelect").addEventListener("change", e=>{
+  const id = e.target.value;
+  if(id) selectStudent(id);
+});
+
+document.getElementById("btnSettings").addEventListener("click", ()=>{
+  document.getElementById("modalSettings").classList.remove("hidden");
+  renderSettingsModal();
+});
+document.getElementById("btnCloseSettings").addEventListener("click", ()=>{
+  document.getElementById("modalSettings").classList.add("hidden");
+});
+document.getElementById("btnCloseSettings2").addEventListener("click", ()=>{
+  document.getElementById("modalSettings").classList.add("hidden");
+});
+
+document.getElementById("selTheme").addEventListener("change", e=>{
+  state.settings.theme = e.target.value;
+  saveState();
+  applySettings();
+});
+document.getElementById("selFontSize").addEventListener("input", e=>{
+  state.settings.fontSize = parseInt(e.target.value,10);
+  document.getElementById("fsVal").textContent = state.settings.fontSize;
+  saveState();
+  applySettings();
+});
+
+document.getElementById("btnAddWord").addEventListener("click", addWord);
+document.getElementById("newWordInput").addEventListener("keydown", e=>{
+  if(e.key === "Enter") addWord();
+});
+document.getElementById("btnResetWords").addEventListener("click", ()=>{
+  if(confirm("Restaurar la llista original de paraules?")){
+    state.settings.words = [...DEFAULT_WORDS];
+    saveState();
+    renderSettingsModal();
+    renderExercise();
+  }
+});
+
+document.getElementById("btnExport").addEventListener("click", exportData);
+document.getElementById("btnImport").addEventListener("click", ()=>{
+  document.getElementById("fileImport").click();
+});
+document.getElementById("fileImport").addEventListener("change", e=>{
+  const file = e.target.files[0];
+  if(file) importData(file);
+  e.target.value = "";
+});
+document.getElementById("btnSave").addEventListener("click", ()=>{
+  saveState();
+  alert("Progrés desat en aquest navegador.");
+});
+
+/* =========================================================
+   INICI
+   ========================================================= */
+loadState();
+renderAll();
+</script>
+
+</body>
+</html>
