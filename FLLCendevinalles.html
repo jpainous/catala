@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creem endevinalles</title>
+<style>
+  :root{
+    --bg1:#fdf6ec; --bg2:#f3e7d8;
+    --card1:#ffffff; --card2:#fffaf3;
+    --text:#2a211a; --muted:#6b5a4a;
+    --accent:#8b5e3c; --accent2:#c98b5b; --accent3:#e8b98a;
+    --ok:#2e7d32; --warn:#b26a00; --err:#c62828;
+    --border:#e2d3c2; --input:#ffffff;
+    --grad-cap:linear-gradient(135deg,#8b5e3c 0%,#c98b5b 60%,#e8b98a 100%);
+    --grad-card:linear-gradient(180deg,var(--card1) 0%,var(--card2) 100%);
+    --grad-btn:linear-gradient(135deg,#8b5e3c 0%,#a9713f 100%);
+    --grad-btn2:linear-gradient(135deg,#e6ddd3 0%,#d8c9b8 100%);
+    --grad-ex:linear-gradient(180deg,#fffaf3,#fdf2e4);
+    --shadow:0 6px 22px rgba(139,94,60,.12);
+  }
+  html.dark{
+    --bg1:#1c1611; --bg2:#120e0a;
+    --card1:#2a211a; --card2:#221a14;
+    --text:#f3e9dc; --muted:#b8a48f;
+    --accent:#e8b98a; --accent2:#c98b5b; --accent3:#8b5e3c;
+    --border:#3d3025; --input:#2f251c;
+    --grad-cap:linear-gradient(135deg,#3d2a1a 0%,#5a3d25 60%,#7a5230 100%);
+    --grad-card:linear-gradient(180deg,var(--card1) 0%,var(--card2) 100%);
+    --grad-btn:linear-gradient(135deg,#c98b5b 0%,#a9713f 100%);
+    --grad-btn2:linear-gradient(135deg,#3d3025 0%,#2f251c 100%);
+    --grad-ex:linear-gradient(180deg,#2f251c,#2a211a);
+    --shadow:0 6px 22px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box}
+  html{font-size:18px}
+  body{
+    margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;
+    color:var(--text);line-height:1.55;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, var(--bg1) 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, var(--bg2) 0%, transparent 55%),
+      linear-gradient(180deg,var(--bg1),var(--bg2));
+    min-height:100vh;transition:background .4s,color .3s;
+  }
+  header{
+    background:var(--grad-cap);color:#fff;padding:1.4rem 1rem 1.6rem;
+    text-align:center;position:relative;overflow:hidden;
+    box-shadow:0 4px 18px rgba(0,0,0,.25);
+  }
+  header::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 200px at 50% 0%, rgba(255,255,255,.25), transparent 70%);
+    pointer-events:none;
+  }
+  header h1{margin:0;font-size:1.9rem;letter-spacing:.5px;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+  header p{margin:.35rem 0 0;opacity:.95;font-size:1.05rem}
+  #btnTema,#btnSo{
+    position:absolute;top:.8rem;z-index:2;
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+    background:rgba(255,255,255,.22);color:#fff;font-size:1.4rem;
+    display:flex;align-items:center;justify-content:center;
+    backdrop-filter:blur(4px);
+  }
+  #btnTema{right:.8rem}
+  #btnSo{right:4rem}
+  #btnTema:hover,#btnSo:hover{background:rgba(255,255,255,.35)}
+  .wrap{max-width:880px;margin:0 auto;padding:1.2rem 1rem 2rem}
+  .card{
+    background:var(--grad-card);border-radius:18px;padding:1.5rem 1.4rem;
+    box-shadow:var(--shadow);margin-bottom:1.2rem;border:1px solid var(--border);
+    animation:fadeSlide .35s ease both;
+  }
+  @keyframes fadeSlide{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  h2{margin:.2rem 0 1rem;font-size:1.5rem;color:var(--accent);
+     display:flex;align-items:center;gap:.6rem}
+  label{display:block;font-weight:700;margin:.8rem 0 .3rem;font-size:1.05rem}
+  input[type=text],textarea,select{
+    width:100%;padding:.75rem .9rem;border:2px solid var(--border);border-radius:12px;
+    font-size:1.1rem;font-family:inherit;background:var(--input);color:var(--text);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input[type=text]:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--accent2);
+    box-shadow:0 0 0 4px rgba(201,139,91,.22);
+  }
+  textarea{min-height:140px;resize:vertical;line-height:1.5}
+  .row{display:flex;gap:.7rem;flex-wrap:wrap}
+  .row > *{flex:1 1 180px}
+  button{
+    padding:.8rem 1.2rem;border:none;border-radius:12px;font-size:1.1rem;
+    cursor:pointer;font-weight:700;background:var(--grad-btn);color:#fff;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+    transition:transform .08s, box-shadow .2s, filter .2s;
+  }
+  button:hover{filter:brightness(1.07);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+  button:active{transform:translateY(1px)}
+  button.sec{background:var(--grad-btn2);color:var(--text);box-shadow:0 3px 8px rgba(0,0,0,.1)}
+  button.ghost{background:transparent;border:2px solid var(--border);color:var(--muted);box-shadow:none}
+  button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+  .steps{display:flex;gap:.4rem;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap}
+  .step{
+    width:38px;height:38px;border-radius:50%;background:var(--border);color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;
+    transition:background .3s,color .3s,transform .2s;
+  }
+  .step.act{background:var(--grad-btn);color:#fff;transform:scale(1.08)}
+  .step.done{background:linear-gradient(135deg,#2e7d32,#4caf50);color:#fff}
+  .temes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}
+  .tema{
+    border:2px solid var(--border);border-radius:14px;padding:1rem .8rem;text-align:center;
+    cursor:pointer;background:var(--grad-card);
+    font-weight:700;font-size:1.05rem;color:var(--text);
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    transition:border-color .2s, transform .1s, box-shadow .2s;
+  }
+  .tema:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+  .tema.sel{border-color:var(--accent2);box-shadow:0 6px 16px rgba(201,139,91,.3)}
+  .exemples{
+    background:var(--grad-ex);border-left:5px solid var(--accent2);
+    padding:.9rem 1.1rem;border-radius:12px;margin-top:1rem;font-size:1rem;
+  }
+  .exemples li{margin:.35rem 0}
+  .xips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+  .xip{
+    background:var(--grad-ex);border-radius:999px;
+    padding:.45rem .95rem;font-size:.98rem;cursor:pointer;font-weight:600;color:var(--text);
+    border:1px solid var(--border);
+  }
+  .xip.sel{background:var(--grad-btn);color:#fff;border-color:transparent}
+  .check{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0;font-size:1.05rem}
+  .check .ic{font-weight:900;font-size:1.15rem}
+  .check.ok .ic{color:var(--ok)}
+  .check.no .ic{color:var(--err)}
+  .preview{
+    background:var(--grad-ex);border:2px dashed var(--accent2);
+    border-radius:16px;padding:1.2rem;
+  }
+  .preview .q{font-size:1.25rem;line-height:1.6;white-space:pre-wrap}
+  .preview .a{margin-top:.7rem;font-weight:800;color:var(--accent);font-size:1.15rem}
+  .autor{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+  .mur{display:grid;gap:1rem}
+  .mur .item{
+    background:var(--grad-card);border-radius:14px;padding:1.1rem;
+    border-left:6px solid var(--accent2);box-shadow:var(--shadow);
+    animation:fadeSlide .35s ease both;
+  }
+  .mur .item .q{white-space:pre-wrap;line-height:1.55;font-size:1.1rem}
+  .mur .item .a{font-weight:800;color:var(--accent);margin-top:.5rem;font-size:1.05rem}
+  .msg{padding:.8rem 1rem;border-radius:12px;margin:.7rem 0;font-size:1rem;font-weight:600}
+  .msg.warn{background:linear-gradient(180deg,#fff4e0,#ffe9c7);color:#8a5a00}
+  .msg.err{background:linear-gradient(180deg,#fdecea,#fbd9d5);color:#a00}
+  .msg.ok{background:linear-gradient(180deg,#e8f5e9,#d6efd8);color:#1b5e20}
+  html.dark .msg.warn{background:linear-gradient(180deg,#3d2f1a,#33260f);color:#f0c070}
+  html.dark .msg.err{background:linear-gradient(180deg,#3d1a1a,#331010);color:#ff9c9c}
+  html.dark .msg.ok{background:linear-gradient(180deg,#1b3d1e,#123015);color:#a5e0a8}
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.5rem 0 1rem}
+  .hero svg{margin-bottom:.6rem;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  .center{text-align:center}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;padding:1.2rem}
+  .joc-q{font-size:1.3rem;line-height:1.6;white-space:pre-wrap;margin:.5rem 0 1rem}
+  .joc-res{margin-top:.8rem;font-weight:700;font-size:1.1rem}
+  .joc-res.ok{color:var(--ok)}
+  .joc-res.no{color:var(--err)}
+  .rànquing{margin-top:1rem}
+  .rànquing table{width:100%;border-collapse:collapse}
+  .rànquing th,.rànquing td{padding:.5rem .6rem;text-align:left;border-bottom:1px solid var(--border)}
+  .rànquing th{color:var(--accent);font-size:.95rem}
+  .rànquing td{font-size:1rem}
+  @media (max-width:520px){
+    html{font-size:17px}
+    header h1{font-size:1.6rem}
+    .card{padding:1.2rem 1rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <button id="btnSo" title="So activat/desactivat">🔊</button>
+  <button id="btnTema" title="Canvia el tema">🌙</button>
+  <h1>Creem endevinalles</h1>
+  <p>Tu ets l'autor! Segueix els passos i inventa'n una.</p>
+</header>
+
+<div class="wrap">
+  <div class="steps" id="steps"></div>
+  <div id="pantalla"></div>
+</div>
+<footer>Projecte d'aula · les dades es guarden al teu navegador</footer>
+
+<script>
+/* ============ ICONES SVG ============ */
+const SVG = {
+  llum:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="14" fill="#ffe08a"/><path d="M32 6v6M14 14l4 4M50 14l-4 4M8 26h6M50 26h6" stroke="#e8b98a" stroke-width="3" stroke-linecap="round"/><rect x="26" y="42" width="12" height="10" rx="2" fill="#c98b5b"/><rect x="28" y="52" width="8" height="4" rx="1" fill="#8b5e3c"/></svg>`,
+  llapis:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="14" y="38" width="36" height="10" rx="3" transform="rotate(-35 32 43)" fill="#e8b98a"/><path d="M44 12l8 8-26 26-10 2 2-10 26-26z" fill="#c98b5b"/><path d="M44 12l8 8-4 4-8-8 4-4z" fill="#8b5e3c"/></svg>`,
+  bombeta:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="26" r="15" fill="#ffe08a"/><path d="M26 40h12v4a4 4 0 01-4 4h-4a4 4 0 01-4-4v-4z" fill="#c98b5b"/><path d="M27 26c0-3 2-5 5-5s5 2 5 5" stroke="#8b5e3c" stroke-width="2.5" stroke-linecap="round"/><path d="M32 4v5M14 12l3 3M50 12l-3 3" stroke="#e8b98a" stroke-width="3" stroke-linecap="round"/></svg>`,
+  lupa:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="28" cy="28" r="16" fill="#fff" stroke="#8b5e3c" stroke-width="5"/><circle cx="28" cy="28" r="10" fill="#fdeede"/><path d="M40 40l14 14" stroke="#8b5e3c" stroke-width="6" stroke-linecap="round"/></svg>`,
+  idea:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32 6a18 18 0 00-10 32c1 1 2 2 2 4h16c0-2 1-3 2-4A18 18 0 0032 6z" fill="#ffe08a"/><rect x="26" y="44" width="12" height="5" rx="2" fill="#c98b5b"/><rect x="28" y="51" width="8" height="4" rx="2" fill="#8b5e3c"/><path d="M26 26c2-4 10-4 12 0" stroke="#8b5e3c" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  text:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="10" y="8" width="44" height="48" rx="6" fill="#fff" stroke="#c98b5b" stroke-width="3"/><path d="M18 20h28M18 28h28M18 36h20M18 44h24" stroke="#e8b98a" stroke-width="3" stroke-linecap="round"/></svg>`,
+  check:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="24" fill="#e8f5e9" stroke="#2e7d32" stroke-width="4"/><path d="M20 33l9 9 16-18" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ull:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M6 32c8-12 18-18 26-18s18 6 26 18c-8 12-18 18-26 18S14 44 6 32z" fill="#fff" stroke="#8b5e3c" stroke-width="3"/><circle cx="32" cy="32" r="9" fill="#c98b5b"/><circle cx="32" cy="32" r="4" fill="#2a211a"/></svg>`,
+  trofeu:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M20 10h24v14a12 12 0 01-24 0V10z" fill="#ffe08a" stroke="#c98b5b" stroke-width="3"/><path d="M20 14H12a6 6 0 006 8M44 14h8a6 6 0 01-6 8" stroke="#c98b5b" stroke-width="3" stroke-linecap="round"/><rect x="28" y="36" width="8" height="10" fill="#c98b5b"/><rect x="20" y="46" width="24" height="6" rx="2" fill="#8b5e3c"/></svg>`,
+  mur:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="8" y="12" width="48" height="40" rx="6" fill="#fff" stroke="#c98b5b" stroke-width="3"/><rect x="14" y="18" width="16" height="12" rx="2" fill="#fdeede"/><rect x="34" y="18" width="16" height="12" rx="2" fill="#fdeede"/><rect x="14" y="34" width="16" height="12" rx="2" fill="#fdeede"/><rect x="34" y="34" width="16" height="12" rx="2" fill="#fdeede"/></svg>`,
+  animals:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="24" r="10" fill="#e8b98a"/><circle cx="12" cy="14" r="4" fill="#c98b5b"/><circle cx="28" cy="14" r="4" fill="#c98b5b"/><circle cx="16" cy="10" r="3" fill="#8b5e3c"/><circle cx="24" cy="10" r="3" fill="#8b5e3c"/></svg>`,
+  cos:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="12" r="7" fill="#e8b98a"/><rect x="12" y="20" width="16" height="14" rx="6" fill="#c98b5b"/></svg>`,
+  natura:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M20 4l12 20H8L20 4z" fill="#4caf50"/><rect x="18" y="24" width="4" height="12" fill="#8b5e3c"/></svg>`,
+  casa:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M6 20L20 8l14 12v14H6V20z" fill="#e8b98a"/><rect x="16" y="24" width="8" height="10" fill="#8b5e3c"/></svg>`,
+  escola:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="6" width="24" height="28" rx="3" fill="#fff" stroke="#c98b5b" stroke-width="2.5"/><path d="M13 14h14M13 20h14M13 26h10" stroke="#e8b98a" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  oficis:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M8 30l10-10 4 4-10 10H8v-4z" fill="#c98b5b"/><path d="M22 12l8 8-4 4-8-8 4-4z" fill="#8b5e3c"/></svg>`,
+  aliments:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="22" r="12" fill="#e57373"/><path d="M20 10c2-4 6-4 8-2" stroke="#4caf50" stroke-width="3" stroke-linecap="round"/></svg>`,
+  musica:`<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="14" cy="28" r="6" fill="#8b5e3c"/><circle cx="28" cy="24" r="6" fill="#8b5e3c"/><path d="M20 28V10l14-4v18" stroke="#c98b5b" stroke-width="3" fill="none"/></svg>`,
+  joc:`<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="8" y="18" width="48" height="30" rx="10" fill="#c98b5b"/><circle cx="22" cy="33" r="4" fill="#fff"/><rect x="38" y="26" width="8" height="4" rx="2" fill="#fff"/><rect x="40" y="24" width="4" height="8" rx="2" fill="#fff"/></svg>`
+};
+
+/* ============ ESTAT ============ */
+const KEY='endevinalles_classe', ESTAT_KEY='endevinalles_estat', TEMA_KEY='endevinalles_tema', SO_KEY='endevinalles_so', PUNTS_KEY='endevinalles_punts';
+let estat={pas:0,autor:'',curs:'',color:'#8b5e3c',tema:'',resposta:'',caracteristiques:[],text:''};
+
+const TEMES={
+  animals:{nom:'Animals',ex:[{q:"Vaig amb la casa a l'esquena i camino a poc a poc. Qui sóc?",a:"El cargol"},{q:"Tinc banyes i dóna llet. Qui sóc?",a:"La vaca"},{q:"Pelo pas a pas i deixo un fil de plata. Qui sóc?",a:"El cuc de seda"}]},
+  cos:{nom:'Cos humà',ex:[{q:"Dos miralls que tot ho veuen. Què són?",a:"Els ulls"},{q:"Sempre et segueix, però no el pots tocar. Què és?",a:"L'ombra"},{q:"Baten sense parar, dia i nit. Què són?",a:"El cor"}]},
+  natura:{nom:'Natura',ex:[{q:"Surt de nit i no té cames. Què és?",a:"La lluna"},{q:"Cau del cel sense fer-se mal. Què és?",a:"La pluja"},{q:"Té fulls i no és un llibre. Què és?",a:"L'arbre"}]},
+  casa:{nom:'Objectes de casa',ex:[{q:"Té quatre potes i no camina. Què és?",a:"La taula"},{q:"Dóna llum i es consumeix. Què és?",a:"L'espelma"},{q:"Renta i no es cansa. Què és?",a:"La rentadora"}]},
+  escola:{nom:'Escola',ex:[{q:"Té fulls i escriu sense mà. Què és?",a:"El llapis"},{q:"S'esborra tot el que escrius. Què és?",a:"La pissarra"},{q:"Té tapes i paraules. Què és?",a:"El llibre"}]},
+  oficis:{nom:'Oficis',ex:[{q:"Puja i baixa tot el dia i arregla canonades. Qui és?",a:"El lampista"},{q:"Apaivaga focs i salva vides. Qui és?",a:"El bomber"},{q:"Cura els malalts. Qui és?",a:"El metge"}]},
+  aliments:{nom:'Aliments',ex:[{q:"Té corona i no és rei. Què és?",a:"La magrana"},{q:"Plora i no té ulls. Què és?",a:"La ceba"},{q:"És rodó, vermell i dolç. Què és?",a:"La poma"}]},
+  musica:{nom:'Música',ex:[{q:"Té cordes i es toca amb els dits. Què és?",a:"La guitarra"},{q:"Té tecles blanques i negres. Què és?",a:"El piano"},{q:"Sona quan bufa el vent. Què és?",a:"La flauta"}]}
+};
+const TEMES_SVG={animals:SVG.animals,cos:SVG.cos,natura:SVG.natura,casa:SVG.casa,escola:SVG.escola,oficis:SVG.oficis,aliments:SVG.aliments,musica:SVG.musica};
+
+const PLANTILLES={
+  "Versos amb buits":"És ___ i ___,\nserveix per ___\ni viu a ___.\nQui sóc?",
+  "Comparació":"Sembla ___ però no ho és.\nTé ___ i ___.\nOn el trobaràs?",
+  "Endevina endevinalla":"Endevina, endevinalla:\n___ té ___,\n___ fa ___.\nQuè és?",
+  "En prosa":"És una cosa que ___. Es troba a ___ i serveix per ___. Qui sóc?"
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const getMur=()=>JSON.parse(localStorage.getItem(KEY)||'[]');
+const setMur=a=>localStorage.setItem(KEY,JSON.stringify(a));
+const desaEstat=()=>localStorage.setItem(ESTAT_KEY,JSON.stringify(estat));
+const carregaEstat=()=>{try{const e=JSON.parse(localStorage.getItem(ESTAT_KEY));if(e)estat={...estat,...e};}catch(_){}};
+
+/* ============ PUNTUACIÓ PERSISTENT ============ */
+function getPunts(){try{return JSON.parse(localStorage.getItem(PUNTS_KEY)||'{}')}catch(_){return {}}}
+function setPunts(p){localStorage.setItem(PUNTS_KEY,JSON.stringify(p))}
+function sumaPunt(autor, encert){
+  const p=getPunts();
+  if(!p[autor]) p[autor]={encerts:0,total:0};
+  p[autor].total++;
+  if(encert) p[autor].encerts++;
+  setPunts(p);
+}
+
+/* ============ SO ============ */
+let soActivat = localStorage.getItem(SO_KEY)!=='no';
+let audioCtx = null;
+function actualitzaBtnSo(){
+  $('#btnSo').textContent = soActivat ? '🔊' : '🔇';
+}
+$('#btnSo').addEventListener('click', ()=>{
+  soActivat = !soActivat;
+  localStorage.setItem(SO_KEY, soActivat?'si':'no');
+  actualitzaBtnSo();
+});
+actualitzaBtnSo();
+
+function tocaSo(encert){
+  if(!soActivat) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const ara = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if(encert){
+      osc.type='sine'; osc.frequency.setValueAtTime(660, ara);
+      osc.frequency.setValueAtTime(880, ara+0.12);
+      gain.gain.setValueAtTime(0.18, ara);
+      gain.gain.exponentialRampToValueAtTime(0.001, ara+0.35);
+      osc.start(ara); osc.stop(ara+0.36);
+    } else {
+      osc.type='sawtooth'; osc.frequency.setValueAtTime(220, ara);
+      osc.frequency.linearRampToValueAtTime(110, ara+0.3);
+      gain.gain.setValueAtTime(0.15, ara);
+      gain.gain.exponentialRampToValueAtTime(0.001, ara+0.4);
+      osc.start(ara); osc.stop(ara+0.42);
+    }
+  }catch(_){}
+}
+
+/* ============ TEMA FOSC ============ */
+function aplicaTema(){
+  const fosc = localStorage.getItem(TEMA_KEY)==='fosc';
+  document.documentElement.classList.toggle('dark', fosc);
+  $('#btnTema').textContent = fosc ? '☀️' : '🌙';
+}
+$('#btnTema').addEventListener('click', ()=>{
+  const fosc = document.documentElement.classList.contains('dark');
+  localStorage.setItem(TEMA_KEY, fosc ? 'clar' : 'fosc');
+  aplicaTema();
+});
+aplicaTema();
+
+const PASSOS=['Inici','Autor','Tema','Resposta','Idees','Text','Revisió','Previsualització','Publicar'];
+let pantallaActual=0;
+function renderSteps(){
+  $('#steps').innerHTML=PASSOS.map((p,i)=>
+    `<div class="step ${i===pantallaActual?'act':i<pantallaActual?'done':''}" title="${p}">${i+1}</div>`).join('');
+}
+function mostra(html){$('#pantalla').innerHTML=html;renderSteps();}
+
+/* ============ PANTALLES ============ */
+function pInici(){
+  pantallaActual=0;
+  mostra(`<div class="card hero">${SVG.llum}
+    <h2>Benvingut/da, petit/a endevinador/a!</h2>
+    <p style="font-size:1.1rem">Una <b>endevinalla</b> és un joc de paraules: descrius una cosa sense dir-ne el nom i algú altre l'ha d'endevinar.</p>
+    <p style="font-size:1.1rem">Aquí en crearàs una de teva, pas a pas. Al final la podràs penjar al <b>mur de la classe</b>.</p>
+    <div class="row" style="max-width:420px;margin:1rem auto 0">
+      <button onclick="anarAutor()">Comença a crear</button>
+      <button class="ghost" onclick="veureMur()">Veure el mur</button>
+    </div></div>`);
+}
+function anarAutor(){
+  pantallaActual=1;
+  mostra(`<div class="card"><h2>${SVG.llapis} Pas 1 · Qui ets?</h2>
+    <label for="autor">El teu nom o àlies</label>
+    <input id="autor" type="text" value="${esc(estat.autor)}" placeholder="Ex: Laia, Pol, Maria...">
+    <label for="curs">Curs o grup (opcional)</label>
+    <input id="curs" type="text" value="${esc(estat.curs)}" placeholder="Ex: 5è B">
+    <label for="color">Tria un color per a les teves targetes</label>
+    <input id="color" type="color" value="${estat.color}" style="width:90px;height:48px;padding:0;border:none;background:none">
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="pInici()">Enrere</button>
+      <button onclick="desaAutor()">Següent</button></div></div>`);
+}
+function desaAutor(){
+  estat.autor=$('#autor').value.trim();estat.curs=$('#curs').value.trim();estat.color=$('#color').value;
+  if(!estat.autor){alert('Escriu el teu nom o àlies.');return;}
+  desaEstat();anarTema();
+}
+function anarTema(){
+  pantallaActual=2;
+  const cards=Object.entries(TEMES).map(([k,v])=>
+    `<div class="tema ${estat.tema===k?'sel':''}" onclick="selTema('${k}')">${TEMES_SVG[k]||''}<span>${v.nom}</span></div>`).join('');
+  mostra(`<div class="card"><h2>${SVG.bombeta} Pas 2 · Tria un tema</h2>
+    <p style="font-size:1.05rem">De què vols parlar? Tria'n un i mira els exemples.</p>
+    <div class="temes">${cards}</div><div id="exemples"></div>
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="anarAutor()">Enrere</button>
+      <button onclick="anarResposta()" ${estat.tema?'':'disabled'}>Següent</button></div></div>`);
+  if(estat.tema) mostrarExemples(estat.tema);
+}
+function selTema(k){estat.tema=k;desaEstat();anarTema();}
+function mostrarExemples(k){
+  const t=TEMES[k];
+  $('#exemples').innerHTML=`<div class="exemples"><b>Exemples de ${esc(t.nom)}:</b><ul>${
+    t.ex.map(e=>`<li><i>${esc(e.q)}</i> → <b>${esc(e.a)}</b></li>`).join('')}</ul></div>`;
+}
+function anarResposta(){
+  pantallaActual=3;
+  const mur=getMur();
+  const dup=mur.some(e=>e.resposta.toLowerCase()===estat.resposta.toLowerCase()&&estat.resposta);
+  mostra(`<div class="card"><h2>${SVG.lupa} Pas 3 · Quina és la resposta?</h2>
+    <p style="font-size:1.05rem">Pensa en una cosa del tema <b>${esc(TEMES[estat.tema].nom)}</b> que vulguis fer endevinar.</p>
+    <label for="resposta">La resposta (paraula o expressió curta)</label>
+    <input id="resposta" type="text" value="${esc(estat.resposta)}" placeholder="Ex: El cargol">
+    ${dup?'<div class="msg warn">Aquesta resposta ja existeix al mur. Pots triar-ne una altra o continuar.</div>':''}
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="anarTema()">Enrere</button>
+      <button onclick="desaResposta()">Següent</button></div></div>`);
+}
+function desaResposta(){
+  estat.resposta=$('#resposta').value.trim();
+  if(!estat.resposta){alert('Escriu la resposta.');return;}
+  desaEstat();anarIdees();
+}
+const PREGUNTES=['Com és? (color, forma, mida...)','On és o on viu?','Què fa?','De què està fet?','Què li passa o què li fan?','Amb què es compara?'];
+function anarIdees(){
+  pantallaActual=4;
+  const xips=estat.caracteristiques.map((c,i)=>
+    `<span class="xip sel" onclick="treuXip(${i})">${esc(c)} ✕</span>`).join('');
+  mostra(`<div class="card"><h2>${SVG.idea} Pas 4 · Pensa idees</h2>
+    <p style="font-size:1.05rem">Respon aquestes preguntes sobre <b>${esc(estat.resposta)}</b>. Apunta paraules o frases curtes.</p>
+    <div class="row">${PREGUNTES.map((p,i)=>`<div><label>${esc(p)}</label><input type="text" id="idea${i}" placeholder="Escriu una idea..."></div>`).join('')}</div>
+    <div class="row" style="margin-top:.8rem"><button class="sec" onclick="afegirIdees()">Afegeix les idees</button></div>
+    <div class="xips">${xips}</div>
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="anarResposta()">Enrere</button>
+      <button onclick="anarText()" ${estat.caracteristiques.length?'':'disabled'}>Següent</button></div></div>`);
+}
+function afegirIdees(){
+  PREGUNTES.forEach((_,i)=>{const v=$('#idea'+i).value.trim();
+    if(v&&!estat.caracteristiques.includes(v))estat.caracteristiques.push(v);});
+  desaEstat();anarIdees();
+}
+function treuXip(i){estat.caracteristiques.splice(i,1);desaEstat();anarIdees();}
+
+function anarText(){
+  pantallaActual=5;
+  const idees=estat.caracteristiques.length
+    ?`<div class="exemples"><b>Les teves idees:</b><ul>${estat.caracteristiques.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:'';
+  const opts=Object.keys(PLANTILLES).map(k=>`<option value="${k}">${k}</option>`).join('');
+  mostra(`<div class="card"><h2>${SVG.text} Pas 5 · Escriu el text</h2>
+    <p style="font-size:1.05rem">Construeix l'endevinalla amb les teves idees. Pot ser en vers o en prosa.</p>
+    ${idees}
+    <label for="plantilla">Necessites ajuda? Tria una plantilla</label>
+    <div class="row">
+      <select id="plantilla"><option value="">— Cap plantilla —</option>${opts}</select>
+      <button class="sec" onclick="aplicarPlantilla()">Aplica</button>
+    </div>
+    <label for="text">El text de l'endevinalla</label>
+    <textarea id="text" placeholder="Ex: Vaig amb la casa a l'esquena / i camino a poc a poc...">${esc(estat.text)}</textarea>
+    <div class="msg warn" id="avisText"></div>
+    <p style="font-size:.98rem;color:var(--muted)">Consells: no diguis la resposta, fes-ho curt (2–6 versos), pots acabar amb una pregunta. Omple els buits ___ amb les teves idees.</p>
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="anarIdees()">Enrere</button>
+      <button onclick="desaText()">Següent</button></div></div>`);
+  const ta=$('#text');
+  ta.addEventListener('input',()=>{
+    const v=ta.value;const avisos=[];
+    if(v.toLowerCase().includes(estat.resposta.toLowerCase().replace(/^(el|la|els|les|l')\s*/,'')))
+      avisos.push('Sembla que has fet servir la paraula de la resposta. Prova de canviar-la!');
+    if(v.trim().split(/\s+/).length<5&&v.trim())avisos.push('El text és molt curt. Prova d\'afegir més pistes.');
+    $('#avisText').innerHTML=avisos.join('<br>');
+  });
+}
+function aplicarPlantilla(){
+  const k=$('#plantilla').value;
+  if(!k){return;}
+  const ta=$('#text');
+  ta.value=PLANTILLES[k];
+  ta.dispatchEvent(new Event('input'));
+  ta.focus();
+}
+function desaText(){
+  estat.text=$('#text').value.trim();
+  if(estat.text.split(/\s+/).length<5){alert('Escriu una mica més de text (almenys 5 paraules).');return;}
+  desaEstat();anarRevisio();
+}
+
+function anarRevisio(){
+  pantallaActual=6;
+  const t=estat.text.toLowerCase();
+  const res=estat.resposta.toLowerCase().replace(/^(el|la|els|les|l')\s*/,'');
+  const checks=[
+    {ok:!t.includes(res),txt:'La resposta no apareix dins del text'},
+    {ok:estat.text.split(/\s+/).length>=8,txt:'El text té prou paraules (8 o més)'},
+    {ok:/[?]/.test(estat.text)||/qui|què|què és|endevina|saps/.test(t),txt:'Hi ha una pregunta o fórmula per endevinar'},
+    {ok:estat.caracteristiques.length>=2,txt:'Has fet servir almenys 2 idees'},
+    {ok:!/___/.test(estat.text),txt:'Has omplert tots els buits (___ )'}
+  ];
+  const ok=checks.every(c=>c.ok);
+  mostra(`<div class="card"><h2>${SVG.check} Pas 6 · Revisió</h2>
+    <p style="font-size:1.05rem">Comprovem que l'endevinalla sigui clara:</p>
+    ${checks.map(c=>`<div class="check ${c.ok?'ok':'no'}"><span class="ic">${c.ok?'✔':'✘'}</span><span>${esc(c.txt)}</span></div>`).join('')}
+    ${ok?'<div class="msg ok">Perfecte! Ja pots continuar.</div>':'<div class="msg warn">Revisa els punts marcats amb ✘ abans de continuar.</div>'}
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="anarText()">Enrere</button>
+      <button onclick="anarPreview()" ${ok?'':'disabled'}>Següent</button></div></div>`);
+}
+
+function anarPreview(){
+  pantallaActual=7;
+  mostra(`<div class="card"><h2>${SVG.ull} Pas 7 · Previsualització</h2>
+    <div class="preview"><div class="q">${esc(estat.text)}</div>
+      <div class="a">Resposta: ${esc(estat.resposta)}</div>
+      <div class="autor">per ${esc(estat.autor)}${estat.curs?' · '+esc(estat.curs):''}</div></div>
+    <p style="margin-top:1rem;font-size:1.05rem">Vols provar-la amb un company? Tapa la resposta i llegeix el text en veu alta.</p>
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="anarRevisio()">Enrere</button>
+      <button onclick="anarPublicar()">Següent</button></div></div>`);
+}
+
+function anarPublicar(){
+  pantallaActual=8;
+  mostra(`<div class="card"><h2>${SVG.trofeu} Pas 8 · Publica</h2>
+    <p style="font-size:1.05rem">Ja gairebé ho tens! Vols penjar la teva endevinalla al mur de la classe?</p>
+    <div class="preview"><div class="q">${esc(estat.text)}</div>
+      <div class="a">Resposta: ${esc(estat.resposta)}</div></div>
+    <div class="row" style="margin-top:1.2rem">
+      <button class="sec" onclick="anarPreview()">Enrere</button>
+      <button onclick="publicar()">Publica al mur</button></div></div>`);
+}
+
+function publicar(){
+  const mur=getMur();const autor=estat.autor;
+  mur.push({id:Date.now().toString(36),autor,curs:estat.curs,color:estat.color,
+    tema:estat.tema,resposta:estat.resposta,text:estat.text,creat:new Date().toISOString()});
+  setMur(mur);localStorage.removeItem(ESTAT_KEY);
+  estat={pas:0,autor:'',curs:'',color:'#8b5e3c',tema:'',resposta:'',caracteristiques:[],text:''};
+  alert('Endevinalla publicada! Gràcies, '+autor+'.');
+  veureMur();
+}
+
+/* ============ MUR ============ */
+function veureMur(){
+  const mur=getMur();
+  const punts=getPunts();
+  const rànquing=Object.entries(punts).sort((a,b)=>b[1].encerts-a[1].encerts).slice(0,5);
+  const items=mur.length?mur.map(e=>`
+    <div class="item" style="border-left-color:${e.color||'#c98b5b'}">
+      <div class="q">${esc(e.text)}</div>
+      <div class="a">Resposta: ${esc(e.resposta)}</div>
+      <div class="autor">per ${esc(e.autor)}${e.curs?' · '+esc(e.curs):''} · tema: ${esc(TEMES[e.tema]?.nom||e.tema)}</div>
+    </div>`).join(''):'<p style="font-size:1.05rem">Encara no hi ha cap endevinalla. Sigues el primer!</p>';
+  mostra(`<div class="card"><h2>${SVG.mur} Mur de la classe</h2>
+    <p style="font-size:1.05rem">${mur.length} endevinalla(es) creada(es).</p>
+    ${rànquing.length?`<div class="rànquing"><b>Rànquing de jugadors</b><table>
+      <tr><th>Alumne</th><th>Encerts</th><th>Total</th></tr>
+      ${rànquing.map(([a,p])=>`<tr><td>${esc(a)}</td><td>${p.encerts}</td><td>${p.total}</td></tr>`).join('')}
+    </table></div>`:''}
+    <div class="mur" style="margin-top:1rem">${items}</div>
+    <div class="row" style="margin-top:1.2rem">
+      <button onclick="pInici()">Crear-ne una altra</button>
+      <button class="sec" onclick="jugar()" ${mur.length?'':'disabled'}>${SVG.joc} Jugar</button>
+    </div>
+    <div class="row" style="margin-top:.6rem">
+      <button class="sec" onclick="exportarCSV()">Exporta CSV</button>
+      <button class="sec" onclick="exportarPDF()">Exporta PDF</button>
+      <button class="ghost" onclick="esborrarMur()">Esborra tot</button>
+    </div></div>`);
+}
+function exportarCSV(){
+  const mur=getMur();
+  if(!mur.length){alert('No hi ha endevinalles per exportar.');return;}
+  const capçalera=['num','autor','curs','tema','resposta','text','creat'];
+  const files=mur.map((e,i)=>{
+    const text=(e.text||'').replace(/"/g,'""');
+    return [i+1, e.autor, e.curs||'', TEMES[e.tema]?.nom||e.tema||'', e.resposta, `"${text}"`, e.creat||''].join(',');
+  });
+  const csv=[capçalera.join(','), ...files].join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='endevinalles_classe.csv';
+  a.click();
+}
+function exportarPDF(){
+  const mur=getMur();
+  if(!mur.length){alert('No hi ha endevinalles per exportar.');return;}
+  const html=`<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8">
+    <title>Endevinalles de la classe</title>
+    <style>
+      body{font-family:system-ui,sans-serif;padding:2rem;color:#222}
+      h1{color:#8b5e3c}
+      .e{border-left:5px solid #c98b5b;padding:.6rem 1rem;margin:1rem 0;background:#fffaf3;border-radius:8px;page-break-inside:avoid}
+      .q{white-space:pre-wrap;line-height:1.5;font-size:1.05rem}
+      .a{font-weight:700;color:#8b5e3c;margin-top:.4rem}
+      .m{font-size:.85rem;color:#777;margin-top:.3rem}
+    </style></head><body>
+    <h1>Endevinalles de la classe</h1>
+    <p>${mur.length} endevinalles</p>
+    ${mur.map((e,i)=>`<div class="e"><div class="q">${esc(e.text)}</div>
+      <div class="a">Resposta: ${esc(e.resposta)}</div>
+      <div class="m">#${i+1} · per ${esc(e.autor)}${e.curs?' · '+esc(e.curs):''} · tema: ${esc(TEMES[e.tema]?.nom||e.tema)}</div></div>`).join('')}
+    </body></html>`;
+  const w=window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+  w.focus();
+  setTimeout(()=>w.print(),300);
+}
+function esborrarMur(){
+  if(confirm('Segur que vols esborrar totes les endevinalles del mur?')){
+    localStorage.removeItem(KEY);veureMur();}
+}
+
+/* ============ MODE JUGAR ============ */
+let joc={punts:0,total:0,actual:null,temaFiltre:''};
+function jugar(){
+  const mur=getMur();
+  if(!mur.length){alert('Encara no hi ha endevinalles per jugar.');return;}
+  joc={punts:0,total:0,actual:null,temaFiltre:''};
+  pantallaJoc();
+}
+function pantallaJoc(){
+  const mur=getMur();
+  const temesDisponibles=[...new Set(mur.map(e=>e.tema))];
+  const opts=temesDisponibles.map(t=>`<option value="${t}" ${joc.temaFiltre===t?'selected':''}>${esc(TEMES[t]?.nom||t)}</option>`).join('');
+  const autor=estat.autor||'Convidat';
+  const punts=getPunts()[autor]||{encerts:0,total:0};
+  mostra(`<div class="card"><h2>${SVG.joc} Mode jugar</h2>
+    <p style="font-size:1.05rem">Endevina l'endevinalla! La teva puntuació: <b>${joc.punts}/${joc.total}</b> · Acumulada: <b>${punts.encerts}/${punts.total}</b></p>
+    <label for="filtreTema">Filtra per tema</label>
+    <div class="row">
+      <select id="filtreTema"><option value="">Tots els temes</option>${opts}</select>
+      <button class="sec" onclick="aplicaFiltre()">Aplica</button>
+    </div>
+    <div id="zonaJoc"></div>
+    <div class="row" style="margin-top:1rem">
+      <button class="ghost" onclick="veureMur()">Tornar al mur</button>
+    </div></div>`);
+  if(joc.actual) renderJocActual();
+  else seguentJoc();
+}
+function aplicaFiltre(){
+  joc.temaFiltre=$('#filtreTema').value;
+  joc.actual=null;
+  seguentJoc();
+}
+function seguentJoc(){
+  const mur=getMur().filter(e=>!joc.temaFiltre || e.tema===joc.temaFiltre);
+  if(!mur.length){
+    $('#zonaJoc').innerHTML='<div class="msg warn">No hi ha endevinalles d\'aquest tema.</div>';
+    return;
+  }
+  const e=mur[Math.floor(Math.random()*mur.length)];
+  joc.actual=e;
+  joc.total++;
+  renderJocActual();
+}
+function renderJocActual(){
+  const e=joc.actual;
+  if(!e){return;}
+  $('#zonaJoc').innerHTML=`
+    <div class="preview"><div class="joc-q">${esc(e.text)}</div></div>
+    <label for="respostaJoc">Escriu la teva resposta</label>
+    <input id="respostaJoc" type="text" placeholder="Què és?">
+    <div class="row" style="margin-top:1rem">
+      <button onclick="comprovaJoc()">Comprova</button>
+      <button class="sec" onclick="mostraRespostaJoc()">Veure la resposta</button>
+    </div>
+    <div id="resultatJoc"></div>`;
+  setTimeout(()=>$('#respostaJoc')?.focus(),50);
+}
+function normalitza(s){
+  return s.toLowerCase().trim()
+    .replace(/^(el|la|els|les|l'|un|una|uns|unes)\s*/,'')
+    .replace(/[.,;:!?]/g,'');
+}
+function comprovaJoc(){
+  const e=joc.actual;
+  const v=$('#respostaJoc').value;
+  if(!v.trim()){return;}
+  const ok = normalitza(v)===normalitza(e.resposta);
+  if(ok){ joc.punts++; }
+  sumaPunt(estat.autor||'Convidat', ok);
+  tocaSo(ok);
+  $('#resultatJoc').innerHTML = ok
+    ? `<div class="joc-res ok">✔ Correcte! Era <b>${esc(e.resposta)}</b>.</div>`
+    : `<div class="joc-res no">✘ No era això. La resposta és <b>${esc(e.resposta)}</b>.</div>`;
+  setTimeout(()=>seguentJoc(), 1600);
+}
+function mostraRespostaJoc(){
+  const e=joc.actual;
+  sumaPunt(estat.autor||'Convidat', false);
+  tocaSo(false);
+  $('#resultatJoc').innerHTML=`<div class="joc-res no">La resposta és <b>${esc(e.resposta)}</b>.</div>`;
+  setTimeout(()=>seguentJoc(), 1600);
+}
+
+/* ============ INICI ============ */
+carregaEstat();
+pInici();
+</script>
+</body>
+</html>
