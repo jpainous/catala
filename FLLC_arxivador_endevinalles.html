@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="sticker">
+  <title>Arxivador d’Endevinalles — Explorador per a Primària</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --tertiary-soft: #e3f6fd;
+      --secondary-soft: #f1eaf9;
+      --primary-soft: #fde8f4;
+      --tangerine: #d96a00;
+      --tangerine-soft: #fff2e5;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --shadow-focus: 0 0 0 3px rgb(194 32 127 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared tokens */
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --focus: #c2207f;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .label-caps {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero panel */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      font-size: var(--subhead-size);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Sticker buttons & pills */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: none;
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-soft:hover {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+    }
+    .btn-quiet:hover { background: var(--primary-soft); }
+
+    /* KPI / Summary strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Random Riddle Spotlight */
+    .spotlight-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .spotlight-poem {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: var(--space-sm) 0;
+      color: var(--on-surface);
+      white-space: pre-line;
+    }
+    .spotlight-answer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 800;
+      margin-top: var(--space-xs);
+    }
+
+    /* Filter toolbar */
+    .controls-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+    }
+
+    .pill-input, .pill-select {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      padding: var(--space-sm) var(--space-lg);
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-select { padding-right: var(--space-xl); cursor: pointer; }
+    .pill-input:focus, .pill-select:focus {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-focus);
+      outline: none;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip:hover { transform: var(--pop-scale); }
+    .chip.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .chip.grape.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Section Header Bar */
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .section-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge-pink { background: var(--primary-container); color: var(--on-primary-container); }
+    .badge-grape { background: var(--secondary-soft); color: var(--secondary); }
+    .badge-sky { background: var(--tertiary-soft); color: var(--on-surface); }
+    .badge-ok { background: var(--positive-soft); color: var(--positive); }
+    .badge-added { background: var(--warning-soft); color: var(--warning); }
+
+    /* Range / Pagination Pills */
+    .range-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .range-btn {
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .range-btn:hover { transform: var(--pop-scale); }
+    .range-btn.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Section 1: Answers Index Grid */
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .answer-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .answer-tile:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .answer-tile:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .answer-tile:hover {
+      transform: var(--lift);
+      border-color: var(--primary-container);
+    }
+    .answer-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .answer-word {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .answer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 2: Riddles Grid */
+    .riddles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .riddle-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .riddle-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .riddle-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .riddle-card.highlighted {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+      transform: var(--lift);
+    }
+
+    .riddle-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .riddle-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .riddle-poem {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      white-space: pre-line;
+    }
+
+    .riddle-footer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    .reveal-btn {
+      width: 100%;
+      justify-content: space-between;
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .reveal-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary-soft);
+    }
+    .reveal-btn.revealed {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--secondary);
+      color: var(--secondary);
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .source-tag {
+      border-radius: var(--rounded-full);
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Progress bar (lollipop) */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-xl);
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* SVG Sticker Art */
+    .sticker-art {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .sticker-badge-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+
+    @media (max-width: 900px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls-row { grid-template-columns: 1fr; }
+      .spotlight-card { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hero-panel { padding: var(--space-lg); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .sticker-art { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO -->
+    <header class="hero-panel">
+      <div class="hero-copy">
+        <span class="section-pill-badge badge-pink">Lectura i joc per a primària</span>
+        <h1 class="display">Arxivador <em>d’endevinalles</em></h1>
+        <p class="hero-subtitle">
+          Explora 793 endevinalles tradicionals i divertides en català. Consulta primer totes les respostes i posa’t a prova amb el text de cada endevinalla, completat íntegrament perquè no en falti ni una.
+        </p>
+        <div class="hero-actions">
+          <a href="#apartat-respostes" class="btn btn-primary">
+            <i data-lucide="list-checks" width="18" height="18" aria-hidden="true"></i>
+            1. Veure les respostes
+          </a>
+          <a href="#apartat-endevinalles" class="btn btn-secondary">
+            <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+            2. Llegir les endevinalles
+          </a>
+          <button type="button" class="btn btn-soft" onclick="pickRandomRiddle()">
+            <i data-lucide="dices" width="18" height="18" aria-hidden="true"></i>
+            Endevinalla a l’atzar
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual thematic sticker tiles -->
+      <div class="sticker-art" aria-label="Temes principals de les endevinalles">
+        <div class="sticker-badge-tile">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="var(--primary-container)"/>
+            <ellipse cx="24" cy="27" rx="11" ry="9" fill="var(--surface-container-low)"/>
+            <circle cx="17" cy="18" r="4" fill="var(--surface-container-low)"/>
+            <circle cx="31" cy="18" r="4" fill="var(--surface-container-low)"/>
+            <circle cx="20" cy="25" r="2" fill="var(--on-surface)"/>
+            <circle cx="28" cy="25" r="2" fill="var(--on-surface)"/>
+            <polygon points="24,28 21,31 27,31" fill="var(--primary)"/>
+          </svg>
+          <span>Animals</span>
+        </div>
+        <div class="sticker-badge-tile">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="var(--tertiary-soft)"/>
+            <circle cx="24" cy="24" r="10" fill="var(--tangerine)"/>
+            <path d="M24 7v5M24 36v5M7 24h5M36 24h5M12 12l4 4M32 32l4 4M36 12l-4 4M16 32l-4 4" stroke="var(--tangerine)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>Natura i cel</span>
+        </div>
+        <div class="sticker-badge-tile">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="var(--secondary-soft)"/>
+            <circle cx="24" cy="27" r="11" fill="var(--primary)"/>
+            <path d="M24 16c0-4 4-6 7-5-1 3-3 5-7 5z" fill="var(--positive)"/>
+            <circle cx="20" cy="25" r="2" fill="var(--surface-container-low)"/>
+          </svg>
+          <span>Fruites i menjar</span>
+        </div>
+        <div class="sticker-badge-tile">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="var(--tangerine-soft)"/>
+            <rect x="13" y="21" width="22" height="15" rx="4" fill="var(--secondary)"/>
+            <polygon points="10,23 24,11 38,23" fill="var(--primary)"/>
+            <rect x="21" y="27" width="6" height="9" rx="2" fill="var(--surface-container-low)"/>
+          </svg>
+          <span>Casa i objectes</span>
+        </div>
+        <div class="sticker-badge-tile">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="var(--primary-soft)"/>
+            <rect x="12" y="13" width="24" height="22" rx="6" fill="var(--tertiary)"/>
+            <text x="24" y="29" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="900" font-size="16" fill="var(--surface-container-low)">ABC</text>
+          </svg>
+          <span>Lletres i jocs</span>
+        </div>
+        <div class="sticker-badge-tile">
+          <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="var(--positive-soft)"/>
+            <circle cx="24" cy="24" r="11" fill="var(--surface-container-low)"/>
+            <circle cx="20" cy="22" r="2" fill="var(--on-surface)"/>
+            <circle cx="28" cy="22" r="2" fill="var(--on-surface)"/>
+            <path d="M19 28c2 3 8 3 10 0" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span>Cos i roba</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI OVERVIEW -->
+    <section class="kpi-grid" aria-label="Resum de la col·lecció">
+      <div class="card kpi-card">
+        <span class="label-caps">Total arxivador</span>
+        <span class="kpi-value accent" id="kpi-total">793</span>
+        <span class="kpi-caption">Endevinalles numerades</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="label-caps">Originals completes</span>
+        <span class="kpi-value" id="kpi-original">347</span>
+        <span class="kpi-caption">Text i resposta de la font</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="label-caps">Texts completats</span>
+        <span class="kpi-value" id="kpi-completed">446</span>
+        <span class="kpi-caption">Afegits per a les respostes sense text</span>
+      </div>
+      <div class="card kpi-card">
+        <span class="label-caps">Progrés descobert</span>
+        <span class="kpi-value" id="kpi-revealed">0 / 793</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANDOM SPOTLIGHT -->
+    <section class="spotlight-card" aria-label="Endevinalla sorpresa">
+      <div>
+        <div class="riddle-badges">
+          <span class="section-pill-badge badge-grape">Endevinalla sorpresa</span>
+          <span class="num-pill" id="spotlight-num">#1</span>
+          <span class="cat-tag" id="spotlight-cat">Animals</span>
+        </div>
+        <p class="spotlight-poem" id="spotlight-poem"></p>
+        <div id="spotlight-answer-wrap" hidden>
+          <span class="spotlight-answer-box" id="spotlight-answer"></span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: var(--space-sm); min-width: 200px;">
+        <button type="button" class="btn btn-primary" id="spotlight-toggle-btn" onclick="toggleSpotlightAnswer()">
+          <i data-lucide="eye" width="18" height="18" aria-hidden="true"></i>
+          Mostra la resposta
+        </button>
+        <button type="button" class="btn btn-soft" onclick="pickRandomRiddle()">
+          <i data-lucide="shuffle" width="18" height="18" aria-hidden="true"></i>
+          Una altra endevinalla
+        </button>
+      </div>
+    </section>
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="controls-panel" aria-label="Cercador i filtres">
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Cerca per número, resposta o paraula</label>
+          <input type="search" id="search-input" class="pill-input" placeholder="Exemple: lluna, 45, cargol, carta…" oninput="onFilterChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="category-select">Tema</label>
+          <select id="category-select" class="pill-select" onchange="onFilterChange()">
+            <option value="totes">Tots els temes</option>
+            <option value="Animals">Animals</option>
+            <option value="Natura i temps">Natura i temps</option>
+            <option value="Menjar i fruites">Menjar i fruites</option>
+            <option value="Casa i objectes">Casa i objectes</option>
+            <option value="Cos i roba">Cos i roba</option>
+            <option value="Lletres i jocs">Lletres i jocs</option>
+            <option value="Oficis, transports i llocs">Oficis, transports i llocs</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="resetFilters()">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          Neteja filtres
+        </button>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Filtre per origen">
+        <span class="label-caps" style="margin-right: var(--space-xs);">Estat:</span>
+        <button type="button" class="chip active" data-origin="totes" onclick="setOriginFilter('totes', this)">Totes (793)</button>
+        <button type="button" class="chip" data-origin="original" onclick="setOriginFilter('original', this)">Text original (347)</button>
+        <button type="button" class="chip" data-origin="completada" onclick="setOriginFilter('completada', this)">Text completat (446)</button>
+        <span style="margin-left:auto; font-size:0.875rem; font-weight:700; color:var(--on-surface-variant);" id="match-count">Mostrant 793 coincidències</span>
+      </div>
+    </section>
+
+    <!-- APARTAT 1: RESPOSTES -->
+    <section id="apartat-respostes" aria-labelledby="titol-respostes">
+      <div class="section-header-bar">
+        <div>
+          <span class="section-pill-badge badge-pink">Apartat 1</span>
+          <h2 class="section-heading" id="titol-respostes" style="margin-top: var(--space-xs);">Respostes de les endevinalles</h2>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+            Fes clic a qualsevol resposta per anar directament al text de la seva endevinalla a l’Apartat 2.
+          </p>
+        </div>
+        <div class="range-bar" id="answers-range-bar" aria-label="Blocs de respostes"></div>
+      </div>
+
+      <div id="answers-container" class="answers-grid" style="margin-top: var(--space-md);"></div>
+    </section>
+
+    <!-- APARTAT 2: TEXT DE CADA ENDEVINALLA -->
+    <section id="apartat-endevinalles" aria-labelledby="titol-endevinalles">
+      <div class="section-header-bar">
+        <div>
+          <span class="section-pill-badge badge-grape">Apartat 2</span>
+          <h2 class="section-heading" id="titol-endevinalles" style="margin-top: var(--space-xs);">Text de cada endevinalla</h2>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+            Llegeix cada endevinalla i prem el botó per comprovar si l’has encertada. Les fitxes etiquetades com a «Text completat» corresponen als números 45, 229, 336 i 351–793.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
+          <button type="button" class="btn btn-secondary" id="toggle-all-btn" onclick="toggleAllVisibleAnswers()">
+            <i data-lucide="eye" width="18" height="18" aria-hidden="true"></i>
+            Mostra totes les d’aquest bloc
+          </button>
+        </div>
+      </div>
+
+      <div class="range-bar" id="riddles-range-bar" style="margin-top: var(--space-md);" aria-label="Blocs d’endevinalles"></div>
+      <div id="riddles-container" class="riddles-grid" style="margin-top: var(--space-md);"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Font base: <strong>arxivador_d_endevinalles</strong> (respostes 1–793 i textos 1–350, amb compleció dels buits 45, 229, 336 i del tram 351–793).</span>
+      <span>Disseny adaptat per a la consulta escolar a primària.</span>
+    </footer>
+  </main>
+
+  <script>
+    // Format: id|cat|origin(O=original,C=completada)|answer|riddle_lines_with_slashes
+    const RAW_DATA = `1|Animals|O|El peix|No tinc potes i em bellugo, / respiro i no tinc pulmons, / passo la vida fent voltes / amb un vestit de colors.
+2|Casa i objectes|O|L’anell|Una cosa coseta / ben rodoneta, / es posa al dit / i te’l fa ben bonic.
+3|Casa i objectes|O|L’anell|És dura i no és roca, / és rodona i no és pilota, / té dit i no té mà. / Què serà?
+4|Casa i objectes|O|La taula|Té potes i no es mou, / aguanta per molt pes que tingui, / cada dia la fem servir / però no ens l’emportem a dormir.
+5|Cos i roba|O|Els guants|Cinc foradets / per a cinc amiguets, / surten a passejar / quan comença a glaçar.
+6|Casa i objectes|O|La cigarreta|Sóc gran i em fan petita, / sóc blanca i em torno grisa, / em cremo i no em queixo; / si vols saber qui sóc / agafa un llumí i fes foc.
+7|Casa i objectes|O|La pissarra|Tinc lletres i no parlo, / sóc verda i no sóc herba, / i sóc allargassada / com una botifarra.
+8|Natura i temps|O|La lluna|Quina cosa fa de sol, / que quan ell no hi és / sembla una fruita i penjada és?
+9|Casa i objectes|O|Les busques|Dues senyoretes busquen / sense parar / el moment de sonar.
+10|Cos i roba|O|Les ulleres|Som dues rodones / que ens volen dues persones; / si no t’hi poses darrera / no t’hi veus de cap manera.
+11|Animals|O|El pingüí|Negre i blanc, / sempre va de festa / i és molt elegant.
+12|Animals|O|El grill|És un capellà / molt eixerit / que canta tant de dia / com de nit.
+13|Natura i temps|O|L’aigua de mar|Té escuma / i no neteja, / però mai no és lletja.
+14|Animals|O|El ratolí|Quin animal és / que agrada el gat / i espanta al meu germà?
+15|Casa i objectes|O|Els binocles|Dues finestres molt iguals / que ens ajuden a observar.
+16|Natura i temps|O|El sol|Un gran foc encès / que mai no s’apaga / però a vegades no hi és.
+17|Casa i objectes|O|El bolígraf|Camina que caminarà / i el teu camí pintaràs.
+18|Natura i temps|O|La lluna|Una tallada de meló / que surt a la foscor, / de vegades la veiem / i d’altres no.
+19|Lletres i jocs|O|La baldufa|Si vull ballar em poso capa, / i amb capa no puc ballar; / si rumies una mica / ho podràs endevinar.
+20|Natura i temps|O|L’aigua|No és Déu i està per tot arreu: / dalt del cel i dins la terra, / pel gran mar Atlàntic, rius i llacs, / en el pou, a la taverna, / al safareig i a la cisterna. / No endevines què serà?
+21|Oficis, transports i llocs|O|L’aviació|És una àvia i es diu Ció, / però té molts pretendents; / més, no tothom és prou bo / per seguir-li a ella el corrent.
+22|Oficis, transports i llocs|O|Alacant|Tinc una ala i gens no volo, / tinc cant i no canto gens / i en el País Valencià / faig vida contínuament.
+23|Natura i temps|O|La mort|Una dona vella i seca, / que arreu on va sempre pesca.
+24|Casa i objectes|O|El mirall|Ploro, si tu plores, / i ric, si rius tu; / però la veu meva / no la sent ningú.
+25|Menjar i fruites|O|El meló|Rodó, rodonet, / de fora verdet, / de dintre molt dolç / i ple de pinyols.
+26|Menjar i fruites|O|El plàtan (banana)|És un canari molt groc / que no canta gens ni poc.
+27|Cos i roba|O|El pet|Surt cantant, fa tururut, / i de tots és mal rebut.
+28|Casa i objectes|O|El vas|No sé si ho encertaràs… / quina cosa n’és aquella / que tothom hi fica el nas?
+29|Casa i objectes|O|El violí|Amb un líquid bo per beure / i un altre per amanir / es fa un instrument simpàtic, / que dóna goig de sentir.
+30|Casa i objectes|O|Els teules|Moltes dames al corral, / ploren totes a l’igual.
+31|Casa i objectes|O|Les teules|Unes de panxa, / altres d’esquena, / aguantant sempre / sol i serena.
+32|Casa i objectes|O|La paret|Sóc molsuda, forta i muda, / defenso fred i calor / i, sense tenir orelles, / escolto secrets molt forts.
+33|Casa i objectes|O|La porta|Va i ve / i no es mou / d’on és.
+34|Casa i objectes|O|La xemeneia|Sóc més alta que un gegant / i sóc molt airosa i bella / i tot i ser una femella, / em passo el dia fumant.
+35|Casa i objectes|O|La teulada|Feta amb pedaços tots junts / i no s’hi veuen els punts.
+36|Casa i objectes|O|La teulada|Un camp ben llaurat / que punta de rella / no hi ha tocat.
+37|Casa i objectes|O|L’escala|Aquell que amb mi puja / baixa amb mi després, / ja que no sóc feta / per a res més.
+38|Cos i roba|O|La pinta|Estar enmig dels cabells / és l’únic treball; / les persones tot el dia / em fan anar amunt i avall.
+39|Casa i objectes|O|La carta|Plana com la mà, / blanca com la neu, / parla sense boca, / i camina sense peus.
+40|Casa i objectes|O|L’interruptor elèctric|Clic! I és clar, / Clic! I és fosc. / Si no ho endevines / ets un gran talòs!
+41|Casa i objectes|O|L’estora|A la casa que jo estic / sóc de tothom trepitjada; / a l’hivern faig bon servei, / i a l’estiu estic guardada.
+42|Casa i objectes|O|El llit|No sóc bèstia ni persona / però tinc peu i tinc cap; / sovint el metge em ve a veure / però mai no estic malalt.
+43|Casa i objectes|O|La clau|Petita com una rata / i com un lleó guarda la casa.
+44|Casa i objectes|O|La paella|Sóc rodona com un plat / però tinc el coll molt llarg.
+45|Casa i objectes|C|El mirall|Si t’hi poses al davant / et retorna la mirada, / copia tot el que fas / sense dir-te mai cap paraula.
+46|Casa i objectes|O|El ganivet|Tinc tall / i no en menjo mai.
+47|Casa i objectes|O|La clau|Sóc feta de ferro, / tinc algunes dentetes, / i els secrets els guardo / com guardo pessetes.
+48|Casa i objectes|O|El rellotge|Tan rodó com un formatge, / està escrit com el paper, / parla sense tenir boca, / i camina i peus no té.
+49|Casa i objectes|O|Les tisores|Una punta, dues puntes / i dues orelles juntes.
+50|Casa i objectes|O|L’agulla|Tinc cap, tinc ull, i tinc cos / i no sóc de carn ni d’os.
+51|Casa i objectes|O|Les tirores|Quan em voleu fer servir, / els ulls m’heu de tapar, / i la meva obligació / consisteix a mossegar.
+52|Casa i objectes|O|El rellotge|Passo la vida fent voltes, / caminant a poc a poc, / però per més que camini / sempre sóc al mateix lloc.
+53|Casa i objectes|O|Les agulles de fer mitja|Hi ha dos soldats, / van de patrulla, / quan l’un es vesteix / l’altre es despulla.
+54|Casa i objectes|O|Les agulles de cosir|Quina és la bestioleta / que, corrent, a cada pas / deixa un tros de cueta?
+55|Lletres i jocs|O|La lletra “O”|Què hi ha enmig del món?
+56|Lletres i jocs|O|La lletra “A”|És al mar i no es mulla, / és a la llar i no es crema, / és a l’aire i no cau, / és al fang i no s’embruta.
+57|Casa i objectes|O|El piano|Tinc a la boca / una dentadura; / i em poso a cantar / si les dents em belluguen.
+58|Lletres i jocs|O|La lletra “A”|Em veuràs al mig del mar, / al darrera d’una dona, / i al davant d’un ànec / si rumies una estona.
+59|Lletres i jocs|O|La lletra “E”|Digues tu, bona persona, / què hi ha al mig de Barcelona?
+60|Casa i objectes|O|L’acordió|Té la panxa arrugada / i és un gran bufador; / sentiràs que molt gemega / si li toques un botó.
+61|Lletres i jocs|O|La lletra “A”|En un dia si ho repares / una vegada em veuràs, / dues en una setmana / i en un mes no em trobaràs.
+62|Casa i objectes|O|La guitarra|Tinc la panxa buida, / me la lliguen amb cordes, / i em poso a cantar / si algú me les toca.
+63|Lletres i jocs|O|La lletra “I”|Estic entre nit i dia / tancada sempre al pis, / i sóc entremig de sis / tota sola… en companyia.
+64|Casa i objectes|O|La campana|Una dona amb una dent / que fa córrer tota la gent.
+65|Lletres i jocs|O|La lletra “I”|Enmig de tot estic / i en tot fi de fi jo em trobo, / i sempre vaig amb els civils / i mai m’he vist en cap «robo».
+66|Casa i objectes|O|La campana|Quin és l’instrument de corda més fàcil de tocar?
+67|Lletres i jocs|O|La lletra “I”|Estic dins de l’univers / i en el món no hi he estat mai, / sempre vaig amb el diable / i amb la Verge del Pilar.
+68|Cos i roba|O|Els dits|Un de llargarut, / dos de més baixets, / un de prim i curt / i un altre de grosset.
+69|Lletres i jocs|O|La lletra “J”|El que té en Joan i en Josep / mai no ho tindrà l’Antonet.
+70|Cos i roba|O|La llengua|Una senyora / molt ensenyorada, / que sempre va amb cotxe / i sempre va mullada.
+71|Lletres i jocs|O|La lletra “O”|Sóc rodona com el món / i al bell mig del món em trobo; / no em cerquis en el cel ni en la terra / que en l’univers mai m’hi trobo.
+72|Cos i roba|O|La llengua|Una dama recatada / que viu sempre mullada / en una casa tancada; / sols quan vol parlar / es veu bellugada alguna vegada.
+73|Cos i roba|O|El nas|Tinc dos forats / que em donen vida / i quan se’m tapen / força m’empipa.
+74|Lletres i jocs|O|La lletra “O”|Vull dir-te una cosa / que no sap ningú, / que sempre tinc jo / i mai la tens tu.
+75|Cos i roba|O|El nas|Tot i que no sóc trompeta / sono igual que si ho fos, / i no sóc cap escopeta / tot i que tinc dos canons.
+76|Lletres i jocs|O|La lletra “P”|Jo sóc de la processó / el que vaig sempre al davant, / però no et pensis per això / que és que jo sóc el gegant.
+77|Cos i roba|O|Els ulls|Dues noies tafaneres / bellugadisses, inquietes, / que quan ve la nit s’amaguen / darrera les cortines.
+78|Cos i roba|O|Les dues mans|Dues germanetes, / una de traçuda, / l’altra no ho és tant / però també ajuda.
+79|Cos i roba|O|Els ulls|Dues capsetes menudes, / que s’obren i es tanquen alhora; / a dins guarden una nina / que mai no surt a fora.
+80|Cos i roba|O|Les mans|Tant serveixo per tocar, / com serveixo per menjar, / com per cridar el vigilant, / com per aplaudir el cantant.
+81|Cos i roba|O|Els ulls|Som dos germanets, / sempre junts anem, / i encara que nois / amb nines juguem.
+82|Cos i roba|O|Les ungles|Som deu germanetes / que ens fa vermelletes / el que és distingit, / però ens deixa llarguetes / i de dol plenetes / el que no és polit.
+83|Cos i roba|O|Els talons|Quan vas a casa miren a fora / i quan vas a fora miren a casa.
+84|Cos i roba|O|Les pessigolles|En tinc, / però me les has de fer.
+85|Cos i roba|O|Obrir els ulls (rep. 702)|Què és el primer que fa / tothom quan es desperta?
+86|Animals|O|La cuca de llum|A la nit em faig la llum / per a trobar-me el menjar, / i jo mateixa il·lumino / els que em volen menjar i agafar.
+87|Animals|O|El cargol|És petit com una nou, / porta banyes i no és bou, / no té peus però es mou.
+88|Animals|O|L’escarabat|Va vestit com un senyor, / porta botes i no fa remor.
+89|Animals|O|El cargol|Pujo paret amunt, / amb la caldereta al cul.
+90|Animals|O|La gallina|Endevina, endevinalla, / quin ocell pon a la palla?
+91|Animals|O|El cargol|No té cames i camina, / va amb càrrega dia i nit, / no és cap bou i porta banyes / ni és ovella ni és cabrit.
+92|Animals|O|La granota|De petita duia una gran cua, / de gran vaig quedar escuada. / A les nits si hi ha bona lluna / li canto tot fent rac, rac.
+93|Animals|O|La gallina|Quin és l’animal tibat, / que porta una serra al cap?
+94|Animals|O|El grill|No sóc au i volo amb ales, / duc capa i no sóc persona, / canto sense tenir veu, / no sóc rei i duc corona.
+95|Animals|O|El toro|Dues torretes altes / i dos miradors, / un espolsamosques / i un geni furiós.
+96|Animals|O|El gat|Vaig vestit sempre a tota hora / amb un ric abric de pell, / rossa o negra, grisa o blanca; / visc al corral i al castell, / porto cua i duc bigoti / i perquè m’endevineu / us diré que al qui m’escolta, / li dic jo que tot és meu.
+97|Animals|O|La serp|Una dona verda / amb vestit mudat, / s’arrossega per damunt del prat.
+98|Animals|O|El cargol|No és bou / i porta banyes; / no és paraigua / i surt quan plou.
+99|Animals|O|La mosca|Neix a fora, / es fica a casa, / i menja amb la gent a taula.
+100|Animals|O|El cargol|És gros com una nou, / puja la paret i no té peus.
+101|Animals|O|La serp|Tinc cap, però no tinc peus / i fuges així que en veus.
+102|Animals|O|La granota|Encara que no sóc peix / dins l’aigua sempre estic, / i cantant estic contenta / així que arriba la nit.
+103|Animals|O|El be|A molts vesteix i no és sastre / i alimenta a molts també, / i encara que algú el maltracta / no en diu mal, sempre en diu bé.
+104|Animals|O|La zebra|Quin és l’animal / que quan surt va / en pijama?
+105|Animals|O|El pop|Té vuit potes, / m’agafo molt fort / i el meu nom és cap-i-cua.
+106|Animals|O|El be|Del meu vestit es vesteixen, / també sóc bo per menjar, / i xics i grans em passegen / per la muntanya i el pla.
+107|Animals|O|L’elefant|Quin és l’animal / que té dutxa portàtil?
+108|Animals|O|El llop|Sóc l’enemic del pastor / i li rodo el bo i millor.
+109|Animals|O|El canguret|Salto, salto tot prenent el sol / des de la meva terrassa.
+110|Natura i temps|O|El vent|Vola sense ales, / et toca i no el veus, / xiula sense boca / i camina sense peus.
+111|Natura i temps|O|El fred|Corre molt i no el veus gens, / i et molesta quan el tens.
+112|Natura i temps|O|El sol|Què és allò que tothom pren / i ningú no s’emporta?
+113|Natura i temps|O|El cel|Un llençol apedaçat / que punta d’agulla / no l’ha tocat.
+114|Natura i temps|O|La lluna|Vaig sempre de viatge, / sense maleta ni bastó; / de vegades semblo un formatge / i d’altres una tallada de meló.
+115|Natura i temps|O|Els estels|Sempre quiets, / sempre inquiets; / dormint de dia, / de nit desperts.
+116|Natura i temps|O|El sol|Sóc un senyor ben pentinat, / camino millor que el rellotge, / m’aixeco del llit molt aviat / i me’n vaig a dormir a la porta.
+117|Natura i temps|O|Arc de Sant Martí|Per sobre el terrat, / després d’un ruixat, / surt un senyor / ple de color.
+118|Natura i temps|O|Els estels|Quan més de nit es fa, / més se’n veuen.
+119|Natura i temps|O|La pluja|Què és allò que espanta tant / que en fuig tothom a l’instant?
+120|Natura i temps|O|La boira|Una cosa blanca / que pertot arreu es posa / i a la mar no gosa.
+121|Natura i temps|O|El gel|A l’hivern que és quan tinc vida / tota la gent m’avorreix. / A l’estiu que em quedo a casa, / tothom va darrera meu.
+122|Natura i temps|O|L’aigua|Què és allò que corre / sense tenir cames?
+123|Natura i temps|O|La pluja|Quan sóc primera faig xim-xim, / si duro molt, mullo massa, / a l’hivern el fred em glaça. / El meu nom no descobriu?
+124|Natura i temps|O|Les estrelles|Un cistelló d’avellanes, / de dia s’apleguen, / de nit s’escampen.
+125|Natura i temps|O|La neu|Gotes blanques cauen del cel, / al cap d’uns quants dies / poden ser gel.
+126|Menjar i fruites|O|La ceba|He estat criada al camp / coberta de vels verdosos; / aquell qui plora per mi / és el qui m’ha fet a trossos.
+127|Menjar i fruites|O|El plàtan|Me’n vaig a la plaça, / me’n compro un pam, / me’n menjo un pam, / i en llenço un pam.
+128|Menjar i fruites|O|La taronja|No sóc escarabat ni grill, / quasi sempre tinc deu fills; / i, cosa estranya! tots són grills.
+129|Menjar i fruites|O|El blat|Verd com el julivert, / groc com el safrà; / fa ones i no és la mar.
+130|Menjar i fruites|O|La nou|Cap fuster ha fet tan ben feta / una capsa tan petiteta.
+131|Menjar i fruites|O|La síndria|Per fora duc vestit verd, / i per dintre vaig vermella, / amb botons que llencen / els que se’m mengen.
+132|Menjar i fruites|O|La nou|És una caseta / xic, rodoneta, / plena de muntanyes / bones per menjar. / Si no ho endevines / vés-ho a preguntar.
+133|Menjar i fruites|O|El blat|Verd em vaig criar, / ros em van tallar, / després em van moldre / i tu em vas menjar.
+134|Menjar i fruites|O|Les cireres|Moltes dones al castell, / totes vestides de vermell.
+135|Menjar i fruites|O|La nou|Sóc una capseta / requinquilladeta, / cap mestre fuster / no em sabria fer.
+136|Menjar i fruites|O|L’albergínia|Una senyora / se’n va al mercat, / amb la cua verda / i el vestit morat.
+137|Menjar i fruites|O|La col|Quina és la cosa / que quan és petita / té les orelles petites, / i quan és gran / les té com un gegant?
+138|Menjar i fruites|O|La pansa|Una velleta / tota arrugadeta / i a baix té una cueta.
+139|Menjar i fruites|O|El bolet|Una cama i un barret / que s’aguanta dret.
+140|Menjar i fruites|O|La bleda|Ve de l’hort i és planta bona / i la seva fulla ens fa profit. / Si el seu nom dius a persona / no estarà gaire agraït.
+141|Oficis, transports i llocs|O|El tren|Fa soroll, gasta molts fums, / xiscla com un condemnat, / i tan bon punt ha arribat / se’n torna terres amunt.
+142|Oficis, transports i llocs|O|El cotxe|Tinc cavalls però no se’m veuen, / corro molt i corro poc, / però si no em donen beguda / no arribo enlloc.
+143|Oficis, transports i llocs|O|El tren|Camino sense tenir cames, / xiulo i no sóc xiulet; / aquell que no ho endevinarà / serà un ximplet.
+144|Oficis, transports i llocs|O|El vaixell de vela|No tinc cames i camino, / no volo ni toco a terra, / sense ales jo vaig per l’aire, / sense ser teixidor tinc teles.
+145|Oficis, transports i llocs|O|La barca|Una senyoreta amb mantellina, / no té cames i camina.
+146|Oficis, transports i llocs|O|El cotxe|No tinc ulls però puc mirar. / No tinc peus, però sé córrer i caminar. / Pujo, baixo, em puc parar. / Dintre meu tu pots entrar. / On tu vulguis puc anar, / sempre que em donis menjar.
+147|Oficis, transports i llocs|O|El vaixell|Sempre a la ventura, / tallo per on passo / i, sense costura, / cuso allò que tallo.
+148|Oficis, transports i llocs|O|L’avió|Va pel cel, / té ales / i no és ocell.
+149|Oficis, transports i llocs|O|El vaixell|Em fan a terra / i serveixo en el mar; / quan sóc a l’aigua, / si en sé de nedar!
+150|Oficis, transports i llocs|O|La bicicleta|Mirat de dalt sembla una creu, / del costat unes ulleres; / serveix per anar corrents… / si no et trenques les costelles.
+151|Cos i roba|O|La camisa|Què és això? / Una cosa que té cos, / té coll i no té cap, / té braços i no té mans, / no té cames ni té peus.
+152|Cos i roba|O|La barretina|Em saps dir què és una cosa / que no és barra i no és tina, / i en canvi un se la posa, / i té barra i té tina?
+153|Cos i roba|O|La corbata|Tinc cor i no sóc persona, / porto bata i no sóc dona, / i l’home per ser elegant, / m’ha de portar al seu davant.
+154|Cos i roba|O|El guant|On n’hi ha cinc, / n’hi fico cinc / i es queden cinc.
+155|Cos i roba|O|La camisa|Què és? / Té braços, coll i puny, / i no té mans, cap ni ulls.
+156|Cos i roba|O|Els pantalons|Té cames i no camina, / i per a poder caminar / necessita tan sols cames… / Ves si ho pots endevinar.
+157|Cos i roba|O|La corbata|Sóc alta, però molt primeta, / ben feta sóc elegant. / Si us fixeu en algun home / veureu que em porta al davant.
+158|Cos i roba|O|El barret|Molt semblant a una cassola; / té ales, però no vola.
+159|Cos i roba|O|El guant|Porto cinc habitacions, / per cada una un llogater, / i a l’hivern, quan fred sol fer, / tots hi estan ben calentons.
+160|Cos i roba|O|Els pantalons|No tenen peus ni braços / però tenen dues cames; / no poden anar enlloc, / si l’home no els acompanya.
+161|Cos i roba|O|La sabata|De dia fa trip-trap / i de nit bada la boca a l’amo.
+162|Cos i roba|O|El barret|Qui ho endevina? / No té cames i camina, / té ales i no vola, / i té forma de cassola.
+163|Cos i roba|O|El guant|Me’n poses un, me’n poses dos, / me’n poses tres i no dic res. / Me’n poses quatre, me’n poses cinc, / i dic llavors: Ja prou en tinc!
+164|Cos i roba|O|La sabata|De dia estic tancada / i de nit, bocabadada.
+165|Cos i roba|O|El paraigua|No sóc cargol ni bolet / i l’aigua em fa sortir; / quan plou tot m’estarrufo / i quan fa sol estic pansit.
+166|Cos i roba|O|Les sabates|Som dues germanetes; / fem igual treball, / i som les esposes / del senyor raspall.
+167|Casa i objectes|O|El carbó|D’arbre em treuen i sóc negre, / em diuen car i no ho sóc, / i encara que em necessiten / sempre em tiren dins del foc.
+168|Casa i objectes|O|L’espelma|Una senyoreta primeta / que molt pàl·lida n’està, / només s’alegra i s’anima / quan algú la vol cremar.
+169|Casa i objectes|O|El foc|Una capseta de diamants / que si la toques et cremes les mans.
+170|Casa i objectes|O|L’estufa|Tothom la vetlla, / tothom la vol. / Quan és el temps / de fer poc sol, / li fan rotllana / a tot el seu vol.
+171|Casa i objectes|O|El carbó|Verd al bosc, / negre a la plaça / i vermell a casa.
+172|Casa i objectes|O|Una brasa de foc|Què és allò que ningú no pot aguantar / amb la mà per petit que sigui?
+173|Casa i objectes|O|La serra|Endarrera i endavant / i la pols en va rajant.
+174|Casa i objectes|O|El pneumàtic|Rodó i no és cap botó; / ple de vent i no és pilota, / però si corre molt / veuràs que també bota.
+175|Casa i objectes|O|El ribot|Quina és aquella eina / que sempre menja per sota / i tot s’ho treu per l’esquena?
+176|Casa i objectes|O|El martell|Cos de fusta, / ferro al cap, / la meva feina / és de picar.
+177|Lletres i jocs|O|La pilota|Petita o gran, sóc rodona, / sóc de pell i sóc de goma, / sóc de carn i sóc de roba, / i dono bon gust a l’olla.
+178|Lletres i jocs|O|El xiulet|Xic i petit / sóc el rei del partit.
+179|Natura i temps|O|Els arbres|Som de família valenta, / i pel fred no ens espantem, / puix que a l’estiu ens vestim / i a l’hivern ens despullem.
+180|Casa i objectes|O|El cove|Tinc fons i no sóc mar, / nanses sense ser olla, / rodó sense ser cubell, / i forats sense ser garbell.
+181|Natura i temps|O|Dia i nit|Una cosa blanca, blanca, / que tota la gent escampa; / una cosa negra, negra, / que tot ho arreplega.
+182|Natura i temps|O|El sol|Cada dia aixeco el vol / i no tinc ales ni plomes, / faig les voltes més rodones / que la flor del gira-sol.
+183|Animals|O|L’estornell|Sóc un ocell amigable, / un ocell sempre content; / fins i tot, quan era lliure, / anava prop de la gent.
+184|Cos i roba|O|La llengua|De tot Barcelona / sóc el més elevat; / jo no bec ni menjo / ni mai enlloc vaig. / Al mateix lloc sempre / a mi em trobareu; / jo no hi veig, / encara que tothom em veu.
+185|Casa i objectes|O|Matalàs|Sóc mata i no sóc planta, / tinc as, i no sóc carta, / i el pobre que no en té, / ja us dic que no descansa.
+186|Cos i roba|O|Cap, nas, ulls, front, cabells|A Roma hi ha un palau encantat / on al mig hi ha una font, / damunt de la font dos miralls, / damunt dels miralls una plaça, / damunt de la plaça un bosc de pins.
+187|Cos i roba|O|Nineta|Dinc guilindinc, / dins dels ulls la tinc, / com més me la miro / més pareix que en tinc.
+188|Cos i roba|O|Boca|Un jardí ple de flors blanques / amb un jardiner encarnat; / mai no hi plou i mai no hi neva / però sempre està mullat.
+189|Cos i roba|O|Les dents|Una barraqueta / plena de roquetes / que no són verdes ni seques, / ni bones per cremar.
+190|Cos i roba|O|La planta dels peus|Quina és la sola planta / que no dóna ni flor, / ni fulla, ni grana?
+191|Cos i roba|O|El cul|Tinc una flor / que tot l’any fa olor.
+192|Cos i roba|O|Els dits|Deu arbres arrenglerats / i de roques coronats.
+193|Animals|O|La gata|Cap pinta no m’ha tocat, / però cada dia em pentino, / i això que no sóc cap gat.
+194|Casa i objectes|O|El sabó|Em diuen que sóc bo i sa, / i ningú no em vol menjar.
+195|Casa i objectes|O|La tovallola|Sóc blanca i sóc neta, / faig feina ben bona, / homes acarono / i acarono dones.
+196|Casa i objectes|O|L’anell|Quan la fico i quan la trec / ella em fa la zigo-zigo, / quan la fico i quan la trec / ella em fa la zigo-zec.
+197|Casa i objectes|O|El ventall|Només navego a l’estiu / i per mi tothom reviu.
+198|Lletres i jocs|O|Cent|Un i dos i tres i quatre, / la meitat de vint-i-quatre, / vint-i-quatre i vint-i-cinc, / dos i tres i quatre i vint.
+199|Casa i objectes|O|El paper|Una cosa / que si cau a terra / no es taca, / i es taca / si cau a l’aigua.
+200|Lletres i jocs|O|Escriure|El camp és blanc, / la llavor és negra; / cinc són els bous / que menen la rella.
+201|Casa i objectes|O|El llibre|L’ajunten, el banyen, / l’embruten, l’estrenyen, / el pleguen, el cusen, / el lliguen i el venen.
+202|Oficis, transports i llocs|O|El cansalader|Quin és l’ofici que sempre / cansa una lletra?
+203|Oficis, transports i llocs|O|El matalasser|Quin és l’ofici que s’entreté / a matar lletres?
+204|Oficis, transports i llocs|O|Centelles|Quina és la població catalana / que té més de noranta-nou / lletres?
+205|Lletres i jocs|O|La lletra “M”|Què és el que es troba / al començament del món / i enmig d’un camp?
+206|Lletres i jocs|O|La lletra “F”|A veure si ho endevines, / t’ho diré clar i català: / visc en un cap de finestra / i sempre sec en un sofà.
+207|Lletres i jocs|O|La lletra “LL”|En tenen els galls, / també les gallines; / els capons no en tenen, / ves si ho endevines!
+208|Lletres i jocs|O|La lletra “X”|Santa Eulàlia molt m’estima / però vaig amb Sant Xavier. / M’agrada la xerinola, / però no el ball al carrer.
+209|Lletres i jocs|O|La lletra “S”|Semblo una serp / i amb la serp sóc; / si no ho saps, / ets més dur que un soc.
+210|Lletres i jocs|O|La lletra “U”|Cerca’m a l’estiu / si de cas em vols veure; / també prop del riu / em trobaràs sempre.
+211|Lletres i jocs|O|La lletra “P”|Jo acompanyo el pobre, / amb el ric mai no sóc, / sóc enmig d’una capsa / i al darrera d’un xop.
+212|Natura i temps|O|L’ombra|Què fa l’arbre a la muntanya?
+213|Lletres i jocs|O|La gresca|En què s’assemblen un gall / i una muntanya?
+214|Animals|O|La granota|Quin és l’animal que vola / sense ales?
+215|Animals|O|L’ànec|Quin és l’animal que / s’assembla més a l’oca?
+216|Natura i temps|O|El vent|Què és allò que vola i / mai no s’atura?
+217|Menjar i fruites|O|Tres peres|Pujo dalt de la perera / per menjar peres; / quan sóc a dalt / en menjo, en cullo i en deixo. / I, quan sóc a baix, / ni he menjat peres, / ni he collit peres, / ni he deixat peres. / Com és això?
+218|Animals|O|La tortuga|Una pedra que camina / sense ser pedra, / té quatre cames i no és ovella, / té ous i no és gallineta.
+219|Animals|O|La serp|Una dama enmig d’un prat / que duu un vestit de seda brodat.
+220|Animals|O|La formiga|Coll de carabassa, / boca de serpent, / qui no ho endevina / no té enteniment.
+221|Animals|O|La papallona|Entre herbes vaig ser criada, / i com que vull tant la llum, / sempre d’ella moro cremada.
+222|Natura i temps|O|El sol i la lluna|Ell és d’or i jo sóc plata, / i quan surto a passeig / ell ve a dur-me a casa.
+223|Natura i temps|O|El clavell|Si bé sóc de molts colors, / tothom em diu que sóc clar; / em diuen vell i a mig any / mai no he pogut arribar.
+224|Natura i temps|O|La llum|Per qualsevol lloc em veuen / tant si és l’hivern com l’estiu, / de dia sempre sóc mort / i de nit és quan sóc viu.
+225|Lletres i jocs|O|La baldufa|Sols una faixeta / és el meu vestit; / si el duc sóc morta, / si me’l lleven visc. / Sóc molt falaguera, / no tinc peus ni mans, / i em duen a les mans / nens i jovençans.
+226|Lletres i jocs|O|La nina|Ullets blaus, cabell daurat, / nas bufó, boca petita, / graciosa, jove, ben feta, / i amb elegància vestida. / És, la veritat, una noia / que, com més un se la mira, / més li agrada i l’enamora, / però, ai! és una joguina…
+227|Casa i objectes|O|Capsa de llumins|La caseta és tan petita / que un grapat de mill no hi cap, / i hi estem una brivalla / que passem de cent germans. / Caparrons de cap d’agulla, / tots sortim eixelebrats / i amb un sol que surti de casa / ja tens sol per caminar, / bona llar per escalfar-te, / fogó per coure el dinar.
+228|Casa i objectes|O|El diari|Tinc títol i no sóc noble, / tinc marges i no sóc riu, / sóc molt blanc i sóc molt negre, / amb mi es plora i amb mi es riu.
+229|Casa i objectes|C|La capsa|De cartró, fusta o metall, / tinc parets i tinc tapadora; / guardo joguines i tresors / perquè no es perdin a fora.
+230|Casa i objectes|O|L’agulla|Tinc un cap molt petitet, / un sol peu que en punta acaba, / el meu cos és llarg i prim; / no m’endevines encara?
+231|Lletres i jocs|O|El dòmino|Sóc blanc i sóc negre, / de taques vaig ple, / amb mi molts hi juguem; / músic sóc també, / i un do tinc amb mi / que no te’l diré.
+232|Animals|O|El canari|Sóc un ocell de gàbia, / esclau però gentil; / i fins en l’esclavatge / se’m té per un amic.
+233|Casa i objectes|O|La finestra|M’obro i tanco, claror dono, / guardadora sóc de flors, / i serveixo a molts promesos / per parlar de llurs amors.
+234|Natura i temps|O|El vent|Barrabàs truca a la porta / amb un ram de flors que porta; / no són fulles ni és ram, / Barrabàs se’n torna al camp.
+235|Natura i temps|O|La foscor|Rumieu i endevineu: / què és una cosa molt gran / que com més gran menys es veu?
+236|Natura i temps|O|La lluna|Per les estances del cel / es passeja una donzella, / vestida de robes blanques / i brillant com una estrella.
+237|Casa i objectes|O|El calendari|Sense ser carxofa / m’arrenquen de full en full. / Qui m’arrenca dos alhora, / és segur, li falta un bull.
+238|Natura i temps|O|Ahir, abans d’ahir, avui, demà, demà passat|Anomena cinc dies de la setmana / sense que siguin el dilluns, el / dimarts, el dimecres, el dijous ni / el divendres.
+239|Natura i temps|O|El somni|Passo l’aigua sense barca / ni pont.
+240|Oficis, transports i llocs|O|La carretera|És llarg com un budell / i arriba fins a les portes del rei.
+241|Oficis, transports i llocs|O|Figueres|A un indret de Catalunya / una cosa he reparat: / que uns arbres, tot d’una mena, / donen nom a una ciutat.
+242|Natura i temps|O|El riu|Llarg i prim, sempre saltant, / i la mar l’està esperant.
+243|Oficis, transports i llocs|O|El pont|Faig la feina que fa una barca, / però n’estic sempre quiet; / tinc les ales arquejades / i tinc ulls, però no hi veig.
+244|Natura i temps|O|L’espiga|Ones fa, / mar no és, / té espines / i no és peix.
+245|Natura i temps|O|La rosella|Tinc el vestit verd, / la cara vermella, / i em miro el camp / amb el meu ull negre.
+246|Casa i objectes|O|La canya de pescar|Sóc prima i alta, / dono per menjar; / els nusos que tinc / no estrenyen mai; / sovint em veig / a dins la mar.
+247|Natura i temps|O|La noguera|Alta com una casa, / rodona com un cubell; / com una mel és dolça / i amarga com un fel.
+248|Natura i temps|O|El pi|El pare és gran, / la mare és xica, / els fills són negres, / els néts són blancs.
+249|Natura i temps|O|El mar|Escupo, bramo, marejo, / sóc tomba, abisme i mirall. / Bullo, assoto, creixo, minvo, / tinc bon geni i el tinc mal. / Sóc amic que guio i perdo, / sóc mont altíssim, i sóc pla. / Amb mi, doncs, no hi vulguis bromes / que et podria costar car.
+250|Natura i temps|O|La platja|De la voreta del mar, / ningú me’n sap treure; / a l’estiu tothom em vol / venir a veure, / a l’hivern no em diuen res. / Endevines qui seré?
+251|Natura i temps|O|Les ones|Vingueren ahir, / han tornat avui / i vindran demà / movent aldarull.
+252|Animals|O|El lleó|Sóc un rei que només sua / d’aquella amagada por / de trepitjar-se la cua.
+253|Animals|O|La zebra|Pel desert corre la brama / que no et saps treure el pijama.
+254|Animals|O|L’estruç|Ocell com sóc / tan corredor, / mai no m’agrada cap minyó.
+255|Animals|O|L’hipopòtam|El meu caparràs espanta / amb més morro que no front, / i tinc una pell tan dura, / que és la més dura del món. / Nedo com una sirena, / menjo herbeta al regadiu, / i sé durar sota l’aigua: / sóc un elefant de riu.
+256|Animals|O|La girafa|Tens el cap petit / perquè la distància / te l’ha empetitit.
+257|Animals|O|L’elefant|De la trompa grisa, / canons acerats, / de les quatre potes / pilars de palau, / militar bandera / de l’orella gran, / de la pell gruixuda / galtes d’advocat, / dels ullals de vori / torres de pedant.
+258|Casa i objectes|O|El rellotge de sol|Tot el dia faig ganyotes / posat a sol i serena, / i la punta del meu nas / tota la gent governa.
+259|Natura i temps|O|El fum|El pare encara no és nat, / que el fill salta pel terrat.
+260|Casa i objectes|O|El forrellat|No mossega ni lladra, / però no deixa entrar la gent / a casa.
+261|Casa i objectes|O|La balconada|Per més que no sóc balcó, / amb ell he estat criada, / i em passo el dia mirant / la gent que pel carrer passa.
+262|Casa i objectes|O|La barana|Sóc a balcó, escala i terrat, / sóc de pedra, fusta i ferro; / crec, lector, que si no m’erro / ja m’hauràs endevinat.
+263|Casa i objectes|O|La persiana|Diuen que sóc estrangera, / però sóc ben catalana; / en finestres i balcons / a l’estiu podràs cercar-ne, / que, per la seva conveniència, / molta gent em té penjada.
+264|Natura i temps|O|El paller|Un home molt alt i gros / que no té carn ni os.
+265|Menjar i fruites|O|El blat|Canya, i no és canyar; / ona, i no és de la mar; / cerra, i no és de rossí; / endevina-la, fadrí.
+266|Menjar i fruites|O|El blat de moro|Groc, groguet, / és al cim d’una paret / i fa cantar un ocellet.
+267|Cos i roba|O|Els esclops|Neixen al bosc, / creixen al bosc, / porten nanses / i fan cloc-cloc.
+268|Casa i objectes|O|El càvec|Quan va al camp, / mira a casa; / quan va a casa, / mira al camp.
+269|Casa i objectes|O|La destral|Lladra sempre a la muntanya / i calla a casa.
+270|Animals|O|El cavall|Una bèstia grossa sóc / que serveixo pel treball, / i, com la festa major, / jo no deixo mai el ball.
+271|Animals|O|El bou|Quatre tupa-tups, / dos reguerrecs, / un ventamosques / i dos mirallets.
+272|Animals|O|L’ase|Sóc fort, honrat i tossut… / i no pas molt saberut.
+273|Animals|O|El gall|No sóc rei, i duc corona; / mai a cavall no he colcat, / però de nit i de dia / puc gastar la fantasia / de dur els esperons posats.
+274|Animals|O|La gallina|Una senyora és a la porta / amb una rosa que porta; / no és rosa ni és ram, / no ho endevines d’un any.
+275|Animals|O|La gallina lloca|Pelut es posa / damunt blanc pelat; / pelut no es lleva / que pelat, pelut / no s’hi ha tornat.
+276|Animals|O|El conill|Sóc un pare de família / amb un reguitzell de fills. / Les meves orelles són llargues / i el meu cor dels més senzills.
+277|Animals|O|La gossa|Tinc els ulls de gos / i de gos orelles, / les potes de gos / i de gos l’esquena. / Camino com ells / i com ells fujo sempre / quan veig els del llaç / que cap a mi vénen. / I, malgrat tot, / t’haig de dir que gos no sóc.
+278|Animals|O|La puça|Una cosa petiteta / que salta com una cabreta, / beu del millor licor / i deixa pintada una flor.
+279|Casa i objectes|O|El pou|Què és això? / Rodó com un garbell / i llarg com un budell.
+280|Casa i objectes|O|La corriola|Roda per amunt, / roda per avall, / grinyolant sempre / amb molt afany.
+281|Casa i objectes|O|La galleda del pou|Hi va tot rient / i en torna tot plorant.
+282|Casa i objectes|O|Les balances|Un tintín amb dos tintals / i un cravín amb dos cravals.
+283|Menjar i fruites|O|El rave|És verd i no és julivert, / és groc i no és safrà, / és vermell i no és grana, / és pelut i no és llana.
+284|Menjar i fruites|O|La carbassa|Em cull el que estima, / em té l’estudiant, / em té aquell qui neda / i em té l’hortolà.
+285|Menjar i fruites|O|La ceba|Cent donzelles en un camp / totes vestides de blanc.
+286|Menjar i fruites|O|L’all|Un arbret, / petit, baixet, / capçat de blanc, / vestit de verd.
+287|Menjar i fruites|O|El raïm|N’hi ha de negre, / n’hi ha de blanc. / Amb la dolçura / el cor s’atura / i és molt bo / sinó que no dura.
+288|Menjar i fruites|O|La magrana|Fortalesa de soldats / que no tenen cap ni peus, / però tots ben col·locats / i tots vestits de vermell.
+289|Menjar i fruites|O|El préssec|Que estic pres i sec em diuen, / mes no ho cregueu pas, això, / ja que en el camp sóc lliure / i sóc gras de bo de bo.
+290|Menjar i fruites|O|La poma|Tinc cor sense tenir fetge, / tinc pell, però no tinc carn; / de vella tothom m’estima, / de jove no em fan cap cas.
+291|Menjar i fruites|O|La pera|Dolça, groguenca i verdosa, / a tothom faig bon profit; / vols saber què sóc? Espera, / que em sembla que ja t’ho he dit.
+292|Menjar i fruites|O|La nespra|Llanut, llanat, / del cap coronat, / m’ha parit un vedell / nudell, nudell.
+293|Menjar i fruites|O|La figa|Fruita negra, fruita blanca; / si una és dolça, també l’altra. / I sol ser-ne més preuada / aquella que porta / quelcom d’una dama.
+294|Menjar i fruites|O|La síndria|Una cosa verda, verda, / que dins del verd és vermell, / dins el vermell és negre / i dins el negre és blanc.
+295|Menjar i fruites|O|L’ou|La meva mare quequeja, / el meu pare és cantador, / vesteix blanc de per fora / i tinc sang groga en el cor.
+296|Animals|O|La perdiu|Per diumenge et convido, / et dic el que menjaràs / i no ho endevinaràs.
+297|Menjar i fruites|O|El mató|Tinc mà sense ser persona, / sense ser cantant tinc to; / sóc fet de molt bona pasta, / que vol dir que sóc molt bo.
+298|Menjar i fruites|O|El bunyol|Em fan néixer dins la mà, / i, a més, molt aviat, / de seguida que sóc nat, / ja proven si sé nedar.
+299|Menjar i fruites|O|El tortell|Que sóc tort em diuen, / tot i sent rodó; / a dintre el meu ventre / hi porto un tresor / que a tothom agrada / perquè és tot dolçor.
+300|Menjar i fruites|O|La xocolata|Sóc tota jo morenor, / rival de les confitures, / i em veuràs moltes vegades / pel nas de les criatures.
+301|Menjar i fruites|O|El caramel|Entre parets blanques / arbre hi ha sense fulla i sense flor; / però el fruit que fa és molt bo. / Endevina què és això?
+302|Oficis, transports i llocs|O|L’escala|En fan els paletes, / fusters i enginyers, / músics i arquitectes, / marins i barbers.
+303|Casa i objectes|O|El celobert|Tinc un cel vora el terrat / voltat sempre de parets, / i a voltes estant tancat / em diuen que estic obert.
+304|Casa i objectes|O|El maó|No he estat mai a Menorca / i en canvi sóc de Maó; / tinc el cos dur com la pedra / i vaig néixer enmig del foc.
+305|Casa i objectes|O|El xerrac|Sóc un monstre especial: / només tinc dents i orella, / mai no tinc ni un sol queixal.
+306|Oficis, transports i llocs|O|El carter|Pujo i baixo cada dia, / sempre faig igual camí, / portant noves de mil menes, / sense cap interès per mi. / Hi ha noia que amb goig m’espera / per saber del seu amat.
+307|Lletres i jocs|O|El nom|Una cosa que tothom té, / fins les pedres del carrer.
+308|Lletres i jocs|O|El cinema|La llum és la meva mare / i sóc fill de la foscor; / un francès va ser el meu pare / i la meva pàtria és tot el món.
+309|Casa i objectes|O|La campana|Gall, galleret, / canta dalt de la paret; / tant si plou com si neva / mai no es lleva.
+310|Casa i objectes|O|Les bigues|Per la ciutat no n’hi busquis; / a pagès sols em veuràs / a dintre d’aquelles cases / que són fetes molt temps ha. / Em veuràs tot de seguit, / si et poses de panxa enlaire / i ben estirat al llit.
+311|Casa i objectes|O|L’escombra|Neix al bosc, / baixa a la plaça / i escura els racons de casa.
+312|Casa i objectes|O|L’esteranyinador|Una dama alta i seca / que toca el sostre / amb la cabellera.
+313|Casa i objectes|O|El càntir|Teleret, maleret, / no té cames / i s’aguanta dret.
+314|Casa i objectes|O|La bóta|Està gras com un garrí / i té un ull que plora vi.
+315|Casa i objectes|O|El morter|Ric, roc, amb un garrot / li remenen el culot.
+316|Menjar i fruites|O|La sal|Molt blanqueta sóc, senyora, / sempre blanqueta he estada; / no hi ha festa ni festeta / on no sigui convidada.
+317|Menjar i fruites|O|L’oli|Un líquid de color d’or, / que no és licor; / com el licor és espès / i no en té res. / En canvi és un aliment / que en molts guisats i en la cuina / hi és molt convenient.
+318|Casa i objectes|O|El setrill|Aquell que menja mongetes, / o patates o bé cols, / a mi m’agafa amb molt «tino» / i em fa donar uns quants volts.
+319|Menjar i fruites|O|L’ou|Una capseta blanca / que s’obre i no es tanca.
+320|Casa i objectes|O|La taula|Pi sobre pi, / damunt del pi, lli, / damunt del lli, flors, / i, al voltant, amors.
+321|Casa i objectes|O|L’argolla del tovalló|Sóc de plata, d’alumini, / de fusta i fins també d’or, / i em veureu a moltes cases, / sobretot al menjador. / Sóc una circumferència; / si són sis que a taula mengen, / sis germans que som també.
+322|Casa i objectes|O|El porró|Del color de llonganissa / i, quan l’aixequen amb la mà, / xerrica.
+323|Casa i objectes|O|El got|Fet de vidre i de metall, / porto aigua i porto vi; / i aquell que a mi em fa servir / ha de començar un badall.
+324|Casa i objectes|O|La cullera|Té cua i no la remena / i no és animal de mena.
+325|Menjar i fruites|O|L’oliva|Al matí és or, / al migdia plata / i al vespre mata.
+326|Menjar i fruites|O|El pa|Al camp verdeja, / a casa blanqueja, / serveix d’aliment / i, com més fresc, més calent.
+327|Menjar i fruites|O|L’arròs|Mirat per l’endret / és un vegetal, / mirat al revés / sóc un mineral.
+328|Menjar i fruites|O|La crema|Ous i llet, / ben remenat, / que dóna gust / en ser tastat.
+329|Menjar i fruites|O|La pinya i els pinyons|Cent cavallers blancs, / cadascú una cel·la, / estan ben tancats / dins la fortalesa; / cent cavallers blancs, / amb cuirassa negra.
+330|Natura i temps|O|El fum|El meu pare és lluminós / i pujo dret cap al cel; / a vegades el pell-roig / em fa servir de correu.
+331|Natura i temps|O|La boira|El sol la vida em donà, / i ell em sol acabar. / Faig a la gent admirar, / i, encara que l’aigua em formà, / a l’aire me’n torno a anar.
+332|Animals|O|El ramat|Passa tu, que llana tens. / Passa tu, que també en tens. / Passa tu, que llana portes. / Passa tu, que també en portes.
+333|Animals|O|El bou|Dos punxets, / dos ullets, / quatre maces / i una escombra.
+334|Natura i temps|O|La neu|Les caputxes de Na Lionor / tapen les muntanyes, / però els rius no.
+335|Animals|O|El cérvol|Com un arbre rabent, / arrelat dins el vent…
+336|Animals|C|L’àguila|Reina dels cims i les roques, / amb ales grans i mirada aguda; / solca el cel ben amunt / sense perdre mai la pista.
+337|Natura i temps|O|La lluna|Una preciosa, / amb un vestit endaurat, / que sempre gira la cara / d’un a l’altre costat.
+338|Natura i temps|O|Les estrelles|Sempre quietes, / sempre inquietes, / dormint de dia, / i de nit despertes.
+339|Cos i roba|O|La veu|És una cosa potent / que, sense cames ni ales, / corre i vola travessant / abismes, rius, mars i muntanyes.
+340|Natura i temps|O|L’eco|Neixo tan sols per morir / i no tinc ni cos ni ànima / i visc per deixar-me oir.
+341|Natura i temps|O|El silenci|Sóc una cosa impalpable, / no faig soroll de cap mena, / arreu sóc molt poc estable / i em trenca qui m’anomena.
+342|Natura i temps|O|La setmana|Un arbre que té set branques, / cada branca té el seu niu / i cada niu té el seu nom… / Vejam si saps com es diu.
+343|Natura i temps|O|El mes|Sóc fill d’un vell mil·lenari / i tinc onze germans més; / si busques al calendari / m’hi veuràs estiu i hivern.
+344|Natura i temps|O|L’any|Un arbre que té dotze branques; / cada branca quatre branquillons, / cada branquilló set brotets / i cada brotet és batejadet.
+345|Menjar i fruites|O|L’oliva|Blanca de naixement, / verda d’inclinació, / i ara, per mala sort, / sóc més negra que el carbó.
+346|Menjar i fruites|O|L’ou|Els meus pares són cantors, / jo també ho sóc; / porto el vestit blanc / i groc és el meu cor.
+347|Oficis, transports i llocs|O|El lladre|No té res, però li agrada / tenir tot el que no és seu; / és enginyós, llest, molt hàbil, / i s’amaga si algú el veu.
+348|Menjar i fruites|O|La llimona|Tothom em diu que sóc mona / i això que grogueta estic, / i de la meva sang s’aprofiten / la gent, per certs requisits.
+349|Casa i objectes|O|La falç|Tinc quelcom de moro, / però sóc ben cristiana; / m’estima i venera / la gent catalana.
+350|Lletres i jocs|O|La nota FA|Si no ho dius tot de seguida / passaràs per ser mussol; / digues-me què és allò que hi ha / sempre dessota del sol…
+351|Cos i roba|C|Les espardenyes|Amb sola d’espart i cintes als peus, / ballen sardanes per places i carrers.
+352|Casa i objectes|C|L’escopidora|Sóc un recipient ben posat / que sota el llit antigament era guardat.
+353|Oficis, transports i llocs|C|El molí|Tinc aspes que giren amb el vent o l’aigua / i converteixo el blat en farina blanca.
+354|Animals|C|El microbi|Tan petit que sense microscopi no em veus, / però puc viure pertot arreu.
+355|Cos i roba|C|Les orelles|Dues a cada banda del cap s’estan / i totes les paraules van escoltant.
+356|Animals|C|La serp|Llarga i prima, sense potes ni ales, / s’arrossega silenciosa entre les herbes altes.
+357|Natura i temps|C|Aigua (caure)|Què cau del cel sense fer-se mal / quan els núvols es posen a plorar?
+358|Lletres i jocs|C|Se’ls emplenaria la boca d’aigua|Què els passaria a tots els peixos / si de sobte aprenguessin a parlar sota el mar?
+359|Menjar i fruites|C|La pinya|Tinc corona com un rei i pell d’escates, / però per dins sóc dolça i plena de sucs.
+360|Casa i objectes|C|La maleta|M’omples de roba abans de marxar / i sempre t’acompanyo quan vas a viatjar.
+361|Casa i objectes|C|Les busques|Dues germanes que voltes van donant / per dir-nos l’hora a cada instant.
+362|Oficis, transports i llocs|C|El metge|Porta bata blanca i escolta el teu cor; / quan tens febre et cura i et treu la por.
+363|Casa i objectes|C|L’escombra|Té un pal llarg i cabells a baix; / sempre balla per terra deixant-ho tot net.
+364|Casa i objectes|C|El didal|Barret petit de metall per a un sol dit, / que el protegeix quan cuses un vestit.
+365|Casa i objectes|C|El calendari|Té dotze fulles o tres-cents seixanta-cinc dies / i sempre et diu quan arriben les alegries.
+366|Lletres i jocs|C|Escriure|Amb tinta sobre el paper fas ballar la mà / i les teves idees hi queden per sempre ja.
+367|Menjar i fruites|C|L’aiguardent|Sembla aigua clara però crema com foc, / no és pas beguda per a nens ni per a joc.
+368|Lletres i jocs|C|L’amor|No es veu ni es pesa, però omple el cor / d’alegria, abraçades i molt d’escalfor.
+369|Animals|C|El gat|Fa miau, persegueix ratolins pel racó / i quan l’acarones fa un dolç ronc-ronc.
+370|Animals|C|El gall|Abans que surti el sol ja canta ben fort / per despertar tot el poble i el propi hort.
+371|Natura i temps|C|La mort|Arriba per a tothom tard o d’hora, / sense avisar ni mirar l’hora.
+372|Oficis, transports i llocs|C|L’escombriaire|Lleva’t ben d’hora i el veuràs passar / deixant els carrers nets per poder passejar.
+373|Casa i objectes|C|Els estalvis|Monedes i bitllets que guardes amb cura / dins la guardiola per a una aventura futura.
+374|Natura i temps|C|La neu|Flocs blancs que baixen sense fer soroll / i vesteixen les muntanyes d’un mantell ben tou.
+375|Animals|C|El gat i el ratolí|Un empaita i l’altre fuig pel forat, / són els dos protagonistes d’un joc molt conegut.
+376|Cos i roba|C|El nas|Està al mig de la cara, olora les flors / i ens ajuda a respirar en totes les olors.
+377|Animals|C|Els paràsits|Bitxos menuts que viuen sense pagar lloguer / damunt d’altres animals que els donen menjar.
+378|Menjar i fruites|C|Les patates|Creixen sota terra, tenen ulls i no hi veuen, / fregides o bullides a taula ens alegren.
+379|Casa i objectes|C|Un forat|Com més coses li treus, més gran es fa; / endevina què pot ser això que hi ha!
+380|Oficis, transports i llocs|C|El farmacèutic|Prepara xarops i càpsules darrere el taulell / per guarir el refredat i el mal de coll.
+381|Lletres i jocs|C|Mitja dotzena|Quants ous es pot menjar un gegant / amb l’estómac ben buit al matí?
+382|Lletres i jocs|C|Filla apotecari és dona metge|Si un metge i un apotecari passegen amb les seves parelles / i només hi ha tres persones, com s’ho fan elles?
+383|Natura i temps|C|La nit|Quan el sol s’amaga, ella arriba fosca / i porta estrelles, lluna i son dolça.
+384|Lletres i jocs|C|En què és canya|En què s’assembla una canya de pescar / a una canya de sucre per xarrupar?
+385|Lletres i jocs|C|Sonet i so brut|Quina diferència hi ha entre un poema de catorze versos / i un soroll molt fort i lleig?
+386|Oficis, transports i llocs|C|Centelles (repetida: 204)|Quin poble de Catalunya té més de noranta-nou lletres / al seu nom escrit en majúscules?
+387|Lletres i jocs|C|Només un en tenia barba|Tres germans anaven sota un sol paraigua petit / i cap no es va mullar; per què? (No plovia, però i si plovia amb una barba?)
+388|Lletres i jocs|C|El sí|Paraula molt curta de només dues lletres / que obre totes les portes quan acceptes.
+389|Lletres i jocs|C|No podem pujar als arbres|En què ens assemblem els nens i les balenes / si tots dos tenim una cosa impossible?
+390|Lletres i jocs|C|Poeta recita i metge recepta|En què es diferencien qui escriu versos / i qui et cura quan estàs malalt?
+391|Casa i objectes|C|El mall|Martell gros de fusta o ferro pesant / que fa un cop ben fort quan va picant.
+392|Animals|C|El mosquit|Petit, fa un brunzit a l’orella a l’estiu / i deixa una picada que fa força coïssor.
+393|Oficis, transports i llocs|C|La missa|Celebració a l’església amb càntics i campanes / on el poble es reuneix els diumenges al matí.
+394|Casa i objectes|C|El calendari|Marca els mesos, les setmanes i els festius / i quan s’acaba l’any en comprem un de nou.
+395|Casa i objectes|C|Les cadenes|Anelles de ferro lligades una rere l’altra / que serveixen per lligar fort una barca o bicicleta.
+396|Cos i roba|C|El barret de copa|Alt, negre i molt elegant, / el porten els mags per treure’n conills al davant.
+397|Casa i objectes|C|La bossa|Té nanses per agafar-la amb la mà / i serveix per portar el berenar o el pa.
+398|Casa i objectes|C|La corda d’estendre|Estesa al terrat de punta a punta, / aguanta la roba mullada amb pinces juntes.
+399|Oficis, transports i llocs|C|Té gràcia (barri)|Quin barri de Barcelona fa riure molt / només pel seu nom tant bonic?
+400|Lletres i jocs|C|Cap. Gossos no parlen|Quants gossos calen per explicar un acudit / que faci riure tota la classe?
+401|Casa i objectes|C|El sabó|Quan el fregues amb aigua treu molta escuma / i deixa les mans netes i amb bona olor.
+402|Natura i temps|C|El somni|Viatges pel món sense sortir del llit / mentre dorms tranquil tota la nit.
+403|Natura i temps|C|El riu|Neix a la muntanya, baixa cantant per la vall / i no s’atura fins que arriba al mar.
+404|Oficis, transports i llocs|C|El pont|Passa per sobre l’aigua sense mullar-se els peus / i uneix dues ribes perquè hi passis tu.
+405|Animals|C|La puça|Salta molt amunt sense tenir ales / i s’amaga entre el pèl dels gossos.
+406|Casa i objectes|C|El paper|Ve dels arbres, és blanc i ben prim, / i hi dibuixem i escrivim tot el que sentim.
+407|Animals|C|La serp|Té llengua bífida i muda de pell, / s’enrosca pel terra com un llarg cordell.
+408|Lletres i jocs|C|La lletra O|Sóc ben rodona com una roda de carro, / em trobes a «sol» i també a «oso».
+409|Casa i objectes|C|El marbre (mar/bre-mar/marbre)|Comença amb el mar i acaba amb un tros de pedra dura / que brilla polit a les escales de casa.
+410|Oficis, transports i llocs|C|La marona|És la biga gran que sosté la teulada / perquè la casa estigui ben fermada.
+411|Casa i objectes|C|L’escombra|Sempre treballa amb el cap cap avall / recollint les molles de sota la taula.
+412|Oficis, transports i llocs|C|El camí|No es mou mai del bosc ni de la muntanya, / però porta els excursionistes d’un poble a un altre.
+413|Casa i objectes|C|La cullera|Té mànec i una petita barca al davant / per portar la sopa calenta fins a la boca.
+414|Natura i temps|C|El foc|Menja llenya, balla amb flames roges / i si li tires aigua s’apaga de seguida.
+415|Animals|C|El grill|Amagat entre l’herba toca el violí / amb les seves ales cada vespre d’estiu.
+416|Natura i temps|C|El fum|Surt gris per la xemeneia quan encenem la llar / i puja cap als núvols fins a desaparèixer.
+417|Lletres i jocs|C|El nom|És teu des que neixes per sempre més, / però el fan servir molt més els altres que tu mateix.
+418|Animals|C|La papallona|Primer era eruga i dormia en un capoll; / ara vola de flor en flor amb ales de color.
+419|Animals|C|L’oca|Té bec taronja, plomes blanques i coll llarg, / camina gronxant-se i fa crits al corral.
+420|Animals|C|La puça|És minúscula, fa salts gegants / i pica ben fort quan ningú la veu.
+421|Casa i objectes|C|La pólvora|Pols negra que fa un gran tro i llums al cel / quan esclaten els coets de festa major.
+422|Casa i objectes|C|El didal|Armadura diminuta per a la punta del dit / quan s’ha de cosir un botó perdut.
+423|Natura i temps|C|Un mort|Qui va al cementiri en caixa de fusta / i no hi torna mai més per pròpia voluntat?
+424|Animals|C|El llangardaix|Verd i ràpid, pren el sol damunt les pedres / i si s’espanta fuig com un llamp entre les herbes.
+425|Menjar i fruites|C|L’oliva|Petita i rodona, verda o negra, té un pinyol / i premsada ens regala oli d’or.
+426|Casa i objectes|C|El càntir|De fang cuit, té una ansa, un broc i un galet / i guarda l’aigua fresca tot l’estiu.
+427|Oficis, transports i llocs|C|El dentista|Et mira la boca amb un mirallet petit / i té cura que les dents no tinguin càries.
+428|Natura i temps|C|Els dies de la setmana|Són set germans que van sempre en fila, / cinc de feina i dos per jugar de dia.
+429|Natura i temps|C|La neu|Quan fa molt fred cau del cel en silenci / i ens deixa fer ninots blancs al pati.
+430|Natura i temps|C|El somni|Història inventada pel cap mentre dormim / que s’esvaeix quan al matí ens despertem.
+431|Menjar i fruites|C|L’ou|Té closca blanca o rossa sense porta ni clau, / i a dins hi guarda un tresor groc i suau.
+432|Casa i objectes|C|La clau|Entra al pany fent un gir i un clic, / i obre la porta a qui és amic.
+433|Lletres i jocs|C|2041 / dos mil quatre-cents ú|Com s’escriu amb xifres el nombre / que té dos milers, quatre centenes i una unitat?
+434|Natura i temps|C|El dia|Neix quan surt el sol a trenc d’alba / i s’acaba quan arriba la foscor del vespre.
+435|Animals|C|El gall|Té cresta vermella i plomes lluents, / mana al galliner i canta a tots vents.
+436|Animals|C|La granota|Salta de nenúfar en nenúfar a la bassa / i canta croac-croac quan la tarda passa.
+437|Lletres i jocs|C|La nina|Somriu sempre, porta vestit de festa / i acompanya els infants a jugar a casetes.
+438|Casa i objectes|C|Els diners|Monedes que tintinen i papers de colors / que fem servir a la botiga per comprar coses bones.
+439|Natura i temps|C|El núvol|Sembla cotó flotant pel cel blau / i quan s’omple d’aigua porta pluja suau.
+440|Animals|C|El mosquit|Vola de nit prop del teu llit fent zzz / i busca una goteta abans d’anar-se’n lluny.
+441|Lletres i jocs|C|El nom|Quan et criden per ell gires el cap, / i cada persona i cada poble en té un de propi.
+442|Casa i objectes|C|La cullera|Si menges iogurt o sopa calenta / és l’eina perfecta que mai no et punxa.
+443|Casa i objectes|C|El paper|És fi com una fulla, es doblega en avions / i serveix per escriure contes i cançons.
+444|Casa i objectes|C|La bala|Surt disparada a gran velocitat / però als jocs tranquils no l’hem de portar.
+445|Cos i roba|C|La capa|Sense mànigues, cau sobre les espatlles / com portaven els mags i els cavallers d’abans.
+446|Cos i roba|C|El cap|És dalt de tot del cos, pensa i somia, / i porta cabells, ulls, orelles i galta.
+447|Casa i objectes|C|El lacre|Cera vermella que es fon amb calor / per tancar cartes antigues amb un segell d’honor.
+448|Natura i temps|C|L’olivera|Arbre vell de tronc retorçat i fulles platejades / que ens dóna olives cada tardor.
+449|Casa i objectes|C|El porró|De vidre transparent amb broc llarg i fi, / tots hi beuen a galet sense tocar-lo amb els llavis.
+450|Natura i temps|C|El soroll|No el veus però entra pels teus timpans; / pot ser música suau o un xivarri de gegants.
+451|Casa i objectes|C|La xemeneia|Sortida dalt la teulada per on puja el fum / quan a baix la llar fa foc i llum.
+452|Menjar i fruites|C|La tapioca|Boletes blanques molt menudes de farina de iuca / que fan espessa la sopa quan bull a l’olla.
+453|Casa i objectes|C|El sac de gemecs|Instrument tradicional català amb una bossa de pell / que sona fort quan hi bufes i l’estrenys sota el braç.
+454|Casa i objectes|C|El porró|Té panxa de vidre i un llarg nas punxegut / per tirar un raig fi dins la boca ben amunt.
+455|Natura i temps|C|Els joncs|Creixen drets i flexibles vora el riu / i es dobleguen sense trencar-se quan bufa el vent fort.
+456|Natura i temps|C|L’esbarzer|Arbust ple d’espines que s’enreda pel marge / però a l’estiu ens regala móres ben dolces.
+457|Casa i objectes|C|El cedàs|Cercle de fusta amb una xarxa fina / per separar el segó de la farina.
+458|Natura i temps|C|L’arbre|Té arrels a terra, tronc dur i branques al cel / que ens regalen ombra, fruits i aire pur.
+459|Casa i objectes|C|La cullera|Té panxa buida i mànec llarg, / i mai no s’omple si no la poses al plat.
+460|Natura i temps|C|L’esbarzer|Si t’hi acostes sense compte t’arrapa els pantalons, / però guarda fruits negres i dolços pels racons.
+461|Oficis, transports i llocs|C|La justícia|Porta una bena als ulls i una balança a la mà / per repartir a cadascú allò que és just i clar.
+462|Animals|C|La mosca|Té ales transparents i sis potes petites, / vola al voltant del menjar fent voltes infinites.
+463|Casa i objectes|C|El porró|Qui no sap beure d’ell s’acaba mullant la camisa, / però si hi tens traça cau un raig ben precís.
+464|Natura i temps|C|La mort|És el final del camí de la vida / que ningú no pot esquivar ni amb fugida.
+465|Casa i objectes|C|El sac|Bossa gran de roba forta o arpillera / on es guarden patates, farina o terra.
+466|Menjar i fruites|C|El vinagre|Va néixer del raïm i es va tornar ben agre; / dues gotes a l’amanida li donen alegria.
+467|Casa i objectes|C|La pica d’aigua beneita|Petita pica de pedra a l’entrada de l’església / on la gent mulla els dits abans d’entrar-hi.
+468|Natura i temps|C|La mar|Gran extensió d’aigua salada que banya la costa / on neden peixos i naveguen barques i vaixells.
+469|Oficis, transports i llocs|C|La justícia|És cega però ho pesa tot amb cura / perquè les normes es compleixin amb mesura.
+470|Casa i objectes|C|La cadira|Té quatre potes i respatller, però no camina; / t’hi asseus a taula o quan fas deures a l’aula.
+471|Oficis, transports i llocs|C|El confessionari|Cabina de fusta dins l’església amb reixeta / on s’expliquen secrets en veu ben baixeta.
+472|Lletres i jocs|C|L’abecedari|Col·lecció ordenada de totes les lletres / amb què podem escriure mil paraules completes.
+473|Cos i roba|C|Les arracades|Dues joies penjades al lòbul de cada orella / que brillen i ballen quan mous el cap.
+474|Natura i temps|C|La neu|Cobreix teulades i pins com sucre glaç / i es fon quan el sol escalfa el prat.
+475|Oficis, transports i llocs|C|Els campaners|Pugen al capdamunt del campanar alt / per fer sonar els bronzes a festa i a toc d’alba.
+476|Lletres i jocs|C|El joc d’escacs|Tauler de seixanta-quatre caselles blanques i negres / on reis, reines i cavalls fan estratègies alegres.
+477|Natura i temps|C|La mar|A l’horitzó s’ajunta amb el cel blau / i quan s’enfada aixeca onades com muntanyes.
+478|Cos i roba|C|El soc|Calçat tot d’una peça fet de fusta / que abans portaven a pagès quan plovia molt.
+479|Menjar i fruites|C|El vi i el vinagre|Són germans nascuts del mateix raïm: / un és dolç a la taula i l’altre és agre i fort.
+480|Lletres i jocs|C|Anar pels quaranta-ú|Què fa qui ja ha fet quaranta anys / i comença a caminar cap al següent aniversari?
+481|Menjar i fruites|C|L’han pelat|Què li ha passat a un plàtan o a una taronja / quan li treuen tota la pell abans de menjar-la?
+482|Menjar i fruites|C|El vi|Surt del raïm trepitjat dins la tina / i reposa a la bóta fins a festa.
+483|Casa i objectes|C|La clau|Si la perds al carrer et quedes fora de casa / i sense ella el pany no fa cap passa.
+484|Natura i temps|C|La nit|Tapa el paisatge amb una manta fosca / i convida els infants a dormir al llit.
+485|Lletres i jocs|C|Pica pilota|Joc de botar una pilota a terra sense parar / mentre cantes una tonada al pati d’escola.
+486|Cos i roba|C|La sivella|Peça de metall al cinturó que lliga i estreny / perquè els pantalons no caiguin gens.
+487|Casa i objectes|C|El cigar|Cilindre de fulles seques que treu fum i cendra / i que no convé gens per a la salut.
+488|Natura i temps|C|La mar|Té sal però no es menja, té llit i no dorm, / i guarda tresors al fons de tot.
+489|Oficis, transports i llocs|C|El camí|Està estirat entre camps i boscos / i s’omple de petjades quan hi passa gent.
+490|Menjar i fruites|C|La carxofa|Té fulles verdes posades com escates / i un cor tendre que s’amaga al mig.
+491|Casa i objectes|C|La campana|Viu dalt la torre i només té una llengua de ferro; / quan la mouen canta per tot el terme.
+492|Cos i roba|C|L’abric de pells|Peça de roba gruixuda i molt calentona / que abriga quan arriba el fred d’hivern.
+493|Casa i objectes|C|La clau|Té dents i no mossega, té cap i no pensa, / però guarda la porta amb molta defensa.
+494|Casa i objectes|C|Els catúfols|Gots lligats en roda a la sínia del pou / que pugen l’aigua fresca sense fer soroll.
+495|Casa i objectes|C|La campana|Quan hi ha festa major o alarma al poble, / toca fort des del campanar perquè tothom l’oï.
+496|Menjar i fruites|C|La carxofa|Vesteix capes verdes una damunt l’altra / i per menjar-ne el cor n’has de treure les fulles.
+497|Cos i roba|C|Les mitges|Abriguen les cames i els peus fins a dalt / sota la faldilla quan fa fred o vent.
+498|Casa i objectes|C|La pesseta|Antiga moneda que circulava abans de l’euro / i que els avis guardaven a la butxaca.
+499|Menjar i fruites|C|El vi|Pot ser blanc, rosat o negre a l’ampolla / i acompanya els grans als àpats de festa.
+500|Natura i temps|C|La neu|Aigua gelada que baixa en estels blancs / i fa silenci per tota la muntanya.
+501|Lletres i jocs|C|La porta és oberta|Com pot sortir un gat d’una habitació tancada / si just abans algú ha passat per la porta i no l’ha tancat?
+502|Animals|C|Les abelles|Volen de flor en flor fent brunzir les ales / i fabriquen mel dolça dins el rusc.
+503|Lletres i jocs|C|Els cavallets|Giren i giren amb música a la fira / pujant i baixant mentre els nens somriuen.
+504|Animals|C|L’escarabat|Porta closca brillant com una armadura negra / i camina lentament per sota la terra.
+505|Cos i roba|C|La mitja de llana|Teixida amb agulles ben gruixudes, / manté els peus calents quan neva fora.
+506|Animals|C|El peix|Viu sota l’aigua, té escates i aletes / i no li cal paraigua quan plou a bots i barrals.
+507|Cos i roba|C|La veu|Surt de la gola quan cantes o parles, / pot ser fluixa com un xiuxiueig o forta com un crit.
+508|Casa i objectes|C|La campana|Penjada ben amunt, sense mans ni peus, / avisa l’hora amb el seu dong-dong sonor.
+509|Casa i objectes|C|L’escopeta|Tub llarg de caça que dispara amb soroll / i cal mantenir sempre ben lluny dels jocs.
+510|Cos i roba|C|La mà|Té cinc dits per agafar, pintar i saludar, / i sempre va en parella al final del braç.
+511|Animals|C|El poll|Insecte diminut que s’amaga entre els cabells / i fa picar el cap als infants si salta.
+512|Cos i roba|C|El barret|S’asseu dalt del cap per tapar-nos del sol / i s’aixeca educadament per saludar.
+513|Casa i objectes|C|La campana|No té boca però canta a tot el veïnat / quan algú estira la corda des de baix.
+514|Cos i roba|C|Les dues mans|Una renta l’altra i totes dues renten la cara; / són germanes bessones que treballen juntes.
+515|Casa i objectes|C|El periòdic|Cada matí porta notícies fresques impreses en paper / de tot el que passa al poble i al món sencer.
+516|Natura i temps|C|El raig de sol|Entra per la finestra com un fil daurat, / il·lumina la pols i escalfa el gat.
+517|Lletres i jocs|C|La lletra S|Fa ziga-zaga com una serp al camí / i xiula suau al principi de «sol» i al final de «dos».
+518|Casa i objectes|C|El vano|S’obre en ventall amb plecs de colors / i fa aire fresc quan fa molta calor.
+519|Animals|C|El peix (té agalles)|Quin animal és el més valent del mar / si té «agalles» des que va néixer?
+520|Cos i roba|C|La vista|El sentit que ens permet mirar colors, llibres i estels / gràcies als nostres ulls desperts.
+521|Casa i objectes|C|El ciri|Espelma llarga i gruixuda de cera blanca / que il·lumina processons i taules de festa.
+522|Menjar i fruites|C|El gra|Llavor petita de blat o d’ordi a l’espiga / que molts ocells busquen pel camp.
+523|Natura i temps|C|El cirerer|Arbre que a la primavera s’omple de flors blanques / i al maig ens regala fruits vermells en parelles.
+524|Menjar i fruites|C|El pebrot|Verd, vermell o groc, és buit per dins amb llavors / i al forn o a l’amanida té un gust molt bo.
+525|Cos i roba|C|Les dents|Soldats blancs ben arrenglerats a la boca / que tallen i masteguen cada mossegada.
+526|Natura i temps|C|El sol|Bola de foc gegant al mig del dia / que ens dóna llum, escalfor i alegria.
+527|Menjar i fruites|C|L’albergínia|Brillant i morada amb barretet verd, / cuinada a la planxa o amb samfaina es perd.
+528|Menjar i fruites|C|La nou|Closca dura i arrugada com un cervell petit / que amaga dos bessons bons per berenar.
+529|Casa i objectes|C|L’agulla|Fina i brillant, passa per la roba volant / arrossegant un fil llarg al seu darrere.
+530|Animals|C|El cuc de seda|Menja fulles de morera sense parar / i fila un capoll daurat per dormir i transformar-se.
+531|Menjar i fruites|C|La castanya|Viu dins un eriçó punxegut al bosc de tardor / i torrada a la foguera fa molt bona olor.
+532|Casa i objectes|C|L’interruptor elèctric|Botó petit a la paret que amb un sol dit / encén i apaga la llum de l’habitació.
+533|Casa i objectes|C|La guitarra|Caixa de fusta amb sis cordes tibades / que sona alegre quan fas acords amb els dits.
+534|Lletres i jocs|C|La lletra I|Prima i dreta com un pal amb un punt al capdamunt, / l’utilitzes per unir una cosa «i» una altra junt.
+535|Cos i roba|C|El barret|Corona de palla o feltre que protegeix del sol / i dóna estil quan vas a passeig.
+536|Animals|C|El grill|Saltador nocturn de color fosc / que canta cri-cri des del seu cau al bosc.
+537|Animals|C|El lleó|Porta una gran cabellera daurada al voltant del cap / i el seu rugit s’escolta per tota la sabana.
+538|Casa i objectes|C|El matalàs|Tou o ferm damunt del llit, / t’acull cada vespre per descansar tota la nit.
+539|Oficis, transports i llocs|C|El cotxe|Té quatre rodes, volant i retrovisors / i porta tota la família d’excursió.
+540|Casa i objectes|C|Els llumins|Bastons prims de fusta amb cap vermell / que s’encenen quan els fregues contra la capsa.
+541|Menjar i fruites|C|La nata|Escuma dolça i blanca feta de llet / que corona pastissos i maduixes.
+542|Natura i temps|C|El cirerer|De les seves branques pengen arracades vermelles / que els infants es posen a les orelles.
+543|Casa i objectes|C|El punxó|Eina petita amb mànec de fusta i punta fina / per fer forats al cuir o a la cartolina.
+544|Casa i objectes|C|El porró|Recipient català de vidre amb dos brocs / on cal tenir bona punteria per beure sense vessar.
+545|Natura i temps|C|El silenci|Només existeix mentre ningú no diu res; / amb una sola paraula s’esmicola de seguida.
+546|Casa i objectes|C|La taula|Té quatre potes fermes i un tauler pla / per posar-hi plats, llibres i quaderns per pintar.
+547|Oficis, transports i llocs|C|El patinet|Té dues rodes petites, manillar i plataforma / per lliscar pel carrer donant impuls amb un peu.
+548|Natura i temps|C|El sol|Surt per llevant cada matí puntual / i fa créixer les plantes del jardí i del camp.
+549|Oficis, transports i llocs|C|El nínxol|Petita cavitat a la paret del cementiri / on es guarden flors en record dels avis.
+550|Menjar i fruites|C|El pa|Surto del forn ben calent i daurat / amb crosta cruixent i molla flonja al costat.
+551|Menjar i fruites|C|El tortell|Brioix en forma de corona amb fruita confitada / que amaga una fava i una figura al seu cor.
+552|Cos i roba|C|La vergonya|Fa que les galtes es tornin vermelles com tomàquets / quan tothom et mira i et poses nerviós.
+553|Lletres i jocs|C|Pesen igual|Què pesa més: un quilo de ferro ben dur / o un quilo de plomes toves i lleugeres?
+554|Casa i objectes|C|El vano|Es plega com un acordió petit a la bossa / i quan el mous fa una brisa ben fresca.
+555|Natura i temps|C|L’aigua d’una cascada|Salta des de dalt de les roques amb escuma blanca / fent un soroll continu que mai no s’acaba.
+556|Animals|C|El lloro|Ocell tropical ple de plomes de colors / que repeteix les paraules que li ensenyes.
+557|Natura i temps|C|El sol|No té ulls però ho il·lumina tot, / i s’amaga darrere els núvols quan plou.
+558|Lletres i jocs|C|La lletra I|Sempre porta un barret petit que és un puntet / i sona ben agut quan la dius tot dret.
+559|Menjar i fruites|C|El pa|Amb farina, aigua, llevat i un pessic de sal / el forner el cou cada matinada.
+560|Natura i temps|C|El vent|Fa ballar les fulles, empeny els velers / i fa girar els molins sense que el vegis mai.
+561|Cos i roba|C|La sabata|Té sola, taló i cordons per lligar / i protegeix els peus quan surts a caminar.
+562|Lletres i jocs|C|La lletra T|Sembla un martell o una creu sense cap amunt, / és la primera de «taula» i l’última de «gat».
+563|Cos i roba|C|L’ull|Té iris de color, pupil·la negra i parpella / i s’obre al matí per descobrir el món.
+564|Cos i roba|C|La gana|Truca a la panxa fent sorollets quan s’acosta l’hora de dinar / i només marxa quan comences a menjar.
+565|Natura i temps|C|El fum|No pesa res, puja cap al cel fent rínxols / i avisa des de lluny que hi ha foc encès.
+566|Casa i objectes|C|Les tecles del piano|Unes són blanques i altres són negres, / però quan les prems totes fan melodies alegres.
+567|Cos i roba|C|Els dits|Deu amics en dues colles de cinc / que compten, dibuixen i toquen instruments.
+568|Animals|C|La gallina lloca|Seu damunt dels ous amb molta paciència / fins que neixen els pollets piulant.
+569|Casa i objectes|C|El diari|Fulls grans plegats amb titulars i fotos / que expliquen les notícies d’ahir i d’avui.
+570|Menjar i fruites|C|La síndria|Esfera gegant d’estiu, ratllada per fora / i plena d’aigua fresca i vermella per dins.
+571|Cos i roba|C|El cap|Guarda el cervell dins una caixa forta d’os / i dirigeix tot el que fa el nostre cos.
+572|Lletres i jocs|C|La baldufa|Balla sobre una punta de ferro quan tires la corda / i gira i gira fins que perd l’equilibri.
+573|Lletres i jocs|C|Els zeros a l’esquerra|Quins números rodons no canvien gens el valor / si els poses davant d’una xifra?
+574|Natura i temps|C|El sol|Fa ombres llargues al matí i curtes al migdia, / i ens escalfa la pell a la platja d’estiu.
+575|Natura i temps|C|El cirerer|Arbre fruiter que floreix blanc al camp / i dóna cireres dolces de color vermell brillant.
+576|Casa i objectes|C|El timbal|Cilindre amb pell ben tibada / que sona rataplà quan li piques amb baquetes.
+577|Lletres i jocs|C|La lletra U|Té forma de somriure o de ferradura cap amunt, / i és l’última de les cinc vocals juntes.
+578|Casa i objectes|C|La carta|Viatja dins un sobre amb segell enganxat / per portar salutacions a algú molt estimat.
+579|Cos i roba|C|La butxaca|Cova petita cosida als pantalons o a l’abric / per guardar-hi les mans, un mocador o un còmic.
+580|Natura i temps|C|L’aire|No el pots veure ni agafar amb la mà, / però el respires cada segon per poder cantar.
+581|Animals|C|Les potes d’un cavall|Quatre columnes primes però molt veloces / que fan clop-clop pels camins i les curses.
+582|Natura i temps|C|L’aire|Omple els globus de festa i les rodes de bici, / i sense ell no podria volar cap ocell ni colomí.
+583|Casa i objectes|C|El got|Cilindre transparent de vidre o plàstic / que s’omple d’aigua fresca quan tens set.
+584|Natura i temps|C|El fum|Sempre puja amunt quan s’encén una foguera / i s’esvaeix ballant fins que no en queda ni mica.
+585|Cos i roba|C|La boca|S’obre per menjar, riure i cantar cançons, / i té dues portes vermelles que són els llavis.
+586|Casa i objectes|C|El carbó|Pedra negra de foc que s’encén a la barbacoa / o que porten de broma si no t’has portat prou bé.
+587|Casa i objectes|C|La data de publicació|Quin dia trobes escrit sempre a la portada del diari / perquè sàpigues si les notícies són d’avui?
+588|Casa i objectes|C|L’escala|Té graons un darrere l’altre per pujar al pis de dalt / i baixar sense fer cap salt.
+589|Natura i temps|C|El sol|Fa brillar la neu i escalfa l’aigua de la piscina, / i tots els planetes giren al seu voltant.
+590|Natura i temps|C|El temps|Vola quan t’ho passes bé jugant al pati / i sembla lent quan esperes un regal molt desitjat.
+591|Casa i objectes|C|El didal|Tapa la punta del dit com un petit casc / perquè l’agulla no et faci cap rasguiny.
+592|Cos i roba|C|Les ungles|Creixen sense parar a la punta de cada dit / i les tallem quan ja són massa llargues.
+593|Animals|C|El cavall|Té crinera al vent, cua llarga i quatre cascos; / galopa veloç pel prat i menja civada.
+594|Casa i objectes|C|L’escombra|Ballarina de fusta i cerres que neteja el terra / fent fora la pols darrere la porta.
+595|Casa i objectes|C|Les devanadores|Rodes que giren i giren per recollir el fil / en cabdells ben rodons i ordenats.
+596|Lletres i jocs|C|La lletra F|És al davant de «festa», «flor» i «foc», / i només té dos braços mirant cap a un costat.
+597|Menjar i fruites|C|La castanya|Fruit marró i brillant amb cua punxeguda / que arriba per la Castanyada a finals d’octubre.
+598|Casa i objectes|C|El vano|Quan el mous ràpid davant la cara / et regala una brisa suau en plena calorada.
+599|Animals|C|La tortuga|Porta la casa a l’esquena des que neix / i camina tan a poc a poc que mai no arriba tard.
+600|Oficis, transports i llocs|C|Figueres (repetit: 241)|Quina ciutat empordanesa porta el nom d’uns arbres / que fan figues dolces a l’estiu?
+601|Natura i temps|C|El llorer|Arbre de fulles verdes i aromàtiques / que donen bon gust als guisats i fan corones als campions.
+602|Menjar i fruites|C|La magrana|Guarda centenars de robins dolços i sucosos / separats per tel blanc dins una pell dura.
+603|Casa i objectes|C|La paella|Rodona de ferro amb mànec llarg / on es fregeixen truites i arrossos d’allò més bons.
+604|Natura i temps|C|El sol|És l’estrella més propera a la Terra / i sense la seva llum tot seria fosc i gelat.
+605|Cos i roba|C|La son|Et tanca les parpelles quan ja és hora d’anar al llit / i et fa badallar tota la nit.
+606|Menjar i fruites|C|El préssec|Fruita vellutada de color groc i rosat / amb un pinyol dur amagat al mig.
+607|Natura i temps|C|El cirerer|Quan arriba el maig s’omple de boletes vermelles / que els ocells i els infants cullen amb alegria.
+608|Cos i roba|C|Les ulleres|Dues finestres de vidre subjectes al nas / que ajuden els ulls a veure-hi clar i nítid.
+609|Casa i objectes|C|La llençadora|Va d’una banda a l’altra del teler com un vaixell / passant el fil entre les fils de l’ordit.
+610|Casa i objectes|C|El safareig|Pica gran plena d’aigua on antigament / es rentava i s’esbandia la roba de casa.
+611|Casa i objectes|C|La trompeta|Instrument de metall daurat amb tres pistons / que sona molt alegre quan hi bufes fort.
+612|Menjar i fruites|C|La móra|Fruita silvestre formada per boletes brillants / de color morat fosc que creix als esbarzers.
+613|Cos i roba|C|L’americana|Jaqueta elegant amb botons i solapes / que es posa damunt la camisa en dies de festa.
+614|Natura i temps|C|El fum|Sempre s’enlaira com un núvol gris / i fuig quan bufa el vent.
+615|Casa i objectes|C|La llima|Eina amb dents molt fines que raspa ferro o ungles / fins deixar-les ben suaus.
+616|Natura i temps|C|El sol|Quan surt al matí s’acomiaden els estels / i els galls canten per tot arreu.
+617|Casa i objectes|C|La taca|Marca de xocolata o tomàquet a la samarreta / que només marxa amb aigua i sabó.
+618|Natura i temps|C|La vida|Un viatge ple d’aprenentatges, amics i descobertes / des del dia que naixem.
+619|Cos i roba|C|Els llavis|Dues cortines vermelles que tanquen la boca / i s’ajunten per fer petons i xiular.
+620|Cos i roba|C|La planta dels peus|Toca sempre a terra quan camines descalç / i té molta pessigolla si algú te la toca.
+621|Menjar i fruites|C|El caramel|Boleta dolça de colors embolicada en paper brillant / que es desfà a poc a poc dins la boca.
+622|Casa i objectes|C|Els diners|Monedes rodones i bitllets estampats / que es guarden a la cartera per pagar a les botigues.
+623|Lletres i jocs|C|La lletra “E”|Té una esquena dreta i tres pals horitzontals / i és la lletra més repetida en moltes paraules catalanes.
+624|Cos i roba|C|El botó|Petit disc amb dos o quatre forats / que es passa pel trau per cordar la jaqueta.
+625|Casa i objectes|C|Les tisores|Dues fulles afilades unides al mig / que s’obren i es tanquen per tallar paper o roba.
+626|Cos i roba|C|Les sabates|Van sempre en parella i s’embruten pel camí / mentre cuiden els nostres peus.
+627|Natura i temps|C|El tro|Soroll molt fort que retumba pel cel / just després que brilli un llamp en la tempesta.
+628|Cos i roba|C|Els ulls|Són dues finestres vives a la cara / que s’obren de dia i es tanquen per dormir.
+629|Casa i objectes|C|El carbó|Era fusta antiga o llenya cremada / i ara és negre i serveix per fer brases.
+630|Casa i objectes|C|La paella|Quan s’escalfa al foc hi canten les patates / i té un mànec llarg per agafar-la sense cremar-se.
+631|Menjar i fruites|C|La taronja|Bola del color del foc per fora / amb grills dolços i plens de vitamina C per dins.
+632|Cos i roba|C|Els peus|Sostenen tot el cos dret cada dia / i porten cinc dits petits cadascun.
+633|Natura i temps|C|El sol|Fa brillar l’arc de Sant Martí quan plou / i seca la roba estesa al balcó.
+634|Lletres i jocs|C|Sorra i arròs|Quines dues paraules molt diferents de la platja i la cuina / s’escriuen exactament amb les mateixes cinc lletres al revés?
+635|Natura i temps|C|La pluja|Rega els camps i omple els rius i pantans / caient en mil gotes des dels núvols grisos.
+636|Natura i temps|C|La vida|L’anima el batec del cor i la respiració / i omple d’històries cada dia que passa.
+637|Animals|C|El conill|Salta pel camp amb orelles llargues i cua de cotó, / i li encanten les pastanagues i l’enciam.
+638|Natura i temps|C|El dia i la nit|Dos germans que es van rellevant sense trobar-se mai: / un porta claredat i l’altre porta estels.
+639|Menjar i fruites|C|El blat|Creix daurat als camps d’estiu / i quan el molen ens dóna farina per fer pa.
+640|Oficis, transports i llocs|C|El vaixell|Casa flotant que travessa mars i oceans / portant viatgers o contenidors ben lluny.
+641|Casa i objectes|C|L’espasa|Arma antiga de metall brillant que portaven / els cavallers dels contes i les llegendes.
+642|Natura i temps|C|Les fonts|Brollen aigua fresca i clara de la muntanya / o a les places perquè tothom hi pugui beure.
+643|Casa i objectes|C|La barrina|Eina en espiral que gira i gira sobre la fusta / per fer-hi un forat ben rodó.
+644|Casa i objectes|C|El didal|Té petits clotets per tot el voltant / perquè l’agulla no rellisqui quan empenys cosint.
+645|Cos i roba|C|El paraigua|S’obre com un bolet de colors quan comença el xàfec / perquè no et mullis el cap.
+646|Oficis, transports i llocs|C|El mapa|Dibuix pla de muntanyes, rius, carreteres i ciutats / que t’ensenya el camí sense perdre’t mai.
+647|Menjar i fruites|C|La nespra|Fruita de color taronja suau amb pell fina / i tres o quatre pinyols grossos i brillants al mig.
+648|Cos i roba|C|La pessigolla|Et fa riure a cor què vols sense explicar cap acudit / quan et toquen suaument les costelles o els peus.
+649|Natura i temps|C|El raig de sol|Travessa les fulles del bosc com una fletxa de llum / i dibuixa taques daurades a terra.
+650|Casa i objectes|C|La flama de l’espelma|Balla al capdamunt del ble amb llengua groga / i il·lumina el pastís d’aniversari fins que bufes.
+651|Casa i objectes|C|La carta|Porta adreça, remitent i segell a la cantonada, / i la reparteix el carter per la bústia.
+652|Natura i temps|C|El sol|Es lleva per l’est cada matí i s’adorm per l’oest / deixant el cel tenyit de taronja i rosa.
+653|Casa i objectes|C|La guitarra|Té mànec amb trasts i caixa sonora amb un forat rodó; / sona dolça al voltant d’una foguera.
+654|Casa i objectes|C|La paella|S’unta amb una mica d’oli i s’hi couen / ous ferrats, creps o una bona paella d’arròs.
+655|Casa i objectes|C|La clau|Petita peça metàl·lica que sempre guardes al clauer / per obrir el pany en tornar de l’escola.
+656|Casa i objectes|C|Els diners|Serveixen per intercanviar béns i serveis, / i cal saber comptar-los bé quan vas a comprar.
+657|Lletres i jocs|C|La lletra “E”|És al començament d’«elefant» i d’«estrella», / i sense ella no podríem escriure «escola».
+658|Lletres i jocs|C|Maria|Nom molt conegut de noia amb cinc lletres / que comença i acaba amb la mateixa síl·laba d’onades? (Mar-ia!)
+659|Natura i temps|C|El riu|Camí d’aigua dolça que corre sense parar / entre arbres de ribera fins a desembocar al mar.
+660|Casa i objectes|C|El quadre|Finestra de colors pintada sobre tela o paper / i penjada amb un marc a la paret.
+661|Cos i roba|C|Els dits|Polze, índex, cor, anular i menoví: / cinc germans que treballen junts a cada mà.
+662|Casa i objectes|C|La pipa|Tub corbat de fusta que abans fumaven alguns avis / i que avui només surt als dibuixos dels mariners.
+663|Oficis, transports i llocs|C|El tramvia|Tren urbà que circula sobre rails pel mig dels carrers / fent sonar el seu timbre alegre.
+664|Menjar i fruites|C|La vianda|Conjunt d’aliments cuinats amb cura / que omplen els plats a l’hora de dinar.
+665|Casa i objectes|C|Les devanadores|Eines giratòries de fusta on s’enrotllaven / les madeixes de llana per fer cabdells.
+666|Casa i objectes|C|La clau|Sense ser mà, obre i tanca totes les portes / quan li fas fer mitja volta dins el pany.
+667|Casa i objectes|C|La taula|Al seu voltant s’hi reuneix la família per dinar, / jugar a cartes o fer els deures.
+668|Natura i temps|C|El vent|Bufa fort a les nits d’hivern i xiula pels arbres, / però a l’estiu ens refresca com una brisa suau.
+669|Natura i temps|C|El dia|Dura vint-i-quatre hores des de la sortida del sol / fins que torna a començar un nou matí.
+670|Menjar i fruites|C|La pera|Fruita verda o groga, estreta de dalt i ampla de baix, / molt sucosa i dolça quan la mossegues.
+671|Casa i objectes|C|El vidre|És transparent perquè hi passi la llum a les finestres, / però si cau a terra es trenca en mil bocins.
+672|Casa i objectes|C|El xerrac|Té dents ben esmolades en fila sobre una fulla d’acer / per tallar taulons i troncs de fusta.
+673|Casa i objectes|C|El trucador|Picaporta de ferro o llautó penjat a l’entrada / que fa toc-toc quan arriba una visita.
+674|Casa i objectes|C|Dos ganxos|Com dues esses corbades d’acer o de ferro / que serveixen per penjar eines o cistells.
+675|Natura i temps|C|La quaresma|Dura quaranta dies abans de Pasqua / i es dibuixa com una vella amb set cames de bacallà.
+676|Lletres i jocs|C|La nota MI|Quina nota musical va just després de RE / i també vol dir «a mi» quan parles de tu?
+677|Lletres i jocs|C|El caçador es diu VIVES|Si un ocell viu i un ocell mort són damunt la branca, / com es diu el caçador que només dispara quan veu vida?
+678|Lletres i jocs|C|Tirar la carn a l’olla|Què és el primer que fa la cuinera / just abans que el brou comenci a fer xup-xup?
+679|Casa i objectes|C|La tela|Teixit fet amb fils entrellaçats al teler / amb què els sastres cusen camises i vestits.
+680|Cos i roba|C|L’ull de poll|Petita durícia que surt al dit del peu / i que no hi veu gens malgrat el seu nom d’ocell.
+681|Lletres i jocs|C|La pilota|Bota per la pista, roda per la gespa / i és la protagonista de gairebé tots els esports.
+682|Oficis, transports i llocs|C|El vaixell|Solca les onades amb timó i àncora / i porta capità i mariners a bord.
+683|Casa i objectes|C|La xeringa|Tub transparent amb èmbol i agulla fina / que ajuda els metges a posar vacunes.
+684|Oficis, transports i llocs|C|El forn de pa i el forner|Un s’escalfa molt per coure les barres / i l’altre es lleva de matinada enfarinat fins les celles.
+685|Casa i objectes|C|La guitarra|Té sis cordes que vibren quan les acarones / i acompanya cançons d’excursió i festa.
+686|Casa i objectes|C|La paella|S’omple d’arròs, verdures i safrà els diumenges / i reuneix tothom al voltant de la taula.
+687|Casa i objectes|C|La barrina|Cargol d’acer amb mànec en forma de te / que forada fusta a còpia de donar-hi voltes.
+688|Lletres i jocs|C|Mahoma|Com es diu el personatge d’una frase ben coneguda / que va anar cap a la muntanya perquè ella no venia?
+689|Cos i roba|C|Per tapar-se el cap|Per a què serveix una gorra, un barret / o una barretina vermella ben posada?
+690|Lletres i jocs|C|Cap: ja està ferrat|Quants claus nous necessita un cavall / que acaba de sortir de la ferreria amb totes quatre ferradures?
+691|Casa i objectes|C|Les tisores|Si els separes els dits s’obren com un bec / i quan els ajuntes tallen un fil d’un sol cop.
+692|Casa i objectes|C|L’agulla de cosir|Té un sol ullet per on entra el fil / i cus botons i estrips amb paciència.
+693|Casa i objectes|C|La lletra de canvi|Document antic de paper amb què es prometia / pagar una quantitat de diners un dia concret.
+694|Cos i roba|C|La mitja|Cobreix el peu i la cama amb fil suau / i sempre busca la seva companya dins el calaix.
+695|Cos i roba|C|Les sabates|Una per a l’esquerra i una per a la dreta, / trepitgen tots els bassals i camins amb tu.
+696|Casa i objectes|C|La clau|Sense ella la porta queda ben tancada, / i amb una volta ràpida ens deixa entrar a casa.
+697|Cos i roba|C|La boca|Guarda trenta-dues perles blanques i una llengua viva / que tasta els sabors dolços i salats.
+698|Natura i temps|C|La llum|Viatja més ràpid que ningú a l’univers / i fa desaparèixer la foscor a l’instant.
+699|Casa i objectes|C|La porta|S’obre per saludar els amics que arriben / i es tanca per guardar l’escalfor de casa.
+700|Casa i objectes|C|El teler|Màquina de fusta o ferro on els fils s’encreuen / fins a convertir-se en robes de colors.
+701|Oficis, transports i llocs|C|El túnel|Forat llarg i fosc que travessa la muntanya / perquè trens i cotxes passin sense pujar al cim.
+702|Cos i roba|C|Obrir els ulls (repeti 85)|Quin gest fem tots sense falta / el primer segon just després de despertar-nos?
+703|Lletres i jocs|C|Sigui apagat|Com ha d’estar un llum o una foguera / per poder-la tocar amb tranquil·litat sense cremar-te?
+704|Lletres i jocs|C|Cap: els altres dos fugen|Si hi ha tres ocells en una branca i en fas caure un, / quants en queden allà dalt després de l’ensurt?
+705|Casa i objectes|C|El didal|Barret metàl·lic minúscul que es posa al dit del mig / per no punxar-se cosint.
+706|Natura i temps|C|El vent|Fa ballar els estels de paper al cel / i mou les veles dels vaixells sense tenir mans.
+707|Lletres i jocs|C|Es gasten|Què els passa sempre a les sabates i als llapis / com més els fas servir cada dia?
+708|Oficis, transports i llocs|C|El taxi|Cotxe amb llum al sostre que recull viatgers / i els porta directament on necessiten anar.
+709|Lletres i jocs|C|Res|Què és més gran que una muntanya, més petit que una formiga, / que els rics no necessiten i els pobres tenen de sobres?
+710|Lletres i jocs|C|No pot passar més avall|Fins on pot entrar un conill dins d’un bosc ben espès / abans de començar a sortir-ne? (I què passa quan ja és al fons?)
+711|Lletres i jocs|C|Cap. Ja és ple|Quants litres d’aigua pots posar encara / dins d’un galleda que ja està plena fins dalt?
+712|Casa i objectes|C|El piano|Moble musical amb vuitanta-vuit tecles blanques i negres / que sona dolç i fort segons com el toquis.
+713|Casa i objectes|C|La xeringa|Aduïda amb èmbol per mesurar líquids gota a gota / o administrar medicines amb cura.
+714|Casa i objectes|C|El tinter|Potet ple de tinta blava o negra a l’escriptori / on antigament es mullava la ploma d’escriure.
+715|Lletres i jocs|C|Juli Vert: Pere Gil.|Dos noms propis ben curiosos amb jocs de colors i plantes: / un sona a juliol verd i l’altre a pera i julivert!
+716|Casa i objectes|C|La guitarra|Instrument de sis cordes molt estimat a casa nostra / que té cintura corbada i sona a ritme de rumba.
+717|Casa i objectes|C|La paella|Recipient ample amb dos anses o un mànec / imprescindible per cuinar un bon arròs al foc.
+718|Casa i objectes|C|El llum de ble|Llum antic d’oli amb un cordill de cotó encès / que donava una claror càlida a la taula.
+719|Lletres i jocs|C|Malament|Com s’escriu sempre la paraula «malament» / encara que la diguis amb molta elegància?
+720|Menjar i fruites|C|La castanya|Surt d’una beina plena d’espines a la tardor / i es menja torrada amb paperina de diari.
+721|Natura i temps|C|El sol|Ens regala la llum del migdia / i fa que els gira-sols girin sempre cap a ell.
+722|Casa i objectes|C|L’escombra|Amiga de la recollidora, escombra fulles i molles / deixant el terra brillant.
+723|Cos i roba|C|Les pessigolles|Fan riure sense parar quan algú et passa els dits / per sota el braç o pel coll.
+724|Cos i roba|C|La mitja|Peça de roba elàstica per als peus i les cames / que es posa abans de les sabates.
+725|Lletres i jocs|C|Treballen l’hort|Què fan tot el matí la pagesa i el pagès / entre enciams, tomàquets i regadores?
+726|Casa i objectes|C|El pessebre|Paisatge en miniatura amb molsa, rius de paper i figuretes / que muntem per Nadal a casa.
+727|Lletres i jocs|C|A Colònia|A quina ciutat europea fa sempre molt bona olor / només de llegir el seu nom al mapa?
+728|Animals|C|L’aranya|Té vuit potes primes i teixeix xarxes invisibles / als racons del sostre per caçar mosques.
+729|Cos i roba|C|El cec|Persona que no hi veu amb els ulls / però llegeix amb els dits i escolta amb gran atenció.
+730|Cos i roba|C|La fam|Sensació que ens avisa quan fa molta estona que no mengem / i fa que tot el berenar ens sembli deliciós.
+731|Casa i objectes|C|L’arada dels bous|Eina pesada de ferro i fusta tirada per animals forts / per obrir solcs rectes a la terra abans de sembrar.
+732|Casa i objectes|C|L’embut|Con ample per dalt i estret per baix / per traspassar aigua a una ampolla sense vessar-ne ni una gota.
+733|Casa i objectes|C|El clarinet|Instrument de vent de fusta negra amb claus platejades / i un so suau que canta a la cobla i a l’orquestra.
+734|Natura i temps|C|L’aire|És arreu al nostre voltant, transparent i lleuger, / i sense ell no podríem inflar cap pilota.
+735|Casa i objectes|C|La carta|Missatge escrit en paper que creua ciutats i mars / dins un sobre tancat.
+736|Casa i objectes|C|L’ampolla de vi|Té coll llarg, tap de suro al capdamunt / i guarda suc de raïm envellit al celler.
+737|Casa i objectes|C|Els espolsadors|Plomalls de colors o de plomes suaus / que treuen la pols dels prestatges i dels mobles.
+738|Lletres i jocs|C|La lletra A|És la primera lletra de tot l’abecedari / i sembla una caseta punxeguda amb un travesser.
+739|Oficis, transports i llocs|C|Barcelona|Ciutat gran vora el mar amb la Sagrada Família / i les Rambles plenes de gent.
+740|Natura i temps|C|L’aglà|Fruit menut de l’alzina i el roure amb barretet rugós / que encanta als esquirols del bosc.
+741|Menjar i fruites|C|La figa de moro|Creix a la palera plena de punxes fines / i amaga dins la pell una polpa taronja molt dolça.
+742|Cos i roba|C|Les pantorrilles|La part carnosa del darrere de les cames / que treballa de valent quan puges escales o corres.
+743|Oficis, transports i llocs|C|L’acomodador del cine|T’acompanya amb una llanterna petita a les fosques / fins al teu seient just abans que comenci la pel·lícula.
+744|Natura i temps|C|El temps|Es mesura amb segons, minuts, hores i anys / i sempre camina endavant sense tornar enrere.
+745|Casa i objectes|C|La llum de l’espelma|Petita claror daurada i càlida que tremola / quan passa un corrent d’aire per la finestra.
+746|Casa i objectes|C|La carta|Comença amb «Estimat amic» i acaba amb una firma / abans de plegar-se dins del sobre.
+747|Cos i roba|C|La mitja|Abriga des dels dits dels peus fins al genoll / i fa joc amb la seva parella.
+748|Casa i objectes|C|Les tisores|Porten dos ulls per ficar-hi els dits / i tallen en línia recta o fent ziga-zagues.
+749|Casa i objectes|C|La paella|Sense ser rellotge és ben rodona, / i al foc transforma ingredients en un bon dinar.
+750|Casa i objectes|C|La bala|Projectil petit de plom o metall / que surt amb gran força d’un canó.
+751|Menjar i fruites|C|La síndria|Grossa i fresca, verda per fora i vermella per dins, / amb llavors negres que escupen els nens jugant.
+752|Casa i objectes|C|La tela|Base de cotó, llana o seda / que es talla amb tisores per fer camises i llençols.
+753|Lletres i jocs|C|Fer-se’n vells|Què fem tots inevitablement a mesura que passen / els aniversaris i els anys?
+754|Lletres i jocs|C|La família Poc|Com es diu una família molt divertida / que sempre arriba amb el temps just o en petites quantitats?
+755|Cos i roba|C|L’americana|Jaqueta de màniga llarga amb butxaques i botons / per vestir formal en celebracions.
+756|Oficis, transports i llocs|C|L’agent de policia|Porta uniforme i xiulet, ordena el trànsit / i ajuda els vianants a creuar amb seguretat.
+757|Casa i objectes|C|El forn|Caixa calenta a la cuina o al obrador / on pugen els pastissos i es daura el pa.
+758|Casa i objectes|C|L’ampolla|Té panxa de vidre i coll estret / per guardar llet, suc o aigua fresca.
+759|Lletres i jocs|C|El grim|Paraula curiosa de l’arxivador que sona a cant menut / o a crit petit enmig de la nit.
+760|Lletres i jocs|C|El matrimoni|Unió de dues persones que s’estimen / i celebren una gran festa amb amics i família.
+761|Casa i objectes|C|La campana|De bronze pesant dalt de l’església, / canta les hores i anuncia dies assenyalats.
+762|Natura i temps|C|L’any|Té quatre estacions, dotze mesos / i tres-cents seixanta-cinc dies comptats.
+763|Lletres i jocs|C|El joc de cartes|Baralla de quaranta o cinquanta-dues figures / amb ors, copes, espases i bastos per jugar en colla.
+764|Casa i objectes|C|El piano|Instrument de teclat on cada tecla premuda / fa picar un martellet contra una corda afinada.
+765|Cos i roba|C|La mare|T’estima des del primer dia, et cuida quan tens son / i et fa les millors abraçades del món.
+766|Menjar i fruites|C|L’all|Cap blanc dividit en grills petits i picants / que dóna força al pa amb tomàquet i a l’allioli.
+767|Natura i temps|C|L’espurna|Estrella minúscula i fugaç que salta del foc / quan remenes les brases a la llar.
+768|Natura i temps|C|Els fems|Adob natural del camp i del corral / que fa créixer les plantes de l’hort ben fortes.
+769|Lletres i jocs|C|La baldufa|Joguina clàssica de fusta en forma de pera / que balla sobre el terra quan li tires el cordill.
+770|Lletres i jocs|C|La mare, la filla i la néta.|Tres dones van anar a berenar amb només tres cadires: / hi havia dues mares i dues filles, qui eren?
+771|Casa i objectes|C|El cassette|Capseta rectangular amb dues rodetes i cinta magnètica / on els pares gravaven cançons per escoltar al cotxe.
+772|Menjar i fruites|C|L’espiga de blat|Tija alta i daurada amb desenes de grans apretats / que gronxa el vent als camps d’estiu.
+773|Casa i objectes|C|La ferradura|Peça d’acer en forma de u que es clava als cascos del cavall / i diuen que porta bona sort.
+774|Cos i roba|C|La llengua|Múscul àgil dins la boca que es mou per parlar / i ens fa notar si un gelat és de maduixa o llimona.
+775|Casa i objectes|C|La bala|Bola petita i pesada que vola ràpida / i antigament sortia dels canons vells.
+776|Lletres i jocs|C|Les cartes de jugar|Cartolines pintades amb asos, sotes i reis / per jugar al burro, al cinquillo o a la brisca.
+777|Casa i objectes|C|La pipa|Instrument petit on es posa tabac i treu fum / en forma de cassoleta amb un tub llarg.
+778|Lletres i jocs|C|La lletra A|Obre l’alfabet amb dues cames ben obertes / i una barra al mig per no caure.
+779|Cos i roba|C|Els esclops|Sabates fortes de fusta que fan cloc-cloc / quan camines per camins enfangats.
+780|Animals|C|La formiga|Treballadora incansable que camina en fila índia / portant molles més grosses que el seu propi cos.
+781|Cos i roba|C|La boca|Obertura a la cara per on entren aliments / i surten rialles, paraules i cançons.
+782|Oficis, transports i llocs|C|L’estàtua de Colom|Monument altíssim al final de la Rambla de Barcelona / que assenyala cap al mar amb el dit.
+783|Cos i roba|C|La butxaca|Saquet cosit per dins del pantaló o la jaqueta / on amaguem monedes, pedres boniques o claus.
+784|Casa i objectes|C|La campana|No té peus per baixar del campanar, / però la seva veu arriba fins a l’altra punta del poble.
+785|Natura i temps|C|La flama|Llum viva que dansa damunt la cera o la llenya / i s’apaga d’una bufada.
+786|Casa i objectes|C|El morter|Bol fort de ceràmica o pedra amb una mà de fusta / per picar alls, ametlles i fer allioli.
+787|Lletres i jocs|C|El nom|Paraula que et identifica des del naixement / i que escrivim a la portada de tots els llibres de classe.
+788|Cos i roba|C|La llengua|Viu en una cova humida envoltada de dents blanques / i ens ajuda a pronunciar totes les lletres.
+789|Natura i temps|C|La fulla|Verdor de primavera a les branques dels arbres / que a la tardor es torna groga i cau volant.
+790|Lletres i jocs|C|Les cartes de jugar|S’hi reparteixen mans al voltant de la taula / i guanya qui té més punts o fa més basses.
+791|Casa i objectes|C|Les tisores|Dues fulles creuades amb un cargol al mig / que serveixen per fer manualitats i retallar dibuixos.
+792|Menjar i fruites|C|L’all|Cabota blanca amb molts grills aromàtics / que espanta vampirs als contes i alegra els sofregits.
+793|Casa i objectes|C|La campana|Toca a missa, a festa i a migdia / penjant sota les teules del campanar.`;
+
+    const ITEMS = RAW_DATA.split('\n').filter(Boolean).map(line => {
+      const parts = line.split('|');
+      return {
+        id: Number(parts[0]),
+        cat: parts[1],
+        origin: parts[2] === 'O' ? 'original' : 'completada',
+        answer: parts[3],
+        text: (parts[4] || '').split(' / ').join('\n')
+      };
+    });
+
+    const state = {
+      search: '',
+      category: 'totes',
+      origin: 'totes',
+      answersPage: 0,
+      riddlesPage: 0,
+      pageSize: 100,
+      revealedIds: new Set(),
+      highlightedId: null,
+      spotlightId: ITEMS.length ? ITEMS[0].id : 1,
+      spotlightOpen: false
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      return ITEMS.filter(item => {
+        if (state.category !== 'totes' && item.cat !== state.category) return false;
+        if (state.origin !== 'totes' && item.origin !== state.origin) return false;
+        if (!q) return true;
+        return (
+          String(item.id) === q ||
+          ('#' + item.id).includes(q) ||
+          item.answer.toLowerCase().includes(q) ||
+          item.text.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function updateKpis() {
+      const total = ITEMS.length;
+      const orig = ITEMS.filter(i => i.origin === 'original').length;
+      const comp = total - orig;
+      const rev = state.revealedIds.size;
+
+      const elTotal = document.getElementById('kpi-total');
+      const elOrig = document.getElementById('kpi-original');
+      const elComp = document.getElementById('kpi-completed');
+      const elRev = document.getElementById('kpi-revealed');
+      const elBar = document.getElementById('progress-bar-fill');
+
+      if (elTotal) elTotal.textContent = String(total);
+      if (elOrig) elOrig.textContent = String(orig);
+      if (elComp) elComp.textContent = String(comp);
+      if (elRev) elRev.textContent = `${rev} / ${total}`;
+      if (elBar) {
+        const pct = total ? Math.round((rev / total) * 100) : 0;
+        elBar.style.width = `${pct}%`;
+      }
+    }
+
+    function renderRangeBar(containerId, totalItems, activePage, handlerName) {
+      const bar = document.getElementById(containerId);
+      if (!bar) return;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+      if (totalPages <= 1) {
+        bar.innerHTML = '';
+        return;
+      }
+      let html = '';
+      for (let p = 0; p < totalPages; p++) {
+        const start = p * state.pageSize + 1;
+        const end = Math.min((p + 1) * state.pageSize, totalItems);
+        const cls = p === activePage ? 'range-btn active' : 'range-btn';
+        html += `<button type="button" class="${cls}" onclick="${handlerName}(${p})">${start}–${end}</button>`;
+      }
+      bar.innerHTML = html;
+    }
+
+    function renderAnswers(filtered) {
+      const container = document.getElementById('answers-container');
+      if (!container) return;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      if (state.answersPage >= totalPages) state.answersPage = 0;
+      renderRangeBar('answers-range-bar', filtered.length, state.answersPage, 'setAnswersPage');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <p style="margin:0; font-weight:700;">Cap resposta coincideix amb la cerca.</p>
+          <p style="margin:0; color:var(--on-surface-variant);">Prova una altra paraula o neteja els filtres per tornar a veure les 793 endevinalles.</p>
+          <button type="button" class="btn btn-primary" onclick="resetFilters()">Mostra-les totes</button>
+        </div>`;
+        return;
+      }
+
+      const slice = filtered.slice(state.answersPage * state.pageSize, (state.answersPage + 1) * state.pageSize);
+      container.innerHTML = slice.map(item => {
+        const originLabel = item.origin === 'original' ? 'Original' : 'Completada';
+        const originClass = item.origin === 'original' ? 'badge-ok' : 'badge-added';
+        return `<button type="button" class="answer-tile" onclick="jumpToRiddle(${item.id})" aria-label="Anar a l’endevinalla ${item.id}: ${escapeHtml(item.answer)}">
+          <div class="answer-tile-top">
+            <span class="num-pill">#${item.id}</span>
+            <span class="source-tag ${originClass}">${originLabel}</span>
+          </div>
+          <div class="answer-word">${escapeHtml(item.answer)}</div>
+          <div class="answer-meta">
+            <span>${escapeHtml(item.cat)}</span>
+            <span style="color:var(--primary); font-weight:700;">Llegeix →</span>
+          </div>
+        </button>`;
+      }).join('');
+    }
+
+    function renderRiddles(filtered) {
+      const container = document.getElementById('riddles-container');
+      if (!container) return;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      if (state.riddlesPage >= totalPages) state.riddlesPage = 0;
+      renderRangeBar('riddles-range-bar', filtered.length, state.riddlesPage, 'setRiddlesPage');
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+          <p style="margin:0; font-weight:700;">Cap endevinalla coincideix amb la cerca.</p>
+          <button type="button" class="btn btn-primary" onclick="resetFilters()">Neteja els filtres</button>
+        </div>`;
+        return;
+      }
+
+      const slice = filtered.slice(state.riddlesPage * state.pageSize, (state.riddlesPage + 1) * state.pageSize);
+      container.innerHTML = slice.map(item => {
+        const isRev = state.revealedIds.has(item.id);
+        const isHi = state.highlightedId === item.id;
+        const originLabel = item.origin === 'original' ? 'Text original' : 'Text completat';
+        const originClass = item.origin === 'original' ? 'badge-ok' : 'badge-added';
+        const cardClass = isHi ? 'riddle-card highlighted' : 'riddle-card';
+        const btnClass = isRev ? 'reveal-btn revealed' : 'reveal-btn';
+        const btnText = isRev ? `Resposta: ${escapeHtml(item.answer)}` : 'Descobreix la resposta';
+        const iconName = isRev ? 'check-circle-2' : 'eye';
+        return `<article class="${cardClass}" id="riddle-${item.id}">
+          <div>
+            <div class="riddle-card-head">
+              <div class="riddle-badges">
+                <span class="num-pill">#${item.id}</span>
+                <span class="cat-tag">${escapeHtml(item.cat)}</span>
+              </div>
+              <span class="source-tag ${originClass}">${originLabel}</span>
+            </div>
+            <p class="riddle-poem" style="margin-top: var(--space-md);">${escapeHtml(item.text)}</p>
+          </div>
+          <div class="riddle-footer">
+            <button type="button" class="${btnClass}" onclick="toggleRiddleAnswer(${item.id})" aria-pressed="${isRev}">
+              <span>${btnText}</span>
+              <i data-lucide="${iconName}" width="18" height="18" aria-hidden="true"></i>
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+
+      updateToggleAllButton(slice);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateToggleAllButton(slice) {
+      const btn = document.getElementById('toggle-all-btn');
+      if (!btn) return;
+      const allOpen = slice.length > 0 && slice.every(i => state.revealedIds.has(i.id));
+      btn.innerHTML = allOpen
+        ? `<i data-lucide="eye-off" width="18" height="18" aria-hidden="true"></i> Amaga les d’aquest bloc`
+        : `<i data-lucide="eye" width="18" height="18" aria-hidden="true"></i> Mostra totes les d’aquest bloc`;
+    }
+
+    function renderSpotlight() {
+      const item = ITEMS.find(i => i.id === state.spotlightId) || ITEMS[0];
+      if (!item) return;
+      const numEl = document.getElementById('spotlight-num');
+      const catEl = document.getElementById('spotlight-cat');
+      const poemEl = document.getElementById('spotlight-poem');
+      const ansWrap = document.getElementById('spotlight-answer-wrap');
+      const ansEl = document.getElementById('spotlight-answer');
+      const btnEl = document.getElementById('spotlight-toggle-btn');
+
+      if (numEl) numEl.textContent = `#${item.id}`;
+      if (catEl) catEl.textContent = item.cat;
+      if (poemEl) poemEl.textContent = item.text;
+      if (ansEl) ansEl.textContent = item.answer;
+      if (ansWrap) ansWrap.hidden = !state.spotlightOpen;
+      if (btnEl) {
+        btnEl.innerHTML = state.spotlightOpen
+          ? `<i data-lucide="eye-off" width="18" height="18" aria-hidden="true"></i> Amaga la resposta`
+          : `<i data-lucide="eye" width="18" height="18" aria-hidden="true"></i> Mostra la resposta`;
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      const filtered = getFilteredItems();
+      const countEl = document.getElementById('match-count');
+      if (countEl) {
+        countEl.textContent = filtered.length === 1
+          ? 'Mostrant 1 coincidència'
+          : `Mostrant ${filtered.length} coincidències`;
+      }
+      renderAnswers(filtered);
+      renderRiddles(filtered);
+      updateKpis();
+    }
+
+    function onFilterChange() {
+      const s = document.getElementById('search-input');
+      const c = document.getElementById('category-select');
+      state.search = s ? s.value : '';
+      state.category = c ? c.value : 'totes';
+      state.answersPage = 0;
+      state.riddlesPage = 0;
+      state.highlightedId = null;
+      renderAll();
+    }
+
+    function setOriginFilter(origin, btn) {
+      state.origin = origin;
+      state.answersPage = 0;
+      state.riddlesPage = 0;
+      state.highlightedId = null;
+      document.querySelectorAll('.chip[data-origin]').forEach(el => {
+        el.classList.toggle('active', el === btn);
+      });
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.search = '';
+      state.category = 'totes';
+      state.origin = 'totes';
+      state.answersPage = 0;
+      state.riddlesPage = 0;
+      state.highlightedId = null;
+      const s = document.getElementById('search-input');
+      const c = document.getElementById('category-select');
+      if (s) s.value = '';
+      if (c) c.value = 'totes';
+      document.querySelectorAll('.chip[data-origin]').forEach(el => {
+        el.classList.toggle('active', el.dataset.origin === 'totes');
+      });
+      renderAll();
+    }
+
+    function setAnswersPage(p) {
+      state.answersPage = p;
+      renderAnswers(getFilteredItems());
+    }
+
+    function setRiddlesPage(p) {
+      state.riddlesPage = p;
+      state.highlightedId = null;
+      renderRiddles(getFilteredItems());
+    }
+
+    function toggleRiddleAnswer(id) {
+      if (state.revealedIds.has(id)) {
+        state.revealedIds.delete(id);
+      } else {
+        state.revealedIds.add(id);
+      }
+      renderRiddles(getFilteredItems());
+      updateKpis();
+    }
+
+    function toggleAllVisibleAnswers() {
+      const filtered = getFilteredItems();
+      const slice = filtered.slice(state.riddlesPage * state.pageSize, (state.riddlesPage + 1) * state.pageSize);
+      const allOpen = slice.length > 0 && slice.every(i => state.revealedIds.has(i.id));
+      slice.forEach(i => {
+        if (allOpen) state.revealedIds.delete(i.id);
+        else state.revealedIds.add(i.id);
+      });
+      renderRiddles(filtered);
+      updateKpis();
+    }
+
+    function jumpToRiddle(id) {
+      const filtered = getFilteredItems();
+      const idx = filtered.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      state.riddlesPage = Math.floor(idx / state.pageSize);
+      state.highlightedId = id;
+      renderRiddles(filtered);
+      const target = document.getElementById(`riddle-${id}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function pickRandomRiddle() {
+      const pool = getFilteredItems();
+      const list = pool.length ? pool : ITEMS;
+      if (!list.length) return;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      state.spotlightId = pick.id;
+      state.spotlightOpen = false;
+      renderSpotlight();
+    }
+
+    function toggleSpotlightAnswer() {
+      state.spotlightOpen = !state.spotlightOpen;
+      if (state.spotlightOpen) {
+        state.revealedIds.add(state.spotlightId);
+        updateKpis();
+        renderRiddles(getFilteredItems());
+      }
+      renderSpotlight();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const origChip = document.querySelector('.chip[data-origin="original"]');
+      const compChip = document.querySelector('.chip[data-origin="completada"]');
+      const allChip = document.querySelector('.chip[data-origin="totes"]');
+      const origCount = ITEMS.filter(i => i.origin === 'original').length;
+      const compCount = ITEMS.length - origCount;
+      if (allChip) allChip.textContent = `Totes (${ITEMS.length})`;
+      if (origChip) origChip.textContent = `Text original (${origCount})`;
+      if (compChip) compChip.textContent = `Text completat (${compCount})`;
+
+      pickRandomRiddle();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
