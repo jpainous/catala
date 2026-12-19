@@ -130,14 +130,6 @@
   .mode-switch{display:flex; gap:8px; margin:10px 0; flex-wrap:wrap}
   .mode-switch button{font-size:.85rem; padding:8px 14px}
   .mode-switch button.active{background:var(--accent4); color:#fff; border-color:var(--accent4)}
-  .syllable-box{
-    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0;
-  }
-  .syllable-box .syl{
-    background:linear-gradient(135deg, var(--accent4), var(--accent));
-    color:#fff; font-size:1.6rem; font-weight:800; padding:8px 16px; border-radius:12px;
-    box-shadow:0 3px 8px rgba(0,0,0,.15);
-  }
   @media (max-width:640px){
     .word-display{font-size:2rem}
     .answer-area input.letter{width:54px; height:54px; font-size:1.4rem}
@@ -165,8 +157,6 @@
 </header>
 
 <main>
-
-  <!-- PANELL D'ALUMNES -->
   <section class="panel" id="panelStudents">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0; font-size:1.15rem">👦👧 Alumnes</h2>
@@ -176,18 +166,14 @@
     <p class="muted" style="margin-bottom:0">Cada alumne té el seu propi progrés desat en aquest navegador.</p>
   </section>
 
-  <!-- PANELL DE REVISIÓ D'ERRORS -->
   <section class="panel hidden" id="panelReview">
     <h2 style="margin-top:0; font-size:1.15rem">🔄 Paraules per repassar</h2>
     <p class="muted">Aquestes són les paraules on has tingut més errors. Fes-hi una ullada abans de continuar.</p>
     <div id="reviewContent"></div>
   </section>
-
 </main>
 
-<!-- ============================================================
-     FINESTRA D'EXERCICIS
-     ============================================================ -->
+<!-- FINESTRA D'EXERCICIS -->
 <div id="modalExercise" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; z-index:40; padding:14px;">
   <div class="panel" style="max-width:900px; width:100%; max-height:92vh; overflow:auto; margin:0; position:relative;">
     <div class="row" style="justify-content:space-between">
@@ -197,18 +183,13 @@
       </div>
       <button id="btnCloseExercise">✕ Tancar</button>
     </div>
-
     <div class="progress"><div id="progressBar"></div></div>
-
     <div class="mode-switch" id="modeSwitch">
       <button id="modePerWord" class="active">🔁 Per paraula (tots els exercicis)</button>
       <button id="modePerExercise">📋 Per exercici (totes les paraules)</button>
     </div>
-
     <div class="exercise-nav" id="exerciseNav" style="margin:12px 0"></div>
-
     <div id="exerciseContent"></div>
-
     <div class="row" style="justify-content:space-between; margin-top:14px">
       <div class="stats">
         <div class="stat-ok">✔ Encerts: <b id="statOk">0</b></div>
@@ -219,16 +200,13 @@
   </div>
 </div>
 
-<!-- ============================================================
-     FINESTRA DE PERSONALITZACIÓ
-     ============================================================ -->
+<!-- FINESTRA DE PERSONALITZACIÓ -->
 <div id="modalSettings" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; z-index:50; padding:14px;">
   <div class="panel" style="max-width:620px; width:100%; max-height:90vh; overflow:auto; margin:0;">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0; font-size:1.15rem">⚙️ Personalització</h2>
       <button id="btnCloseSettings">✕</button>
     </div>
-
     <div class="divider"></div>
     <div class="mode-box">
       <label>Tema
@@ -241,11 +219,9 @@
         <input type="range" id="selFontSize" min="16" max="34" value="22">
       </label>
     </div>
-
     <div class="divider"></div>
     <h3 style="font-size:1rem; margin:0 0 8px">Exercicis actius</h3>
     <div id="exerciseToggles" class="mode-box"></div>
-
     <div class="divider"></div>
     <h3 style="font-size:1rem; margin:0 0 8px">Paraules personalitzades</h3>
     <p class="muted" style="margin-top:0">Pots afegir o treure paraules de la llista.</p>
@@ -255,7 +231,6 @@
       <button id="btnResetWords">Restaurar llista original</button>
     </div>
     <div class="custom-word-list" id="customWordList"></div>
-
     <div class="divider"></div>
     <div class="row" style="justify-content:flex-end">
       <button id="btnCloseSettings2" class="primary">Fet</button>
@@ -278,18 +253,19 @@ const DEFAULT_WORDS = [
 ];
 
 const EXERCISES = [
-  { id:"lectura",      label:"📖 LECTURA" },
-  { id:"copiaMin",     label:"✏️ COPIAR minúscules" },
-  { id:"copiaMaj",     label:"🔠 COPIAR MAJÚSCULES" },
-  { id:"guions",       label:"🔤 LLETRES AMB GUIÓ" },
-  { id:"reves",        label:"↩️ ESCRIURE AL REVÉS" },
-  { id:"amagadaVocal", label:"🔍 LLETRA AMAGADA (VOCAL)" },
-  { id:"amagadaCons",  label:"🔎 LLETRA AMAGADA (CONSONANT)" },
-  { id:"copiaErrors",  label:"🖍️ COPIA (majúscules on t'equivoques)" },
-  { id:"vertical",     label:"📜 PARAULA EN VERTICAL" },
-  { id:"comptarLletres", label:"🔢 COMPTAR LLETRES" },
+  { id:"lectura",          label:"📖 LECTURA" },
+  { id:"copiaMin",         label:"✏️ COPIAR minúscules" },
+  { id:"copiaMaj",         label:"🔠 COPIAR MAJÚSCULES" },
+  { id:"guions",           label:"🔤 LLETRES AMB GUIÓ" },
+  { id:"reves",            label:"↩️ ESCRIURE AL REVÉS" },
+  { id:"amagadaVocal",     label:"🔍 LLETRA AMAGADA (VOCAL)" },
+  { id:"amagadaCons",      label:"🔎 LLETRA AMAGADA (CONSONANT)" },
+  { id:"majusculesAleat",  label:"🔠🔄 MAJÚSCULES ALEATÒRIES" },
+  { id:"copiaErrors",      label:"🖍️ COPIA (majúscules on t'equivoques)" },
+  { id:"vertical",         label:"📜 PARAULA EN VERTICAL" },
+  { id:"comptarLletres",   label:"🔢 COMPTAR LLETRES" },
   { id:"comptarSil·labes", label:"🗣️ COMPTAR SIL·LABES" },
-  { id:"invertir",     label:"🔄 INVERTIR" },
+  { id:"invertir",         label:"🔄 INVERTIR" },
   { id:"invertirVertical", label:"📜 INVERTIR VERTICAL" }
 ];
 
@@ -298,7 +274,7 @@ const VOWELS = "aeiouàèéíòóúü";
 /* =========================================================
    ESTAT GLOBAL
    ========================================================= */
-const STORAGE_KEY = "vocabulari_app_v3";
+const STORAGE_KEY = "vocabulari_app_v4";
 
 let state = {
   students: {},
@@ -355,8 +331,6 @@ function escapeHtml(str){
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[s]));
 }
-
-/* Comptar síl·labes (aproximació per a català) */
 function countSyllables(word){
   let w = word.toLowerCase().trim();
   w = w.replace(/[^a-zàèéíòóúüç·]/g, "");
@@ -364,8 +338,6 @@ function countSyllables(word){
   const vowelGroups = w.match(/[aeiouàèéíòóúü]+/g);
   return vowelGroups ? vowelGroups.length : 1;
 }
-
-/* Separar síl·labes (aproximació senzilla) */
 function splitSyllables(word){
   const w = word.toLowerCase().trim();
   const vowelGroups = [];
@@ -376,9 +348,7 @@ function splitSyllables(word){
       while(j < w.length && VOWELS.includes(w[j])) j++;
       vowelGroups.push({ start:i, end:j });
       i = j;
-    }else{
-      i++;
-    }
+    }else{ i++; }
   }
   if(vowelGroups.length <= 1) return [word];
   const parts = [];
@@ -388,40 +358,16 @@ function splitSyllables(word){
     const nextStart = vowelGroups[k+1].start;
     const between = w.slice(curEnd, nextStart);
     let cut;
-    if(between.length === 0){
-      cut = curEnd;
-    }else if(between.length === 1){
-      cut = curEnd + 1;
-    }else{
-      cut = curEnd + Math.floor(between.length / 2);
-    }
+    if(between.length === 0) cut = curEnd;
+    else if(between.length === 1) cut = curEnd + 1;
+    else cut = curEnd + Math.floor(between.length / 2);
     parts.push(w.slice(last, cut));
     last = cut;
   }
   parts.push(w.slice(last));
   return parts;
 }
-
-/* Invertir caràcters (manté accents) */
-function invertChars(word){
-  return [...word].reverse().join("");
-}
-
-/* Invertir caràcters capgirats (flip horitzontal) */
-function invertFlip(word){
-  const map = {
-    'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ',
-    'j':'ɾ','k':'ʞ','l':'l','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ',
-    's':'s','t':'ʇ','u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z',
-    'à':'ɐ','è':'ǝ','é':'ǝ','í':'ᴉ','ò':'o','ó':'o','ú':'n','ü':'n','ç':'ɔ'
-  };
-  return [...word.toLowerCase()].map(c => map[c] || c).join("");
-}
-
-/* Paraula en vertical, amb cada lletra capgirada horitzontalment */
-function invertVertical(word){
-  return [...word.toLowerCase()].map(c => ({ ch: c, flip: true }));
-}
+function invertChars(word){ return [...word].reverse().join(""); }
 
 /* =========================================================
    RENDER: CAPÇALERA I ALUMNES
@@ -618,6 +564,7 @@ function renderExerciseContent(ex, word, chain){
     case "reves":            renderReves(wrapper, word, chain); break;
     case "amagadaVocal":     renderAmagada(wrapper, word, "vocal", chain); break;
     case "amagadaCons":      renderAmagada(wrapper, word, "consonant", chain); break;
+    case "majusculesAleat":  renderMajusculesAleat(wrapper, word, chain); break;
     case "copiaErrors":      renderCopiaErrors(wrapper, word, chain); break;
     case "vertical":         renderVertical(wrapper, word, chain); break;
     case "comptarLletres":   renderComptarLletres(wrapper, word, chain); break;
@@ -628,79 +575,51 @@ function renderExerciseContent(ex, word, chain){
   content.appendChild(wrapper);
 }
 
-/* ---------- Exercici: LECTURA ---------- */
+/* ---------- LECTURA ---------- */
 function renderLectura(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "📖👀";
+  emoji.className = "icon-emoji"; emoji.textContent = "📖👀";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Llegeix la paraula en veu alta. Quan estiguis a punt, prem Continuar.";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display";
-  disp.textContent = word;
+  disp.className = "word-display"; disp.textContent = word;
   container.appendChild(disp);
-
   const btn = document.createElement("button");
   btn.className = "primary";
   btn.textContent = chain ? "Continuar ➜" : "Següent paraula ➜";
-  btn.style.margin = "10px auto";
-  btn.style.display = "block";
+  btn.style.margin = "10px auto"; btn.style.display = "block";
   btn.addEventListener("click", ()=> nextStep(true));
   container.appendChild(btn);
 }
 
-/* ---------- Exercici: COPIAR ---------- */
+/* ---------- COPIAR ---------- */
 function renderCopia(container, word, upper, chain){
   const target = upper ? word.toUpperCase() : word.toLowerCase();
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = upper ? "🔠✏️" : "✏️📝";
+  emoji.className = "icon-emoji"; emoji.textContent = upper ? "🔠✏️" : "✏️📝";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = upper ? "Copia la paraula en MAJÚSCULES:" : "Copia la paraula en minúscules:";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display small";
-  disp.textContent = target;
+  disp.className = "word-display small"; disp.textContent = target;
   container.appendChild(disp);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Escriu aquí...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Escriu aquí..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   let checked = false;
   btn.addEventListener("click", ()=>{
     if(checked) return;
@@ -708,62 +627,41 @@ function renderCopia(container, word, upper, chain){
     const correct = val === target;
     checked = true;
     if(correct){
-      fb.textContent = "✔ Correcte!";
-      fb.className = "feedback ok";
+      fb.textContent = "✔ Correcte!"; fb.className = "feedback ok";
       recordResult(true, word);
     }else{
       fb.textContent = "✘ Incorrecte. Hauria de ser: " + target;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: LLETRES AMB GUIÓ ---------- */
+/* ---------- LLETRES AMB GUIÓ ---------- */
 function renderGuions(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "🔤➖";
+  emoji.className = "icon-emoji"; emoji.textContent = "🔤➖";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Escriu les lletres de la paraula separades per un guió ( - ):";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display small";
-  disp.textContent = word;
+  disp.className = "word-display small"; disp.textContent = word;
   container.appendChild(disp);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "p.ex. a-b-a-n-s";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "p.ex. a-b-a-n-s"; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   const expected = [...word].join("-");
   let checked = false;
   btn.addEventListener("click", ()=>{
@@ -772,72 +670,47 @@ function renderGuions(container, word, chain){
     const val = input.value.trim().toLowerCase();
     const correct = val === expected.toLowerCase();
     if(correct){
-      fb.textContent = "✔ Correcte!";
-      fb.className = "feedback ok";
+      fb.textContent = "✔ Correcte!"; fb.className = "feedback ok";
       recordResult(true, word);
     }else{
       fb.textContent = "✘ Incorrecte. Hauria de ser: " + expected;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: AL REVÉS ---------- */
+/* ---------- AL REVÉS ---------- */
 function renderReves(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "↩️🔁";
+  emoji.className = "icon-emoji"; emoji.textContent = "↩️🔁";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Llegeix la paraula, memoritza-la i escriu-la al REVÉS:";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display";
-  disp.textContent = word;
+  disp.className = "word-display"; disp.textContent = word;
   container.appendChild(disp);
-
   const hideBtn = document.createElement("button");
   hideBtn.textContent = "🙈 Amagar paraula";
-  hideBtn.style.display = "block";
-  hideBtn.style.margin = "0 auto 10px";
+  hideBtn.style.display = "block"; hideBtn.style.margin = "0 auto 10px";
   hideBtn.addEventListener("click", ()=>{
-    disp.textContent = "????????";
-    hideBtn.disabled = true;
-    input.focus();
+    disp.textContent = "????????"; hideBtn.disabled = true; input.focus();
   });
   container.appendChild(hideBtn);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Paraula al revés...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Paraula al revés..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   const expected = [...word].reverse().join("");
   let checked = false;
   btn.addEventListener("click", ()=>{
@@ -847,161 +720,158 @@ function renderReves(container, word, chain){
     const val = input.value.trim().toLowerCase();
     const correct = val === expected.toLowerCase();
     if(correct){
-      fb.textContent = "✔ Correcte!";
-      fb.className = "feedback ok";
+      fb.textContent = "✔ Correcte!"; fb.className = "feedback ok";
       recordResult(true, word);
     }else{
       fb.textContent = "✘ Incorrecte. Hauria de ser: " + expected;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: LLETRA AMAGADA ---------- */
+/* ---------- LLETRA AMAGADA ---------- */
 function renderAmagada(container, word, type, chain){
   const emoji = document.createElement("span");
   emoji.className = "icon-emoji";
   emoji.textContent = type === "vocal" ? "🔍🅰️" : "🔎🔤";
   container.appendChild(emoji);
-
   const chars = [...word];
   const isVowel = c => VOWELS.includes(c.toLowerCase());
   let candidates = chars.map((c,i)=>({c,i}))
     .filter(o => type==="vocal" ? isVowel(o.c) : (!isVowel(o.c) && /[a-zàèéíòóúüç]/i.test(o.c)));
-
   if(candidates.length === 0){
-    const pw = document.createElement("div");
-    pw.className = "prompt-wrap";
-    const p = document.createElement("p");
-    p.className = "prompt";
+    const pw = document.createElement("div"); pw.className = "prompt-wrap";
+    const p = document.createElement("p"); p.className = "prompt";
     p.textContent = "Aquesta paraula no té " + (type==="vocal"?"vocals":"consonants") + ". Prem continuar.";
-    pw.appendChild(p);
-    container.appendChild(pw);
+    pw.appendChild(p); container.appendChild(pw);
     const b = document.createElement("button");
-    b.className = "primary"; b.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    b.className = "primary";
+    b.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     b.style.display="block"; b.style.margin="10px auto";
     b.addEventListener("click", ()=> nextStep(true));
     container.appendChild(b);
     return;
   }
-
   const chosen = candidates[Math.floor(Math.random()*candidates.length)];
   const upperCase = Math.random() < 0.5;
   const hiddenChar = upperCase ? chosen.c.toUpperCase() : chosen.c.toLowerCase();
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = `Falta una ${type==="vocal"?"VOCAL":"CONSONANT"} (${upperCase?"MAJÚSCULA":"minúscula"}). Escriu-la:`;
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
   disp.className = "word-display";
   chars.forEach((c,i)=>{
     const span = document.createElement("span");
     if(i === chosen.i){
       span.innerHTML = `<span class="hidden-letter">&nbsp;&nbsp;&nbsp;</span>`;
-    }else{
-      span.textContent = c;
-    }
+    }else{ span.textContent = c; }
     disp.appendChild(span);
   });
   container.appendChild(disp);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.className = "letter";
-  input.maxLength = 1;
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.className = "letter"; input.maxLength = 1; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   let checked = false;
   btn.addEventListener("click", ()=>{
     if(checked) return;
     checked = true;
     const val = input.value.trim();
     const correct = val === hiddenChar;
-    disp.innerHTML = "";
-    disp.textContent = word;
+    disp.innerHTML = ""; disp.textContent = word;
     if(correct){
       fb.textContent = "✔ Correcte! La lletra era: " + hiddenChar;
-      fb.className = "feedback ok";
-      recordResult(true, word);
+      fb.className = "feedback ok"; recordResult(true, word);
     }else{
       fb.textContent = `✘ Incorrecte. La lletra era: ${hiddenChar}`;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: COPIAR AMB ERRORS EN MAJÚSCULA ---------- */
-function renderCopiaErrors(container, word, chain){
+/* ---------- MAJÚSCULES ALEATÒRIES ---------- */
+function renderMajusculesAleat(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "🖍️🔠";
+  emoji.className = "icon-emoji"; emoji.textContent = "🔠🔄";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
-  p.textContent = "Copia la paraula. Si t'equivoques en una lletra, escriu-la en MAJÚSCULA. Només es comprova que les lletres siguin correctes.";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  // Generar paraula amb algunes lletres en majúscula
+  const chars = [...word];
+  const target = chars.map(c => Math.random() < 0.5 ? c.toUpperCase() : c.toLowerCase()).join("");
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
+  p.textContent = "Copia la paraula exactament com està escrita (respecta majúscules i minúscules):";
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display small";
-  disp.textContent = word.toLowerCase();
+  disp.className = "word-display"; disp.textContent = target;
   container.appendChild(disp);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Escriu la paraula...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Copia tal qual..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
+  let checked = false;
+  btn.addEventListener("click", ()=>{
+    if(checked) return;
+    checked = true;
+    const val = input.value.trim();
+    // Comprovació exacta (respecta majúscules/minúscules)
+    const correct = val === target;
+    if(correct){
+      fb.textContent = "✔ Correcte! Has respectat les majúscules.";
+      fb.className = "feedback ok"; recordResult(true, word);
+    }else{
+      fb.textContent = "✘ Incorrecte. Hauria de ser: " + target;
+      fb.className = "feedback err"; recordResult(false, word);
+    }
+    btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
+    btn.onclick = ()=> nextStep(true);
+  });
+}
 
+/* ---------- COPIAR AMB ERRORS EN MAJÚSCULA ---------- */
+function renderCopiaErrors(container, word, chain){
+  const emoji = document.createElement("span");
+  emoji.className = "icon-emoji"; emoji.textContent = "🖍️🔠";
+  container.appendChild(emoji);
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
+  p.textContent = "Copia la paraula. Si t'equivoques en una lletra, escriu-la en MAJÚSCULA. Només es comprova que les lletres siguin correctes.";
+  pw.appendChild(p); container.appendChild(pw);
+  const disp = document.createElement("div");
+  disp.className = "word-display small"; disp.textContent = word.toLowerCase();
+  container.appendChild(disp);
+  const area = document.createElement("div"); area.className = "answer-area";
+  const input = document.createElement("input");
+  input.type = "text"; input.placeholder = "Escriu la paraula..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
+  container.appendChild(fb);
+  const btn = document.createElement("button");
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
+  container.appendChild(btn);
+  input.focus();
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
   let checked = false;
   btn.addEventListener("click", ()=>{
     if(checked) return;
@@ -1010,69 +880,45 @@ function renderCopiaErrors(container, word, chain){
     const val = input.value.trim().toLowerCase();
     if(val === target){
       fb.textContent = "✔ Correcte!";
-      fb.className = "feedback ok";
-      recordResult(true, word);
+      fb.className = "feedback ok"; recordResult(true, word);
     }else{
       fb.textContent = "✘ Incorrecte. Hauria de ser: " + target;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: PARAULA EN VERTICAL (capgirada horitzontalment) ---------- */
+/* ---------- PARAULA EN VERTICAL ---------- */
 function renderVertical(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "📜👀";
+  emoji.className = "icon-emoji"; emoji.textContent = "📜👀";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Llegeix la paraula en vertical (cada lletra està capgirada) i després escriu-la normal:";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
-  const wrap = document.createElement("div");
-  wrap.className = "word-vertical-wrap";
-  const vert = document.createElement("div");
-  vert.className = "word-vertical";
+  pw.appendChild(p); container.appendChild(pw);
+  const wrap = document.createElement("div"); wrap.className = "word-vertical-wrap";
+  const vert = document.createElement("div"); vert.className = "word-vertical";
   [...word].forEach(ch=>{
     const s = document.createElement("span");
-    s.textContent = ch;
-    s.classList.add("flip");
+    s.textContent = ch; s.classList.add("flip");
     vert.appendChild(s);
   });
-  wrap.appendChild(vert);
-  container.appendChild(wrap);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  wrap.appendChild(vert); container.appendChild(wrap);
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Escriu la paraula...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Escriu la paraula..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   let checked = false;
   btn.addEventListener("click", ()=>{
     if(checked) return;
@@ -1080,62 +926,41 @@ function renderVertical(container, word, chain){
     const val = input.value.trim().toLowerCase();
     const correct = val === word.toLowerCase();
     if(correct){
-      fb.textContent = "✔ Correcte!";
-      fb.className = "feedback ok";
+      fb.textContent = "✔ Correcte!"; fb.className = "feedback ok";
       recordResult(true, word);
     }else{
       fb.textContent = "✘ Incorrecte. Hauria de ser: " + word;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: COMPTAR LLETRES ---------- */
+/* ---------- COMPTAR LLETRES ---------- */
 function renderComptarLletres(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "🔢🔤";
+  emoji.className = "icon-emoji"; emoji.textContent = "🔢🔤";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Quantes lletres té aquesta paraula?";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display";
-  disp.textContent = word;
+  disp.className = "word-display"; disp.textContent = word;
   container.appendChild(disp);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Número de lletres...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Número de lletres..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   const expected = [...word].length;
   let checked = false;
   btn.addEventListener("click", ()=>{
@@ -1145,61 +970,40 @@ function renderComptarLletres(container, word, chain){
     const correct = val === expected;
     if(correct){
       fb.textContent = `✔ Correcte! Té ${expected} lletres.`;
-      fb.className = "feedback ok";
-      recordResult(true, word);
+      fb.className = "feedback ok"; recordResult(true, word);
     }else{
       fb.textContent = `✘ Incorrecte. Té ${expected} lletres.`;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: COMPTAR SIL·LABES ---------- */
+/* ---------- COMPTAR SIL·LABES ---------- */
 function renderComptarSilabes(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "🗣️🔢";
+  emoji.className = "icon-emoji"; emoji.textContent = "🗣️🔢";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Quantes síl·labes té aquesta paraula?";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display";
-  disp.textContent = word;
+  disp.className = "word-display"; disp.textContent = word;
   container.appendChild(disp);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Número de síl·labes...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Número de síl·labes..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   const expected = countSyllables(word);
   const parts = splitSyllables(word);
   let checked = false;
@@ -1210,61 +1014,40 @@ function renderComptarSilabes(container, word, chain){
     const correct = val === expected;
     if(correct){
       fb.innerHTML = `✔ Correcte! Té ${expected} síl·labes: <b>${parts.join("-")}</b>`;
-      fb.className = "feedback ok";
-      recordResult(true, word);
+      fb.className = "feedback ok"; recordResult(true, word);
     }else{
       fb.innerHTML = `✘ Incorrecte. Té ${expected} síl·labes: <b>${parts.join("-")}</b>`;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: INVERTIR (paraula al revés) ---------- */
+/* ---------- INVERTIR ---------- */
 function renderInvertir(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "🔄🔁";
+  emoji.className = "icon-emoji"; emoji.textContent = "🔄🔁";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Escriu la paraula invertida (al revés):";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
+  pw.appendChild(p); container.appendChild(pw);
   const disp = document.createElement("div");
-  disp.className = "word-display small";
-  disp.textContent = word;
+  disp.className = "word-display small"; disp.textContent = word;
   container.appendChild(disp);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Paraula invertida...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Paraula invertida..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   const expected = invertChars(word);
   let checked = false;
   btn.addEventListener("click", ()=>{
@@ -1273,70 +1056,46 @@ function renderInvertir(container, word, chain){
     const val = input.value.trim().toLowerCase();
     const correct = val === expected.toLowerCase();
     if(correct){
-      fb.textContent = "✔ Correcte!";
-      fb.className = "feedback ok";
+      fb.textContent = "✔ Correcte!"; fb.className = "feedback ok";
       recordResult(true, word);
     }else{
       fb.textContent = "✘ Incorrecte. Hauria de ser: " + expected;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
   });
 }
 
-/* ---------- Exercici: INVERTIR VERTICAL (lletres capgirades) ---------- */
+/* ---------- INVERTIR VERTICAL ---------- */
 function renderInvertirVertical(container, word, chain){
   const emoji = document.createElement("span");
-  emoji.className = "icon-emoji";
-  emoji.textContent = "📜🔄";
+  emoji.className = "icon-emoji"; emoji.textContent = "📜🔄";
   container.appendChild(emoji);
-
-  const pw = document.createElement("div");
-  pw.className = "prompt-wrap";
-  const p = document.createElement("p");
-  p.className = "prompt";
+  const pw = document.createElement("div"); pw.className = "prompt-wrap";
+  const p = document.createElement("p"); p.className = "prompt";
   p.textContent = "Llegeix la paraula invertida en vertical i escriu-la normal:";
-  pw.appendChild(p);
-  container.appendChild(pw);
-
-  const wrap = document.createElement("div");
-  wrap.className = "word-vertical-wrap";
-  const vert = document.createElement("div");
-  vert.className = "word-vertical";
+  pw.appendChild(p); container.appendChild(pw);
+  const wrap = document.createElement("div"); wrap.className = "word-vertical-wrap";
+  const vert = document.createElement("div"); vert.className = "word-vertical";
   [...word].reverse().forEach(ch=>{
     const s = document.createElement("span");
-    s.textContent = ch;
-    s.classList.add("flip");
+    s.textContent = ch; s.classList.add("flip");
     vert.appendChild(s);
   });
-  wrap.appendChild(vert);
-  container.appendChild(wrap);
-
-  const area = document.createElement("div");
-  area.className = "answer-area";
+  wrap.appendChild(vert); container.appendChild(wrap);
+  const area = document.createElement("div"); area.className = "answer-area";
   const input = document.createElement("input");
-  input.type = "text";
-  input.placeholder = "Escriu la paraula normal...";
-  input.autocomplete = "off";
-  area.appendChild(input);
-  container.appendChild(area);
-
-  const fb = document.createElement("div");
-  fb.className = "feedback";
+  input.type = "text"; input.placeholder = "Escriu la paraula normal..."; input.autocomplete = "off";
+  area.appendChild(input); container.appendChild(area);
+  const fb = document.createElement("div"); fb.className = "feedback";
   container.appendChild(fb);
-
   const btn = document.createElement("button");
-  btn.className = "primary";
-  btn.textContent = "Comprovar";
-  btn.style.display = "block";
-  btn.style.margin = "8px auto";
+  btn.className = "primary"; btn.textContent = "Comprovar";
+  btn.style.display = "block"; btn.style.margin = "8px auto";
   container.appendChild(btn);
-
   input.focus();
   input.addEventListener("keydown", e=>{ if(e.key==="Enter") btn.click(); });
-
   let checked = false;
   btn.addEventListener("click", ()=>{
     if(checked) return;
@@ -1344,13 +1103,11 @@ function renderInvertirVertical(container, word, chain){
     const val = input.value.trim().toLowerCase();
     const correct = val === word.toLowerCase();
     if(correct){
-      fb.textContent = "✔ Correcte!";
-      fb.className = "feedback ok";
+      fb.textContent = "✔ Correcte!"; fb.className = "feedback ok";
       recordResult(true, word);
     }else{
       fb.textContent = "✘ Incorrecte. Hauria de ser: " + word;
-      fb.className = "feedback err";
-      recordResult(false, word);
+      fb.className = "feedback err"; recordResult(false, word);
     }
     btn.textContent = chain ? "Següent exercici ➜" : "Següent paraula ➜";
     btn.onclick = ()=> nextStep(true);
@@ -1358,7 +1115,7 @@ function renderInvertirVertical(container, word, chain){
 }
 
 /* =========================================================
-   LÒGICA DE RESULTATS I PROGRÉS
+   RESULTATS
    ========================================================= */
 function recordResult(correct, word){
   const st = getStudent();
@@ -1421,17 +1178,13 @@ function renderReview(){
   const panel = document.getElementById("panelReview");
   const content = document.getElementById("reviewContent");
   if(!st || !st.progress){
-    panel.classList.add("hidden");
-    return;
+    panel.classList.add("hidden"); return;
   }
   const entries = Object.entries(st.progress)
     .filter(([w,d]) => d.err > 0)
     .sort((a,b) => b[1].err - a[1].err)
     .slice(0,12);
-  if(entries.length === 0){
-    panel.classList.add("hidden");
-    return;
-  }
+  if(entries.length === 0){ panel.classList.add("hidden"); return; }
   panel.classList.remove("hidden");
   content.innerHTML = "";
   entries.forEach(([word, data])=>{
@@ -1471,7 +1224,6 @@ function renderSettingsModal(){
   document.getElementById("selTheme").value = s.theme || "light";
   document.getElementById("selFontSize").value = s.fontSize || 22;
   document.getElementById("fsVal").textContent = s.fontSize || 22;
-
   const toggles = document.getElementById("exerciseToggles");
   toggles.innerHTML = "";
   EXERCISES.forEach(ex=>{
@@ -1493,22 +1245,17 @@ function renderSettingsModal(){
     label.appendChild(document.createTextNode(" " + ex.label));
     toggles.appendChild(label);
   });
-
   const list = document.getElementById("customWordList");
   list.innerHTML = "";
   s.words.forEach((w, idx)=>{
     const label = document.createElement("label");
     label.innerHTML = `<input type="checkbox" checked> ${escapeHtml(w)} `;
     const del = document.createElement("button");
-    del.textContent = "✕";
-    del.className = "icon-btn";
-    del.title = "Treure";
+    del.textContent = "✕"; del.className = "icon-btn"; del.title = "Treure";
     del.addEventListener("click", (e)=>{
       e.preventDefault();
       s.words.splice(idx,1);
-      saveState();
-      renderSettingsModal();
-      renderExercise();
+      saveState(); renderSettingsModal(); renderExercise();
     });
     label.appendChild(del);
     list.appendChild(label);
@@ -1520,14 +1267,11 @@ function addWord(){
   const val = input.value.trim();
   if(!val) return;
   if(state.settings.words.includes(val)){
-    alert("Aquesta paraula ja existeix.");
-    return;
+    alert("Aquesta paraula ja existeix."); return;
   }
   state.settings.words.push(val);
   input.value = "";
-  saveState();
-  renderSettingsModal();
-  renderExercise();
+  saveState(); renderSettingsModal(); renderExercise();
 }
 
 /* =========================================================
@@ -1551,8 +1295,7 @@ function importData(file){
     try{
       const parsed = JSON.parse(e.target.result);
       if(!parsed.students && !parsed.settings){
-        alert("El fitxer no té el format esperat.");
-        return;
+        alert("El fitxer no té el format esperat."); return;
       }
       state = Object.assign(state, parsed);
       if(!state.students) state.students = {};
@@ -1560,8 +1303,7 @@ function importData(file){
       if(!state.settings.words || !state.settings.words.length) state.settings.words = [...DEFAULT_WORDS];
       if(!state.settings.activeExercises) state.settings.activeExercises = EXERCISES.map(e=>e.id);
       if(!state.mode) state.mode = "perWord";
-      saveState();
-      renderAll();
+      saveState(); renderAll();
       alert("Dades importades correctament.");
     }catch(err){
       alert("Error en importar: " + err.message);
@@ -1574,12 +1316,10 @@ function importData(file){
    ESDEVENIMENTS
    ========================================================= */
 document.getElementById("btnNewStudent").addEventListener("click", newStudent);
-
 document.getElementById("studentSelect").addEventListener("change", e=>{
   const id = e.target.value;
   if(id) selectStudent(id);
 });
-
 document.getElementById("btnSettings").addEventListener("click", ()=>{
   document.getElementById("modalSettings").classList.remove("hidden");
   renderSettingsModal();
@@ -1590,7 +1330,6 @@ document.getElementById("btnCloseSettings").addEventListener("click", ()=>{
 document.getElementById("btnCloseSettings2").addEventListener("click", ()=>{
   document.getElementById("modalSettings").classList.add("hidden");
 });
-
 document.getElementById("btnExerciseWindow").addEventListener("click", ()=>{
   document.getElementById("modalExercise").classList.remove("hidden");
   renderExercise();
@@ -1598,19 +1337,15 @@ document.getElementById("btnExerciseWindow").addEventListener("click", ()=>{
 document.getElementById("btnCloseExercise").addEventListener("click", ()=>{
   document.getElementById("modalExercise").classList.add("hidden");
 });
-
 document.getElementById("selTheme").addEventListener("change", e=>{
   state.settings.theme = e.target.value;
-  saveState();
-  applySettings();
+  saveState(); applySettings();
 });
 document.getElementById("selFontSize").addEventListener("input", e=>{
   state.settings.fontSize = parseInt(e.target.value,10);
   document.getElementById("fsVal").textContent = state.settings.fontSize;
-  saveState();
-  applySettings();
+  saveState(); applySettings();
 });
-
 document.getElementById("btnAddWord").addEventListener("click", addWord);
 document.getElementById("newWordInput").addEventListener("keydown", e=>{
   if(e.key === "Enter") addWord();
@@ -1618,12 +1353,9 @@ document.getElementById("newWordInput").addEventListener("keydown", e=>{
 document.getElementById("btnResetWords").addEventListener("click", ()=>{
   if(confirm("Restaurar la llista original de paraules?")){
     state.settings.words = [...DEFAULT_WORDS];
-    saveState();
-    renderSettingsModal();
-    renderExercise();
+    saveState(); renderSettingsModal(); renderExercise();
   }
 });
-
 document.getElementById("btnExport").addEventListener("click", exportData);
 document.getElementById("btnImport").addEventListener("click", ()=>{
   document.getElementById("fileImport").click();
@@ -1637,8 +1369,6 @@ document.getElementById("btnSave").addEventListener("click", ()=>{
   saveState();
   alert("Progrés desat en aquest navegador.");
 });
-
-/* Tancar finestres amb Escape */
 document.addEventListener("keydown", e=>{
   if(e.key === "Escape"){
     document.getElementById("modalSettings").classList.add("hidden");
@@ -1652,6 +1382,5 @@ document.addEventListener("keydown", e=>{
 loadState();
 renderAll();
 </script>
-
 </body>
 </html>
