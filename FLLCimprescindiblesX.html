@@ -295,10 +295,10 @@ const VOWELS = "aeiouàèéíòóúü";
 /* =========================================================
    ESTAT GLOBAL
    ========================================================= */
-const STORAGE_KEY = "vocabulari_app_v5";
+const STORAGE_KEY = "vocabulari_app_v6";
 
 let state = {
-  students: {},          // id -> { id, name, words:[], progress:{}, stats:{} }
+  students: {},          // id -> { id, name, words:[], progress:{}, stats:{}, pos:{ wordIndex, exIndex, mode } }
   activeStudentId: null,
   settings: {
     theme: "light",
@@ -307,6 +307,7 @@ let state = {
     level: "3",
     activeExercises: EXERCISES.map(e => e.id)
   },
+  // Posició de treball de l'alumne actiu (es desa dins de l'alumne)
   mode: "perWord",
   currentExercise: "lectura",
   currentWordIndex: 0,
@@ -318,9 +319,20 @@ let state = {
    PERSISTÈNCIA
    ========================================================= */
 function saveState(){
+  // Abans de desar, guardem la posició actual dins de l'alumne actiu
+  const st = getStudent();
+  if(st){
+    st.pos = {
+      mode: state.mode,
+      currentExercise: state.currentExercise,
+      currentWordIndex: state.currentWordIndex,
+      currentExerciseIndex: state.currentExerciseIndex
+    };
+  }
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   catch(e){ console.warn("No s'ha pogut desar", e); }
 }
+
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -333,14 +345,39 @@ function loadState(){
       if(!state.settings.title) state.settings.title = "PARAULES IMPRESCINDIBLES";
       if(!state.settings.level) state.settings.level = "3";
       if(!state.mode) state.mode = "perWord";
-      // Migració: si els alumnes antics no tenen words, els donem les paraules per defecte
       Object.values(state.students).forEach(s=>{
         if(!s.words || !s.words.length) s.words = [...DEFAULT_WORDS];
         if(!s.progress) s.progress = {};
         if(!s.stats) s.stats = { ok:0, err:0, streak:0 };
+        if(!s.pos) s.pos = { mode:"perWord", currentExercise:"lectura", currentWordIndex:0, currentExerciseIndex:0 };
       });
     }
   }catch(e){ console.warn("No s'ha pogut carregar", e); }
+}
+
+/* Carrega la posició de l'alumne actiu a l'estat global */
+function loadStudentPosition(){
+  const st = getStudent();
+  if(!st || !st.pos){
+    state.mode = "perWord";
+    state.currentExercise = "lectura";
+    state.currentWordIndex = 0;
+    state.currentExerciseIndex = 0;
+    return;
+  }
+  state.mode = st.pos.mode || "perWord";
+  state.currentExercise = st.pos.currentExercise || "lectura";
+  state.currentWordIndex = st.pos.currentWordIndex || 0;
+  state.currentExerciseIndex = st.pos.currentExerciseIndex || 0;
+  // Validar que la posició tingui sentit amb les paraules actuals
+  const words = st.words || [];
+  if(state.currentWordIndex >= words.length) state.currentWordIndex = 0;
+  const activeEx = getActiveExercises();
+  if(activeEx.length === 0) return;
+  if(!activeEx.find(e=>e.id === state.currentExercise)){
+    state.currentExercise = activeEx[0].id;
+  }
+  if(state.currentExerciseIndex >= activeEx.length) state.currentExerciseIndex = 0;
 }
 
 /* =========================================================
@@ -357,6 +394,7 @@ function ensureStudentProgress(student){
   if(!student.progress) student.progress = {};
   if(!student.stats) student.stats = { ok:0, err:0, streak:0 };
   if(!student.words) student.words = [];
+  if(!student.pos) student.pos = { mode:"perWord", currentExercise:"lectura", currentWordIndex:0, currentExerciseIndex:0 };
   return student;
 }
 function escapeHtml(str){
@@ -402,25 +440,17 @@ function splitSyllables(word){
 }
 function invertChars(word){ return [...word].reverse().join(""); }
 
-/* Parseja un text enganxat i retorna una llista de paraules netes */
 function parseWordsText(text){
   if(!text) return [];
-  // Separa per línies, comes, punt i coma, tabuladors
   let parts = text.split(/[\n\r,;]+/);
   const result = [];
   parts.forEach(line=>{
-    // Dins de cada línia, pot haver-hi paraules separades per espais
-    // Però "de seguida" o "hi havia" són paraules compostes!
-    // Estratègia: si la línia conté només una paraula, l'agafem.
-    // Si conté múltiples paraules separades per espai, les separem,
-    // però unim les que siguin preposicions/conjuncions conegudes amb la següent.
     const tokens = line.trim().split(/\s+/).filter(Boolean);
     const compoundStarts = ["de","hi","la","el","les","els","en","a","amb","per","que"];
     let i = 0;
     while(i < tokens.length){
       const t = tokens[i];
       if(compoundStarts.includes(t.toLowerCase()) && i+1 < tokens.length){
-        // Uneix amb la següent paraula
         result.push(t + " " + tokens[i+1]);
         i += 2;
       }else{
@@ -429,7 +459,6 @@ function parseWordsText(text){
       }
     }
   });
-  // Neteja: treu buits, deduplica preservant ordre
   const seen = new Set();
   const clean = [];
   result.forEach(w=>{
@@ -500,7 +529,13 @@ function renderStudents(){
       e.stopPropagation();
       if(confirm(`Esborrar l'alumne "${s.name}" i tot el seu progrés?`)){
         delete state.students[s.id];
-        if(state.activeStudentId === s.id) state.activeStudentId = null;
+        if(state.activeStudentId === s.id){
+          state.activeStudentId = null;
+          state.mode = "perWord";
+          state.currentExercise = "lectura";
+          state.currentWordIndex = 0;
+          state.currentExerciseIndex = 0;
+        }
         saveState(); renderAll();
       }
     });
@@ -509,10 +544,11 @@ function renderStudents(){
 }
 
 function selectStudent(id){
+  // Desa la posició de l'alumne actual abans de canviar
+  saveState();
   state.activeStudentId = id;
   state.session = { ok:0, err:0, streak:0 };
-  state.currentWordIndex = 0;
-  state.currentExerciseIndex = 0;
+  loadStudentPosition();
   saveState();
   renderAll();
 }
@@ -520,15 +556,18 @@ function selectStudent(id){
 function newStudent(){
   const name = prompt("Nom de l'alumne:");
   if(!name || !name.trim()) return;
+  saveState();
   const id = uid();
   state.students[id] = {
     id,
     name: name.trim(),
     words: [...DEFAULT_WORDS],
     progress: {},
-    stats: { ok:0, err:0, streak:0 }
+    stats: { ok:0, err:0, streak:0 },
+    pos: { mode:"perWord", currentExercise:"lectura", currentWordIndex:0, currentExerciseIndex:0 }
   };
   state.activeStudentId = id;
+  loadStudentPosition();
   saveState();
   renderAll();
 }
@@ -608,16 +647,15 @@ function renderExercise(){
     return;
   }
 
+  // Assegurar que la posició és vàlida
+  if(state.currentWordIndex >= words.length) state.currentWordIndex = 0;
+
   if(state.mode === "perWord"){
-    if(state.currentWordIndex >= words.length) state.currentWordIndex = 0;
     const word = words[state.currentWordIndex];
-    const exIdx = state.currentExerciseIndex;
+    let exIdx = state.currentExerciseIndex;
     if(exIdx >= activeEx.length){
-      state.currentWordIndex++;
+      exIdx = 0;
       state.currentExerciseIndex = 0;
-      if(state.currentWordIndex >= words.length) state.currentWordIndex = 0;
-      saveState();
-      return renderExercise();
     }
     const ex = activeEx[exIdx];
     document.getElementById("exerciseLabel").textContent =
@@ -1360,6 +1398,9 @@ function renderSettingsModal(){
       del.addEventListener("click", (e)=>{
         e.preventDefault();
         st.words.splice(idx,1);
+        // Reajustar la posició si cal
+        if(state.currentWordIndex >= st.words.length) state.currentWordIndex = 0;
+        if(state.currentExerciseIndex >= st.words.length) state.currentExerciseIndex = 0;
         saveState(); renderSettingsModal(); renderExercise(); renderStudents();
       });
       label.appendChild(del);
@@ -1384,7 +1425,6 @@ function applyPastedWords(mode){
   if(mode === "replace"){
     st.words = parsed;
   }else{
-    // Afegir a les existents sense duplicats
     const existing = new Set(st.words.map(w=>w.toLowerCase()));
     parsed.forEach(w=>{
       if(!existing.has(w.toLowerCase())){
@@ -1393,8 +1433,11 @@ function applyPastedWords(mode){
       }
     });
   }
-  state.currentWordIndex = 0;
-  state.currentExerciseIndex = 0;
+  // Si estem en mode replace, reiniciem la posició
+  if(mode === "replace"){
+    state.currentWordIndex = 0;
+    state.currentExerciseIndex = 0;
+  }
   saveState();
   renderSettingsModal();
   renderExercise();
@@ -1407,6 +1450,16 @@ function applyPastedWords(mode){
    IMPORT / EXPORT
    ========================================================= */
 function exportData(){
+  // Guardem la posició abans d'exportar
+  const st = getStudent();
+  if(st){
+    st.pos = {
+      mode: state.mode,
+      currentExercise: state.currentExercise,
+      currentWordIndex: state.currentWordIndex,
+      currentExerciseIndex: state.currentExerciseIndex
+    };
+  }
   const data = JSON.stringify(state, null, 2);
   const blob = new Blob([data], { type:"application/json" });
   const url = URL.createObjectURL(blob);
@@ -1437,7 +1490,9 @@ function importData(file){
         if(!s.words || !s.words.length) s.words = [...DEFAULT_WORDS];
         if(!s.progress) s.progress = {};
         if(!s.stats) s.stats = { ok:0, err:0, streak:0 };
+        if(!s.pos) s.pos = { mode:"perWord", currentExercise:"lectura", currentWordIndex:0, currentExerciseIndex:0 };
       });
+      loadStudentPosition();
       saveState(); renderAll();
       alert("Dades importades correctament.");
     }catch(err){
@@ -1467,9 +1522,15 @@ document.getElementById("btnCloseSettings2").addEventListener("click", ()=>{
 });
 document.getElementById("btnExerciseWindow").addEventListener("click", ()=>{
   document.getElementById("modalExercise").classList.remove("hidden");
+  // Carreguem la posició de l'alumne actiu abans de mostrar
+  loadStudentPosition();
+  renderModeSwitch();
+  renderExerciseNav();
   renderExercise();
 });
 document.getElementById("btnCloseExercise").addEventListener("click", ()=>{
+  // Guardem la posició abans de tancar
+  saveState();
   document.getElementById("modalExercise").classList.add("hidden");
 });
 document.getElementById("selTitle").addEventListener("input", e=>{
@@ -1517,6 +1578,8 @@ document.getElementById("btnSave").addEventListener("click", ()=>{
 });
 document.addEventListener("keydown", e=>{
   if(e.key === "Escape"){
+    // Guardem la posició abans de tancar
+    saveState();
     document.getElementById("modalSettings").classList.add("hidden");
     document.getElementById("modalExercise").classList.add("hidden");
   }
@@ -1526,6 +1589,7 @@ document.addEventListener("keydown", e=>{
    INICI
    ========================================================= */
 loadState();
+loadStudentPosition();
 renderAll();
 </script>
 </body>
