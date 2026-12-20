@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="sticker">
-  <title>Entrena la velocitat lectora — 12 fitxes de lectura</title>
+  <title>Entrenador de velocitat lectora — Educació Infantil i Cicle Inicial</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces (Sticker style) */
+      /* Page and surfaces (Sticker) */
       --background: #fef7ff;
       --surface-container-low: #ffffff;
       --surface-container: #f8eef8;
@@ -32,26 +31,9 @@
       --primary-container: #f080c0;
       --on-primary-container: #2e1a28;
       --secondary: #7c52aa;
-      --on-secondary: #ffffff;
-      --secondary-container: #ebe2f8;
       --tertiary: #0096cc;
-      --tertiary-container: #dff5fc;
       --error: #c53030;
       --on-error: #ffffff;
-
-      /* Semantic */
-      --positive: #15803d;
-      --on-positive: #ffffff;
-      --positive-container: #dcfce7;
-      --warning: #b45309;
-      --focus: #c2207f;
-
-      /* Dark Reading Stage (user requirement: fons fosc amb lletres blanques) */
-      --reader-bg: #17101b;
-      --reader-surface: #241a2b;
-      --reader-fg: #ffffff;
-      --reader-muted: #d2c2da;
-      --reader-track: #35273e;
 
       /* Data series */
       --data-1: #c2207f;
@@ -65,28 +47,43 @@
       --font-body: 'DM Sans', sans-serif;
       --font-label: 'DM Sans', sans-serif;
 
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.0625rem);
-      --label-size: 0.78rem;
-
       /* Shape */
-      --rounded: 1.25rem;
+      --rounded: 1rem;
       --rounded-lg: 2rem;
       --rounded-full: 9999px;
 
       /* Style effects */
       --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
-      --shadow-pink-deep: 0 12px 30px rgb(224 64 160 / 0.32);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
       --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
       --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
-      --shadow-reader: 0 14px 36px rgb(46 26 40 / 0.26);
-      --ring-focus: 0 0 0 3px rgb(194 32 127 / 0.25);
       --pop-scale: scale(1.03);
-      --press-scale: scale(0.97);
-      --lift: translateY(-3px);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Dark reading stage tokens */
+      --reader-bg: #1e1420;
+      --reader-surface: #2a1e2c;
+      --reader-text: #ffffff;
+      --reader-muted: #cdb6d0;
+      --reader-track: #3e2d42;
+      --reader-shadow: 0 12px 32px rgb(30 20 32 / 0.28);
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error-bg: #fee2e2;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
 
       /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
@@ -100,13 +97,9 @@
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
-
-      /* Dynamic reader size token updated via JS */
-      --word-size-px: 71px;
     }
 
     /* Base reset */
@@ -119,24 +112,20 @@
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-
-    button:focus-visible,
-    input:focus-visible,
-    [tabindex]:focus-visible {
+    :focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
 
     .page-grid {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
       padding: var(--space-lg);
       max-width: 1240px;
@@ -145,33 +134,18 @@
     .page-grid * { min-width: 0; }
 
     /* Header */
-    .app-header {
+    .top-header {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: var(--space-md);
-      padding-bottom: var(--space-xs);
+      gap: var(--space-lg);
     }
 
-    .header-copy {
-      max-width: 65ch;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
+    .title-group {
+      display: flex;
+      flex-direction: column;
       gap: var(--space-xs);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--secondary);
-      background-color: var(--secondary-container);
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
-      margin-bottom: var(--space-sm);
     }
 
     .display {
@@ -179,9 +153,9 @@
       font-weight: 900;
       font-size: var(--display-size);
       letter-spacing: -0.03em;
-      line-height: 1.08;
-      margin: 0 0 var(--space-xs) 0;
+      line-height: 1.05;
       color: var(--on-surface);
+      margin: 0;
     }
     .display em {
       font-style: normal;
@@ -192,206 +166,217 @@
       margin: 0;
       color: var(--on-surface-variant);
       font-size: var(--subhead-size);
-    }
-
-    .progress-summary-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      padding: var(--space-sm) var(--space-lg);
-      border-radius: var(--rounded-full);
-      box-shadow: var(--shadow-sky);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      min-height: 44px;
-    }
-    .progress-summary-pill .pill-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: var(--rounded-full);
-      background-color: var(--tertiary);
-      flex-shrink: 0;
-    }
-
-    /* Main two-column workspace */
-    .workspace {
-      display: grid;
-      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
+      font-weight: 500;
     }
 
     /* Cards */
     .card {
-      background-color: var(--surface-container-low);
+      background: var(--surface-container-low);
       border-radius: var(--rounded);
       box-shadow: var(--shadow-pink);
       padding: var(--space-lg);
     }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
 
-    .card-grape {
-      box-shadow: var(--shadow-grape);
+    /* Student & Session Bar */
+    .student-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
     }
 
-    .card-sky {
-      box-shadow: var(--shadow-sky);
+    .student-fields {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex: 1 1 300px;
     }
 
-    .section-heading {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: var(--headline-size);
-      letter-spacing: -0.02em;
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+      max-width: 340px;
     }
 
-    .section-caption {
-      margin: 0 0 var(--space-md) 0;
-      font-size: 0.92rem;
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--on-surface-variant);
     }
 
-    /* Fitxes list */
-    .fitxa-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-      list-style: none;
-      margin: 0;
-      padding: 0;
+    .pill-input {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 3px rgb(194 32 127 / 0.22);
     }
 
-    .fitxa-btn {
-      width: 100%;
-      min-height: 52px;
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+    .date-pill {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .session-actions {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      border: 2px solid transparent;
+    }
+
+    /* Buttons (Sticker pills) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
       border-radius: var(--rounded-full);
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      text-align: left;
+      border: none;
       cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
       transition: transform var(--dur-short) var(--ease-bounce),
-                  background-color var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out);
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
-    .fitxa-btn:hover {
-      background-color: var(--surface-container-high);
-      transform: var(--pop-scale);
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      gap: var(--space-xs);
     }
 
-    .fitxa-btn:active {
-      transform: var(--press-scale);
-    }
-
-    .fitxa-btn.is-active {
-      background-color: var(--primary);
+    .btn-primary {
+      background: var(--primary);
       color: var(--on-primary);
       box-shadow: var(--shadow-pink);
     }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
 
-    .fitxa-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container-low);
-      color: var(--primary);
-      font-weight: 900;
-      font-size: 0.9rem;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .fitxa-btn.is-active .fitxa-num {
-      background-color: var(--on-primary);
-      color: var(--primary);
-    }
-
-    .fitxa-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-
-    .fitxa-title {
-      font-weight: 800;
-      font-size: 0.96rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .fitxa-sub {
-      font-size: 0.8rem;
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .fitxa-btn.is-active .fitxa-sub {
+    .btn-secondary {
+      background: var(--secondary);
       color: var(--on-primary);
-      opacity: 0.92;
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
     }
 
-    .fitxa-status {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .btn-speech-on {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-speech-off {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+    }
+
+    .btn-danger-soft {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .status-banner {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded-full);
-      padding: var(--space-xs) var(--space-sm);
-      font-size: 0.75rem;
-      font-weight: 700;
-      background-color: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-banner.visible { display: flex; }
+    .status-banner.success { background: var(--positive-bg); color: var(--positive); }
+    .status-banner.warning { background: var(--warning-bg); color: var(--warning); }
+    .status-banner.error { background: var(--error-bg); color: var(--error); }
+
+    /* Workspace 2-column asymmetric layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
     }
 
-    .fitxa-status.is-done {
-      background-color: var(--positive-container);
-      color: var(--positive);
-    }
-
-    .fitxa-btn.is-active .fitxa-status {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .fitxa-btn.is-active .fitxa-status.is-done {
-      background-color: var(--positive-container);
-      color: var(--positive);
-    }
-
-    /* Right column stack */
-    .stage-column {
+    .main-column, .side-column {
       display: flex;
       flex-direction: column;
       gap: var(--space-lg);
     }
 
-    /* Dark Reader Box (Core Value) */
-    .reader-shell {
-      background-color: var(--reader-bg);
-      color: var(--reader-fg);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--shadow-reader);
-      padding: var(--space-lg);
+    /* Dark Reading Stage */
+    .stage-wrapper {
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
+    }
+
+    .reader-box {
+      background: var(--reader-bg);
+      color: var(--reader-text);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--reader-shadow);
+      padding: var(--space-lg) var(--space-xl);
+      min-height: clamp(250px, 36vh, 360px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
     }
 
     .reader-topbar {
@@ -406,476 +391,502 @@
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
-      background-color: var(--reader-surface);
-      color: var(--reader-fg);
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded-full);
+      background: var(--reader-surface);
+      color: var(--reader-muted);
+      font-size: var(--label-size);
       font-weight: 700;
-      font-size: 0.88rem;
+      letter-spacing: 0.04em;
     }
 
     .reader-counter {
       font-variant-numeric: tabular-nums;
+      font-size: var(--label-size);
       font-weight: 700;
-      font-size: 0.9rem;
       color: var(--reader-muted);
+      letter-spacing: 0.04em;
     }
 
-    .reader-progress-track {
-      width: 100%;
-      height: 12px;
-      border-radius: var(--rounded-full);
-      background-color: var(--reader-track);
-      overflow: hidden;
-    }
-
-    .reader-progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: var(--rounded-full);
-      background-color: var(--tertiary);
-      transition: width var(--dur-micro) var(--ease-out);
-    }
-
-    .reader-stage {
-      container-type: inline-size;
-      min-height: 260px;
+    .word-stage {
+      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: var(--space-lg) var(--space-sm);
       text-align: center;
-      padding: var(--space-lg) var(--space-md);
-      border-radius: var(--rounded);
-      background-color: var(--reader-surface);
-      cursor: pointer;
-      user-select: none;
-      position: relative;
-      overflow: hidden;
+      min-height: 150px;
     }
 
     .word-display {
-      display: inline-block;
-      color: var(--reader-fg);
+      color: var(--reader-text);
       font-family: var(--font-headline);
       font-weight: 800;
       line-height: 1.15;
-      letter-spacing: -0.01em;
-      font-size: min(var(--word-size-px), 22cqi);
-      white-space: nowrap;
-      transition: transform var(--dur-micro) var(--ease-out);
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      user-select: none;
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
     }
 
-    .icon-slot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .word-display.is-popping {
-      transform: scale(1.04);
-    }
-
-    .completion-panel {
+    .finish-banner {
       display: none;
       flex-direction: column;
       align-items: center;
       gap: var(--space-md);
-      padding: var(--space-sm);
+      text-align: center;
     }
-
-    .completion-panel.is-visible {
-      display: flex;
-    }
-
-    .completion-title {
-      margin: 0;
-      font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
+    .finish-banner.visible { display: flex; }
+    .finish-title {
+      font-size: var(--headline-size);
       font-weight: 900;
-      color: var(--reader-fg);
-    }
-
-    .completion-text {
+      color: var(--reader-text);
       margin: 0;
+    }
+    .finish-sub {
       color: var(--reader-muted);
-      font-size: 1.05rem;
+      margin: 0;
+      font-size: var(--body-size);
     }
 
-    .completion-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--space-sm);
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--reader-track);
+      overflow: hidden;
     }
 
-    .reader-hint {
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-micro) var(--ease-out);
+    }
+
+    /* Playback Bar */
+    .playback-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-      font-size: 0.85rem;
-      color: var(--reader-muted);
     }
 
-    /* Transport & Voice Controls */
-    .transport-bar {
+    .playback-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Identical Speed & Text-Size Controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--space-md);
     }
 
-    .transport-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
-      min-height: 48px;
-      padding: var(--space-sm) var(--space-lg);
-      border: none;
-      border-radius: var(--rounded-full);
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce),
-                  box-shadow var(--dur-short) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: var(--pop-scale);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: var(--press-scale);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      box-shadow: var(--shadow-pink);
-      min-width: 152px;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      box-shadow: var(--shadow-pink-deep);
-    }
-
-    .btn-secondary {
-      background-color: var(--secondary);
-      color: var(--on-secondary);
-      box-shadow: var(--shadow-grape);
-    }
-
-    .btn-soft {
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      padding: var(--space-sm) var(--space-md);
-    }
-
-    .btn-soft:hover:not(:disabled) {
-      background-color: var(--surface-container-high);
-    }
-
-    .btn-voice {
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      border: 2px solid var(--outline-variant);
-      padding: var(--space-sm) var(--space-lg);
-    }
-
-    .btn-voice.is-on {
-      background-color: var(--secondary);
-      color: var(--on-secondary);
-      border-color: var(--secondary);
-      box-shadow: var(--shadow-grape);
-    }
-
-    .voice-pill-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: var(--rounded-full);
-      background-color: var(--outline);
-    }
-
-    .btn-voice.is-on .voice-pill-dot {
-      background-color: var(--positive-container);
-    }
-
-    .voice-note {
-      margin: var(--space-xs) 0 0 0;
-      font-size: 0.85rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Sliders grid (Speed 0-100 and Size 0-100) */
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-lg);
-    }
-
-    .slider-card {
+    .control-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
     }
+    .control-card.grape-card { box-shadow: var(--shadow-grape); }
 
-    .slider-header {
+    .control-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-sm);
     }
 
-    .slider-label {
-      display: block;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--on-surface);
-      margin-bottom: var(--space-xs);
+    .control-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
 
-    .slider-sub {
-      display: block;
-      font-size: 0.85rem;
+    .control-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .control-hint {
+      font-size: var(--label-size);
+      font-weight: 600;
       color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .control-readout {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-xs);
     }
 
     .figure-badge {
       display: inline-flex;
-      flex-direction: column;
-      align-items: flex-end;
-      background-color: var(--surface-container);
+      align-items: center;
       padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.9375rem;
+      white-space: nowrap;
     }
-
-    .figure-main {
-      font-weight: 900;
-      font-size: 1.25rem;
-      line-height: 1.1;
-      color: var(--primary);
-    }
-
-    .figure-main.is-grape {
+    .figure-badge.grape-badge {
+      background: var(--surface-container);
       color: var(--secondary);
+      border: 2px solid var(--outline-variant);
     }
 
-    .figure-detail {
-      font-size: 0.78rem;
+    .sub-readout {
+      font-variant-numeric: tabular-nums;
+      font-size: var(--label-size);
       font-weight: 700;
-      color: var(--on-surface-variant);
+      color: var(--primary);
+      white-space: nowrap;
     }
 
-    /* Pill range sliders */
-    .range-wrap {
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .pill-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1 1 auto;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      cursor: pointer;
+    }
+    .pill-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 3px solid var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce);
+    }
+    .pill-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    .pill-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      border: 3px solid var(--on-primary);
+      box-shadow: var(--shadow-pink);
+      cursor: pointer;
+    }
+
+    .num-sync-input {
+      width: 72px;
+      height: 44px;
+      flex: 0 0 72px;
+      text-align: center;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    /* Word Chips Strip */
+    .words-preview-card {
       display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
+      gap: var(--space-md);
     }
 
-    input[type="range"].sticker-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 18px;
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container-high);
-      border: 2px solid var(--outline-variant);
-      cursor: pointer;
-    }
-
-    input[type="range"].sticker-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 32px;
-      height: 32px;
-      border-radius: var(--rounded-full);
-      background-color: var(--primary);
-      border: 3px solid var(--surface-container-low);
-      box-shadow: var(--shadow-pink);
-      cursor: pointer;
-      transition: transform var(--dur-short) var(--ease-bounce);
-    }
-
-    input[type="range"].sticker-range.is-grape::-webkit-slider-thumb {
-      background-color: var(--secondary);
-      box-shadow: var(--shadow-grape);
-    }
-
-    input[type="range"].sticker-range::-webkit-slider-thumb:hover {
-      transform: scale(1.1);
-    }
-
-    input[type="range"].sticker-range::-moz-range-thumb {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--rounded-full);
-      background-color: var(--primary);
-      border: 3px solid var(--surface-container-low);
-      box-shadow: var(--shadow-pink);
-      cursor: pointer;
-    }
-
-    input[type="range"].sticker-range.is-grape::-moz-range-thumb {
-      background-color: var(--secondary);
-      box-shadow: var(--shadow-grape);
-    }
-
-    .range-scale {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .preset-row {
+    .section-header-row {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-xs);
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
     }
 
-    .chip-btn {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-md);
-      border: 2px solid var(--outline-variant);
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container-low);
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
       color: var(--on-surface);
-      font-weight: 700;
-      font-size: 0.82rem;
+      margin: 0;
+    }
+
+    .word-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      max-height: 220px;
+      overflow-y: auto;
+      padding: var(--space-xs);
+    }
+
+    .word-chip {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
       cursor: pointer;
       transition: transform var(--dur-short) var(--ease-bounce),
                   background-color var(--dur-micro) var(--ease-out);
     }
-
-    .chip-btn:hover {
-      background-color: var(--surface-container);
+    .word-chip:hover {
+      background: var(--surface-container-high);
       transform: var(--pop-scale);
     }
-
-    .chip-btn.is-selected {
-      background-color: var(--primary-container);
-      border-color: var(--primary);
-      color: var(--on-primary-container);
+    .word-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
     }
 
-    .chip-btn.is-grape.is-selected {
-      background-color: var(--secondary-container);
-      border-color: var(--secondary);
-      color: var(--on-surface);
+    /* Sidebar: Exercises & Custom Text */
+    .segmented {
+      display: flex;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
     }
 
-    /* Word map (progressive disclosure for teacher/student) */
-    .word-bank-details {
-      background-color: var(--surface-container-low);
+    .seg-btn {
+      flex: 1 1 0;
+      min-height: 44px;
+      border: none;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 560px;
+      overflow-y: auto;
+      padding: var(--space-xs);
+    }
+
+    .exercise-item {
+      width: 100%;
+      text-align: left;
+      border: 2px solid transparent;
       border-radius: var(--rounded);
-      box-shadow: var(--shadow-sky);
-      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .exercise-item:hover {
+      transform: var(--lift);
+      background: var(--surface-container-high);
+    }
+    .exercise-item.active {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
     }
 
-    .word-bank-summary {
+    .exercise-item-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-      cursor: pointer;
+    }
+
+    .exercise-name {
       font-weight: 800;
+      font-size: var(--body-size);
       color: var(--on-surface);
-      min-height: 44px;
-      list-style: none;
-    }
-    .word-bank-summary::-webkit-details-marker {
-      display: none;
     }
 
-    .word-bank-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-top: var(--space-md);
-    }
-
-    .word-pill {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-sm);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform var(--dur-micro) var(--ease-bounce),
-                  background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .word-pill:hover {
-      background-color: var(--surface-container-high);
-      transform: var(--pop-scale);
-    }
-
-    .word-pill.is-current {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      color: var(--on-primary);
-    }
-
-    /* Footer */
-    .app-footer {
+    .exercise-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-md);
-      padding: var(--space-md) 0 var(--space-lg) 0;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 600;
       color: var(--on-surface-variant);
-      font-size: 0.88rem;
     }
 
-    .btn-reset-progress {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      border: 2px solid var(--outline-variant);
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
       border-radius: var(--rounded-full);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface-variant);
+      font-size: var(--label-size);
       font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
+    }
+    .tag-grape {
+      border: 1.5px solid var(--secondary);
+      color: var(--secondary);
+    }
+    .tag-done {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-custom {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
     }
 
-    .btn-reset-progress:hover {
-      background-color: var(--surface-container);
+    .custom-item-actions {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Custom Form */
+    .custom-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .custom-panel.visible { display: flex; }
+
+    .list-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .list-panel.visible { display: flex; }
+
+    .sessions-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sessions-panel.visible { display: flex; }
+
+    .pill-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
       color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .pill-textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: none;
+      box-shadow: 0 0 0 3px rgb(194 32 127 / 0.22);
     }
 
-    @media (max-width: 900px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-      .fitxa-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    .empty-state {
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .session-card-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+    }
+
+    .hidden-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -884,21 +895,15 @@
         padding: var(--space-md);
         gap: var(--space-md);
       }
-      .reader-shell {
+      .controls-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .reader-box {
         padding: var(--space-md);
+        min-height: 220px;
       }
-      .reader-stage {
-        min-height: 210px;
-      }
-      .transport-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .transport-buttons {
-        justify-content: center;
-      }
-      .btn-voice {
-        width: 100%;
+      .student-bar {
+        padding: var(--space-md);
       }
     }
 
@@ -913,873 +918,1191 @@
 </head>
 <body>
   <div class="page-grid">
-    <header class="app-header">
-      <div class="header-copy">
-        <div class="kicker">
-          <i data-lucide="book-open" aria-hidden="true" width="16" height="16"></i>
-          <span>Educació infantil i cicle inicial</span>
-        </div>
-        <h1 class="display">Entrena la teva <em>lectura</em></h1>
-        <p class="subtitle">Tria una fitxa de la llista, ajusta la velocitat i la mida de la lletra, i prem Llegeix per practicar paraula per paraula.</p>
+    <!-- Header -->
+    <header class="top-header">
+      <div class="title-group">
+        <h1 class="display">Entrenador de velocitat <em>lectora</em></h1>
+        <p class="subtitle">Fitxes de lectura pas a pas per a Educació Infantil i Cicle Inicial</p>
       </div>
-      <div class="progress-summary-pill" id="overall-progress">
-        <span class="pill-dot" aria-hidden="true"></span>
-        <span id="overall-progress-text">0 de 12 fitxes completades</span>
+      <div class="date-pill" id="today-badge" aria-label="Data actual">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span id="today-date-text">--/--/----</span>
       </div>
     </header>
 
-    <main class="workspace">
-      <aside aria-label="Llistat de fitxes de lectura">
-        <section class="card card-grape">
-          <h2 class="section-heading">Tria una fitxa</h2>
-          <p class="section-caption">12 exercicis ordenats de menor a major dificultat.</p>
-          <ul class="fitxa-list" id="fitxa-list"></ul>
-        </section>
-      </aside>
+    <!-- Student Name & Session Controls -->
+    <section class="card card-grape student-bar" aria-label="Dades de l'alumne i gestió de sessió">
+      <div class="student-fields">
+        <div class="field-group">
+          <label class="field-label" for="student-name">Nom de l'alumne/a</label>
+          <input type="text" id="student-name" class="pill-input" placeholder="Escriu el teu nom…" oninput="handleStudentNameChange(this.value)">
+        </div>
+      </div>
 
-      <section class="stage-column" aria-label="Espai de lectura interactiva">
-        <div class="reader-shell">
-          <div class="reader-topbar">
-            <span class="reader-badge" id="active-fitxa-badge">Fitxa 01 · Vocals i diftongs</span>
-            <span class="reader-counter" id="word-counter">Paraula 1 de 57</span>
-          </div>
+      <div class="session-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-save-session" onclick="saveCurrentSession()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Guardar
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-export-session" onclick="exportCurrentSession()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar
+        </button>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-import-session" onclick="triggerImportPicker()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Importar
+        </button>
+        <input type="file" id="import-file-input" class="hidden-file-input" accept=".txt,.json,text/plain,application/json" onchange="handleImportFile(this)">
+      </div>
 
-          <div class="reader-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reader-progressbar">
-            <div class="reader-progress-fill" id="reader-progress-fill"></div>
-          </div>
+      <div id="session-status" class="status-banner" role="status" aria-live="polite"></div>
+    </section>
 
-          <div class="reader-stage" id="reader-stage" role="button" tabindex="0" aria-label="Quadre de lectura: prem per començar o pausar" onclick="togglePlay()">
-            <div class="word-display" id="word-display" aria-live="polite">a</div>
+    <!-- Main 2-column Workspace -->
+    <main class="workspace-grid">
+      <!-- Left Column: Dark Reading Stage + Controls + Word Strip -->
+      <div class="main-column">
+        <!-- Dark Reading Box + Playback -->
+        <section class="card stage-wrapper" aria-label="Visor de lectura paraula per paraula">
+          <div class="reader-box" id="reader-box">
+            <div class="reader-topbar">
+              <span class="reader-badge" id="active-exercise-badge">EXERCICI_lectura_01</span>
+              <span class="reader-counter" id="word-counter">Paraula 1 de 1</span>
+            </div>
 
-            <div class="completion-panel" id="completion-panel" onclick="event.stopPropagation()">
-              <p class="completion-title">Molt bé! Has acabat la fitxa!</p>
-              <p class="completion-text" id="completion-sub">Has llegit totes les paraules d'aquest exercici.</p>
-              <div class="completion-actions">
-                <button type="button" class="btn btn-primary" onclick="restartFitxaAndPlay()">
-                  <i data-lucide="rotate-ccw" aria-hidden="true" width="20" height="20"></i>
-                  <span>Tornar a llegir</span>
-                </button>
-                <button type="button" class="btn btn-secondary" id="next-fitxa-btn" onclick="goToNextFitxa()">
-                  <span>Següent fitxa</span>
-                  <i data-lucide="arrow-right" aria-hidden="true" width="20" height="20"></i>
+            <div class="word-stage">
+              <div class="word-display" id="word-display" aria-live="polite" style="font-size: 64px;">a</div>
+              <div class="finish-banner" id="finish-banner">
+                <h2 class="finish-title">Molt bé! Has acabat la fitxa!</h2>
+                <p class="finish-sub" id="finish-sub">Pots tornar a practicar-la o pujar una mica la velocitat.</p>
+                <button type="button" class="btn btn-primary" onclick="restartReading(true)">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                  Tornar a començar
                 </button>
               </div>
             </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
           </div>
 
-          <div class="reader-hint">
-            <span id="stage-status-text">Prem el botó Llegeix o toca el quadre fosc per començar.</span>
-            <span>Drecera: Espai per pausar · Fletxes per moure't</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="transport-bar">
-            <div class="transport-buttons">
-              <button type="button" class="btn btn-primary" id="play-btn" onclick="togglePlay()">
-                <span class="icon-slot" id="play-icon-slot" aria-hidden="true"><i data-lucide="play" width="20" height="20"></i></span>
-                <span id="play-btn-label">Llegeix</span>
+          <!-- Playback Controls -->
+          <div class="playback-bar">
+            <div class="playback-group">
+              <button type="button" class="btn btn-primary" id="btn-play-pause" onclick="togglePlayPause()">
+                <svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <span id="play-pause-label">Començar</span>
               </button>
-              <button type="button" class="btn btn-soft" id="prev-btn" onclick="stepWord(-1)" aria-label="Paraula anterior">
-                <i data-lucide="chevron-left" aria-hidden="true" width="20" height="20"></i>
-                <span>Anterior</span>
+              <button type="button" class="btn btn-soft" id="btn-prev-word" onclick="stepWord(-1)" aria-label="Paraula anterior">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                Anterior
               </button>
-              <button type="button" class="btn btn-soft" id="next-btn" onclick="stepWord(1)" aria-label="Paraula següent">
-                <span>Següent</span>
-                <i data-lucide="chevron-right" aria-hidden="true" width="20" height="20"></i>
+              <button type="button" class="btn btn-soft" id="btn-next-word" onclick="stepWord(1)" aria-label="Paraula següent">
+                Següent
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
               </button>
-              <button type="button" class="btn btn-soft" id="restart-btn" onclick="restartFitxa()" aria-label="Torna al principi">
-                <i data-lucide="rotate-ccw" aria-hidden="true" width="18" height="18"></i>
-                <span>Reinicia</span>
+              <button type="button" class="btn btn-soft" id="btn-restart" onclick="restartReading(false)" aria-label="Reiniciar des de la primera paraula">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                Reiniciar
               </button>
             </div>
 
-            <button type="button" class="btn btn-voice" id="voice-btn" aria-pressed="false" onclick="toggleVoice()">
-              <span class="voice-pill-dot" aria-hidden="true"></span>
-              <span class="icon-slot" id="voice-icon-slot" aria-hidden="true"><i data-lucide="volume-x" width="20" height="20"></i></span>
-              <span id="voice-label">Veu alta: Apagada</span>
+            <button type="button" class="btn btn-speech-off" id="btn-speech-toggle" aria-pressed="false" onclick="toggleSpeech()">
+              <svg id="icon-speech-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              <svg id="icon-speech-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span id="speech-label">Veu: Apagada</span>
             </button>
           </div>
-          <p class="voice-note" id="voice-note"></p>
-        </div>
+        </section>
 
-        <div class="controls-grid">
-          <div class="card slider-card">
-            <div class="slider-header">
-              <div>
-                <label class="slider-label" for="speed-slider">Velocitat de lectura (0–100)</label>
-                <span class="slider-sub">El valor 50 equival a 100 paraules per minut.</span>
+        <!-- Speed & Text Size Controls (Matching Style) -->
+        <section class="controls-grid" aria-label="Controls de velocitat i grandària del text">
+          <!-- Speed Control (0-100, 50 = 100 PPM) -->
+          <div class="control-card">
+            <div class="control-header">
+              <div class="control-title-wrap">
+                <label class="control-title" for="slider-speed">Velocitat (0–100)</label>
+                <p class="control-hint">50 equival a 100 paraules per minut</p>
               </div>
-              <div class="figure-badge">
-                <span class="figure-main" id="speed-value-display">30</span>
-                <span class="figure-detail" id="speed-wpm-display">60 paraules/min</span>
-              </div>
-            </div>
-
-            <div class="range-wrap">
-              <input type="range" id="speed-slider" class="sticker-range" min="0" max="100" step="1" value="30" oninput="onSpeedSliderInput(this.value)">
-              <div class="range-scale">
-                <span>0 (aturat)</span>
-                <span>50 (100 ppm)</span>
-                <span>100 (200 ppm)</span>
+              <div class="control-readout">
+                <span class="figure-badge" id="speed-value-badge">30 / 100</span>
+                <span class="sub-readout" id="wpm-readout">60 PPM</span>
               </div>
             </div>
-
-            <div class="preset-row" aria-label="Velocitats ràpides">
-              <button type="button" class="chip-btn" data-speed-preset="20" onclick="setSpeedPreset(20)">Lent (40 ppm)</button>
-              <button type="button" class="chip-btn is-selected" data-speed-preset="30" onclick="setSpeedPreset(30)">Normal (60 ppm)</button>
-              <button type="button" class="chip-btn" data-speed-preset="50" onclick="setSpeedPreset(50)">Àgil (100 ppm)</button>
-              <button type="button" class="chip-btn" data-speed-preset="75" onclick="setSpeedPreset(75)">Ràpid (150 ppm)</button>
+            <div class="slider-row">
+              <button type="button" class="step-btn" onclick="adjustSpeed(-5)" aria-label="Baixar velocitat">−</button>
+              <input type="range" id="slider-speed" class="pill-slider" min="0" max="100" step="1" value="30" oninput="syncSpeedFromSlider(this.value)">
+              <button type="button" class="step-btn" onclick="adjustSpeed(5)" aria-label="Pujar velocitat">+</button>
+              <input type="number" id="input-speed" class="num-sync-input" min="0" max="100" step="1" value="30" aria-label="Valor numèric de velocitat de 0 a 100" oninput="syncSpeedFromNumber(this.value)">
             </div>
           </div>
 
-          <div class="card card-grape slider-card">
-            <div class="slider-header">
-              <div>
-                <label class="slider-label" for="size-slider">Grandària de la lletra (0–100)</label>
-                <span class="slider-sub">Ajusta com es veu de gran cada paraula al quadre.</span>
+          <!-- Text Size Control (same style, base 14+) -->
+          <div class="control-card grape-card">
+            <div class="control-header">
+              <div class="control-title-wrap">
+                <label class="control-title" for="slider-size">Grandària del text</label>
+                <p class="control-hint">Mida base mínima: 14 px</p>
               </div>
-              <div class="figure-badge">
-                <span class="figure-main is-grape" id="size-value-display">40</span>
-                <span class="figure-detail" id="size-label-display">Còmoda (71 px)</span>
-              </div>
-            </div>
-
-            <div class="range-wrap">
-              <input type="range" id="size-slider" class="sticker-range is-grape" min="0" max="100" step="1" value="40" oninput="onSizeSliderInput(this.value)">
-              <div class="range-scale">
-                <span>0 (petita)</span>
-                <span>50 (gran)</span>
-                <span>100 (gegant)</span>
+              <div class="control-readout">
+                <span class="figure-badge" id="size-value-badge">64 px</span>
+                <span class="sub-readout" id="size-level-label">Mida gran</span>
               </div>
             </div>
-
-            <div class="preset-row" aria-label="Grandàries ràpides">
-              <button type="button" class="chip-btn is-grape" data-size-preset="20" onclick="setSizePreset(20)">Petita</button>
-              <button type="button" class="chip-btn is-grape is-selected" data-size-preset="40" onclick="setSizePreset(40)">Còmoda</button>
-              <button type="button" class="chip-btn is-grape" data-size-preset="70" onclick="setSizePreset(70)">Molt gran</button>
-              <button type="button" class="chip-btn is-grape" data-size-preset="100" onclick="setSizePreset(100)">Gegant</button>
+            <div class="slider-row">
+              <button type="button" class="step-btn" onclick="adjustSize(-4)" aria-label="Fer la lletra més petita">−</button>
+              <input type="range" id="slider-size" class="pill-slider" min="14" max="120" step="2" value="64" oninput="syncSizeFromSlider(this.value)">
+              <button type="button" class="step-btn" onclick="adjustSize(4)" aria-label="Fer la lletra més gran">+</button>
+              <input type="number" id="input-size" class="num-sync-input" min="14" max="120" step="2" value="64" aria-label="Valor numèric de grandària en píxels" oninput="syncSizeFromNumber(this.value)" onblur="clampSizeInput(this)">
             </div>
           </div>
-        </div>
+        </section>
 
-        <details class="word-bank-details" id="word-bank-details">
-          <summary class="word-bank-summary">
-            <span>Veure totes les paraules d'aquesta fitxa</span>
-            <span id="word-bank-count">57 paraules</span>
-          </summary>
-          <div class="word-bank-grid" id="word-bank-grid"></div>
-        </details>
-      </section>
+        <!-- Word List Preview -->
+        <section class="card words-preview-card" aria-label="Paraules de la fitxa activa">
+          <div class="section-header-row">
+            <h2 class="section-title">Paraules de la fitxa</h2>
+            <span class="tag-pill tag-grape" id="words-total-pill">0 paraules</span>
+          </div>
+          <div class="word-chips-wrap" id="word-chips-container"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Exercise Selector (1..12) + Custom Text + Saved Sessions -->
+      <aside class="side-column" aria-label="Llistat de fitxes i textos personalitzats">
+        <section class="card card-sky" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="segmented" role="tablist" aria-label="Apartats d'exercicis">
+            <button type="button" class="seg-btn active" id="tab-fitxes" role="tab" aria-selected="true" onclick="switchSideTab('fitxes')">Fitxes (1–12)</button>
+            <button type="button" class="seg-btn" id="tab-lliure" role="tab" aria-selected="false" onclick="switchSideTab('lliure')">Text lliure</button>
+            <button type="button" class="seg-btn" id="tab-sessions" role="tab" aria-selected="false" onclick="switchSideTab('sessions')">Sessions</button>
+          </div>
+
+          <!-- Panel 1: Fitxes 01-12 + Custom saved -->
+          <div id="panel-fitxes" class="list-panel visible">
+            <div class="section-header-row">
+              <h2 class="section-title" style="font-size:var(--subhead-size);">Tria una fitxa</h2>
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchSideTab('lliure')">+ Text lliure</button>
+            </div>
+            <div class="exercise-list" id="exercise-list"></div>
+          </div>
+
+          <!-- Panel 2: Custom Free Text -->
+          <div id="panel-lliure" class="custom-panel">
+            <div class="section-header-row">
+              <h2 class="section-title" style="font-size:var(--subhead-size);">Crea el teu text</h2>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+              <label class="field-label" for="custom-title">Nom de l'exercici personalitzat</label>
+              <input type="text" id="custom-title" class="pill-input" placeholder="Ex: Paraules d'animals">
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+              <label class="field-label" for="custom-text">Paraules o frases (separades per comes o espais)</label>
+              <textarea id="custom-text" class="pill-textarea" placeholder="Escriu aquí, per exemple: gat, gos, gallina, cavall, vaca, ovella."></textarea>
+            </div>
+
+            <div id="custom-form-msg" class="status-banner" role="status"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="practiceCustomText()">Practicar ara</button>
+              <button type="button" class="btn btn-secondary" onclick="saveCustomExercise()">Desar a la llista</button>
+            </div>
+          </div>
+
+          <!-- Panel 3: Saved Sessions -->
+          <div id="panel-sessions" class="sessions-panel">
+            <div class="section-header-row">
+              <h2 class="section-title" style="font-size:var(--subhead-size);">Sessions guardades</h2>
+            </div>
+            <div id="saved-sessions-list" style="display:flex; flex-direction:column; gap:var(--space-sm);"></div>
+          </div>
+        </section>
+      </aside>
     </main>
-
-    <footer class="app-footer">
-      <span>Contingut basat en les 12 fitxes d'entrenament lector (EXERCICI_lectura_01 a EXERCICI_lectura_12).</span>
-      <button type="button" class="btn-reset-progress" id="reset-progress-btn" onclick="handleResetProgress(this)">Esborra el progrés</button>
-    </footer>
   </div>
 
   <api-shim></api-shim>
+
   <script>
-    const RAW_FITXES = [
+    // --- Source Texts (Punt 2 of EXERCICI_lectura_01 to EXERCICI_lectura_12) ---
+    const BUILTIN_EXERCISES = [
       {
-        id: `01`,
-        code: `EXERCICI_lectura_01`,
-        title: `Fitxa 01`,
+        id: `EXERCICI_lectura_01`,
+        title: `EXERCICI_lectura_01`,
         focus: `Vocals i diftongs`,
         rawText: `a, e, ou, i, ou, o, u, o, ai, ou, au, ui, ou, ai, ui, au, ui, au, ou, ou, ai, ou, au, ui, ou, ai, ui, au, ui, au, ai, ui, ou, ui, ai, au, ai, ou, ui, au, a, e, au, ui, eu, a, e, u, au, ou, u, a, o, e, ui, eu, a`
       },
       {
-        id: `02`,
-        code: `EXERCICI_lectura_02`,
-        title: `Fitxa 02`,
-        focus: `Lletres p, l, m`,
+        id: `EXERCICI_lectura_02`,
+        title: `EXERCICI_lectura_02`,
+        focus: `Lletres P, L, M`,
         rawText: `pi, peu, Pau, pou, pupa, piu, pipí, papa, pop, pipa, pa, Pep, ala, Lola, Laia, lila, polo, pala, pila, lupa, oli, Pol, pela, plou, poma, mapa, mà, miau, mula, mal, Milú, molí, mula, meu, mel, meló, mama, mal, ploma, La mama mima la Laia. El papa pela el meló. En Pep pela la poma. La Lola mou la mà.`
       },
       {
-        id: `03`,
-        code: `EXERCICI_lectura_03`,
-        title: `Fitxa 03`,
-        focus: `Lletres s, n, d`,
+        id: `EXERCICI_lectura_03`,
+        title: `EXERCICI_lectura_03`,
+        focus: `Lletres S, N, D`,
         rawText: `sala, sola, sol, seu, sis, sopa, sal, suma, músic, pes, os, És la pala de la Paula. nen, nus, ona, piano, nena, Neus, poni, niu, mona, neu, El nen suma. La nena sopa. El nen mou el peu. La Neus seu. La Laia mima la nina. El nen pela la poma. dau, dòmino, seda, dos, deu, dona, didal, indi, El nen dina. Un indi seu. La mama neda. El dau és lila. La sopa és salada. El didal és nou. El nen dóna la poma. La nena diu adéu. La pala és del nen. El dau és de la nena. És el didal de la dona. El nen demana la poma.`
       },
       {
-        id: `04`,
-        code: `EXERCICI_lectura_04`,
-        title: `Fitxa 04`,
-        focus: `Lletra c (ca, co, cu)`,
+        id: `EXERCICI_lectura_04`,
+        title: `EXERCICI_lectura_04`,
+        focus: `So C fort (ca, co, cu)`,
         rawText: `copa, coca, cama, col, mosca, camí, capsa, suc, cuina, cap, cua, escola, copa, escala, cuc, sac, camió, clau, clip, El camió és meu. La copa és lila. La coca és seca. El nen cau. La cuca camina. La dona cus el sac. La mama cou. La nena cuida la nina. El nen cau de cul. La nena copia. El músic seu. El nen demana coca. La mama moca la nena. El músic mou el piano. En Pau copia la suma. El camió del nen és nou.`
       },
       {
-        id: `05`,
-        code: `EXERCICI_lectura_05`,
-        title: `Fitxa 05`,
-        focus: `Lletra t`,
+        id: `EXERCICI_lectura_05`,
+        title: `EXERCICI_lectura_05`,
+        focus: `Lletra T`,
         rawText: `tela, teula, nit, lot, tele, maleta, moto, set, taula, taló, tap, estel, pinta, pilota, pot, dit, sot, nit, patinet, pastís, pitet, taula, La Paula té mal a la mà. La nena és alta. El pa és tou. La copa és neta. El pot és meu. La pilota és maca. El pastís és tou. El nen patina. La moto peta. El músic toca. La Paula tus. La Neus canta. La Laia salta. En Toni té tos. El nen tanca la maleta. La nena tasta el pastís. El nen estima la tieta. En Pau tapa el sot. És un plat petit. La nena tanca la tele. El papa tanca el pot. En Pep té mal al dit. Els nens són al pati. La planta és alta.`
       },
       {
-        id: `06`,
-        code: `EXERCICI_lectura_06`,
-        title: `Fitxa 06`,
-        focus: `Lletra b`,
+        id: `EXERCICI_lectura_06`,
+        title: `EXERCICI_lectura_06`,
+        focus: `Lletra B`,
         rawText: `Alba, sabó, bata, bota, bastó, balena, sabata, bec, timbal, El nen busca la pilota. En Pep toca el timbal. En Toni beu. La nena demana el sabó. La mama cus el botó. La Neus es posa les botes. En Toni salta el tub. El papa busca bolets al bosc. El papa buida el sac al camió. La mama posa les botes al nen. En Pau seu a la butaca. El nen es tapa la boca amb la mà. En Bernat busca la pilota. El botó és blau. El blat és sec. El bastó és blanc.`
       },
       {
-        id: `07`,
-        code: `EXERCICI_lectura_07`,
-        title: `Fitxa 07`,
-        focus: `Lletra r / rr`,
+        id: `EXERCICI_lectura_07`,
+        title: `EXERCICI_lectura_07`,
+        focus: `Lletra R i RR`,
         rawText: `Marta, torre, pera, sucre, rata, raïm, roca, roda, roba, serra, barret, sorra, carro, terrat, arròs, ràdio, pissarra, pera, cara, pirata, pintura, diari, cadira, barana, paperera, porta, carta, pernil, barca, corbata, pintor, cuiner, bomber, carter, sabater, paret, caramel, armari, pare, mare, torero, rentadora, prat, pruna, pedra, drac, drap, creu, cromo, tres, cabra, branca, La dona escolta la ràdio. En Ramon esborra la pissarra. En Pau té una samarreta marró. La Rosa renta la roba. En Roc té un carretó ple de sorra. El papa serra fustes. El papa es posa el barret al cap. La Laia demana més arròs. La mama posa el ram a la taula. En Pep corre i cau a terra. La Cora es renta el cap. El gos enterra un os amb les potes. Les peres són madures. La Neus porta un ram a la mare. Les cadires són altes. La Rosa porta el diari al pare. Els caramels són bons. La paperera és buida. La mare torra pa per la Núria. La Teresa porta una corona. El cuiner és a la cuina. L’Eli posa els cordons a les sabates. En Carles seu a la cadira i mira la tele. Els nens esperen l’autobús a la parada. En Daniel té la cara bruta de nata. Els nens sopen una truita de pernil. Les cabres pasturen a la vora del riu. Els cromos de la Laia són damunt la taula.`
       },
       {
-        id: `08`,
-        code: `EXERCICI_lectura_08`,
-        title: `Fitxa 08`,
-        focus: `Lletres h, ll, qu, v`,
+        id: `EXERCICI_lectura_08`,
+        title: `EXERCICI_lectura_08`,
+        focus: `Lletres H, LL, QU, V`,
         rawText: `Home, hort, herba, hipopòtam, hivern, hotel, Hi ha molts nens al pati. Hem pintat un mural. És hora d’anar al pati. L’Helena ha arribat a les deu. lluna, llum, llac, llenties, llapis, llauna, lleó, poll, anell, camell, conill, martell, mirall, cullera, pastilla, ulleres, paella, abella, titella, llesca, coll, Lluís, llet, lloro, llit, tall, orelles, Torelló, ull, quilo, esquirol, tomàquet, quiosc, paquet, mosquit, quatre, quadre, quadrat, quaranta, Miquel, És un quilo de pa. És un tomàquet madur. Són quatre pomes. És un paquet de pipes. És una taula quadrada. A la sala hi ha un quadre. És el quaranta-dos. verd, vestit, avi, violí, vuit, cavall, tovallola, vi, Eva, vermell, vaca, vedell, ovella, valent, verdura, àvia, revista,avellana, És el vestit de la Sònia. És el violí d’en Pau. És un cavall blanc. És una tovallola neta.`
       },
       {
-        id: `09`,
-        code: `EXERCICI_lectura_09`,
-        title: `Fitxa 09`,
-        focus: `Lletres f, ny`,
+        id: `EXERCICI_lectura_09`,
+        title: `EXERCICI_lectura_09`,
+        focus: `Lletres F i NY`,
         rawText: `fil, fum, flam, foc, fil, fulla, faldilla, forn, elefant, estufa, semàfor, bufanda, botifarra, baldufa, Ferran, Fina, forn, família, feina, farina, fideus, sofà, flauta, flor, fruita, fred, És una bufanda de llana. És la baldufa d’en Lluís. El semàfor és vell. L’estufa escalfa molt. La Clara toca la flauta. Avui hi ha flam per postres. banyera, lluny, pinya, canya, senyal, banyes, aranya, llenya, pany, puny, bony, castanya, banyera, muntanya, banyador, És un senyal de trànsit. És un munt de llenya seca. És una canya de pescar. Són castanyes torrades. És una pinya plena de pinyons. És una aranya peluda. La banyera és plena. Hi ha una plata de bunyols de crema. És el pany de la porta. Hi ha un bony a la porta del camió.`
       },
       {
-        id: `10`,
-        code: `EXERCICI_lectura_10`,
-        title: `Fitxa 10`,
-        focus: `Lletres g, gu, gü`,
+        id: `EXERCICI_lectura_10`,
+        title: `EXERCICI_lectura_10`,
+        focus: `Lletres G, GU, GÜ`,
         rawText: `gat, tigre, gàbia, galetes, gall, goma, gos, agulla, cangur, margarida, formiga, regadora, àguila, Guillem, guineu, guinyol, mantega, guitarra, església, antiga, globus, gris, grua, grill, negre, regle, llarg, granota, guants, groc, aigua, guàrdia, guardiola, paraigües, aigüera, pingüí, regal, El gat té el pèl fi i la cua llarga. El canari no és a la gàbia. Les galetes són de mantega. El gall canta quiquiriquic. La goma és tova i esborra molt bé. El gat i el gos es barallen. L’agulla està enfilada amb fil blau. La formiga porta pa al niu. El cangur porta el cangur petit a la bossa. Hi ha moltes margarides a ca la florista. La Neus rega les flors de la classe. La Guillermina cada dia toca la guitarra. La guineu té una cua molt llarga. La Guida ha guanyat la cursa de sacs. A la festa hem rebentat globus grocs i vermells. A la guardiola hi ha deu euros.`
       },
       {
-        id: `11`,
-        code: `EXERCICI_lectura_11`,
-        title: `Fitxa 11`,
-        focus: `Lletres ç, c, ss, j, g`,
-        rawText: `llaç,  llençol, plaça, bicicleta, ocell, cireres, ceba, pastisser, cassola, bossa, pallasso, pissarra, tassa, cim, cinturó, força, braç, farmàcia, estació, Cèlia, cella, cistell, calçat, caçador, La tassa és plena de llet. La Laura escriu a la pissarra. És el pallasso del circ. A la cassola hi ha macarrons. El pastisser fa un tortell. En Pere té molta força. L’avi té cebes a l’hort. El cistell és ple de cireres. L’ocell és a la gàbia i refila. És una bicicleta de muntanya. A la plaça hi ha bancs per seure. El llençol s’asseca al sol. La Mercè porta un llaç a la cintura. Hi ha disset panets. Els nens canten una cançó a la classe de música. joc, jardí, mitjons, pluja, taronja, gerro, girafa, gelat, gira-sol, jersei, gegants, gimnàs, formatge, juliol, juny, platja, dijous, El joc de bitlles és de fusta. El jardí és ple de flors. Els mitjons són de llana. Avui plou i cau pluja menuda. La taronja és molt sucosa. La girafa té el coll molt llarg. Vull menjar un gelat de llimona. El jersei nou és mol calent. El gira-sol té moltes pipes. He comprat un gerro de vidre. Els gegants ballen per la festa major. Menjo formatge de bola.`
+        id: `EXERCICI_lectura_11`,
+        title: `EXERCICI_lectura_11`,
+        focus: `Lletres Ç, C suau, J, G suau`,
+        rawText: `llaç, llençol, plaça, bicicleta, ocell, cireres, ceba, pastisser, cassola, bossa, pallasso, pissarra, tassa, cim, cinturó, força, braç, farmàcia, estació, Cèlia, cella, cistell, calçat, caçador, La tassa és plena de llet. La Laura escriu a la pissarra. És el pallasso del circ. A la cassola hi ha macarrons. El pastisser fa un tortell. En Pere té molta força. L’avi té cebes a l’hort. El cistell és ple de cireres. L’ocell és a la gàbia i refila. És una bicicleta de muntanya. A la plaça hi ha bancs per seure. El llençol s’asseca al sol. La Mercè porta un llaç a la cintura. Hi ha disset panets. Els nens canten una cançó a la classe de música. joc, jardí, mitjons, pluja, taronja, gerro, girafa, gelat, gira-sol, jersei, gegants, gimnàs, formatge, juliol, juny, platja, dijous, El joc de bitlles és de fusta. El jardí és ple de flors. Els mitjons són de llana. Avui plou i cau pluja menuda. La taronja és molt sucosa. La girafa té el coll molt llarg. Vull menjar un gelat de llimona. El jersei nou és mol calent. El gira-sol té moltes pipes. He comprat un gerro de vidre. Els gegants ballen per la festa major. Menjo formatge de bola.`
       },
       {
-        id: `12`,
-        code: `EXERCICI_lectura_12`,
-        title: `Fitxa 12`,
-        focus: `Lletres z, s, x, ix, tx`,
+        id: `EXERCICI_lectura_12`,
+        title: `EXERCICI_lectura_12`,
+        focus: `Lletres Z, S sonora, X, IX`,
         rawText: `pinzell, música, masia, zebra, camisa, zoo, rosa, zero, casa, ase, dipòsit, rosa, benzina, esmorzar, onze, magatzem, dotze, L’ase és petit i gris. El dipòsit està ple fins a la meitat. La masia és al mig d’un pla. La Rosa és al jardí. La resta dóna zero. Al zoo hi ha molts animals. La zebra té la pell ratllada. El pinzell pinta molt bé. El pare posa benzina al camió. A les onze anem al pati. planxa, xofer, cotxe, motxilla, dutxa, Xavier, dibuix, maduixa, peix, aixeta, xocolata, xurreria, xiulet, bruixa, taxi, excursió, L’Aleix planxa la roba. El xofer del taxi xiula una cançó. És un cotxe molt ràpid. En Xavier es dutxa cada matí. Demà per anar d’excursió portaré l’entrepà a la motxilla. La Raquel dibuixa a la pissarra. Les maduixes són bones. La Xènia té un peix de colors. Hi ha l’aixeta oberta. Cada dia bereno pa amb xocolata. L’àrbitre té un xiulet. A la xurreria venen xurros i patates. La bruixa és dolenta.`
       }
     ];
 
-    function tokenizeText(raw) {
-      return raw.replace(/,/g, ' ').trim().split(/\s+/).filter(Boolean);
-    }
-
-    const FITXES = RAW_FITXES.map(function (item) {
-      return {
-        id: item.id,
-        code: item.code,
-        title: item.title,
-        focus: item.focus,
-        words: tokenizeText(item.rawText)
-      };
-    });
-
-    const appState = {
-      activeFitxaIndex: 0,
+    // --- Application State ---
+    let appState = {
+      studentName: ``,
+      activeExerciseId: `EXERCICI_lectura_01`,
       wordIndex: 0,
-      speedValue: 30,
-      sizeValue: 40,
-      voiceEnabled: false,
-      completedFitxes: [],
-      isPlaying: false,
-      isFinished: false
+      speed: 30,       // 0..100 (50 = 100 PPM => PPM = speed * 2)
+      textSize: 64,    // 14..120 px
+      speechEnabled: false,
+      completedIds: [],
+      customExercises: [],
+      savedSessions: []
     };
 
-    let playTimerId = null;
-    let cachedCatalanVoice = null;
-    let speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    let currentWords = [];
+    let isPlaying = false;
+    let isFinished = false;
+    let playTimer = null;
+    let statusTimer = null;
+    let activeSideTab = `fitxes`;
+    let catalanVoice = null;
 
-    function getWpmFromSpeed(speedVal) {
-      return Math.round(Number(speedVal) * 2);
+    // --- Helpers ---
+    function parseWords(text) {
+      if (!text) return [];
+      return String(text)
+        .replace(/,/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .map(function (w) { return w.replace(/^[,;:\s]+|[,;:\s]+$/g, ''); })
+        .filter(Boolean);
     }
 
-    function getPxFromSize(sizeVal) {
-      return Math.round(28 + (Number(sizeVal) / 100) * (136 - 28));
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function getSizeLabel(sizeVal) {
-      const val = Number(sizeVal);
-      if (val < 20) return `Petita`;
-      if (val < 45) return `Còmoda`;
-      if (val < 75) return `Molt gran`;
-      return `Gegant`;
+    function getTodayDisplay() {
+      const now = new Date();
+      const d = String(now.getDate()).padStart(2, '0');
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const y = now.getFullYear();
+      return `${d}/${m}/${y}`;
     }
 
-    function pickCatalanVoice() {
-      if (!speechSupported) return null;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || !voices.length) return null;
-      const exactCa = voices.find(function (v) {
-        return v.lang && v.lang.toLowerCase().startsWith('ca');
-      });
-      if (exactCa) return exactCa;
-      return voices[0] || null;
+    function sanitizeFilenamePart(name) {
+      const cleaned = String(name || '')
+        .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9_-]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      return cleaned || `alumne`;
     }
 
-    function speakWord(wordText) {
-      if (!appState.voiceEnabled || !speechSupported || !wordText) return;
-      try {
-        window.speechSynthesis.cancel();
-        const cleanForSpeech = wordText.replace(/[.]+$/, '');
-        const utter = new SpeechSynthesisUtterance(cleanForSpeech || wordText);
-        if (!cachedCatalanVoice) {
-          cachedCatalanVoice = pickCatalanVoice();
+    function buildSessionLabel(name, dateIso) {
+      const displayName = String(name || '').trim() || `Alumne`;
+      return `${displayName} — ${dateIso}`;
+    }
+
+    function buildExportFilename(name, dateIso) {
+      return `${sanitizeFilenamePart(name)}_${dateIso}.txt`;
+    }
+
+    function getAllExercises() {
+      return BUILTIN_EXERCISES.concat(appState.customExercises || []);
+    }
+
+    function getExerciseById(id) {
+      const all = getAllExercises();
+      for (let i = 0; i < all.length; i++) {
+        if (all[i].id === id) return all[i];
+      }
+      return BUILTIN_EXERCISES[0];
+    }
+
+    function showStatus(message, tone) {
+      const el = document.getElementById('session-status');
+      if (!el) return;
+      el.textContent = message;
+      el.className = `status-banner visible ${tone || 'success'}`;
+      if (statusTimer) clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () {
+        el.classList.remove('visible');
+      }, 4500);
+    }
+
+    function showCustomFormMsg(message, tone) {
+      const el = document.getElementById('custom-form-msg');
+      if (!el) return;
+      el.textContent = message;
+      el.className = `status-banner visible ${tone || 'success'}`;
+    }
+
+    function clearCustomFormMsg() {
+      const el = document.getElementById('custom-form-msg');
+      if (el) el.className = `status-banner`;
+    }
+
+    // --- State Persistence (notebookAppApi) ---
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            studentName: appState.studentName,
+            activeExerciseId: appState.activeExerciseId,
+            wordIndex: appState.wordIndex,
+            speed: appState.speed,
+            textSize: appState.textSize,
+            speechEnabled: appState.speechEnabled,
+            completedIds: appState.completedIds,
+            customExercises: appState.customExercises,
+            savedSessions: appState.savedSessions
+          });
+        } catch (err) {
+          // Keep UI responsive even if host storage temporarily rejects
         }
-        if (cachedCatalanVoice) {
-          utter.voice = cachedCatalanVoice;
-          utter.lang = cachedCatalanVoice.lang || 'ca-ES';
-        } else {
-          utter.lang = 'ca-ES';
+      }
+    }
+
+    function applyLoadedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.studentName === 'string') appState.studentName = saved.studentName;
+      if (typeof saved.activeExerciseId === 'string') appState.activeExerciseId = saved.activeExerciseId;
+      if (typeof saved.wordIndex === 'number' && isFinite(saved.wordIndex)) appState.wordIndex = Math.max(0, Math.floor(saved.wordIndex));
+      if (typeof saved.speed === 'number' && isFinite(saved.speed)) appState.speed = Math.min(100, Math.max(0, Math.round(saved.speed)));
+      if (typeof saved.textSize === 'number' && isFinite(saved.textSize)) appState.textSize = Math.min(120, Math.max(14, Math.round(saved.textSize)));
+      if (typeof saved.speechEnabled === 'boolean') appState.speechEnabled = saved.speechEnabled;
+      if (Array.isArray(saved.completedIds)) appState.completedIds = saved.completedIds.slice();
+      if (Array.isArray(saved.customExercises)) appState.customExercises = saved.customExercises.slice();
+      if (Array.isArray(saved.savedSessions)) appState.savedSessions = saved.savedSessions.slice();
+    }
+
+    // --- Speech Synthesis ---
+    function refreshCatalanVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      catalanVoice = null;
+      for (let i = 0; i < voices.length; i++) {
+        const lang = (voices[i].lang || '').toLowerCase();
+        if (lang === 'ca-es' || lang === 'ca' || lang.indexOf('ca-') === 0) {
+          catalanVoice = voices[i];
+          break;
         }
-        const wpm = getWpmFromSpeed(appState.speedValue);
-        if (wpm >= 140) {
-          utter.rate = 1.35;
-        } else if (wpm >= 100) {
-          utter.rate = 1.15;
-        } else {
-          utter.rate = 0.98;
-        }
-        window.speechSynthesis.speak(utter);
-      } catch (err) {
-        const noteEl = document.getElementById('voice-note');
-        if (noteEl) noteEl.textContent = `No s'ha pogut reproduir l'àudio en aquest navegador.`;
       }
     }
 
     function stopSpeech() {
-      if (!speechSupported) return;
-      try {
-        window.speechSynthesis.cancel();
-      } catch (err) {
-        // Ignore browser cancel error
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
       }
     }
 
-    function clearPlayTimer() {
-      if (playTimerId !== null) {
-        clearTimeout(playTimerId);
-        playTimerId = null;
+    function speakWord(word) {
+      if (!appState.speechEnabled || !word) return;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = catalanVoice ? catalanVoice.lang : 'ca-ES';
+        if (catalanVoice) utter.voice = catalanVoice;
+        const wpm = appState.speed * 2;
+        if (wpm >= 140) utter.rate = 1.35;
+        else if (wpm >= 90) utter.rate = 1.1;
+        else utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        showStatus(`Aquest navegador no disposa de lectura en veu alta.`, `warning`);
+        return;
+      }
+      appState.speechEnabled = !appState.speechEnabled;
+      updateSpeechButton();
+      if (appState.speechEnabled && !isFinished && currentWords[appState.wordIndex]) {
+        speakWord(currentWords[appState.wordIndex]);
+      } else {
+        stopSpeech();
+      }
+      persistState();
+    }
+
+    function updateSpeechButton() {
+      const btn = document.getElementById('btn-speech-toggle');
+      const label = document.getElementById('speech-label');
+      const iconOn = document.getElementById('icon-speech-on');
+      const iconOff = document.getElementById('icon-speech-off');
+      if (!btn || !label || !iconOn || !iconOff) return;
+      btn.setAttribute('aria-pressed', appState.speechEnabled ? 'true' : 'false');
+      if (appState.speechEnabled) {
+        btn.className = `btn btn-speech-on`;
+        label.textContent = `Veu: Activada`;
+        iconOn.style.display = '';
+        iconOff.style.display = 'none';
+      } else {
+        btn.className = `btn btn-speech-off`;
+        label.textContent = `Veu: Apagada`;
+        iconOn.style.display = 'none';
+        iconOff.style.display = '';
+      }
+    }
+
+    // --- Playback & Reader Stage ---
+    function stopPlayback() {
+      isPlaying = false;
+      if (playTimer) {
+        clearTimeout(playTimer);
+        playTimer = null;
+      }
+      updatePlayButton();
+    }
+
+    function updatePlayButton() {
+      const label = document.getElementById('play-pause-label');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      if (!label || !iconPlay || !iconPause) return;
+      if (isPlaying) {
+        label.textContent = `Pausa`;
+        iconPlay.style.display = 'none';
+        iconPause.style.display = '';
+      } else {
+        label.textContent = isFinished ? `Repetir` : `Començar`;
+        iconPlay.style.display = '';
+        iconPause.style.display = 'none';
       }
     }
 
     function scheduleNextTick() {
-      clearPlayTimer();
-      if (!appState.isPlaying) return;
-      const wpm = getWpmFromSpeed(appState.speedValue);
+      if (playTimer) {
+        clearTimeout(playTimer);
+        playTimer = null;
+      }
+      if (!isPlaying) return;
+      const wpm = appState.speed * 2;
       if (wpm <= 0) {
-        pauseReading();
-        const statusEl = document.getElementById('stage-status-text');
-        if (statusEl) statusEl.textContent = `La velocitat és a 0. Puja el regulador per llegir.`;
+        stopPlayback();
+        showStatus(`La velocitat és 0 (mode manual). Puja la velocitat per reproduir automàticament.`, `warning`);
         return;
       }
-      const delayMs = Math.max(120, Math.round(60000 / wpm));
-      playTimerId = setTimeout(function () {
-        advanceWord();
-      }, delayMs);
-    }
-
-    function advanceWord() {
-      if (!appState.isPlaying) return;
-      const fitxa = FITXES[appState.activeFitxaIndex];
-      if (!fitxa) return;
-
-      if (appState.wordIndex < fitxa.words.length - 1) {
-        appState.wordIndex += 1;
-        renderCurrentWord();
-        if (appState.voiceEnabled) {
-          speakWord(fitxa.words[appState.wordIndex]);
+      const intervalMs = Math.max(250, Math.round(60000 / wpm));
+      playTimer = setTimeout(function () {
+        if (!isPlaying) return;
+        if (appState.wordIndex < currentWords.length - 1) {
+          appState.wordIndex += 1;
+          renderWordStage(true);
+          scheduleNextTick();
+        } else {
+          markExerciseFinished();
         }
-        scheduleNextTick();
-      } else {
-        finishFitxa();
-      }
+      }, intervalMs);
     }
 
-    function finishFitxa() {
-      clearPlayTimer();
-      appState.isPlaying = false;
-      appState.isFinished = true;
-      const fitxa = FITXES[appState.activeFitxaIndex];
-      if (fitxa && appState.completedFitxes.indexOf(fitxa.id) === -1) {
-        appState.completedFitxes.push(fitxa.id);
-        persistState();
+    function markExerciseFinished() {
+      stopPlayback();
+      isFinished = true;
+      const wordEl = document.getElementById('word-display');
+      const finishEl = document.getElementById('finish-banner');
+      const finishSub = document.getElementById('finish-sub');
+      const progressFill = document.getElementById('progress-fill');
+      if (wordEl) wordEl.style.display = 'none';
+      if (finishEl) finishEl.classList.add('visible');
+      if (finishSub) {
+        const wpm = appState.speed * 2;
+        finishSub.textContent = `Has llegit ${currentWords.length} paraules a ${wpm} PPM.`;
       }
-      renderAll();
+      if (progressFill) progressFill.style.width = '100%';
+      if (appState.completedIds.indexOf(appState.activeExerciseId) === -1) {
+        appState.completedIds.push(appState.activeExerciseId);
+      }
+      updatePlayButton();
+      renderExerciseList();
+      persistState();
     }
 
-    function startReading() {
-      const wpm = getWpmFromSpeed(appState.speedValue);
-      if (wpm <= 0) {
-        appState.isPlaying = false;
-        renderPlayState();
-        const statusEl = document.getElementById('stage-status-text');
-        if (statusEl) statusEl.textContent = `La velocitat és a 0. Puja el regulador per començar!`;
+    function togglePlayPause() {
+      if (currentWords.length === 0) return;
+      if (isFinished) {
+        restartReading(true);
         return;
       }
-      const fitxa = FITXES[appState.activeFitxaIndex];
-      if (!fitxa) return;
-
-      if (appState.isFinished) {
-        appState.wordIndex = 0;
-        appState.isFinished = false;
-      }
-      appState.isPlaying = true;
-      renderAll();
-      if (appState.voiceEnabled) {
-        speakWord(fitxa.words[appState.wordIndex]);
-      }
-      scheduleNextTick();
-    }
-
-    function pauseReading() {
-      clearPlayTimer();
-      appState.isPlaying = false;
-      stopSpeech();
-      renderPlayState();
-    }
-
-    function togglePlay() {
-      if (appState.isPlaying) {
-        pauseReading();
+      if (isPlaying) {
+        stopPlayback();
+        stopSpeech();
       } else {
-        startReading();
+        if (appState.speed === 0) {
+          showStatus(`La velocitat és 0. Puja-la per avançar automàticament o fes servir "Següent".`, `warning`);
+          return;
+        }
+        isPlaying = true;
+        updatePlayButton();
+        speakWord(currentWords[appState.wordIndex]);
+        scheduleNextTick();
       }
     }
 
     function stepWord(delta) {
-      const fitxa = FITXES[appState.activeFitxaIndex];
-      if (!fitxa) return;
-      pauseReading();
-      if (appState.isFinished && delta < 0) {
-        appState.isFinished = false;
-        appState.wordIndex = fitxa.words.length - 1;
-      } else {
-        appState.isFinished = false;
-        const nextIdx = Math.max(0, Math.min(fitxa.words.length - 1, appState.wordIndex + delta));
-        appState.wordIndex = nextIdx;
+      if (currentWords.length === 0) return;
+      stopPlayback();
+      isFinished = false;
+      const nextIdx = appState.wordIndex + delta;
+      if (nextIdx >= currentWords.length) {
+        markExerciseFinished();
+        return;
       }
-      renderCurrentWord();
-      renderWordBank();
-      if (appState.voiceEnabled) {
-        speakWord(fitxa.words[appState.wordIndex]);
-      }
-    }
-
-    function restartFitxa() {
-      pauseReading();
-      appState.wordIndex = 0;
-      appState.isFinished = false;
-      renderAll();
-    }
-
-    function restartFitxaAndPlay() {
-      appState.wordIndex = 0;
-      appState.isFinished = false;
-      startReading();
-    }
-
-    function selectFitxa(index) {
-      if (index < 0 || index >= FITXES.length) return;
-      pauseReading();
-      appState.activeFitxaIndex = index;
-      appState.wordIndex = 0;
-      appState.isFinished = false;
+      appState.wordIndex = Math.max(0, nextIdx);
+      renderWordStage(true);
       persistState();
-      renderAll();
     }
 
-    function goToNextFitxa() {
-      const nextIdx = (appState.activeFitxaIndex + 1) % FITXES.length;
-      selectFitxa(nextIdx);
+    function jumpToWord(idx) {
+      if (idx < 0 || idx >= currentWords.length) return;
+      stopPlayback();
+      isFinished = false;
+      appState.wordIndex = idx;
+      renderWordStage(true);
+      persistState();
     }
 
-    function jumpToWord(wordIdx) {
-      const fitxa = FITXES[appState.activeFitxaIndex];
-      if (!fitxa) return;
-      if (wordIdx < 0 || wordIdx >= fitxa.words.length) return;
-      pauseReading();
-      appState.wordIndex = wordIdx;
-      appState.isFinished = false;
-      renderAll();
-      if (appState.voiceEnabled) {
-        speakWord(fitxa.words[appState.wordIndex]);
-      }
-    }
-
-    function toggleVoice() {
-      appState.voiceEnabled = !appState.voiceEnabled;
-      if (!appState.voiceEnabled) {
-        stopSpeech();
-      } else {
-        const fitxa = FITXES[appState.activeFitxaIndex];
-        if (fitxa && !appState.isFinished) {
-          speakWord(fitxa.words[appState.wordIndex]);
+    function restartReading(autoStart) {
+      stopPlayback();
+      stopSpeech();
+      isFinished = false;
+      appState.wordIndex = 0;
+      renderWordStage(autoStart);
+      if (autoStart) {
+        if (appState.speed > 0) {
+          isPlaying = true;
+          updatePlayButton();
+          scheduleNextTick();
         }
       }
       persistState();
-      renderVoiceButton();
     }
 
-    function onSpeedSliderInput(val) {
-      const num = Math.max(0, Math.min(100, Number(val)));
-      appState.speedValue = num;
-      renderSpeedControl();
-      if (appState.isPlaying) {
-        scheduleNextTick();
-      }
-      persistState();
-    }
-
-    function setSpeedPreset(val) {
-      const slider = document.getElementById('speed-slider');
-      if (slider) slider.value = String(val);
-      onSpeedSliderInput(val);
-    }
-
-    function onSizeSliderInput(val) {
-      const num = Math.max(0, Math.min(100, Number(val)));
-      appState.sizeValue = num;
-      renderSizeControl();
-      fitCurrentWordToStage();
-      persistState();
-    }
-
-    function setSizePreset(val) {
-      const slider = document.getElementById('size-slider');
-      if (slider) slider.value = String(val);
-      onSizeSliderInput(val);
-    }
-
-    function fitCurrentWordToStage() {
+    function renderWordStage(shouldSpeak) {
       const wordEl = document.getElementById('word-display');
-      const stageEl = document.getElementById('reader-stage');
-      if (!wordEl || !stageEl || appState.isFinished) return;
+      const finishEl = document.getElementById('finish-banner');
+      const counterEl = document.getElementById('word-counter');
+      const progressFill = document.getElementById('progress-fill');
+      const badgeEl = document.getElementById('active-exercise-badge');
 
-      const basePx = getPxFromSize(appState.sizeValue);
-      document.documentElement.style.setProperty('--word-size-px', basePx + 'px');
-      wordEl.style.fontSize = '';
+      const ex = getExerciseById(appState.activeExerciseId);
+      if (badgeEl && ex) badgeEl.textContent = ex.title;
 
-      const available = stageEl.clientWidth - 36;
-      if (available > 0 && wordEl.scrollWidth > available) {
-        const computedPx = parseFloat(window.getComputedStyle(wordEl).fontSize) || basePx;
-        const scaledPx = Math.max(20, Math.floor(computedPx * (available / wordEl.scrollWidth)));
-        wordEl.style.fontSize = scaledPx + 'px';
-      }
-    }
-
-    function handleResetProgress(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== 'true') {
-        btn.dataset.armed = 'true';
-        btn.textContent = `Prem un altre cop per confirmar`;
-        setTimeout(function () {
-          if (btn.dataset.armed === 'true') {
-            btn.dataset.armed = 'false';
-            btn.textContent = `Esborra el progrés`;
-          }
-        }, 4000);
+      if (currentWords.length === 0) {
+        if (wordEl) {
+          wordEl.style.display = '';
+          wordEl.textContent = `Sense paraules`;
+        }
+        if (finishEl) finishEl.classList.remove('visible');
+        if (counterEl) counterEl.textContent = `0 paraules`;
+        if (progressFill) progressFill.style.width = '0%';
         return;
       }
-      btn.dataset.armed = 'false';
-      btn.textContent = `Esborra el progrés`;
-      appState.completedFitxes = [];
-      persistState();
-      renderAll();
+
+      if (appState.wordIndex >= currentWords.length) {
+        appState.wordIndex = currentWords.length - 1;
+      }
+
+      const word = currentWords[appState.wordIndex];
+      if (wordEl) {
+        wordEl.style.display = '';
+        wordEl.style.fontSize = `${appState.textSize}px`;
+        wordEl.textContent = word;
+      }
+      if (finishEl) finishEl.classList.remove('visible');
+      if (counterEl) counterEl.textContent = `Paraula ${appState.wordIndex + 1} de ${currentWords.length}`;
+
+      const pct = Math.round(((appState.wordIndex + 1) / currentWords.length) * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+
+      updateActiveWordChip();
+      if (shouldSpeak) speakWord(word);
     }
 
-    function renderFitxaList() {
-      const listEl = document.getElementById('fitxa-list');
-      if (!listEl) return;
-      listEl.innerHTML = '';
+    // --- Speed & Text Size Sync (Dedicated Handlers) ---
+    function applySpeed(val) {
+      const num = Math.min(100, Math.max(0, Math.round(Number(val) || 0)));
+      appState.speed = num;
+      const wpm = num * 2;
+      const badge = document.getElementById('speed-value-badge');
+      const wpmEl = document.getElementById('wpm-readout');
+      if (badge) badge.textContent = `${num} / 100`;
+      if (wpmEl) wpmEl.textContent = num === 0 ? `0 PPM (Manual)` : `${wpm} PPM`;
+      if (isPlaying) scheduleNextTick();
+      persistState();
+    }
 
-      FITXES.forEach(function (fitxa, idx) {
-        const li = document.createElement('li');
+    function syncSpeedFromSlider(val) {
+      const numInput = document.getElementById('input-speed');
+      if (numInput) numInput.value = val;
+      applySpeed(val);
+    }
+
+    function syncSpeedFromNumber(val) {
+      const clamped = Math.min(100, Math.max(0, Number(val) || 0));
+      const slider = document.getElementById('slider-speed');
+      if (slider) slider.value = clamped;
+      applySpeed(clamped);
+    }
+
+    function adjustSpeed(delta) {
+      const next = Math.min(100, Math.max(0, appState.speed + delta));
+      const slider = document.getElementById('slider-speed');
+      const numInput = document.getElementById('input-speed');
+      if (slider) slider.value = next;
+      if (numInput) numInput.value = next;
+      applySpeed(next);
+    }
+
+    function applyTextSize(val) {
+      const num = Math.min(120, Math.max(14, Math.round(Number(val) || 14)));
+      appState.textSize = num;
+      const badge = document.getElementById('size-value-badge');
+      const lvl = document.getElementById('size-level-label');
+      const wordEl = document.getElementById('word-display');
+      if (badge) badge.textContent = `${num} px`;
+      if (lvl) {
+        if (num < 24) lvl.textContent = `Mida base`;
+        else if (num < 48) lvl.textContent = `Mida mitjana`;
+        else if (num < 80) lvl.textContent = `Mida gran`;
+        else lvl.textContent = `Mida gegant`;
+      }
+      if (wordEl) wordEl.style.fontSize = `${num}px`;
+      persistState();
+    }
+
+    function syncSizeFromSlider(val) {
+      const numInput = document.getElementById('input-size');
+      if (numInput) numInput.value = val;
+      applyTextSize(val);
+    }
+
+    function syncSizeFromNumber(val) {
+      const raw = Number(val);
+      if (isNaN(raw)) return;
+      const clamped = Math.min(120, Math.max(14, raw));
+      const slider = document.getElementById('slider-size');
+      if (slider) slider.value = clamped;
+      applyTextSize(clamped);
+    }
+
+    function clampSizeInput(el) {
+      if (!el) return;
+      el.value = appState.textSize;
+    }
+
+    function adjustSize(delta) {
+      const next = Math.min(120, Math.max(14, appState.textSize + delta));
+      const slider = document.getElementById('slider-size');
+      const numInput = document.getElementById('input-size');
+      if (slider) slider.value = next;
+      if (numInput) numInput.value = next;
+      applyTextSize(next);
+    }
+
+    // --- Word Chips & Exercise List ---
+    function renderWordChips() {
+      const container = document.getElementById('word-chips-container');
+      const pill = document.getElementById('words-total-pill');
+      if (!container) return;
+      container.innerHTML = '';
+      if (pill) pill.textContent = `${currentWords.length} paraules`;
+
+      for (let i = 0; i < currentWords.length; i++) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'fitxa-btn' + (idx === appState.activeFitxaIndex ? ' is-active' : '');
-        btn.setAttribute('aria-current', idx === appState.activeFitxaIndex ? 'true' : 'false');
-        btn.onclick = function () {
-          selectFitxa(idx);
-        };
-
-        const isDone = appState.completedFitxes.indexOf(fitxa.id) !== -1;
-
-        const numSpan = document.createElement('span');
-        numSpan.className = 'fitxa-num';
-        numSpan.textContent = fitxa.id;
-
-        const metaSpan = document.createElement('span');
-        metaSpan.className = 'fitxa-meta';
-
-        const titleSpan = document.createElement('span');
-        titleSpan.className = 'fitxa-title';
-        titleSpan.textContent = `${fitxa.title} · ${fitxa.focus}`;
-
-        const subSpan = document.createElement('span');
-        subSpan.className = 'fitxa-sub';
-        subSpan.textContent = `${fitxa.code} · ${fitxa.words.length} paraules`;
-
-        metaSpan.appendChild(titleSpan);
-        metaSpan.appendChild(subSpan);
-
-        const statusSpan = document.createElement('span');
-        statusSpan.className = 'fitxa-status' + (isDone ? ' is-done' : '');
-        statusSpan.textContent = isDone ? `Feta` : `${fitxa.words.length}`;
-
-        btn.appendChild(numSpan);
-        btn.appendChild(metaSpan);
-        btn.appendChild(statusSpan);
-        li.appendChild(btn);
-        listEl.appendChild(li);
-      });
-
-      const progressText = document.getElementById('overall-progress-text');
-      if (progressText) {
-        progressText.textContent = `${appState.completedFitxes.length} de ${FITXES.length} fitxes completades`;
+        btn.className = i === appState.wordIndex ? 'word-chip active' : 'word-chip';
+        btn.textContent = currentWords[i];
+        btn.setAttribute('data-idx', String(i));
+        btn.onclick = (function (index) {
+          return function () { jumpToWord(index); };
+        })(i);
+        container.appendChild(btn);
       }
     }
 
-    function renderCurrentWord() {
-      const fitxa = FITXES[appState.activeFitxaIndex];
-      if (!fitxa) return;
-
-      const badgeEl = document.getElementById('active-fitxa-badge');
-      const counterEl = document.getElementById('word-counter');
-      const wordEl = document.getElementById('word-display');
-      const completionEl = document.getElementById('completion-panel');
-      const fillEl = document.getElementById('reader-progress-fill');
-      const barEl = document.getElementById('reader-progressbar');
-      const nextFitxaBtn = document.getElementById('next-fitxa-btn');
-
-      if (badgeEl) {
-        badgeEl.textContent = `${fitxa.title} · ${fitxa.focus}`;
-      }
-
-      const total = fitxa.words.length;
-      const currentHuman = Math.min(total, appState.wordIndex + 1);
-      const pct = appState.isFinished ? 100 : Math.round((currentHuman / total) * 100);
-
-      if (counterEl) {
-        counterEl.textContent = appState.isFinished
-          ? `${total} de ${total} paraules`
-          : `Paraula ${currentHuman} de ${total}`;
-      }
-
-      if (fillEl) fillEl.style.width = pct + '%';
-      if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
-
-      if (wordEl && completionEl) {
-        if (appState.isFinished) {
-          wordEl.style.display = 'none';
-          completionEl.classList.add('is-visible');
-          const compSub = document.getElementById('completion-sub');
-          if (compSub) {
-            compSub.textContent = `Has llegit totes les ${total} paraules de la ${fitxa.title}.`;
-          }
-          if (nextFitxaBtn) {
-            const hasNext = appState.activeFitxaIndex < FITXES.length - 1;
-            nextFitxaBtn.style.display = hasNext ? 'inline-flex' : 'none';
-          }
+    function updateActiveWordChip() {
+      const container = document.getElementById('word-chips-container');
+      if (!container) return;
+      const chips = container.querySelectorAll('.word-chip');
+      for (let i = 0; i < chips.length; i++) {
+        if (i === appState.wordIndex) {
+          chips[i].classList.add('active');
         } else {
-          completionEl.classList.remove('is-visible');
-          wordEl.style.display = 'inline-block';
-          wordEl.textContent = fitxa.words[appState.wordIndex] || '';
-          wordEl.classList.remove('is-popping');
-          void wordEl.offsetWidth;
-          wordEl.classList.add('is-popping');
-          fitCurrentWordToStage();
+          chips[i].classList.remove('active');
         }
       }
-
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-      if (prevBtn) prevBtn.disabled = appState.wordIndex <= 0 && !appState.isFinished;
-      if (nextBtn) nextBtn.disabled = appState.isFinished;
     }
 
-    function renderPlayState() {
-      const labelEl = document.getElementById('play-btn-label');
-      const btnEl = document.getElementById('play-btn');
-      const iconSlot = document.getElementById('play-icon-slot');
-      const statusEl = document.getElementById('stage-status-text');
-      if (!btnEl || !labelEl) return;
-
-      if (appState.isPlaying) {
-        labelEl.textContent = `Pausa`;
-        if (iconSlot) iconSlot.innerHTML = `<i data-lucide="pause" width="20" height="20"></i>`;
-        if (statusEl) statusEl.textContent = `Lectura en marxa… prem Pausa o toca el quadre per aturar.`;
-      } else if (appState.isFinished) {
-        labelEl.textContent = `Torna a llegir`;
-        if (iconSlot) iconSlot.innerHTML = `<i data-lucide="rotate-ccw" width="20" height="20"></i>`;
-        if (statusEl) statusEl.textContent = `Fitxa completada! Pots tornar-la a llegir o triar-ne una altra.`;
-      } else {
-        labelEl.textContent = `Llegeix`;
-        if (iconSlot) iconSlot.innerHTML = `<i data-lucide="play" width="20" height="20"></i>`;
-        if (statusEl) statusEl.textContent = `Prem el botó Llegeix o toca el quadre fosc per començar.`;
+    function selectExercise(id, preserveIndex) {
+      stopPlayback();
+      stopSpeech();
+      isFinished = false;
+      const ex = getExerciseById(id);
+      appState.activeExerciseId = ex.id;
+      currentWords = parseWords(ex.rawText);
+      if (!preserveIndex || appState.wordIndex >= currentWords.length) {
+        appState.wordIndex = 0;
       }
-      refreshIcons();
+      renderWordChips();
+      renderWordStage(false);
+      renderExerciseList();
+      updatePlayButton();
+      persistState();
     }
 
-    function renderVoiceButton() {
-      const btn = document.getElementById('voice-btn');
-      const label = document.getElementById('voice-label');
-      const iconSlot = document.getElementById('voice-icon-slot');
-      const note = document.getElementById('voice-note');
-      if (!btn || !label) return;
+    function renderExerciseList() {
+      const list = document.getElementById('exercise-list');
+      if (!list) return;
+      list.innerHTML = '';
+      const all = getAllExercises();
 
-      btn.setAttribute('aria-pressed', appState.voiceEnabled ? 'true' : 'false');
-      if (appState.voiceEnabled) {
-        btn.classList.add('is-on');
-        label.textContent = `Veu alta: Activada`;
-      } else {
-        btn.classList.remove('is-on');
-        label.textContent = `Veu alta: Apagada`;
+      for (let i = 0; i < all.length; i++) {
+        const ex = all[i];
+        const isCustom = ex.id.indexOf('custom_') === 0;
+        const isActive = ex.id === appState.activeExerciseId;
+        const isDone = appState.completedIds.indexOf(ex.id) !== -1;
+        const wordsCount = parseWords(ex.rawText).length;
+
+        const card = document.createElement('div');
+        card.className = isActive ? 'exercise-item active' : 'exercise-item';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.onclick = (function (exerciseId) {
+          return function () { selectExercise(exerciseId, false); };
+        })(ex.id);
+        card.onkeydown = (function (exerciseId) {
+          return function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectExercise(exerciseId, false);
+            }
+          };
+        })(ex.id);
+
+        const top = document.createElement('div');
+        top.className = 'exercise-item-top';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'exercise-name';
+        nameSpan.textContent = ex.title;
+        top.appendChild(nameSpan);
+
+        if (isDone) {
+          const doneTag = document.createElement('span');
+          doneTag.className = 'tag-pill tag-done';
+          doneTag.textContent = `Fet`;
+          top.appendChild(doneTag);
+        } else if (isCustom) {
+          const customTag = document.createElement('span');
+          customTag.className = 'tag-pill tag-custom';
+          customTag.textContent = `Personalitzat`;
+          top.appendChild(customTag);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'exercise-meta';
+
+        const focusSpan = document.createElement('span');
+        focusSpan.textContent = ex.focus || `Text lliure`;
+        meta.appendChild(focusSpan);
+
+        const countSpan = document.createElement('span');
+        countSpan.textContent = `${wordsCount} paraules`;
+        meta.appendChild(countSpan);
+
+        card.appendChild(top);
+        card.appendChild(meta);
+
+        if (isCustom) {
+          const actions = document.createElement('div');
+          actions.className = 'custom-item-actions';
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-danger-soft btn-sm';
+          delBtn.textContent = `Esborrar`;
+          delBtn.onclick = (function (exerciseId, buttonEl) {
+            return function (e) {
+              e.stopPropagation();
+              if (buttonEl.dataset.armed !== 'true') {
+                buttonEl.dataset.armed = 'true';
+                buttonEl.textContent = `Clica un altre cop per esborrar`;
+                return;
+              }
+              deleteCustomExercise(exerciseId);
+            };
+          })(ex.id, delBtn);
+
+          actions.appendChild(delBtn);
+          card.appendChild(actions);
+        }
+
+        list.appendChild(card);
       }
+    }
 
-      if (iconSlot) {
-        const iconName = appState.voiceEnabled ? 'volume-2' : 'volume-x';
-        iconSlot.innerHTML = `<i data-lucide="${iconName}" width="20" height="20"></i>`;
-      }
-
-      if (note) {
-        if (!speechSupported) {
-          note.textContent = `Aquest navegador no disposa de síntesi de veu en veu alta.`;
-        } else if (appState.voiceEnabled) {
-          note.textContent = `Cada paraula que surti al quadre es llegirà en veu alta.`;
-        } else {
-          note.textContent = ``;
+    // --- Side Tabs & Custom Free Text ---
+    function switchSideTab(tabName) {
+      activeSideTab = tabName;
+      const tabs = ['fitxes', 'lliure', 'sessions'];
+      for (let i = 0; i < tabs.length; i++) {
+        const t = tabs[i];
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) {
+          btn.classList.toggle('active', t === tabName);
+          btn.setAttribute('aria-selected', t === tabName ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.classList.toggle('visible', t === tabName);
         }
       }
-      refreshIcons();
+      if (tabName === 'sessions') renderSavedSessionsList();
     }
 
-    function renderSpeedControl() {
-      const slider = document.getElementById('speed-slider');
-      const valDisplay = document.getElementById('speed-value-display');
-      const wpmDisplay = document.getElementById('speed-wpm-display');
-      if (slider) slider.value = String(appState.speedValue);
-      if (valDisplay) valDisplay.textContent = String(appState.speedValue);
-
-      const wpm = getWpmFromSpeed(appState.speedValue);
-      if (wpmDisplay) {
-        wpmDisplay.textContent = wpm === 0 ? `0 ppm (aturat)` : `${wpm} paraules/min`;
-      }
-
-      const presets = document.querySelectorAll('[data-speed-preset]');
-      presets.forEach(function (chip) {
-        const pVal = Number(chip.getAttribute('data-speed-preset'));
-        chip.classList.toggle('is-selected', pVal === appState.speedValue);
-      });
-    }
-
-    function renderSizeControl() {
-      const slider = document.getElementById('size-slider');
-      const valDisplay = document.getElementById('size-value-display');
-      const labelDisplay = document.getElementById('size-label-display');
-      const px = getPxFromSize(appState.sizeValue);
-
-      if (slider) slider.value = String(appState.sizeValue);
-      if (valDisplay) valDisplay.textContent = String(appState.sizeValue);
-      if (labelDisplay) labelDisplay.textContent = `${getSizeLabel(appState.sizeValue)} (${px} px)`;
-
-      document.documentElement.style.setProperty('--word-size-px', px + 'px');
-
-      const presets = document.querySelectorAll('[data-size-preset]');
-      presets.forEach(function (chip) {
-        const pVal = Number(chip.getAttribute('data-size-preset'));
-        chip.classList.toggle('is-selected', pVal === appState.sizeValue);
-      });
-    }
-
-    function renderWordBank() {
-      const fitxa = FITXES[appState.activeFitxaIndex];
-      const grid = document.getElementById('word-bank-grid');
-      const countEl = document.getElementById('word-bank-count');
-      if (!fitxa || !grid) return;
-
-      if (countEl) countEl.textContent = `${fitxa.words.length} paraules`;
-      grid.innerHTML = '';
-
-      fitxa.words.forEach(function (w, idx) {
-        const pill = document.createElement('button');
-        pill.type = 'button';
-        pill.className = 'word-pill' + (idx === appState.wordIndex && !appState.isFinished ? ' is-current' : '');
-        pill.textContent = w;
-        pill.onclick = function () {
-          jumpToWord(idx);
-        };
-        grid.appendChild(pill);
-      });
-    }
-
-    function renderAll() {
-      renderFitxaList();
-      renderCurrentWord();
-      renderPlayState();
-      renderVoiceButton();
-      renderSpeedControl();
-      renderSizeControl();
-      renderWordBank();
-    }
-
-    function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
-    }
-
-    async function persistState() {
-      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
-      try {
-        await window.notebookAppApi.setAppState({
-          activeFitxaIndex: appState.activeFitxaIndex,
-          speedValue: appState.speedValue,
-          sizeValue: appState.sizeValue,
-          voiceEnabled: appState.voiceEnabled,
-          completedFitxes: appState.completedFitxes
-        });
-      } catch (err) {
-        // Ignore persistence errors
-      }
-    }
-
-    function restoreFromState(saved) {
-      if (!saved || typeof saved !== 'object') return;
-      if (typeof saved.activeFitxaIndex === 'number' && saved.activeFitxaIndex >= 0 && saved.activeFitxaIndex < FITXES.length) {
-        appState.activeFitxaIndex = saved.activeFitxaIndex;
-      }
-      if (typeof saved.speedValue === 'number' && saved.speedValue >= 0 && saved.speedValue <= 100) {
-        appState.speedValue = saved.speedValue;
-      }
-      if (typeof saved.sizeValue === 'number' && saved.sizeValue >= 0 && saved.sizeValue <= 100) {
-        appState.sizeValue = saved.sizeValue;
-      }
-      if (typeof saved.voiceEnabled === 'boolean') {
-        appState.voiceEnabled = saved.voiceEnabled;
-      }
-      if (Array.isArray(saved.completedFitxes)) {
-        appState.completedFitxes = saved.completedFitxes.filter(function (id) {
-          return typeof id === 'string';
-        });
-      }
-    }
-
-    function handleKeyboard(e) {
-      const target = e.target;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+    function practiceCustomText() {
+      clearCustomFormMsg();
+      const titleInput = document.getElementById('custom-title');
+      const textInput = document.getElementById('custom-text');
+      const raw = textInput ? textInput.value : '';
+      const words = parseWords(raw);
+      if (words.length === 0) {
+        showCustomFormMsg(`Escriu almenys una paraula per poder practicar.`, `warning`);
         return;
       }
+      const title = (titleInput && titleInput.value.trim()) ? titleInput.value.trim() : `Pràctica lliure`;
+      const tempId = `custom_live`;
+      let existingIdx = -1;
+      for (let i = 0; i < appState.customExercises.length; i++) {
+        if (appState.customExercises[i].id === tempId) {
+          existingIdx = i;
+          break;
+        }
+      }
+      const item = {
+        id: tempId,
+        title: title,
+        focus: `Text lliure`,
+        rawText: raw.trim()
+      };
+      if (existingIdx >= 0) appState.customExercises[existingIdx] = item;
+      else appState.customExercises.unshift(item);
+
+      selectExercise(tempId, false);
+      showCustomFormMsg(`Text carregat al visor! Prem "Començar" per llegir.`, `success`);
+    }
+
+    function saveCustomExercise() {
+      clearCustomFormMsg();
+      const titleInput = document.getElementById('custom-title');
+      const textInput = document.getElementById('custom-text');
+      const raw = textInput ? textInput.value : '';
+      const words = parseWords(raw);
+      if (words.length === 0) {
+        showCustomFormMsg(`Escriu algunes paraules abans de desar la fitxa.`, `warning`);
+        return;
+      }
+      const title = (titleInput && titleInput.value.trim())
+        ? titleInput.value.trim()
+        : `Fitxa personalitzada ${appState.customExercises.length + 1}`;
+      const newId = `custom_${Date.now()}`;
+      appState.customExercises.unshift({
+        id: newId,
+        title: title,
+        focus: `Text lliure`,
+        rawText: raw.trim()
+      });
+      if (titleInput) titleInput.value = '';
+      if (textInput) textInput.value = '';
+      selectExercise(newId, false);
+      switchSideTab('fitxes');
+      showStatus(`Fitxa personalitzada "${title}" desada a la llista.`, `success`);
+    }
+
+    function deleteCustomExercise(exerciseId) {
+      appState.customExercises = appState.customExercises.filter(function (ex) {
+        return ex.id !== exerciseId;
+      });
+      if (appState.activeExerciseId === exerciseId) {
+        selectExercise(BUILTIN_EXERCISES[0].id, false);
+      } else {
+        renderExerciseList();
+        persistState();
+      }
+    }
+
+    // --- Student Name, Save Session, Export & Import ---
+    function handleStudentNameChange(val) {
+      appState.studentName = val;
+      persistState();
+    }
+
+    function buildSessionPayload() {
+      const dateIso = getTodayIso();
+      const student = String(appState.studentName || '').trim() || `Alumne`;
+      return {
+        version: 1,
+        studentName: student,
+        date: dateIso,
+        sessionLabel: buildSessionLabel(student, dateIso),
+        activeExerciseId: appState.activeExerciseId,
+        wordIndex: appState.wordIndex,
+        speed: appState.speed,
+        textSize: appState.textSize,
+        speechEnabled: appState.speechEnabled,
+        completedIds: appState.completedIds.slice(),
+        customExercises: appState.customExercises.slice()
+      };
+    }
+
+    async function saveCurrentSession() {
+      const nameInput = document.getElementById('student-name');
+      const rawName = nameInput ? nameInput.value.trim() : appState.studentName.trim();
+      if (!rawName) {
+        if (nameInput) nameInput.focus();
+        showStatus(`Escriu primer el nom de l'alumne/a per guardar la sessió amb el seu nom i la data.`, `warning`);
+        return;
+      }
+      appState.studentName = rawName;
+      const payload = buildSessionPayload();
+      const entryId = `${sanitizeFilenamePart(rawName)}_${payload.date}`;
+      payload.id = entryId;
+
+      let replaced = false;
+      for (let i = 0; i < appState.savedSessions.length; i++) {
+        if (appState.savedSessions[i].id === entryId) {
+          appState.savedSessions[i] = payload;
+          replaced = true;
+          break;
+        }
+      }
+      if (!replaced) appState.savedSessions.unshift(payload);
+      if (appState.savedSessions.length > 25) {
+        appState.savedSessions = appState.savedSessions.slice(0, 25);
+      }
+
+      await persistState();
+      renderSavedSessionsList();
+      showStatus(`Sessió guardada: ${payload.sessionLabel}`, `success`);
+    }
+
+    function exportCurrentSession() {
+      const nameInput = document.getElementById('student-name');
+      const rawName = nameInput ? nameInput.value.trim() : appState.studentName.trim();
+      if (!rawName) {
+        if (nameInput) nameInput.focus();
+        showStatus(`Escriu el nom de l'alumne/a perquè el fitxer exportat porti el seu nom i la data.`, `warning`);
+        return;
+      }
+      appState.studentName = rawName;
+      const payload = buildSessionPayload();
+      const filename = buildExportFilename(rawName, payload.date);
+      const jsonContent = JSON.stringify(payload, null, 2);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: jsonContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([jsonContent], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+      persistState();
+      showStatus(`Sessió exportada: ${filename}`, `success`);
+    }
+
+    function triggerImportPicker() {
+      const picker = document.getElementById('import-file-input');
+      if (picker) {
+        picker.value = '';
+        picker.click();
+      }
+    }
+
+    function handleImportFile(inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+      const file = inputEl.files[0];
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(String(ev.target.result || ''));
+          if (!parsed || typeof parsed !== 'object' || typeof parsed.activeExerciseId !== 'string') {
+            showStatus(`El fitxer seleccionat no té un format de sessió vàlid.`, `error`);
+            return;
+          }
+          restoreSessionObject(parsed);
+          showStatus(`Sessió importada correctament: ${parsed.studentName || 'Alumne'} (${parsed.date || getTodayIso()}).`, `success`);
+        } catch (err) {
+          showStatus(`No s'ha pogut llegir el fitxer. Comprova que sigui un fitxer exportat de l'entrenador.`, `error`);
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function restoreSessionObject(sessionObj) {
+      stopPlayback();
+      stopSpeech();
+      applyLoadedState(sessionObj);
+
+      const nameInput = document.getElementById('student-name');
+      if (nameInput) nameInput.value = appState.studentName;
+
+      const sliderSpeed = document.getElementById('slider-speed');
+      const numSpeed = document.getElementById('input-speed');
+      if (sliderSpeed) sliderSpeed.value = appState.speed;
+      if (numSpeed) numSpeed.value = appState.speed;
+      applySpeed(appState.speed);
+
+      const sliderSize = document.getElementById('slider-size');
+      const numSize = document.getElementById('input-size');
+      if (sliderSize) sliderSize.value = appState.textSize;
+      if (numSize) numSize.value = appState.textSize;
+      applyTextSize(appState.textSize);
+
+      updateSpeechButton();
+      selectExercise(appState.activeExerciseId, true);
+      persistState();
+    }
+
+    function renderSavedSessionsList() {
+      const container = document.getElementById('saved-sessions-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const sessions = appState.savedSessions || [];
+      if (sessions.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.textContent = `Encara no hi ha cap sessió guardada. Escriu el nom de l'alumne/a i prem "Guardar".`;
+        empty.appendChild(p);
+        container.appendChild(empty);
+        return;
+      }
+
+      for (let i = 0; i < sessions.length; i++) {
+        const s = sessions[i];
+        const row = document.createElement('div');
+        row.className = 'session-card-row';
+
+        const info = document.createElement('div');
+        info.style.display = 'flex';
+        info.style.flexDirection = 'column';
+        info.style.gap = '2px';
+
+        const title = document.createElement('strong');
+        title.textContent = s.sessionLabel || `${s.studentName} — ${s.date}`;
+        info.appendChild(title);
+
+        const sub = document.createElement('span');
+        sub.style.fontSize = 'var(--label-size)';
+        sub.style.color = 'var(--on-surface-variant)';
+        sub.textContent = `${s.activeExerciseId} · ${s.speed * 2} PPM · ${s.completedIds ? s.completedIds.length : 0} fitxes fetes`;
+        info.appendChild(sub);
+
+        const loadBtn = document.createElement('button');
+        loadBtn.type = 'button';
+        loadBtn.className = 'btn btn-soft btn-sm';
+        loadBtn.textContent = `Carregar`;
+        loadBtn.onclick = (function (sessionData) {
+          return function () {
+            restoreSessionObject(sessionData);
+            showStatus(`Sessió carregada: ${sessionData.sessionLabel || sessionData.studentName}`, `success`);
+          };
+        })(s);
+
+        row.appendChild(info);
+        row.appendChild(loadBtn);
+        container.appendChild(row);
+      }
+    }
+
+    // --- Keyboard Shortcuts ---
+    document.addEventListener('keydown', function (e) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
       if (e.code === 'Space') {
         e.preventDefault();
-        togglePlay();
+        togglePlayPause();
       } else if (e.code === 'ArrowRight') {
         e.preventDefault();
         stepWord(1);
@@ -1787,32 +2110,43 @@
         e.preventDefault();
         stepWord(-1);
       }
-    }
+    });
 
+    // --- Initialization ---
     async function initApp() {
-      if (speechSupported && window.speechSynthesis) {
-        cachedCatalanVoice = pickCatalanVoice();
-        if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-          window.speechSynthesis.onvoiceschanged = function () {
-            cachedCatalanVoice = pickCatalanVoice();
-          };
-        }
+      const dateEl = document.getElementById('today-date-text');
+      if (dateEl) dateEl.textContent = getTodayDisplay();
+
+      if ('speechSynthesis' in window) {
+        refreshCatalanVoice();
+        window.speechSynthesis.onvoiceschanged = refreshCatalanVoice;
       }
 
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
         try {
           const saved = await window.notebookAppApi.getAppState();
-          if (saved) {
-            restoreFromState(saved);
-          }
-        } catch (err) {
-          // Ignore restore errors
-        }
+          if (saved) applyLoadedState(saved);
+        } catch (e) {}
       }
 
-      renderAll();
-      document.addEventListener('keydown', handleKeyboard);
-      window.addEventListener('resize', fitCurrentWordToStage);
+      const nameInput = document.getElementById('student-name');
+      if (nameInput) nameInput.value = appState.studentName || '';
+
+      const sliderSpeed = document.getElementById('slider-speed');
+      const numSpeed = document.getElementById('input-speed');
+      if (sliderSpeed) sliderSpeed.value = appState.speed;
+      if (numSpeed) numSpeed.value = appState.speed;
+
+      const sliderSize = document.getElementById('slider-size');
+      const numSize = document.getElementById('input-size');
+      if (sliderSize) sliderSize.value = appState.textSize;
+      if (numSize) numSize.value = appState.textSize;
+
+      updateSpeechButton();
+      applySpeed(appState.speed);
+      applyTextSize(appState.textSize);
+      selectExercise(appState.activeExerciseId, true);
+      renderSavedSessionsList();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
