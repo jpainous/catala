@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧩 Constructor de Paraules</title>
+<style>
+:root{--bf:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;font-size:var(--bf);min-height:100vh;background:linear-gradient(135deg,#6a11cb,#2575fc);color:#222}
+.hidden{display:none!important}
+.screen{max-width:1250px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.22);padding:22px}
+.setup-card{max-width:700px;margin:36px auto;text-align:center}
+.setup-card h1{font-size:2rem;margin-bottom:8px}
+.setup-card p{color:#444;font-size:1.1rem;margin-bottom:6px}
+label{display:block;margin:14px 0 4px;font-weight:700;text-align:left}
+input[type=text],textarea{width:100%;padding:12px;font-size:1.15rem;border:3px solid #cfcfcf;border-radius:12px;font-family:inherit}
+input[type=text]:focus,textarea:focus{outline:none;border-color:#2575fc;box-shadow:0 0 0 3px rgba(37,117,252,.15)}
+textarea{min-height:100px;resize:vertical}
+.btn{border:none;padding:10px 16px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:0 4px 12px rgba(0,0,0,.14);background:#eee;color:#333}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,#7f00ff,#00d4ff);color:#fff}
+.btn.success{background:linear-gradient(135deg,#11998e,#38ef7d);color:#fff}
+.btn.danger{background:linear-gradient(135deg,#ff512f,#dd2476);color:#fff}
+.btn.warning{background:linear-gradient(135deg,#f7971e,#ffd200);color:#333}
+.btn.small{padding:6px 10px;font-size:.9rem;border-radius:9px}
+.btn.big{font-size:1.2rem;padding:13px 20px}
+.btn.top{background:rgba(255,255,255,.92)}
+.btn.clear{background:linear-gradient(135deg,#f6d365,#fda085);color:#333}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mt{margin-top:12px}
+.mb{margin-bottom:12px}
+.resume-box{background:#eef7ff;border:3px solid #b8dcff;border-radius:14px;padding:14px;margin-bottom:14px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:14px 16px;border-radius:16px;color:#fff;margin-bottom:16px}
+.topbar h1{font-size:1.5rem;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+#studentInfo{font-size:1.05rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.stat-value{font-size:1.6rem;font-weight:900}
+.stat-label{font-size:.85rem;color:#555;font-weight:700}
+.progress-wrap{grid-column:1/-1;background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.progress-track{height:18px;background:#e9e9e9;border-radius:9px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#00c6ff,#0072ff);transition:width .35s}
+.card-section{background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.section-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.section-header h2{font-size:1.25rem}
+.syllables-grid{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 18px;border-radius:14px;font-size:1.4rem;font-weight:900;color:#fff;cursor:pointer;user-select:none;box-shadow:0 6px 14px rgba(0,0,0,.16);transition:transform .12s;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+.chip:hover{transform:translateY(-3px) scale(1.05)}
+.hint{color:#555;font-size:.95rem;margin:4px 0 10px}
+.input-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#wordInput{flex:1;min-width:200px;font-size:1.3rem}
+.feedback{margin-top:12px;padding:12px;border-radius:12px;font-weight:800;font-size:1.05rem;border:3px solid transparent}
+.feedback.success{background:#d4edda;color:#155724;border-color:#b8dfc3}
+.feedback.error{background:#f8d7da;color:#721c24;border-color:#f0b6bd}
+.feedback.info{background:#d1ecf1;color:#0c5460;border-color:#a9dbe4}
+.feedback.warning{background:#fff3cd;color:#856404;border-color:#ffeeba}
+.validation-prompt{margin-top:12px;padding:12px;border-radius:12px;background:#fff8e1;border:3px solid #ffd54f;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.columns-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.column{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.column-header{padding:10px 12px;color:#fff;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:1.05rem}
+.col1 .column-header{background:linear-gradient(135deg,#f6d365,#fda085)}
+.col2 .column-header{background:linear-gradient(135deg,#84fab0,#8fd3f4)}
+.col3 .column-header{background:linear-gradient(135deg,#a18cd1,#fbc2eb)}
+.col4 .column-header{background:linear-gradient(135deg,#fa709a,#fee140)}
+.column-count{background:rgba(255,255,255,.28);border-radius:999px;padding:3px 9px;font-size:.9rem}
+.column-body{padding:10px;display:flex;flex-direction:column;gap:7px;min-height:100px;max-height:300px;overflow-y:auto}
+.word-item{background:#f8f9fa;border-radius:10px;padding:8px 10px;font-size:1.1rem;font-weight:700;border-left:5px solid #ccc;animation:pop .25s ease}
+.col1 .word-item{border-left-color:#fda085}.col2 .word-item{border-left-color:#8fd3f4}
+.col3 .word-item{border-left-color:#c9a0ff}.col4 .word-item{border-left-color:#fa709a}
+.pending-body{display:flex;flex-direction:column;gap:8px}
+.pending-item{background:#fff8e1;border-left:5px solid #ffb300;border-radius:10px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;animation:pop .25s ease}
+.pending-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.1rem}
+.badge{background:#ffb300;color:#333;border-radius:999px;padding:3px 9px;font-size:.8rem;font-weight:900}
+.badge.mode{background:#2575fc;color:#fff}
+.pending-actions{display:flex;gap:6px}
+.mode-indicator{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:.9rem;font-weight:800}
+/* Teacher panel */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;justify-content:center;align-items:flex-start;padding:20px;overflow-y:auto}
+.teacher-card{background:#fff;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.3);padding:24px;max-width:820px;width:100%;margin:20px auto}
+.teacher-card h2{font-size:1.6rem;margin-bottom:12px}
+.teacher-section{background:#f8f9fa;border-radius:14px;padding:16px;margin-bottom:14px;border:2px solid #e9ecef}
+.teacher-section h3{font-size:1.15rem;margin-bottom:8px}
+.radio-group{display:flex;flex-direction:column;gap:8px}
+.radio-group label{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;margin:0}
+.radio-group input[type=radio]{width:18px;height:18px}
+.word-list{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.word-list-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:6px 10px;border:1px solid #e0e0e0}
+.word-list-item span{font-weight:700}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:700px){.topbar{flex-direction:column;align-items:flex-start}.chip{font-size:1.2rem;padding:8px 14px}}
+</style>
+</head>
+<body>
+
+<!-- SETUP -->
+<section id="setupScreen" class="screen">
+<div class="card setup-card">
+<h1>🧩 Constructor de Paraules</h1>
+<p>Combina les síl·labes per formar paraules en català.<br>Escriu-les separades amb guions: <strong>ca-sa</strong></p>
+<div id="resumePrompt" class="resume-box hidden">
+<p>S'ha trobat una sessió de <strong id="resumeName"></strong> amb <strong id="resumeCount"></strong>.</p>
+<button id="resumeBtn" class="btn success">✅ Continuar</button>
+<button id="newSessionBtn" class="btn danger">🗑️ Nova sessió</button>
+<hr style="margin:10px 0">
+</div>
+<label for="studentName">Nom de l'alumne</label>
+<input type="text" id="studentName" placeholder="Escriu el teu nom" autocomplete="off">
+<label for="classGroup">Curs / Grup</label>
+<input type="text" id="classGroup" placeholder="Ex: 5è A" autocomplete="off">
+<div class="row mt" style="justify-content:center">
+<button id="startBtn" class="btn primary big">🚀 Comença</button>
+<button id="cancelEditBtn" class="btn hidden">↩️ Cancel·la</button>
+</div>
+</div>
+</section>
+
+<!-- GAME -->
+<section id="gameScreen" class="screen hidden">
+<header class="topbar">
+<div>
+<h1>🧩 Constructor de Paraules</h1>
+<div id="studentInfo">
+<span>👤 <strong id="displayName"></strong></span>
+<span>🎓 <strong id="displayClass"></strong></span>
+<span class="mode-indicator" id="modeIndicator">🔵 Automàtic</span>
+<button id="editStudentBtn" class="btn small top">✏️</button>
+</div>
+</div>
+<div class="row">
+<button id="saveBtn" class="btn top small">💾 Guardar</button>
+<button id="exportTxtBtn" class="btn primary small">📄 TXT</button>
+<button id="exportCsvBtn" class="btn success small">📊 CSV</button>
+<button id="teacherBtn" class="btn warning small">👨‍🏫 Professor</button>
+<button id="resetBtn" class="btn danger small">🔄 Nova</button>
+</div>
+</header>
+
+<div class="stats-bar">
+<div class="stat"><div class="stat-value" id="totalFound">0</div><div class="stat-label">trobades</div></div>
+<div class="stat"><div class="stat-value" id="pendingStat">0</div><div class="stat-label">pendents</div></div>
+<div class="stat"><div class="stat-value"><span id="found1">0</span>/<span id="possible1">0</span></div><div class="stat-label">1 síl·laba</div></div>
+<div class="stat"><div class="stat-value"><span id="found2">0</span>/<span id="possible2">0</span></div><div class="stat-label">2 síl·labes</div></div>
+<div class="stat"><div class="stat-value"><span id="found3">0</span>/<span id="possible3">0</span></div><div class="stat-label">3 síl·labes</div></div>
+<div class="stat"><div class="stat-value"><span id="found4">0</span>/<span id="possible4">0</span></div><div class="stat-label">4+</div></div>
+<div class="progress-wrap"><div class="stat-label">Progrés</div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div></div>
+</div>
+
+<section class="card-section">
+<div class="section-header"><h2>🔤 Síl·labes</h2><button id="shuffleBtn" class="btn small top">🔀 Barreja</button></div>
+<div id="syllablesContainer" class="syllables-grid"></div>
+</section>
+
+<section class="card-section">
+<label for="wordInput">✍️ Escriu la paraula amb guions</label>
+<p class="hint">Fes clic a les síl·labes o escriu amb guions (ex: ca-sa)</p>
+<div class="input-row">
+<input type="text" id="wordInput" placeholder="ex: ca-sa" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="clearBtn" class="btn clear big">⌫</button>
+<button id="checkBtn" class="btn primary big">Comprova</button>
+</div>
+<div id="feedback" class="feedback hidden"></div>
+<div id="validationPrompt" class="validation-prompt hidden">
+<span id="validationPromptText"></span>
+<button id="sendToValidationBtn" class="btn warning">📨 Enviar a validació</button>
+</div>
+</section>
+
+<section class="columns-panel">
+<div class="column col1"><div class="column-header"><span>1 síl·laba</span><span class="column-count" id="colCount1">0/0</span></div><div class="column-body" id="colBody1"></div></div>
+<div class="column col2"><div class="column-header"><span>2 síl·labes</span><span class="column-count" id="colCount2">0/0</span></div><div class="column-body" id="colBody2"></div></div>
+<div class="column col3"><div class="column-header"><span>3 síl·labes</span><span class="column-count" id="colCount3">0/0</span></div><div class="column-body" id="colBody3"></div></div>
+<div class="column col4"><div class="column-header"><span>4+</span><span class="column-count" id="colCount4">0/0</span></div><div class="column-body" id="colBody4"></div></div>
+</section>
+
+<section class="card-section">
+<div class="section-header"><h2>🕵️ Pendents de validació</h2><span class="column-count" id="pendingCount">0</span></div>
+<div id="pendingBody" class="pending-body"></div>
+</section>
+</section>
+
+<!-- TEACHER PANEL -->
+<section id="teacherOverlay" class="overlay hidden">
+<div class="teacher-card">
+<div class="row" style="justify-content:space-between">
+<h2>👨‍🏫 Mode Professor</h2>
+<button id="closeTeacherBtn" class="btn danger">✖ Tancar</button>
+</div>
+
+<!-- MODE -->
+<div class="teacher-section">
+<h3>📋 Mode de validació</h3>
+<div class="radio-group">
+<label><input type="radio" name="valMode" value="auto"> 🔵 Només llistat automàtic</label>
+<label><input type="radio" name="valMode" value="teacher"> 🟢 Només llista del professor</label>
+<label><input type="radio" name="valMode" value="combined"> 🟡 Combinat (automàtic + professor)</label>
+</div>
+<p class="hint" id="modeInfo"></p>
+</div>
+
+<!-- SYLLABLES -->
+<div class="teacher-section">
+<h3>🔤 Síl·labes personalitzades</h3>
+<p class="hint">Enganxa les síl·labes separades per espais, comes o salts de línia. Si es deixa buit, es fan servir les síl·labes per defecte.</p>
+<textarea id="teacherSyllables" placeholder="mos pi ve ta lo ra vent gat llo la pa sa ca di po ga ma da so pe co got te na ba tu"></textarea>
+<div class="row mt">
+<button id="applySyllablesBtn" class="btn primary small">Aplicar síl·labes</button>
+<button id="clearSyllablesBtn" class="btn small">Tornar a defecte</button>
+<span id="syllablesInfo" class="hint"></span>
+</div>
+</div>
+
+<!-- WORDS -->
+<div class="teacher-section">
+<h3>📝 Paraules del professor (una per línia)</h3>
+<p class="hint">Escriu les paraules separades per guions: ca-sa, pi, sa-ba-te-ta</p>
+<textarea id="teacherWords" placeholder="ca-sa&#10;pi&#10;sa-ba-te-ta&#10;pi-ca-pi-ca"></textarea>
+<div class="row mt">
+<button id="applyWordsBtn" class="btn primary small">Afegir paraules</button>
+<button id="clearWordsBtn" class="btn small">Esborrar llista</button>
+<span id="wordsInfo" class="hint"></span>
+</div>
+<h3 class="mt">Llista actual de paraules del professor</h3>
+<div id="teacherWordList" class="word-list"></div>
+</div>
+
+<!-- PENDING -->
+<div class="teacher-section">
+<h3>🕵️ Paraules pendents dels alumnes</h3>
+<div id="teacherPendingList" class="word-list"></div>
+<p class="hint" id="teacherPendingInfo"></p>
+</div>
+
+<!-- MANUAL ADD -->
+<div class="teacher-section">
+<h3>➕ Afegir paraula manualment</h3>
+<div class="row">
+<input type="text" id="manualWordInput" placeholder="ex: ga-to" style="flex:1">
+<button id="manualAddBtn" class="btn success small">Afegir</button>
+</div>
+</div>
+
+<!-- EXPORT/IMPORT -->
+<div class="teacher-section">
+<h3>💾 Exportar / Importar configuració</h3>
+<div class="row">
+<button id="exportConfigBtn" class="btn primary small">⬇️ Exportar JSON</button>
+<button id="importConfigBtn" class="btn success small">⬆️ Importar JSON</button>
+</div>
+<textarea id="configArea" class="mt" placeholder="Enganxa aquí un JSON de configuració per importar..." style="min-height:60px;font-size:.85rem"></textarea>
+</div>
+
+<div class="row mt" style="justify-content:center">
+<button id="saveTeacherBtn" class="btn primary big">💾 Guardar i tancar</button>
+</div>
+</div>
+</section>
+
+<script>
+const STORAGE_KEY="constructorSilabes_v3";
+const DEFAULT_SYLLABLES=["mos","pi","ve","ta","lo","ra","vent","gat","llo","la","pa","sa","ca","di","po","ga","ma","da","so","pe","co","got","te","na","ba","tu"];
+const DEFAULT_WORDS={
+1:["pi","vent","gat","la","pa","ca","ma","so","got","te","na","tu","mos","ve","lo","sa"],
+2:["mosca","pipa","pica","piga","pila","pita","vela","vera","veta","tapa","tala","taca","taló","llosa","laca","lata","lapa","lama","casa","cama","capa","cada","cara","sana","sala","saló","saca","data","dada","dama","daga","gata","gala","gana","gasa","mapa","mata","maca","nata","poma","poca","poda","polo","posa","pota","sopa","sota","sola","soca","tema","tela","teca","tuba","tuca","tuna","racó","rata","rada","rama","rasa","dina","dita","diga","coca","copa","coma","cosa","coco","pana","papa","pasa","pata","paca"],
+3:["pilota","picada","pipeta","pirata","gateta","mostela","cadira","patata","sabata","natura","nadala","tapeta","tetera","vegada","ratera"],
+4:["sabateta","picapica","patatera","piconada"]
+};
+
+function normalize(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function storageGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function storageSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function storageRemove(k){try{localStorage.removeItem(k)}catch(e){}}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+let session=null,editMode=false,foundSet=new Set(),pendingSet=new Set(),feedbackTimer=null,lastPending=null;
+
+function createSession(n,g){return{studentName:n.trim(),classGroup:g.trim(),startedAt:new Date().toISOString(),lastSaved:new Date().toISOString(),validationMode:"auto",customSyllables:[],customWords:[],syllablesOrder:shuffle(DEFAULT_SYLLABLES),found:[],pending:[]}}
+function saveSession(msg){if(!session)return;session.lastSaved=new Date().toISOString();storageSet(STORAGE_KEY,JSON.stringify(session));if(msg)showFeedback("💾 Guardat.","info")}
+function loadSession(){const r=storageGet(STORAGE_KEY);if(!r)return null;try{const o=JSON.parse(r);if(!o||!Array.isArray(o.found))return null;if(!Array.isArray(o.pending))o.pending=[];if(!Array.isArray(o.customSyllables))o.customSyllables=[];if(!Array.isArray(o.customWords))o.customWords=[];if(!o.validationMode)o.validationMode="auto";return o}catch(e){return null}}
+
+function getActiveSyllables(){return(session&&session.customSyllables.length>0)?session.customSyllables:DEFAULT_SYLLABLES}
+function getActiveSyllableSet(){return new Set(getActiveSyllables().map(normalize))}
+
+function getActiveDictionary(){
+const d={};
+const m=session?session.validationMode:"auto";
+if(m==="auto"||m==="combined"){
+for(const[cat,words]of Object.entries(DEFAULT_WORDS)){
+for(const w of words){const n=normalize(w);if(!d[n])d[n]={original:w,display:w,category:parseInt(cat),source:"auto"}}
+}}
+if(m==="teacher"||m==="combined"){
+for(const cw of session.customWords){
+const n=cw.normalized;
+if(!d[n])d[n]={original:cw.display.replace(/-/g,""),display:cw.display,category:cw.category,source:"teacher"}
+}}
+return d;
+}
+
+function getDictCounts(){
+const d=getActiveDictionary();const c={1:0,2:0,3:0,4:0};
+for(const v of Object.values(d)){const cat=Math.min(v.category,4);c[cat]++}
+return c;
+}
+
+function showFeedback(msg,type){const f=document.getElementById("feedback");f.textContent=msg;f.className="feedback "+type;f.classList.remove("hidden");clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>f.classList.add("hidden"),5000)}
+function hideFeedback(){document.getElementById("feedback").classList.add("hidden");clearTimeout(feedbackTimer)}
+function showValPrompt(d){document.getElementById("validationPromptText").textContent=`No és al llistat. Si creus que "${d}" és correcta, envia-la a validació.`;document.getElementById("validationPrompt").classList.remove("hidden")}
+function hideValPrompt(){document.getElementById("validationPrompt").classList.add("hidden");lastPending=null}
+
+function syllableColor(syl){const arr=getActiveSyllables();const idx=arr.indexOf(syl);const hue=Math.round((idx*360)/Math.max(arr.length,1))%360;return`linear-gradient(135deg,hsl(${hue},80%,50%),hsl(${(hue+30)%360},80%,40%))`}
+
+function renderSyllables(){
+const c=document.getElementById("syllablesContainer");c.innerHTML="";
+const order=session.syllablesOrder||getActiveSyllables();
+order.forEach(s=>{
+const ch=document.createElement("div");ch.className="chip";ch.textContent=s;ch.style.background=syllableColor(s);ch.title="Clic per afegir";
+ch.addEventListener("click",()=>{const inp=document.getElementById("wordInput");const cur=inp.value.trim();
+if(!cur)inp.value=s;else if(cur.endsWith("-"))inp.value+=s;else inp.value+="-"+s;inp.focus();hideValPrompt()});
+c.appendChild(ch)});
+}
+
+function renderColumns(){
+for(let c=1;c<=4;c++){const b=document.getElementById("colBody"+c);b.innerHTML="";
+session.found.filter(f=>f.category===c).forEach(f=>{const d=document.createElement("div");d.className="word-item";d.textContent=f.display;d.title=f.original;b.appendChild(d)})}
+}
+
+function renderPending(){
+const b=document.getElementById("pendingBody");b.innerHTML="";
+document.getElementById("pendingStat").textContent=session.pending.length;
+document.getElementById("pendingCount").textContent=session.pending.length;
+if(!session.pending.length){b.innerHTML='<p class="hint">No hi ha paraules pendents.</p>';return}
+session.pending.forEach((p,i)=>{
+const it=document.createElement("div");it.className="pending-item";
+const l=document.createElement("div");l.className="pending-left";
+const st=document.createElement("strong");st.textContent=p.display;
+const bg=document.createElement("span");bg.className="badge";bg.textContent=p.category+" sil";
+l.appendChild(st);l.appendChild(bg);
+const a=document.createElement("div");a.className="pending-actions";
+const db=document.createElement("button");db.className="btn small danger";db.textContent="🗑️";db.title="Treure";
+db.addEventListener("click",()=>{session.pending.splice(i,1);pendingSet=new Set(session.pending.map(x=>x.normalized));renderPending();saveSession();showFeedback("Treta de pendents.","info")});
+a.appendChild(db);it.appendChild(l);it.appendChild(a);b.appendChild(it)});
+}
+
+function updateCounters(){
+const counts={1:0,2:0,3:0,4:0};
+session.found.forEach(f=>counts[Math.min(f.category,4)]++);
+document.getElementById("totalFound").textContent=session.found.length;
+const dc=getDictCounts();
+for(let c=1;c<=4;c++){
+document.getElementById("found"+c).textContent=counts[c];
+document.getElementById("possible"+c).textContent=dc[c];
+document.getElementById("colCount"+c).textContent=counts[c]+"/"+dc[c];
+}
+const total=Object.values(dc).reduce((a,b)=>a+b,0);
+document.getElementById("progressBar").style.width=(total?session.found.length/total*100:0)+"%";
+const mi=document.getElementById("modeIndicator");
+if(session.validationMode==="auto"){mi.textContent="🔵 Automàtic"}
+else if(session.validationMode==="teacher"){mi.textContent="🟢 Professor"}
+else{mi.textContent="🟡 Combinat"}
+}
+
+function showSetup(){document.getElementById("gameScreen").classList.add("hidden");document.getElementById("setupScreen").classList.remove("hidden")}
+function showGame(){
+document.getElementById("setupScreen").classList.add("hidden");
+document.getElementById("gameScreen").classList.remove("hidden");
+document.getElementById("displayName").textContent=session.studentName;
+document.getElementById("displayClass").textContent=session.classGroup;
+foundSet=new Set(session.found.map(f=>f.normalized));
+pendingSet=new Set(session.pending.map(p=>p.normalized));
+renderSyllables();renderColumns();renderPending();updateCounters();
+document.getElementById("wordInput").value="";hideFeedback();hideValPrompt();
+}
+
+function checkWord(){
+hideValPrompt();
+const inp=document.getElementById("wordInput");
+let raw=inp.value.trim();
+if(!raw){showFeedback("Escriu una paraula.","error");return}
+raw=raw.replace(/\s+/g,"-").replace(/-+/g,"-");
+const parts=raw.split("-").map(p=>p.trim()).filter(p=>p.length>0);
+if(!parts.length){showFeedback("Separa les síl·labes amb guions: ca-sa","error");return}
+const sylSet=getActiveSyllableSet();
+const normParts=parts.map(p=>normalize(p));
+for(const p of normParts){
+if(!p){showFeedback("Tros buit. Revisa els guions.","error");return}
+if(!sylSet.has(p)){showFeedback(`La síl·laba "${p}" no és permesa.`,"error");return}
+}
+const normWord=normParts.join("");
+const dict=getActiveDictionary();
+const entry=dict[normWord];
+if(entry){
+if(foundSet.has(normWord)){showFeedback("Ja l'has trobada!","error");return}
+if(normParts.length!==entry.category){showFeedback(`"${entry.original}" té ${entry.category} síl·labes, no ${normParts.length}.`,"error");return}
+const display=entry.display||entry.original;
+session.found.push({normalized:normWord,original:entry.original,display:display,segments:normParts,category:entry.category,time:new Date().toISOString()});
+foundSet.add(normWord);renderColumns();updateCounters();saveSession();
+inp.value="";inp.focus();
+showFeedback(`Molt bé! "${display}" (${entry.category} sil).`,"success");
+}else{
+if(pendingSet.has(normWord)){showFeedback("Ja està pendent.","error");return}
+const displayTyped=parts.map(p=>p.toLowerCase()).join("-");
+lastPending={normalized:normWord,display:displayTyped,segments:normParts,category:normParts.length,time:new Date().toISOString()};
+showFeedback("No és al llistat actiu.","warning");
+showValPrompt(displayTyped);
+}
+}
+
+// Teacher panel
+function openTeacher(){
+document.getElementById("teacherOverlay").classList.remove("hidden");
+document.querySelectorAll('input[name=valMode]').forEach(r=>{r.checked=r.value===session.validationMode});
+updateModeInfo();
+document.getElementById("teacherSyllables").value=session.customSyllables.join(" ");
+updateTeacherWords();
+updateTeacherPending();
+}
+function closeTeacher(){document.getElementById("teacherOverlay").classList.add("hidden")}
+function updateModeInfo(){
+const m=session.validationMode;const dc=getDictCounts();const total=Object.values(dc).reduce((a,b)=>a+b,0);
+document.getElementById("modeInfo").textContent=`Mode actual: ${m}. Paraules al diccionari actiu: ${total}.`;
+}
+function updateTeacherWords(){
+const list=document.getElementById("teacherWordList");list.innerHTML="";
+if(!session.customWords.length){list.innerHTML='<p class="hint">Cap paraula del professor.</p>'}
+session.customWords.forEach((w,i)=>{
+const it=document.createElement("div");it.className="word-list-item";
+const sp=document.createElement("span");sp.textContent=w.display;
+const db=document.createElement("button");db.className="btn small danger";db.textContent="✖";
+db.addEventListener("click",()=>{session.customWords.splice(i,1);updateTeacherWords();updateModeInfo();saveSession()});
+it.appendChild(sp);it.appendChild(db);list.appendChild(it)});
+document.getElementById("wordsInfo").textContent=session.customWords.length+" paraules.";
+}
+function updateTeacherPending(){
+const list=document.getElementById("teacherPendingList");list.innerHTML="";
+const info=document.getElementById("teacherPendingInfo");
+if(!session.pending.length){list.innerHTML='<p class="hint">Cap paraula pendent.</p>';info.textContent="";return}
+info.textContent=session.pending.length+" paraules pendents.";
+session.pending.forEach((p,i)=>{
+const it=document.createElement("div");it.className="word-list-item";
+const l=document.createElement("div");l.className="pending-left";
+const sp=document.createElement("span");sp.textContent=p.display;
+const bg=document.createElement("span");bg.className="badge";bg.textContent=p.category+" sil";
+l.appendChild(sp);l.appendChild(bg);
+const a=document.createElement("div");a.className="pending-actions";
+const ab=document.createElement("button");ab.className="btn small success";ab.textContent="✅";ab.title="Acceptar";
+ab.addEventListener("click",()=>{
+session.customWords.push({display:p.display,normalized:p.normalized,segments:p.segments,category:p.category});
+session.pending.splice(i,1);pendingSet=new Set(session.pending.map(x=>x.normalized));
+updateTeacherWords();updateTeacherPending();renderPending();updateCounters();saveSession();
+showFeedback(`"${p.display}" acceptada i afegida al llistat.`,"success")});
+const rb=document.createElement("button");rb.className="btn small danger";rb.textContent="❌";rb.title="Rebutjar";
+rb.addEventListener("click",()=>{
+session.pending.splice(i,1);pendingSet=new Set(session.pending.map(x=>x.normalized));
+updateTeacherPending();renderPending();saveSession();
+showFeedback(`"${p.display}" rebutjada.`,"info")});
+a.appendChild(ab);a.appendChild(rb);it.appendChild(l);it.appendChild(a);list.appendChild(it)});
+}
+
+function parseWords(text){
+const lines=text.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("#"));
+const words=[];
+for(const line of lines){
+const cleaned=line.replace(/\s+/g,"-").replace(/-+/g,"-");
+const parts=cleaned.split("-").filter(p=>p.length>0);
+if(!parts.length)continue;
+const norm=parts.map(p=>normalize(p)).join("");
+words.push({display:parts.map(p=>p.toLowerCase()).join("-"),normalized:norm,segments:parts.map(p=>normalize(p)),category:parts.length});
+}
+return words;
+}
+
+function parseSyllables(text){
+const tokens=text.split(/[\s,;\n]+/).map(t=>t.trim().toLowerCase()).filter(t=>t.length>0);
+return[...new Set(tokens)];
+}
+
+function exportConfig(){
+const cfg={validationMode:session.validationMode,customSyllables:session.customSyllables,customWords:session.customWords};
+const blob=new Blob([JSON.stringify(cfg,null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="config_constructor.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importConfig(){
+const txt=document.getElementById("configArea").value.trim();
+if(!txt){showFeedback("Enganxa un JSON primer.","error");return}
+try{
+const cfg=JSON.parse(txt);
+if(cfg.validationMode)session.validationMode=cfg.validationMode;
+if(Array.isArray(cfg.customSyllables))session.customSyllables=cfg.customSyllables;
+if(Array.isArray(cfg.customWords))session.customWords=cfg.customWords;
+saveSession();updateTeacherWords();updateModeInfo();renderSyllables();updateCounters();
+showFeedback("Configuració importada.","success");
+document.getElementById("teacherSyllables").value=session.customSyllables.join(" ");
+}catch(e){showFeedback("JSON invàlid.","error")}
+}
+
+// Export TXT/CSV
+function catLabel(c){return c===4?"4+":c===1?"1 síl·laba":c+" síl·labes"}
+function safeName(){return"Paraules_"+(session.studentName||"alumne").replace(/[^\w\u00C0-\u024F -]/g,"").replace(/\s+/g,"_").slice(0,30)}
+function downloadFile(fn,content,type){const b=new Blob([content],{type});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=fn;a.click();URL.revokeObjectURL(u)}
+function exportTxt(){
+const L=[];
+L.push("ALUMNE: "+session.studentName);L.push("CURS: "+session.classGroup);
+L.push("MODE: "+session.validationMode);L.push("DATA: "+new Date().toLocaleString("ca-ES"));
+L.push("TROBADES: "+session.found.length);L.push("PENDENTS: "+session.pending.length);L.push("");
+for(let c=1;c<=4;c++){L.push("=== "+catLabel(c)+" ===");
+const w=session.found.filter(f=>Math.min(f.category,4)===c);
+if(!w.length)L.push("(cap)");else w.forEach(f=>L.push(f.display));L.push("")}
+L.push("=== PENDENTS ===");
+if(!session.pending.length)L.push("(cap)");else session.pending.forEach(p=>L.push(p.display+" ("+p.category+")"));
+downloadFile(safeName()+".txt",L.join("\n"),"text/plain;charset=utf-8");
+}
+function escCsv(v){v=String(v);return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCsv(){
+const R=["Alumne;Curs;Mode;Estat;Síl·labes;Paraula;Separació;Data"];
+session.found.forEach(f=>R.push([escCsv(session.studentName),escCsv(session.classGroup),session.validationMode,"automàtica",f.category,escCsv(f.original),escCsv(f.display),new Date(f.time).toLocaleString("ca-ES")].join(";")));
+session.pending.forEach(p=>R.push([escCsv(session.studentName),escCsv(session.classGroup),session.validationMode,"pendent",p.category,escCsv(p.display.replace(/-/g,"")),escCsv(p.display),new Date(p.time).toLocaleString("ca-ES")].join(";")));
+downloadFile(safeName()+".csv","\uFEFF"+R.join("\r\n"),"text/csv;charset=utf-8");
+}
+
+function resetSession(){
+if(!confirm("Nova sessió? Es perdran les dades si no les exportes."))return;
+storageRemove(STORAGE_KEY);session=null;foundSet.clear();pendingSet.clear();
+document.getElementById("studentName").value="";document.getElementById("classGroup").value="";
+document.getElementById("resumePrompt").classList.add("hidden");
+editMode=false;document.getElementById("startBtn").textContent="🚀 Comença";
+document.getElementById("cancelEditBtn").classList.add("hidden");showSetup();
+}
+
+function init(){
+document.getElementById("startBtn").addEventListener("click",()=>{
+const n=document.getElementById("studentName").value.trim(),g=document.getElementById("classGroup").value.trim();
+if(!n){alert("Cal el nom.");return}if(!g){alert("Cal el curs.");return}
+if(editMode){session.studentName=n;session.classGroup=g;saveSession();editMode=false;
+document.getElementById("startBtn").textContent="🚀 Comença";document.getElementById("cancelEditBtn").classList.add("hidden");showGame()}
+else{const ex=loadSession();
+if(ex&&((ex.found&&ex.found.length)||(ex.pending&&ex.pending.length))){if(!confirm("Ja hi ha una sessió. Sobreescriure?"))return}
+session=createSession(n,g);saveSession();showGame()}
+});
+document.getElementById("cancelEditBtn").addEventListener("click",()=>{editMode=false;
+document.getElementById("startBtn").textContent="🚀 Comença";document.getElementById("cancelEditBtn").classList.add("hidden");
+if(session)showGame();else showSetup()});
+document.getElementById("resumeBtn").addEventListener("click",()=>{const s=loadSession();if(s){session=s;showGame()}});
+document.getElementById("newSessionBtn").addEventListener("click",resetSession);
+document.getElementById("editStudentBtn").addEventListener("click",()=>{if(!session)return;editMode=true;
+document.getElementById("studentName").value=session.studentName;document.getElementById("classGroup").value=session.classGroup;
+document.getElementById("startBtn").textContent="💾 Desa";document.getElementById("cancelEditBtn").classList.remove("hidden");
+document.getElementById("resumePrompt").classList.add("hidden");showSetup()});
+document.getElementById("saveBtn").addEventListener("click",()=>saveSession(true));
+document.getElementById("exportTxtBtn").addEventListener("click",exportTxt);
+document.getElementById("exportCsvBtn").addEventListener("click",exportCsv);
+document.getElementById("resetBtn").addEventListener("click",resetSession);
+document.getElementById("shuffleBtn").addEventListener("click",()=>{session.syllablesOrder=shuffle(getActiveSyllables());renderSyllables();saveSession()});
+document.getElementById("checkBtn").addEventListener("click",checkWord);
+document.getElementById("clearBtn").addEventListener("click",()=>{document.getElementById("wordInput").value="";document.getElementById("wordInput").focus();hideFeedback();hideValPrompt()});
+document.getElementById("wordInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkWord()});
+document.getElementById("wordInput").addEventListener("input",hideValPrompt);
+document.getElementById("sendToValidationBtn").addEventListener("click",()=>{
+if(!lastPending)return;const c=lastPending;
+if(foundSet.has(c.normalized)||pendingSet.has(c.normalized)){hideValPrompt();return}
+session.pending.push(c);pendingSet.add(c.normalized);renderPending();saveSession();
+document.getElementById("wordInput").value="";showFeedback("📨 Enviada a validació.","info");hideValPrompt()});
+
+// Teacher
+document.getElementById("teacherBtn").addEventListener("click",openTeacher);
+document.getElementById("closeTeacherBtn").addEventListener("click",closeTeacher);
+document.getElementById("saveTeacherBtn").addEventListener("click",()=>{saveSession();closeTeacher();renderSyllables();renderColumns();renderPending();updateCounters()});
+document.querySelectorAll('input[name=valMode]').forEach(r=>r.addEventListener("change",()=>{session.validationMode=r.value;updateModeInfo();updateCounters();saveSession()}));
+document.getElementById("applySyllablesBtn").addEventListener("click",()=>{
+const txt=document.getElementById("teacherSyllables").value;
+session.customSyllables=parseSyllables(txt);
+session.syllablesOrder=shuffle(getActiveSyllables());
+renderSyllables();updateCounters();saveSession();
+document.getElementById("syllablesInfo").textContent=session.customSyllables.length+" síl·labes aplicades.";
+});
+document.getElementById("clearSyllablesBtn").addEventListener("click",()=>{
+session.customSyllables=[];session.syllablesOrder=shuffle(DEFAULT_SYLLABLES);
+document.getElementById("teacherSyllables").value="";
+renderSyllables();updateCounters();saveSession();
+document.getElementById("syllablesInfo").textContent="Tornat a defecte.";
+});
+document.getElementById("applyWordsBtn").addEventListener("click",()=>{
+const txt=document.getElementById("teacherWords").value;
+const newWords=parseWords(txt);
+if(!newWords.length){showFeedback("Cap paraula vàlida.","error");return}
+let added=0;
+for(const w of newWords){
+if(!session.customWords.some(c=>c.normalized===w.normalized)){session.customWords.push(w);added++}
+}
+document.getElementById("teacherWords").value="";
+updateTeacherWords();updateModeInfo();updateCounters();saveSession();
+showFeedback(added+" paraules afegides.","success");
+});
+document.getElementById("clearWordsBtn").addEventListener("click",()=>{
+if(!confirm("Esborrar totes les paraules del professor?"))return;
+session.customWords=[];updateTeacherWords();updateModeInfo();updateCounters();saveSession()});
+document.getElementById("manualAddBtn").addEventListener("click",()=>{
+const inp=document.getElementById("manualWordInput");
+const w=parseWords(inp.value);
+if(!w.length){showFeedback("Format invàlid. Ex: ga-to","error");return}
+const word=w[0];
+if(session.customWords.some(c=>c.normalized===word.normalized)){showFeedback("Ja existeix.","error");return}
+session.customWords.push(word);inp.value="";
+updateTeacherWords();updateModeInfo();updateCounters();saveSession();
+showFeedback(`"${word.display}" afegida.`,"success")});
+document.getElementById("exportConfigBtn").addEventListener("click",exportConfig);
+document.getElementById("importConfigBtn").addEventListener("click",importConfig);
+
+window.addEventListener("beforeunload",()=>{if(session)saveSession()});
+
+const saved=loadSession();
+if(saved&&saved.studentName){
+const pl=saved.pending?saved.pending.length:0;
+document.getElementById("studentName").value=saved.studentName;
+document.getElementById("classGroup").value=saved.classGroup||"";
+document.getElementById("resumePrompt").classList.remove("hidden");
+document.getElementById("resumeName").textContent=saved.studentName;
+document.getElementById("resumeCount").textContent=`${saved.found.length} trobades i ${pl} pendents`;
+}else{document.getElementById("resumePrompt").classList.add("hidden")}
+showSetup();
+}
+init();
+</script>
+</body>
+</html>
