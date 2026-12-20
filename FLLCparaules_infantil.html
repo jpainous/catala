@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>El racó de les paraules · Vocabulari d'Educació Infantil</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --primary-soft: #fde7f4;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-soft: #efe7f9;
+      --tertiary: #0096cc;
+      --tertiary-soft: #dff4fc;
+      --error: #c53030;
+      --error-soft: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-4-soft: #fff0df;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.32);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared semantic & focus tokens */
+      --positive: #15803d;
+      --positive-soft: #dcfce7;
+      --on-positive: #ffffff;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool + Kid-friendly legibility) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      /* Prevent browser scroll-anchoring or smooth jumps during word/category updates */
+      overflow-anchor: none;
+      scroll-behavior: auto;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1260px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .label-kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero / Top Bar */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .hero-copy {
+      max-width: 60ch;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+    }
+    .hero-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-soft.is-on {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-container);
+    }
+    .btn-sky {
+      background: var(--tertiary-soft);
+      color: var(--on-surface);
+      border-color: var(--tertiary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-sky:hover:not(:disabled) {
+      box-shadow: var(--shadow-sky-deep);
+    }
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    /* Progress badge */
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Category Section */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 3px solid transparent;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .cat-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .cat-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .cat-card:hover {
+      transform: var(--lift);
+    }
+    .cat-card.is-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .cat-emoji {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+    .cat-badge {
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.65rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .cat-card.is-active .cat-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .cat-title {
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .cat-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .cat-progress-track {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .cat-progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Vocabulary List Panel */
+    .vocab-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .vocab-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .vocab-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: var(--space-sm);
+      max-height: 540px;
+      overflow-y: auto;
+      padding: var(--space-xs);
+      overflow-anchor: none;
+    }
+    .word-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 78px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      cursor: pointer;
+      position: relative;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-chip:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-sky);
+    }
+    .word-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .word-chip-visual {
+      font-size: 1.75rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+    }
+    .word-chip-visual svg {
+      width: 28px;
+      height: 28px;
+    }
+    .word-chip-text {
+      font-weight: 800;
+      font-size: 0.9375rem;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+    .word-chip-stars {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--positive);
+      background: var(--positive-soft);
+      border-radius: var(--rounded-full);
+      padding: 0 0.35rem;
+      line-height: 1.4;
+    }
+    .word-chip.is-active .word-chip-stars {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    /* Activity Stage */
+    .stage-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .stage-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .stage-word-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .word-counter-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: 0.9375rem;
+    }
+    .word-stars-row {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .star-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      display: inline-block;
+    }
+    .star-dot.is-done {
+      background: var(--positive);
+    }
+
+    /* Activity Tabs (6 Big Visual Pills) */
+    .activity-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .act-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 68px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.2;
+      text-align: center;
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .act-tab:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+    }
+    .act-tab.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .act-tab-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+    .act-tab-check {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 0.75rem;
+      color: var(--positive);
+      font-weight: 900;
+    }
+    .act-tab.is-active .act-tab-check {
+      color: var(--primary-container);
+    }
+
+    /* Stable Activity Canvas (prevents layout collapse & scroll jumps) */
+    .activity-canvas {
+      min-height: 450px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      text-align: center;
+    }
+    .activity-prompt {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      letter-spacing: -0.02em;
+    }
+
+    /* Big Word Visual & Typography */
+    .visual-spotlight {
+      width: 148px;
+      height: 148px;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5.25rem;
+      line-height: 1;
+      user-select: none;
+    }
+    .visual-spotlight svg {
+      width: 94px;
+      height: 94px;
+    }
+    .big-word {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Syllable pills */
+    .syllable-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .syllable-pill {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 3px solid transparent;
+      font-weight: 900;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .syllable-pill:nth-child(3n+1) { background: var(--primary-soft); border-color: var(--primary-container); }
+    .syllable-pill:nth-child(3n+2) { background: var(--tertiary-soft); border-color: var(--tertiary); }
+    .syllable-pill:nth-child(3n+3) { background: var(--secondary-soft); border-color: var(--secondary); }
+    .syllable-pill:hover { transform: var(--pop-scale); }
+
+    /* Letter tiles / slots */
+    .slots-row, .tiles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .letter-slot {
+      min-width: 54px;
+      height: 62px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 3px dashed var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 900;
+      font-size: 1.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .letter-slot.is-filled {
+      border-style: solid;
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+      box-shadow: var(--shadow-grape);
+    }
+    .letter-slot.is-fixed {
+      border-style: solid;
+      border-color: var(--outline-variant);
+      background: var(--surface-container-high);
+      cursor: default;
+      min-width: 34px;
+    }
+    .letter-slot.is-blank-target {
+      border-style: dashed;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .letter-slot.is-blank-focus {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .letter-slot--syl {
+      min-width: 5.25rem;
+      padding: 0 var(--space-md);
+    }
+    .letter-slot.is-correct {
+      border-style: solid;
+      border-color: var(--positive);
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .letter-slot.is-wrong {
+      border-style: solid;
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .tile-btn {
+      min-width: 58px;
+      min-height: 60px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 3px solid var(--primary-container);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+    .tile-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .tile-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+      box-shadow: none;
+    }
+    .tile-btn.is-highlighted {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tile-btn--syl {
+      min-width: 5.25rem;
+    }
+
+    /* Choice Cards (Associa & Cops de veu) */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(150px, 230px));
+      gap: var(--space-md);
+      width: 100%;
+      justify-content: center;
+    }
+    .choice-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: 3px solid var(--outline-variant);
+      padding: var(--space-lg) var(--space-md);
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-card:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .choice-card.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .choice-card.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+    .choice-visual {
+      font-size: 3.75rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 64px;
+    }
+    .choice-visual svg {
+      width: 62px;
+      height: 62px;
+    }
+    .choice-word {
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+    }
+
+    /* Clap buttons for syllable count */
+    .clap-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+    .clap-btn {
+      min-width: 112px;
+      min-height: 92px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 3px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-weight: 900;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .clap-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .clap-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .clap-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .clap-num {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .clap-icons {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: 1.125rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .feedback-banner.is-neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .feedback-banner.is-success {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .feedback-banner.is-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .stage-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      padding: var(--space-md) 0 var(--space-lg);
+    }
+
+    /* SVG custom illustrations tokens */
+    .illu-stroke { stroke: var(--on-surface); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .illu-primary { fill: var(--primary); }
+    .illu-secondary { fill: var(--secondary); }
+    .illu-sky { fill: var(--tertiary); }
+    .illu-warm { fill: var(--data-4); }
+    .illu-paper { fill: var(--surface-container-low); }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .vocab-list {
+        max-height: 250px;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .choice-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .activity-canvas {
+        padding: var(--space-lg) var(--space-md);
+        min-height: 400px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <section class="hero-panel" aria-label="Capçalera de l'aplicació">
+      <div class="hero-copy">
+        <span class="label-kicker">Educació Infantil · Lectoescriptura en català</span>
+        <h1 class="display">El racó de les <em>paraules</em></h1>
+        <p class="hero-subtitle">Tria una categoria, selecciona cada paraula i juga amb 6 activitats visuals.</p>
+      </div>
+      <div class="hero-controls">
+        <button type="button" id="btn-case-toggle" class="btn btn-soft is-on" onclick="toggleCaseMode()">
+          <i data-lucide="type" aria-hidden="true"></i>
+          <span id="label-case-mode">MAJÚSCULES</span>
+        </button>
+        <button type="button" id="btn-sound-toggle" class="btn btn-soft is-on" onclick="toggleSound()">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span id="label-sound-mode">So activat</span>
+        </button>
+        <div class="stat-pill tabular" aria-live="polite">
+          <i data-lucide="star" aria-hidden="true"></i>
+          <span id="global-progress-text">0 / 103 paraules</span>
+        </div>
+        <button type="button" id="btn-reset-progress" class="btn btn-soft btn-sm" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reinicia</span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="cat-heading">
+      <div class="section-head">
+        <div>
+          <span class="label-kicker">Pas 1</span>
+          <h2 id="cat-heading" class="section-title">Tria una categoria de vocabulari</h2>
+        </div>
+      </div>
+      <div id="category-grid" class="category-grid"></div>
+    </section>
+
+    <section aria-labelledby="work-heading">
+      <div class="section-head">
+        <div>
+          <span class="label-kicker">Pas 2 i 3</span>
+          <h2 id="work-heading" class="section-title">Treballa paraula per paraula</h2>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="vocab-panel" aria-label="Llista de vocabulari">
+          <div class="vocab-panel-head">
+            <div>
+              <span class="label-kicker" id="vocab-cat-kicker">Categoria</span>
+              <h3 id="vocab-cat-title" class="section-title">Fàcil 1</h3>
+            </div>
+            <button type="button" class="btn btn-sky btn-sm" onclick="pickRandomWord()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              <span>Sorpresa</span>
+            </button>
+          </div>
+          <div id="vocab-list" class="vocab-list" role="listbox" aria-label="Paraules de la categoria"></div>
+        </aside>
+
+        <div class="stage-panel" id="stage-panel">
+          <div class="stage-nav-bar">
+            <button type="button" id="btn-prev-word" class="btn btn-soft btn-sm" onclick="stepWord(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              <span>Anterior</span>
+            </button>
+
+            <div class="stage-word-meta">
+              <span id="word-counter-pill" class="word-counter-pill tabular">Paraula 1 de 16</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="speakCurrentWord()">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span>Escolta</span>
+              </button>
+              <div id="word-stars-row" class="word-stars-row" title="Activitats completades d'aquesta paraula"></div>
+            </div>
+
+            <button type="button" id="btn-next-word" class="btn btn-soft btn-sm" onclick="stepWord(1)">
+              <span>Següent</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div id="activity-tabs" class="activity-tabs" role="tablist" aria-label="Tipus d'activitat"></div>
+
+          <div id="activity-canvas" class="activity-canvas" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Vocabulari adaptat del document «100paraules.pdf» · 103 paraules organitzades en 6 categories per a Educació Infantil.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CATEGORIES = [
+      {
+        id: `facil1`,
+        title: `Fàcil 1`,
+        subtitle: `16 directes`,
+        emoji: `🌱`,
+        words: [
+          { word: `PA`, syllables: [`PA`], emoji: `🍞` },
+          { word: `PEU`, syllables: [`PEU`], emoji: `🦶` },
+          { word: `OU`, syllables: [`OU`], emoji: `🥚` },
+          { word: `DAU`, syllables: [`DAU`], emoji: `🎲` },
+          { word: `REI`, syllables: [`REI`], emoji: `👑` },
+          { word: `RIU`, syllables: [`RIU`], emoji: `🏞️` },
+          { word: `LUPA`, syllables: [`LU`, `PA`], emoji: `🔍` },
+          { word: `CASA`, syllables: [`CA`, `SA`], emoji: `🏠` },
+          { word: `POMA`, syllables: [`PO`, `MA`], emoji: `🍎` },
+          { word: `NINA`, syllables: [`NI`, `NA`], emoji: `🪆` },
+          { word: `PERA`, syllables: [`PE`, `RA`], emoji: `🍐` },
+          { word: `LLUNA`, syllables: [`LLU`, `NA`], emoji: `🌙` },
+          { word: `PILOTA`, syllables: [`PI`, `LO`, `TA`], emoji: `⚽` },
+          { word: `GIRAFA`, syllables: [`GI`, `RA`, `FA`], emoji: `🦒` },
+          { word: `PAPALLONA`, syllables: [`PA`, `PA`, `LLO`, `NA`], emoji: `🦋` },
+          { word: `PINYA`, syllables: [`PI`, `NYA`], emoji: `🍍` }
+        ]
+      },
+      {
+        id: `facil2`,
+        title: `Fàcil 2`,
+        subtitle: `13 inverses`,
+        emoji: `🌼`,
+        words: [
+          { word: `GAT`, syllables: [`GAT`], emoji: `🐱` },
+          { word: `DIT`, syllables: [`DIT`], emoji: `☝️` },
+          { word: `GOS`, syllables: [`GOS`], emoji: `🐶` },
+          { word: `SOL`, syllables: [`SOL`], emoji: `☀️` },
+          { word: `LLOP`, syllables: [`LLOP`], emoji: `🐺` },
+          { word: `POP`, syllables: [`POP`], emoji: `🐙` },
+          { word: `CARGOL`, syllables: [`CAR`, `GOL`], emoji: `🐌` },
+          { word: `BARCA`, syllables: [`BAR`, `CA`], emoji: `⛵` },
+          { word: `BONY`, syllables: [`BONY`], emoji: `🤕` },
+          { word: `SERP`, syllables: [`SERP`], emoji: `🐍` },
+          { word: `BANC`, syllables: [`BANC`], svgKey: `banc` },
+          { word: `PATINET`, syllables: [`PA`, `TI`, `NET`], emoji: `🛴` },
+          { word: `ULLS`, syllables: [`ULLS`], emoji: `👀` }
+        ]
+      },
+      {
+        id: `facil3`,
+        title: `Fàcil 3`,
+        subtitle: `10 travades`,
+        emoji: `🚂`,
+        words: [
+          { word: `GRUA`, syllables: [`GRU`, `A`], emoji: `🏗️` },
+          { word: `CLAU`, syllables: [`CLAU`], emoji: `🔑` },
+          { word: `BLAU`, syllables: [`BLAU`], emoji: `🔵` },
+          { word: `TREN`, syllables: [`TREN`], emoji: `🚆` },
+          { word: `DRAC`, syllables: [`DRAC`], emoji: `🐉` },
+          { word: `CRANC`, syllables: [`CRANC`], emoji: `🦀` },
+          { word: `PLUJA`, syllables: [`PLU`, `JA`], emoji: `🌧️` },
+          { word: `FRUITA`, syllables: [`FRUI`, `TA`], emoji: `🍓` },
+          { word: `GLOBUS`, syllables: [`GLO`, `BUS`], emoji: `🎈` },
+          { word: `FINESTRA`, syllables: [`FI`, `NES`, `TRA`], emoji: `🪟` }
+        ]
+      },
+      {
+        id: `dificil1`,
+        title: `Difícil 1`,
+        subtitle: `15 directes`,
+        emoji: `🎸`,
+        words: [
+          { word: `MÀ`, syllables: [`MÀ`], emoji: `✋` },
+          { word: `AVI`, syllables: [`A`, `VI`], emoji: `👴` },
+          { word: `CÀMERA`, syllables: [`CÀ`, `ME`, `RA`], emoji: `📷` },
+          { word: `CARRETÓ`, syllables: [`CAR`, `RE`, `TÓ`], svgKey: `carreto` },
+          { word: `CARRETERA`, syllables: [`CAR`, `RE`, `TE`, `RA`], emoji: `🛣️` },
+          { word: `AVIÓ`, syllables: [`A`, `VI`, `Ó`], emoji: `✈️` },
+          { word: `CASSOLA`, syllables: [`CAS`, `SO`, `LA`], emoji: `🍲` },
+          { word: `KIWI`, syllables: [`KI`, `WI`], emoji: `🥝` },
+          { word: `ZERO`, syllables: [`ZE`, `RO`], emoji: `0️⃣` },
+          { word: `XOCOLATA`, syllables: [`XO`, `CO`, `LA`, `TA`], emoji: `🍫` },
+          { word: `GUITARRA`, syllables: [`GUI`, `TAR`, `RA`], emoji: `🎸` },
+          { word: `KARAOKE`, syllables: [`KA`, `RA`, `O`, `KE`], emoji: `🎤` },
+          { word: `PEL·LÍCULA`, syllables: [`PEL·`, `LÍ`, `CU`, `LA`], emoji: `🎬` },
+          { word: `COL·LEGI`, syllables: [`COL·`, `LE`, `GI`], emoji: `🏫` },
+          { word: `GORIL·LA`, syllables: [`GO`, `RIL·`, `LA`], emoji: `🦍` }
+        ]
+      },
+      {
+        id: `dificil2`,
+        title: `Difícil 2`,
+        subtitle: `39 travades`,
+        emoji: `🐘`,
+        words: [
+          { word: `GELAT`, syllables: [`GE`, `LAT`], emoji: `🍦` },
+          { word: `CAVALL`, syllables: [`CA`, `VALL`], emoji: `🐴` },
+          { word: `POLLET`, syllables: [`PO`, `LLET`], emoji: `🐥` },
+          { word: `TORTUGA`, syllables: [`TOR`, `TU`, `GA`], emoji: `🐢` },
+          { word: `ULLERES`, syllables: [`U`, `LLE`, `RES`], emoji: `👓` },
+          { word: `TARONJA`, syllables: [`TA`, `RON`, `JA`], emoji: `🍊` },
+          { word: `BITLLES`, syllables: [`BIT`, `LLES`], emoji: `🎳` },
+          { word: `ORDINADOR`, syllables: [`OR`, `DI`, `NA`, `DOR`], emoji: `💻` },
+          { word: `ELEFANT`, syllables: [`E`, `LE`, `FANT`], emoji: `🐘` },
+          { word: `DENTS`, syllables: [`DENTS`], emoji: `🦷` },
+          { word: `JARDINER`, syllables: [`JAR`, `DI`, `NER`], emoji: `🧑‍🌾` },
+          { word: `QUIOSC`, syllables: [`QUI`, `OSC`], emoji: `🗞️` },
+          { word: `QUARESMA`, syllables: [`QUA`, `RES`, `MA`], emoji: `🗓️` },
+          { word: `KARATEQUES`, syllables: [`KA`, `RA`, `TE`, `QUES`], emoji: `🥋` },
+          { word: `PEIX`, syllables: [`PEIX`], emoji: `🐟` },
+          { word: `METGE`, syllables: [`MET`, `GE`], emoji: `🩺` },
+          { word: `ESTOIG`, syllables: [`ES`, `TOIG`], emoji: `✏️` },
+          { word: `COTXE`, syllables: [`CO`, `TXE`], emoji: `🚗` },
+          { word: `MITJÓ`, syllables: [`MIT`, `JÓ`], emoji: `🧦` },
+          { word: `RELLOTGE`, syllables: [`RE`, `LLOT`, `GE`], emoji: `⌚` },
+          { word: `TOMÀQUET`, syllables: [`TO`, `MÀ`, `QUET`], emoji: `🍅` },
+          { word: `CIRERES`, syllables: [`CI`, `RE`, `RES`], emoji: `🍒` },
+          { word: `ÓS`, syllables: [`ÓS`], emoji: `🐻` },
+          { word: `ÍNDIA`, syllables: [`ÍN`, `DI`, `A`], emoji: `🕌` },
+          { word: `VÀTER`, syllables: [`VÀ`, `TER`], emoji: `🚽` },
+          { word: `ÀNEC`, syllables: [`À`, `NEC`], emoji: `🦆` },
+          { word: `MÒBIL`, syllables: [`MÒ`, `BIL`], emoji: `📱` },
+          { word: `VOLCÀ`, syllables: [`VOL`, `CÀ`], emoji: `🌋` },
+          { word: `SEMÀFOR`, syllables: [`SE`, `MÀ`, `FOR`], emoji: `🚦` },
+          { word: `JERSEI`, syllables: [`JER`, `SEI`], svgKey: `jersei` },
+          { word: `PENJADOR`, syllables: [`PEN`, `JA`, `DOR`], svgKey: `penjador` },
+          { word: `PINGÜÍ`, syllables: [`PIN`, `GÜÍ`], emoji: `🐧` },
+          { word: `PINÇA`, syllables: [`PIN`, `ÇA`], svgKey: `pinca` },
+          { word: `PINZELLS`, syllables: [`PIN`, `ZELLS`], emoji: `🖌️` },
+          { word: `RAÏM`, syllables: [`RA`, `ÏM`], emoji: `🍇` },
+          { word: `AMBULÀNCIA`, syllables: [`AM`, `BU`, `LÀN`, `CI`, `A`], emoji: `🚑` },
+          { word: `HAMBURGUESA`, syllables: [`HAM`, `BUR`, `GUE`, `SA`], emoji: `🍔` },
+          { word: `HELICÒPTER`, syllables: [`HE`, `LI`, `CÒP`, `TER`], emoji: `🚁` },
+          { word: `HOSPITAL`, syllables: [`HOS`, `PI`, `TAL`], emoji: `🏥` }
+        ]
+      },
+      {
+        id: `dificil3`,
+        title: `Difícil 3`,
+        subtitle: `10 travades`,
+        emoji: `⭐`,
+        words: [
+          { word: `TIGRE`, syllables: [`TI`, `GRE`], emoji: `🐯` },
+          { word: `ZEBRA`, syllables: [`ZE`, `BRA`], emoji: `🦓` },
+          { word: `QUATRE`, syllables: [`QUA`, `TRE`], emoji: `4️⃣` },
+          { word: `FLOR`, syllables: [`FLOR`], emoji: `🌸` },
+          { word: `PRINCESA`, syllables: [`PRIN`, `CE`, `SA`], emoji: `👸` },
+          { word: `BRAÇ`, syllables: [`BRAÇ`], emoji: `💪` },
+          { word: `BRUIXA`, syllables: [`BRUI`, `XA`], emoji: `🧙‍♀️` },
+          { word: `BICICLETA`, syllables: [`BI`, `CI`, `CLE`, `TA`], emoji: `🚲` },
+          { word: `ESTRELLA`, syllables: [`ES`, `TRE`, `LLA`], emoji: `⭐` },
+          { word: `ARBRE`, syllables: [`AR`, `BRE`], emoji: `🌳` }
+        ]
+      }
+    ];
+
+    const ACTIVITIES = [
+      { id: `descobreix`, label: `Descobreix`, icon: `👀` },
+      { id: `associa`, label: `Associa`, icon: `🖼️` },
+      { id: `lletres`, label: `Puzle de lletres`, icon: `🔤` },
+      { id: `sillabes`, label: `Puzle de síl·labes`, icon: `🧩` },
+      { id: `buits`, label: `Omple els buits`, icon: `✏️` },
+      { id: `cops`, label: `Cops de veu`, icon: `👏` }
+    ];
+
+    const ALPHABET = `ABCÇDEFGHIJKLMNOPQRSTUVWXYZÀÈÉÍÏÒÓÚÜ`.split(``);
+
+    let appState = {
+      categoryId: `facil1`,
+      wordIndex: 0,
+      activityId: `descobreix`,
+      uppercase: true,
+      soundOn: true,
+      completed: {} // { "CASA": ["descobreix", "associa", ...] }
+    };
+
+    // Transient puzzle state for current word + activity
+    let puzzleState = {};
+    let audioCtx = null;
+
+    function getCustomSvg(key) {
+      if (key === `banc`) {
+        return `<svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="14" y="28" width="72" height="14" rx="6" class="illu-warm illu-stroke"/>
+          <rect x="14" y="46" width="72" height="12" rx="5" class="illu-warm illu-stroke"/>
+          <rect x="10" y="60" width="80" height="10" rx="5" class="illu-primary illu-stroke"/>
+          <line x1="24" y1="70" x2="24" y2="86" class="illu-stroke"/>
+          <line x1="76" y1="70" x2="76" y2="86" class="illu-stroke"/>
+        </svg>`;
+      }
+      if (key === `carreto`) {
+        return `<svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M18 36 L76 36 L66 64 L30 64 Z" class="illu-sky illu-stroke"/>
+          <line x1="12" y1="32" x2="34" y2="62" class="illu-stroke"/>
+          <line x1="34" y1="62" x2="30" y2="80" class="illu-stroke"/>
+          <circle cx="72" cy="74" r="11" class="illu-primary illu-stroke"/>
+        </svg>`;
+      }
+      if (key === `jersei`) {
+        return `<svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M32 22 L12 36 L20 52 L30 46 L30 82 L70 82 L70 46 L80 52 L88 36 L68 22 Q50 32 32 22 Z" class="illu-primary illu-stroke"/>
+          <path d="M38 24 Q50 34 62 24" fill="none" class="illu-stroke"/>
+        </svg>`;
+      }
+      if (key === `penjador`) {
+        return `<svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M50 32 C50 20 62 20 62 28 C62 34 50 36 50 42" fill="none" class="illu-stroke"/>
+          <path d="M50 42 L14 68 Q10 72 16 74 L84 74 Q90 72 86 68 Z" class="illu-sky illu-stroke"/>
+        </svg>`;
+      }
+      if (key === `pinca`) {
+        return `<svg viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M22 28 L78 44 L74 54 L20 40 Z" class="illu-warm illu-stroke"/>
+          <path d="M20 60 L74 46 L78 56 L22 72 Z" class="illu-primary illu-stroke"/>
+          <circle cx="48" cy="50" r="6" class="illu-paper illu-stroke"/>
+        </svg>`;
+      }
+      return ``;
+    }
+
+    function renderWordVisual(wordObj) {
+      if (wordObj.svgKey) {
+        return getCustomSvg(wordObj.svgKey);
+      }
+      return wordObj.emoji || `✨`;
+    }
+
+    function formatWord(str) {
+      return appState.uppercase ? str.toUpperCase() : str.toLowerCase();
+    }
+
+    function getCurrentCategory() {
+      return CATEGORIES.find(function (c) { return c.id === appState.categoryId; }) || CATEGORIES[0];
+    }
+
+    function getCurrentWord() {
+      const cat = getCurrentCategory();
+      const idx = Math.max(0, Math.min(appState.wordIndex, cat.words.length - 1));
+      return cat.words[idx];
+    }
+
+    function getWordCompletedList(wordStr) {
+      return Array.isArray(appState.completed[wordStr]) ? appState.completed[wordStr] : [];
+    }
+
+    function markActivityDone(wordStr, actId) {
+      const prev = getWordCompletedList(wordStr);
+      if (prev.indexOf(actId) === -1) {
+        appState.completed[wordStr] = prev.concat([actId]);
+        saveState();
+        updateProgressIndicatorsOnly();
+      }
+    }
+
+    // Critical scroll preservation helper:
+    // Guarantees clicking categories, words in the list, tabs, or activity options
+    // keeps the exact visual scroll position without jumping to top or drifting.
+    function preserveScrollAndRun(fn) {
+      const winX = window.scrollX || 0;
+      const winY = window.scrollY || 0;
+      const vocabList = document.getElementById(`vocab-list`);
+      const listTop = vocabList ? vocabList.scrollTop : 0;
+      const listLeft = vocabList ? vocabList.scrollLeft : 0;
+
+      fn();
+
+      window.scrollTo(winX, winY);
+      const vocabListAfter = document.getElementById(`vocab-list`);
+      if (vocabListAfter) {
+        vocabListAfter.scrollTop = listTop;
+        vocabListAfter.scrollLeft = listLeft;
+      }
+      requestAnimationFrame(function () {
+        window.scrollTo(winX, winY);
+        const vocabListRaf = document.getElementById(`vocab-list`);
+        if (vocabListRaf) {
+          vocabListRaf.scrollTop = listTop;
+          vocabListRaf.scrollLeft = listLeft;
+        }
+      });
+    }
+
+    function playChime(type) {
+      if (!appState.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = type === `success`
+          ? [523.25, 659.25, 783.99]
+          : type === `error`
+            ? [240, 200]
+            : [587.33];
+
+        notes.forEach(function (freq, i) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === `error` ? `triangle` : `sine`;
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.24);
+        });
+      } catch (e) {
+        // Ignore audio errors cleanly
+      }
+    }
+
+    function speakText(text) {
+      if (!appState.soundOn) return;
+      try {
+        if (!(`speechSynthesis` in window)) {
+          playChime(`tap`);
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text.toLowerCase());
+        utter.lang = `ca-ES`;
+        utter.rate = 0.85;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        playChime(`tap`);
+      }
+    }
+
+    function speakCurrentWord() {
+      const w = getCurrentWord();
+      speakText(w.word.replace(/·/g, ``));
+      playChime(`tap`);
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function resetPuzzleStateForCurrent() {
+      const cat = getCurrentCategory();
+      const wordObj = getCurrentWord();
+      const word = wordObj.word;
+
+      // Build Associa options (4 distinct words from category)
+      const others = shuffleArray(cat.words.filter(function (w) { return w.word !== word; })).slice(0, 3);
+      const associaChoices = shuffleArray([wordObj].concat(others));
+      const associaMode = (appState.wordIndex % 2 === 0) ? `word-to-pic` : `pic-to-word`;
+
+      // Build Letter puzzle tiles (non-dot letters)
+      const chars = word.split(``);
+      const movableLetters = [];
+      chars.forEach(function (ch, idx) {
+        if (ch !== `·`) movableLetters.push({ id: `lt-${idx}`, char: ch });
+      });
+      let shuffledLetters = shuffleArray(movableLetters);
+      if (shuffledLetters.length > 1 && shuffledLetters.map(function (x) { return x.char; }).join(``) === movableLetters.map(function (x) { return x.char; }).join(``)) {
+        shuffledLetters = shuffledLetters.slice(1).concat([shuffledLetters[0]]);
+      }
+
+      // Build Syllable puzzle tiles (real syllables + 2 distractors from category)
+      const distractorPool = [];
+      cat.words.forEach(function (w) {
+        if (w.word !== word) {
+          w.syllables.forEach(function (s) {
+            if (wordObj.syllables.indexOf(s) === -1 && distractorPool.indexOf(s) === -1) {
+              distractorPool.push(s);
+            }
+          });
+        }
+      });
+      const extraSyllables = shuffleArray(distractorPool).slice(0, 2);
+      const syllableOptions = shuffleArray(
+        wordObj.syllables.concat(extraSyllables).map(function (s, idx) {
+          return { id: `syl-${idx}`, text: s };
+        })
+      );
+
+      // Build Fill-in-the-blanks (Omple els buits)
+      const eligibleIndices = [];
+      chars.forEach(function (ch, idx) {
+        if (ch !== `·`) eligibleIndices.push(idx);
+      });
+      const blankCount = eligibleIndices.length >= 6 ? 2 : 1;
+      const blankIndices = shuffleArray(eligibleIndices).slice(0, blankCount).sort(function (a, b) { return a - b; });
+      const neededChars = blankIndices.map(function (idx) { return chars[idx]; });
+      const extraLetters = shuffleArray(ALPHABET.filter(function (ch) {
+        return neededChars.indexOf(ch) === -1;
+      })).slice(0, 4);
+      const blankChoices = shuffleArray(
+        Array.from(new Set(neededChars)).concat(extraLetters).slice(0, 5)
+      );
+
+      puzzleState = {
+        associaMode: associaMode,
+        associaChoices: associaChoices,
+        associaAnswered: null,
+        associaCorrect: false,
+        letterTiles: shuffledLetters,
+        letterPlaced: chars.map(function (ch) { return ch === `·` ? { fixed: true, char: `·` } : null; }),
+        letterStatus: `playing`,
+        syllableTiles: syllableOptions,
+        syllablePlaced: wordObj.syllables.map(function () { return null; }),
+        syllableStatus: `playing`,
+        blankIndices: blankIndices,
+        blankFilled: {},
+        blankActiveTarget: blankIndices[0],
+        blankChoices: blankChoices,
+        blankStatus: `playing`,
+        copsSelected: null,
+        copsCorrect: false,
+        descobreixHighlight: -1
+      };
+    }
+
+    function renderAll() {
+      renderCategories();
+      renderVocabList();
+      renderStageHeader();
+      renderActivityTabs();
+      renderActivityCanvas();
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateProgressIndicatorsOnly() {
+      let totalDone = 0;
+      CATEGORIES.forEach(function (cat) {
+        cat.words.forEach(function (w) {
+          if (getWordCompletedList(w.word).length > 0) totalDone++;
+        });
+      });
+      const globalEl = document.getElementById(`global-progress-text`);
+      if (globalEl) globalEl.textContent = `${totalDone} / 103 paraules`;
+
+      renderCategories();
+      updateVocabListSelectionAndBadges();
+      renderStageHeader();
+      renderActivityTabs();
+      refreshIcons();
+    }
+
+    function renderCategories() {
+      const container = document.getElementById(`category-grid`);
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map(function (cat) {
+        const doneCount = cat.words.filter(function (w) {
+          return getWordCompletedList(w.word).length > 0;
+        }).length;
+        const pct = Math.round((doneCount / cat.words.length) * 100);
+        const activeClass = cat.id === appState.categoryId ? `is-active` : ``;
+        return `
+          <button type="button" class="cat-card ${activeClass}" onclick="selectCategory('${cat.id}')" aria-pressed="${cat.id === appState.categoryId}">
+            <div class="cat-top">
+              <span class="cat-emoji" aria-hidden="true">${cat.emoji}</span>
+              <span class="cat-badge tabular">${doneCount}/${cat.words.length}</span>
+            </div>
+            <div class="cat-title">${cat.title}</div>
+            <div class="cat-sub">${cat.subtitle}</div>
+            <div class="cat-progress-track" aria-hidden="true">
+              <div class="cat-progress-fill" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderVocabList() {
+      const cat = getCurrentCategory();
+      const titleEl = document.getElementById(`vocab-cat-title`);
+      const kickerEl = document.getElementById(`vocab-cat-kicker`);
+      const listEl = document.getElementById(`vocab-list`);
+      if (titleEl) titleEl.textContent = cat.title;
+      if (kickerEl) kickerEl.textContent = cat.subtitle;
+      if (!listEl) return;
+
+      listEl.innerHTML = cat.words.map(function (w, idx) {
+        const isActive = idx === appState.wordIndex;
+        const doneLen = getWordCompletedList(w.word).length;
+        const starBadge = doneLen > 0 ? `<span class="word-chip-stars tabular">★${doneLen}</span>` : ``;
+        return `
+          <button type="button"
+                  role="option"
+                  aria-selected="${isActive}"
+                  data-word-index="${idx}"
+                  class="word-chip ${isActive ? `is-active` : ``}"
+                  onclick="selectWord(${idx})">
+            ${starBadge}
+            <span class="word-chip-visual" aria-hidden="true">${renderWordVisual(w)}</span>
+            <span class="word-chip-text">${formatWord(w.word)}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    // Update active state & badges in-place so the vocab list DOM never resets scroll
+    function updateVocabListSelectionAndBadges() {
+      const cat = getCurrentCategory();
+      const listEl = document.getElementById(`vocab-list`);
+      if (!listEl) return;
+      const buttons = listEl.querySelectorAll(`.word-chip`);
+      if (buttons.length !== cat.words.length) {
+        renderVocabList();
+        return;
+      }
+      buttons.forEach(function (btn, idx) {
+        const w = cat.words[idx];
+        const isActive = idx === appState.wordIndex;
+        btn.classList.toggle(`is-active`, isActive);
+        btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+
+        const textSpan = btn.querySelector(`.word-chip-text`);
+        if (textSpan) textSpan.textContent = formatWord(w.word);
+
+        const doneLen = getWordCompletedList(w.word).length;
+        let starEl = btn.querySelector(`.word-chip-stars`);
+        if (doneLen > 0) {
+          if (!starEl) {
+            starEl = document.createElement(`span`);
+            starEl.className = `word-chip-stars tabular`;
+            btn.prepend(starEl);
+          }
+          starEl.textContent = `★${doneLen}`;
+        } else if (starEl) {
+          starEl.remove();
+        }
+      });
+    }
+
+    function renderStageHeader() {
+      const cat = getCurrentCategory();
+      const wordObj = getCurrentWord();
+      const pill = document.getElementById(`word-counter-pill`);
+      const prevBtn = document.getElementById(`btn-prev-word`);
+      const nextBtn = document.getElementById(`btn-next-word`);
+      const starsRow = document.getElementById(`word-stars-row`);
+
+      if (pill) {
+        pill.textContent = `Paraula ${appState.wordIndex + 1} de ${cat.words.length}`;
+      }
+      if (prevBtn) prevBtn.disabled = appState.wordIndex <= 0;
+      if (nextBtn) nextBtn.disabled = appState.wordIndex >= cat.words.length - 1;
+
+      if (starsRow) {
+        const doneList = getWordCompletedList(wordObj.word);
+        starsRow.innerHTML = ACTIVITIES.map(function (act) {
+          const isDone = doneList.indexOf(act.id) !== -1;
+          return `<span class="star-dot ${isDone ? `is-done` : ``}" title="${act.label}"></span>`;
+        }).join(``);
+      }
+    }
+
+    function renderActivityTabs() {
+      const container = document.getElementById(`activity-tabs`);
+      if (!container) return;
+      const wordObj = getCurrentWord();
+      const doneList = getWordCompletedList(wordObj.word);
+
+      container.innerHTML = ACTIVITIES.map(function (act) {
+        const isActive = act.id === appState.activityId;
+        const isDone = doneList.indexOf(act.id) !== -1;
+        return `
+          <button type="button"
+                  role="tab"
+                  aria-selected="${isActive}"
+                  class="act-tab ${isActive ? `is-active` : ``}"
+                  onclick="selectActivity('${act.id}')">
+            ${isDone ? `<span class="act-tab-check" aria-label="Completat">✓</span>` : ``}
+            <span class="act-tab-icon" aria-hidden="true">${act.icon}</span>
+            <span>${act.label}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderActivityCanvas() {
+      const canvas = document.getElementById(`activity-canvas`);
+      if (!canvas) return;
+      const wordObj = getCurrentWord();
+
+      if (appState.activityId === `descobreix`) {
+        renderDescobreix(canvas, wordObj);
+      } else if (appState.activityId === `associa`) {
+        renderAssocia(canvas, wordObj);
+      } else if (appState.activityId === `lletres`) {
+        renderLletres(canvas, wordObj);
+      } else if (appState.activityId === `sillabes`) {
+        renderSillabes(canvas, wordObj);
+      } else if (appState.activityId === `buits`) {
+        renderBuits(canvas, wordObj);
+      } else if (appState.activityId === `cops`) {
+        renderCops(canvas, wordObj);
+      }
+      refreshIcons();
+    }
+
+    // Activity 1: Descobreix i Escolta
+    function renderDescobreix(canvas, wordObj) {
+      const sylCount = wordObj.syllables.length;
+      const sylLabel = sylCount === 1 ? `1 síl·laba` : `${sylCount} síl·labes`;
+      const letters = wordObj.word.split(``);
+
+      canvas.innerHTML = `
+        <p class="activity-prompt">Mira el dibuix, escolta i toca les síl·labes!</p>
+        <div class="visual-spotlight" aria-hidden="true">${renderWordVisual(wordObj)}</div>
+        <h3 class="big-word">${formatWord(wordObj.word)}</h3>
+        <div>
+          <span class="label-kicker" style="margin-bottom: var(--space-xs);">Síl·labes (${sylLabel})</span>
+          <div class="syllable-row">
+            ${wordObj.syllables.map(function (syl, idx) {
+              return `<button type="button" class="syllable-pill" onclick="tapSyllablePreview(${idx})">${formatWord(syl)}</button>`;
+            }).join(``)}
+          </div>
+        </div>
+        <div>
+          <span class="label-kicker" style="margin-bottom: var(--space-xs);">Lletres de la paraula</span>
+          <div class="tiles-row">
+            ${letters.map(function (ch, idx) {
+              if (ch === `·`) {
+                return `<span class="letter-slot is-fixed" aria-hidden="true">·</span>`;
+              }
+              const isHi = puzzleState.descobreixHighlight === idx;
+              return `<button type="button" class="tile-btn ${isHi ? `is-highlighted` : ``}" onclick="tapLetterPreview(${idx})">${formatWord(ch)}</button>`;
+            }).join(``)}
+          </div>
+        </div>
+        <div class="stage-actions-row">
+          <button type="button" class="btn btn-positive" onclick="completeDescobreix()">
+            <i data-lucide="check-circle" aria-hidden="true"></i>
+            <span>Paraula vista! Següent</span>
+          </button>
+        </div>
+      `;
+    }
+
+    // Activity 2: Associa
+    function renderAssocia(canvas, wordObj) {
+      const isWordToPic = puzzleState.associaMode === `word-to-pic`;
+      const prompt = isWordToPic
+        ? `Quin dibuix correspon a aquesta paraula?`
+        : `Quina paraula correspon a aquest dibuix?`;
+
+      const cueHtml = isWordToPic
+        ? `<h3 class="big-word">${formatWord(wordObj.word)}</h3>`
+        : `<div class="visual-spotlight" aria-hidden="true">${renderWordVisual(wordObj)}</div>`;
+
+      const choicesHtml = puzzleState.associaChoices.map(function (opt) {
+        const picked = puzzleState.associaAnswered === opt.word;
+        let stateClass = ``;
+        if (picked) {
+          stateClass = opt.word === wordObj.word ? `is-correct` : `is-wrong`;
+        } else if (puzzleState.associaCorrect && opt.word === wordObj.word) {
+          stateClass = `is-correct`;
+        }
+        const inner = isWordToPic
+          ? `<span class="choice-visual" aria-hidden="true">${renderWordVisual(opt)}</span>`
+          : `<span class="choice-word">${formatWord(opt.word)}</span>`;
+        return `
+          <button type="button"
+                  class="choice-card ${stateClass}"
+                  ${puzzleState.associaCorrect ? `disabled` : ``}
+                  onclick="answerAssocia('${opt.word}')">
+            ${inner}
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackClass = `is-neutral`;
+      let feedbackText = `Tria l'opció correcta`;
+      if (puzzleState.associaCorrect) {
+        feedbackClass = `is-success`;
+        feedbackText = `Molt bé! És ${formatWord(wordObj.word)}!`;
+      } else if (puzzleState.associaAnswered) {
+        feedbackClass = `is-error`;
+        feedbackText = `Ui, prova una altra opció!`;
+      }
+
+      canvas.innerHTML = `
+        <p class="activity-prompt">${prompt}</p>
+        ${cueHtml}
+        <div class="choice-grid">${choicesHtml}</div>
+        <div class="feedback-banner ${feedbackClass}">${feedbackText}</div>
+        <div class="stage-actions-row">
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAssociaDirection()">
+            <i data-lucide="repeat" aria-hidden="true"></i>
+            <span>${isWordToPic ? `Canvia a Dibuix → Paraula` : `Canvia a Paraula → Dibuix`}</span>
+          </button>
+          ${puzzleState.associaCorrect ? `
+            <button type="button" class="btn btn-primary" onclick="goNextOrStay()">
+              <span>Següent paraula</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          ` : ``}
+        </div>
+      `;
+    }
+
+    // Activity 3: Puzle de lletres
+    function renderLletres(canvas, wordObj) {
+      const targetChars = wordObj.word.split(``);
+      const status = puzzleState.letterStatus;
+
+      const slotsHtml = puzzleState.letterPlaced.map(function (placed, idx) {
+        if (placed && placed.fixed) {
+          return `<span class="letter-slot is-fixed" aria-hidden="true">·</span>`;
+        }
+        if (placed) {
+          let cls = `is-filled`;
+          if (status === `won`) cls = `is-correct`;
+          else if (status === `wrong`) cls = placed.char === targetChars[idx] ? `is-correct` : `is-wrong`;
+          return `<button type="button" class="letter-slot ${cls}" ${status === `won` ? `disabled` : ``} onclick="removeLetterSlot(${idx})">${formatWord(placed.char)}</button>`;
+        }
+        return `<span class="letter-slot" aria-label="Espai buit"></span>`;
+      }).join(``);
+
+      const usedIds = puzzleState.letterPlaced
+        .filter(function (x) { return x && !x.fixed; })
+        .map(function (x) { return x.id; });
+
+      const tilesHtml = puzzleState.letterTiles.map(function (tile) {
+        const isUsed = usedIds.indexOf(tile.id) !== -1;
+        return `
+          <button type="button"
+                  class="tile-btn"
+                  ${isUsed || status === `won` ? `disabled` : ``}
+                  onclick="placeLetterTile('${tile.id}')">
+            ${formatWord(tile.char)}
+          </button>
+        `;
+      }).join(``);
+
+      let fbClass = `is-neutral`;
+      let fbText = `Toca les lletres en ordre per formar la paraula`;
+      if (status === `won`) {
+        fbClass = `is-success`;
+        fbText = `Genial! Has escrit ${formatWord(wordObj.word)}!`;
+      } else if (status === `wrong`) {
+        fbClass = `is-error`;
+        fbText = `Revisa les lletres en vermell i toca-les per treure-les`;
+      }
+
+      canvas.innerHTML = `
+        <p class="activity-prompt">Ordena les lletres per escriure la paraula</p>
+        <div class="visual-spotlight" aria-hidden="true">${renderWordVisual(wordObj)}</div>
+        <div class="slots-row">${slotsHtml}</div>
+        <div class="tiles-row">${tilesHtml}</div>
+        <div class="feedback-banner ${fbClass}">${fbText}</div>
+        <div class="stage-actions-row">
+          ${status !== `won` ? `
+            <button type="button" class="btn btn-sky btn-sm" onclick="hintLetterPuzzle()">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>Pista</span>
+            </button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="clearLetterPuzzle()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Neteja</span>
+            </button>
+          ` : `
+            <button type="button" class="btn btn-primary" onclick="goNextOrStay()">
+              <span>Següent paraula</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    // Activity 4: Puzle de síl·labes
+    function renderSillabes(canvas, wordObj) {
+      const targetSyls = wordObj.syllables;
+      const status = puzzleState.syllableStatus;
+
+      const slotsHtml = puzzleState.syllablePlaced.map(function (placed, idx) {
+        if (placed) {
+          let cls = `is-filled`;
+          if (status === `won`) cls = `is-correct`;
+          else if (status === `wrong`) cls = placed.text === targetSyls[idx] ? `is-correct` : `is-wrong`;
+          return `<button type="button" class="letter-slot letter-slot--syl ${cls}" ${status === `won` ? `disabled` : ``} onclick="removeSyllableSlot(${idx})">${formatWord(placed.text)}</button>`;
+        }
+        return `<span class="letter-slot letter-slot--syl" aria-label="Espai de síl·laba"></span>`;
+      }).join(``);
+
+      const usedIds = puzzleState.syllablePlaced
+        .filter(function (x) { return !!x; })
+        .map(function (x) { return x.id; });
+
+      const tilesHtml = puzzleState.syllableTiles.map(function (tile) {
+        const isUsed = usedIds.indexOf(tile.id) !== -1;
+        return `
+          <button type="button"
+                  class="tile-btn tile-btn--syl"
+                  ${isUsed || status === `won` ? `disabled` : ``}
+                  onclick="placeSyllableTile('${tile.id}')">
+            ${formatWord(tile.text)}
+          </button>
+        `;
+      }).join(``);
+
+      let fbClass = `is-neutral`;
+      let fbText = `Tria les síl·labes correctes en ordre`;
+      if (status === `won`) {
+        fbClass = `is-success`;
+        fbText = `Fantàstic! ${wordObj.syllables.map(formatWord).join(` - `)} = ${formatWord(wordObj.word)}!`;
+      } else if (status === `wrong`) {
+        fbClass = `is-error`;
+        fbText = `Gairebé! Toca una síl·laba vermella per canviar-la`;
+      }
+
+      canvas.innerHTML = `
+        <p class="activity-prompt">Construeix la paraula amb les síl·labes</p>
+        <div class="visual-spotlight" aria-hidden="true">${renderWordVisual(wordObj)}</div>
+        <div class="slots-row">${slotsHtml}</div>
+        <div class="tiles-row">${tilesHtml}</div>
+        <div class="feedback-banner ${fbClass}">${fbText}</div>
+        <div class="stage-actions-row">
+          ${status !== `won` ? `
+            <button type="button" class="btn btn-soft btn-sm" onclick="clearSyllablePuzzle()">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Neteja</span>
+            </button>
+          ` : `
+            <button type="button" class="btn btn-primary" onclick="goNextOrStay()">
+              <span>Següent paraula</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    // Activity 5: Omple els buits
+    function renderBuits(canvas, wordObj) {
+      const chars = wordObj.word.split(``);
+      const status = puzzleState.blankStatus;
+
+      const slotsHtml = chars.map(function (ch, idx) {
+        if (ch === `·`) {
+          return `<span class="letter-slot is-fixed" aria-hidden="true">·</span>`;
+        }
+        const isBlank = puzzleState.blankIndices.indexOf(idx) !== -1;
+        if (!isBlank) {
+          return `<span class="letter-slot is-filled">${formatWord(ch)}</span>`;
+        }
+        const filledChar = puzzleState.blankFilled[idx];
+        if (filledChar) {
+          const ok = filledChar === ch;
+          return `<button type="button" class="letter-slot ${ok ? `is-correct` : `is-wrong`}" ${status === `won` ? `disabled` : ``} onclick="selectBlankTarget(${idx})">${formatWord(filledChar)}</button>`;
+        }
+        const isTarget = puzzleState.blankActiveTarget === idx;
+        return `<button type="button" class="letter-slot is-blank-target ${isTarget ? `is-blank-focus` : ``}" onclick="selectBlankTarget(${idx})">?</button>`;
+      }).join(``);
+
+      const choicesHtml = puzzleState.blankChoices.map(function (ch) {
+        return `
+          <button type="button"
+                  class="tile-btn"
+                  ${status === `won` ? `disabled` : ``}
+                  onclick="pickBlankLetter('${ch}')">
+            ${formatWord(ch)}
+          </button>
+        `;
+      }).join(``);
+
+      let fbClass = `is-neutral`;
+      let fbText = `Tria la lletra que falta per completar la paraula`;
+      if (status === `won`) {
+        fbClass = `is-success`;
+        fbText = `Molt bé! Has completat ${formatWord(wordObj.word)}!`;
+      } else if (status === `wrong`) {
+        fbClass = `is-error`;
+        fbText = `Aquesta lletra no hi va, prova una altra!`;
+      }
+
+      canvas.innerHTML = `
+        <p class="activity-prompt">Quina lletra falta?</p>
+        <div class="visual-spotlight" aria-hidden="true">${renderWordVisual(wordObj)}</div>
+        <div class="slots-row">${slotsHtml}</div>
+        <div class="tiles-row">${choicesHtml}</div>
+        <div class="feedback-banner ${fbClass}">${fbText}</div>
+        ${status === `won` ? `
+          <div class="stage-actions-row">
+            <button type="button" class="btn btn-primary" onclick="goNextOrStay()">
+              <span>Següent paraula</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        ` : ``}
+      `;
+    }
+
+    // Activity 6: Cops de veu (Syllable Counter)
+    function renderCops(canvas, wordObj) {
+      const targetCount = wordObj.syllables.length;
+      const maxChoices = Math.max(4, targetCount);
+      const numbers = [];
+      for (let i = 1; i <= maxChoices; i++) numbers.push(i);
+
+      const clapsHtml = numbers.map(function (n) {
+        const isPicked = puzzleState.copsSelected === n;
+        let cls = ``;
+        if (isPicked) {
+          cls = n === targetCount ? `is-correct` : `is-wrong`;
+        } else if (puzzleState.copsCorrect && n === targetCount) {
+          cls = `is-correct`;
+        }
+        const hands = `👏`.repeat(n);
+        return `
+          <button type="button"
+                  class="clap-btn ${cls}"
+                  ${puzzleState.copsCorrect ? `disabled` : ``}
+                  onclick="answerCops(${n})">
+            <span class="clap-num tabular">${n}</span>
+            <span class="clap-icons" aria-hidden="true">${hands}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let fbClass = `is-neutral`;
+      let fbText = `Pica de mans i compta quantes síl·labes té`;
+      if (puzzleState.copsCorrect) {
+        fbClass = `is-success`;
+        const unit = targetCount === 1 ? `síl·laba` : `síl·labes`;
+        fbText = `Exacte! ${wordObj.syllables.map(formatWord).join(` - `)} té ${targetCount} ${unit}!`;
+      } else if (puzzleState.copsSelected !== null) {
+        fbClass = `is-error`;
+        fbText = `Torna a escoltar-la i compta els cops de veu!`;
+      }
+
+      canvas.innerHTML = `
+        <p class="activity-prompt">Quants cops de veu té aquesta paraula?</p>
+        <div class="visual-spotlight" aria-hidden="true">${renderWordVisual(wordObj)}</div>
+        <h3 class="big-word">${puzzleState.copsCorrect ? wordObj.syllables.map(formatWord).join(` - `) : formatWord(wordObj.word)}</h3>
+        <div class="clap-row">${clapsHtml}</div>
+        <div class="feedback-banner ${fbClass}">${fbText}</div>
+        ${puzzleState.copsCorrect ? `
+          <div class="stage-actions-row">
+            <button type="button" class="btn btn-primary" onclick="goNextOrStay()">
+              <span>Següent paraula</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        ` : ``}
+      `;
+    }
+
+    // --- Event Handlers (all hoisted function declarations) ---
+
+    function selectCategory(catId) {
+      preserveScrollAndRun(function () {
+        appState.categoryId = catId;
+        appState.wordIndex = 0;
+        resetPuzzleStateForCurrent();
+        renderAll();
+        saveState();
+      });
+    }
+
+    function selectWord(index) {
+      preserveScrollAndRun(function () {
+        appState.wordIndex = index;
+        resetPuzzleStateForCurrent();
+        updateVocabListSelectionAndBadges();
+        renderStageHeader();
+        renderActivityTabs();
+        renderActivityCanvas();
+        saveState();
+      });
+    }
+
+    function stepWord(delta) {
+      const cat = getCurrentCategory();
+      const next = appState.wordIndex + delta;
+      if (next < 0 || next >= cat.words.length) return;
+      selectWord(next);
+    }
+
+    function goNextOrStay() {
+      const cat = getCurrentCategory();
+      if (appState.wordIndex < cat.words.length - 1) {
+        stepWord(1);
+      } else {
+        selectWord(0);
+      }
+    }
+
+    function pickRandomWord() {
+      const cat = getCurrentCategory();
+      if (cat.words.length <= 1) return;
+      let nextIdx = appState.wordIndex;
+      while (nextIdx === appState.wordIndex) {
+        nextIdx = Math.floor(Math.random() * cat.words.length);
+      }
+      selectWord(nextIdx);
+    }
+
+    function selectActivity(actId) {
+      preserveScrollAndRun(function () {
+        appState.activityId = actId;
+        renderActivityTabs();
+        renderActivityCanvas();
+        saveState();
+      });
+    }
+
+    function toggleCaseMode() {
+      preserveScrollAndRun(function () {
+        appState.uppercase = !appState.uppercase;
+        const btn = document.getElementById(`btn-case-toggle`);
+        const lbl = document.getElementById(`label-case-mode`);
+        if (btn) btn.classList.toggle(`is-on`, appState.uppercase);
+        if (lbl) lbl.textContent = appState.uppercase ? `MAJÚSCULES` : `minúscules`;
+        updateVocabListSelectionAndBadges();
+        renderActivityCanvas();
+        saveState();
+      });
+    }
+
+    function toggleSound() {
+      preserveScrollAndRun(function () {
+        appState.soundOn = !appState.soundOn;
+        const btn = document.getElementById(`btn-sound-toggle`);
+        const lbl = document.getElementById(`label-sound-mode`);
+        if (btn) btn.classList.toggle(`is-on`, appState.soundOn);
+        if (lbl) lbl.textContent = appState.soundOn ? `So activat` : `Silenci`;
+        saveState();
+      });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>Clica per confirmar</span>`;
+        refreshIcons();
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reinicia</span>`;
+            refreshIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reinicia</span>`;
+      preserveScrollAndRun(function () {
+        appState.completed = {};
+        resetPuzzleStateForCurrent();
+        updateProgressIndicatorsOnly();
+        renderActivityCanvas();
+        saveState();
+      });
+    }
+
+    // Activity 1 handlers
+    function tapSyllablePreview(idx) {
+      const w = getCurrentWord();
+      const syl = w.syllables[idx];
+      if (!syl) return;
+      speakText(syl.replace(/·/g, ``));
+      playChime(`tap`);
+    }
+
+    function tapLetterPreview(idx) {
+      preserveScrollAndRun(function () {
+        const w = getCurrentWord();
+        puzzleState.descobreixHighlight = idx;
+        speakText(w.word[idx] || ``);
+        playChime(`tap`);
+        renderActivityCanvas();
+      });
+    }
+
+    function completeDescobreix() {
+      const w = getCurrentWord();
+      playChime(`success`);
+      markActivityDone(w.word, `descobreix`);
+      goNextOrStay();
+    }
+
+    // Activity 2 handlers
+    function toggleAssociaDirection() {
+      preserveScrollAndRun(function () {
+        puzzleState.associaMode = puzzleState.associaMode === `word-to-pic` ? `pic-to-word` : `word-to-pic`;
+        puzzleState.associaAnswered = null;
+        puzzleState.associaCorrect = false;
+        renderActivityCanvas();
+      });
+    }
+
+    function answerAssocia(pickedWord) {
+      preserveScrollAndRun(function () {
+        const w = getCurrentWord();
+        puzzleState.associaAnswered = pickedWord;
+        if (pickedWord === w.word) {
+          puzzleState.associaCorrect = true;
+          playChime(`success`);
+          speakText(w.word.replace(/·/g, ``));
+          markActivityDone(w.word, `associa`);
+        } else {
+          playChime(`error`);
+        }
+        renderActivityCanvas();
+      });
+    }
+
+    // Activity 3 handlers (Puzle de lletres)
+    function placeLetterTile(tileId) {
+      preserveScrollAndRun(function () {
+        const tile = puzzleState.letterTiles.find(function (t) { return t.id === tileId; });
+        if (!tile) return;
+        const emptyIdx = puzzleState.letterPlaced.findIndex(function (x) { return x === null; });
+        if (emptyIdx === -1) return;
+        puzzleState.letterPlaced[emptyIdx] = tile;
+        playChime(`tap`);
+        checkLetterPuzzleCompletion();
+        renderActivityCanvas();
+      });
+    }
+
+    function removeLetterSlot(idx) {
+      preserveScrollAndRun(function () {
+        const item = puzzleState.letterPlaced[idx];
+        if (!item || item.fixed) return;
+        puzzleState.letterPlaced[idx] = null;
+        puzzleState.letterStatus = `playing`;
+        playChime(`tap`);
+        renderActivityCanvas();
+      });
+    }
+
+    function clearLetterPuzzle() {
+      preserveScrollAndRun(function () {
+        const w = getCurrentWord();
+        puzzleState.letterPlaced = w.word.split(``).map(function (ch) {
+          return ch === `·` ? { fixed: true, char: `·` } : null;
+        });
+        puzzleState.letterStatus = `playing`;
+        renderActivityCanvas();
+      });
+    }
+
+    function hintLetterPuzzle() {
+      preserveScrollAndRun(function () {
+        const w = getCurrentWord();
+        const chars = w.word.split(``);
+        const targetIdx = puzzleState.letterPlaced.findIndex(function (x, i) {
+          return x === null || (!x.fixed && x.char !== chars[i]);
+        });
+        if (targetIdx === -1) return;
+        const neededChar = chars[targetIdx];
+        const usedIds = puzzleState.letterPlaced
+          .filter(function (x) { return x && !x.fixed; })
+          .map(function (x) { return x.id; });
+        const freeTile = puzzleState.letterTiles.find(function (t) {
+          return t.char === neededChar && usedIds.indexOf(t.id) === -1;
+        });
+        if (freeTile) {
+          puzzleState.letterPlaced[targetIdx] = freeTile;
+          playChime(`tap`);
+          checkLetterPuzzleCompletion();
+          renderActivityCanvas();
+        }
+      });
+    }
+
+    function checkLetterPuzzleCompletion() {
+      const hasEmpty = puzzleState.letterPlaced.some(function (x) { return x === null; });
+      if (hasEmpty) {
+        puzzleState.letterStatus = `playing`;
+        return;
+      }
+      const w = getCurrentWord();
+      const built = puzzleState.letterPlaced.map(function (x) { return x.char; }).join(``);
+      if (built === w.word) {
+        puzzleState.letterStatus = `won`;
+        playChime(`success`);
+        speakText(w.word.replace(/·/g, ``));
+        markActivityDone(w.word, `lletres`);
+      } else {
+        puzzleState.letterStatus = `wrong`;
+        playChime(`error`);
+      }
+    }
+
+    // Activity 4 handlers (Puzle de síl·labes)
+    function placeSyllableTile(tileId) {
+      preserveScrollAndRun(function () {
+        const tile = puzzleState.syllableTiles.find(function (t) { return t.id === tileId; });
+        if (!tile) return;
+        const emptyIdx = puzzleState.syllablePlaced.findIndex(function (x) { return x === null; });
+        if (emptyIdx === -1) return;
+        puzzleState.syllablePlaced[emptyIdx] = tile;
+        playChime(`tap`);
+        checkSyllablePuzzleCompletion();
+        renderActivityCanvas();
+      });
+    }
+
+    function removeSyllableSlot(idx) {
+      preserveScrollAndRun(function () {
+        if (!puzzleState.syllablePlaced[idx]) return;
+        puzzleState.syllablePlaced[idx] = null;
+        puzzleState.syllableStatus = `playing`;
+        playChime(`tap`);
+        renderActivityCanvas();
+      });
+    }
+
+    function clearSyllablePuzzle() {
+      preserveScrollAndRun(function () {
+        const w = getCurrentWord();
+        puzzleState.syllablePlaced = w.syllables.map(function () { return null; });
+        puzzleState.syllableStatus = `playing`;
+        renderActivityCanvas();
+      });
+    }
+
+    function checkSyllablePuzzleCompletion() {
+      const hasEmpty = puzzleState.syllablePlaced.some(function (x) { return x === null; });
+      if (hasEmpty) {
+        puzzleState.syllableStatus = `playing`;
+        return;
+      }
+      const w = getCurrentWord();
+      const built = puzzleState.syllablePlaced.map(function (x) { return x.text; }).join(``);
+      if (built === w.word) {
+        puzzleState.syllableStatus = `won`;
+        playChime(`success`);
+        speakText(w.word.replace(/·/g, ``));
+        markActivityDone(w.word, `sillabes`);
+      } else {
+        puzzleState.syllableStatus = `wrong`;
+        playChime(`error`);
+      }
+    }
+
+    // Activity 5 handlers (Omple els buits)
+    function selectBlankTarget(idx) {
+      preserveScrollAndRun(function () {
+        puzzleState.blankActiveTarget = idx;
+        puzzleState.blankFilled[idx] = null;
+        puzzleState.blankStatus = `playing`;
+        renderActivityCanvas();
+      });
+    }
+
+    function pickBlankLetter(ch) {
+      preserveScrollAndRun(function () {
+        const w = getCurrentWord();
+        let targetIdx = puzzleState.blankActiveTarget;
+        if (targetIdx === undefined || targetIdx === null) {
+          targetIdx = puzzleState.blankIndices[0];
+        }
+        puzzleState.blankFilled[targetIdx] = ch;
+        if (ch === w.word[targetIdx]) {
+          playChime(`tap`);
+          // Move to next remaining blank or check win
+          const nextBlank = puzzleState.blankIndices.find(function (idx) {
+            return puzzleState.blankFilled[idx] !== w.word[idx];
+          });
+          if (nextBlank !== undefined) {
+            puzzleState.blankActiveTarget = nextBlank;
+            puzzleState.blankStatus = `playing`;
+          } else {
+            puzzleState.blankStatus = `won`;
+            playChime(`success`);
+            speakText(w.word.replace(/·/g, ``));
+            markActivityDone(w.word, `buits`);
+          }
+        } else {
+          puzzleState.blankStatus = `wrong`;
+          playChime(`error`);
+        }
+        renderActivityCanvas();
+      });
+    }
+
+    // Activity 6 handlers (Cops de veu)
+    function answerCops(num) {
+      preserveScrollAndRun(function () {
+        const w = getCurrentWord();
+        puzzleState.copsSelected = num;
+        if (num === w.syllables.length) {
+          puzzleState.copsCorrect = true;
+          playChime(`success`);
+          speakText(w.word.replace(/·/g, ``));
+          markActivityDone(w.word, `cops`);
+        } else {
+          playChime(`error`);
+        }
+        renderActivityCanvas();
+      });
+    }
+
+    // State persistence via Gemini Notebook Shim API
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.categoryId === `string`) appState.categoryId = saved.categoryId;
+            if (typeof saved.wordIndex === `number`) appState.wordIndex = saved.wordIndex;
+            if (typeof saved.activityId === `string`) appState.activityId = saved.activityId;
+            if (typeof saved.uppercase === `boolean`) appState.uppercase = saved.uppercase;
+            if (typeof saved.soundOn === `boolean`) appState.soundOn = saved.soundOn;
+            if (saved.completed && typeof saved.completed === `object`) appState.completed = saved.completed;
+          }
+        }
+      } catch (e) {
+        // Start with defaults
+      }
+
+      const caseBtn = document.getElementById(`btn-case-toggle`);
+      const caseLbl = document.getElementById(`label-case-mode`);
+      if (caseBtn) caseBtn.classList.toggle(`is-on`, appState.uppercase);
+      if (caseLbl) caseLbl.textContent = appState.uppercase ? `MAJÚSCULES` : `minúscules`;
+
+      const soundBtn = document.getElementById(`btn-sound-toggle`);
+      const soundLbl = document.getElementById(`label-sound-mode`);
+      if (soundBtn) soundBtn.classList.toggle(`is-on`, appState.soundOn);
+      if (soundLbl) soundLbl.textContent = appState.soundOn ? `So activat` : `Silenci`;
+
+      resetPuzzleStateForCurrent();
+      renderAll();
+      updateProgressIndicatorsOnly();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
