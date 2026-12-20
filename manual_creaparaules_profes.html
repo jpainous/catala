@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia del Professorat — Constructor de Paraules</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:17px;line-height:1.65;color:#222;background:#f0f4f8;padding:20px}
+  .container{max-width:880px;margin:0 auto}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+  .toolbar h1{font-size:1.45rem;color:#1a1a2e}
+  .btn-print{background:#2575fc;color:#fff;border:none;padding:12px 22px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer}
+  .btn-print:hover{background:#1a5fd4}
+  .card{background:#fff;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+  .card h2{font-size:1.3rem;margin-bottom:10px;color:#1a1a2e}
+  .card h3{font-size:1.1rem;margin:14px 0 6px;color:#333}
+  .card h4{font-size:1rem;margin:10px 0 4px;color:#444}
+  .card p,.card li{margin-bottom:6px}
+  .card ul,.card ol{padding-left:22px}
+  .tag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;margin-right:6px}
+  .tag.blue{background:#e3f2fd;color:#1565c0}
+  .tag.green{background:#e8f5e9;color:#2e7d32}
+  .tag.orange{background:#fff3e0;color:#e65100}
+  .tag.purple{background:#f3e5f5;color:#7b1fa2}
+  .tag.red{background:#ffebee;color:#c62828}
+  .prompt-box{background:#f5f5f5;border:2px solid #ddd;border-radius:12px;padding:14px;margin:10px 0;position:relative;font-size:.88rem;white-space:pre-wrap;word-break:break-word;font-family:"Consolas","Courier New",monospace;line-height:1.5;max-height:400px;overflow-y:auto}
+  .prompt-box.tall{max-height:200px}
+  .btn-copy{position:absolute;top:8px;right:8px;background:#2575fc;color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.8rem;cursor:pointer;font-weight:700;z-index:2}
+  .btn-copy:hover{background:#1a5fd4}
+  .btn-copy.copied{background:#4caf50}
+  .steps{counter-reset:step;list-style:none;padding-left:0}
+  .steps li{counter-increment:step;position:relative;padding-left:46px;margin-bottom:14px}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;background:#2575fc;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem}
+  .tip{background:#e8f5e9;border-left:5px solid #4caf50;border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:.95rem}
+  .warn{background:#fff3e0;border-left:5px solid #ff9800;border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:.95rem}
+  .info{background:#e3f2fd;border-left:5px solid #2196f3;border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:.95rem}
+  .idea-card{background:#fafafa;border:2px solid #eee;border-radius:12px;padding:16px;margin:12px 0}
+  .idea-card h4{margin-top:0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+  th,td{border:1px solid #ddd;padding:8px 10px;text-align:left}
+  th{background:#f5f5f5;font-weight:700}
+  kbd{background:#eee;border:1px solid #ccc;border-radius:4px;padding:1px 6px;font-size:.88rem}
+  code{background:#f0f0f0;padding:1px 5px;border-radius:4px;font-size:.9em}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .syl-box{background:#f9f9f9;border:2px dashed #ccc;border-radius:12px;padding:14px;margin:8px 0;font-family:"Consolas","Courier New",monospace;font-size:.92rem;line-height:1.8}
+  .activity{background:#f3f8ff;border:2px solid #d0e4f7;border-radius:12px;padding:14px;margin:10px 0}
+  .activity h4{margin-top:0;color:#1565c0}
+  .footer{text-align:center;color:#888;font-size:.85rem;margin-top:20px;padding-bottom:20px}
+  .toc{background:#f9f9f9;border-radius:12px;padding:16px;margin:10px 0}
+  .toc ol{padding-left:20px}
+  .toc a{color:#2575fc;text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+
+  @media print{
+    body{background:#fff;font-size:12.5px;padding:0}
+    .toolbar .btn-print,.btn-copy{display:none!important}
+    .card{box-shadow:none;border:1px solid #ddd;border-radius:8px;padding:14px;page-break-inside:avoid}
+    .prompt-box{border:1px solid #bbb;background:#fafafa;font-size:.78rem;max-height:none;overflow:visible}
+    .two-col{grid-template-columns:1fr}
+    a{color:#000;text-decoration:none}
+  }
+  @media(max-width:600px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="toolbar">
+    <h1>📘 Guia del Professorat — Constructor de Paraules amb IA</h1>
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+
+  <!-- ÍNDEX -->
+  <div class="card">
+    <h2>📑 Índex</h2>
+    <div class="toc">
+      <ol>
+        <li><a href="#s1">Què és l'eina i com funciona</a></li>
+        <li><a href="#s2">El prompt per generar el joc</a></li>
+        <li><a href="#s3">Configuració bàsica: el Mode Professor</a></li>
+        <li><a href="#s4">Idees de millora amb text per modificar el prompt</a></li>
+        <li><a href="#s5">Cas pràctic: Ciències Naturals — El Sistema Solar</a></li>
+        <li><a href="#s6">Avaluació i explotació de resultats</a></li>
+        <li><a href="#s7">Consells didàctics</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 1. QUÈ ÉS -->
+  <!-- ============================================ -->
+  <div class="card" id="s1">
+    <h2>📋 1. Què és l'eina i com funciona</h2>
+
+    <h3>Descripció</h3>
+    <p>El <strong>Constructor de Paraules</strong> és un joc educatiu en un únic arxiu HTML (sense instal·lació ni connexió a internet) on l'alumnat construeix paraules en català a partir de síl·labes donades.</p>
+
+    <h3>Què fa l'alumne</h3>
+    <ul>
+      <li>Combina síl·labes fent-hi clic o escrivint-les amb guions (ex: <code>ca-sa</code>).</li>
+      <li>El joc valida automàticament si la paraula existeix al diccionari actiu.</li>
+      <li>Classifica les paraules trobades per nombre de síl·labes (1, 2, 3, 4+).</li>
+      <li>Si una paraula no és al diccionari però l'alumne creu que és correcta, l'envia a una zona de validació perquè el docent la revisi.</li>
+    </ul>
+
+    <h3>Què fa el docent</h3>
+    <ul>
+      <li>Configura el joc amb el <strong>Mode Professor</strong>: síl·labes, paraules, mode de validació.</li>
+      <li>Valida o rebutja les paraules pendents dels alumnes.</li>
+      <li>Exporta els resultats en TXT o CSV per avaluar.</li>
+      <li>Comparteix configuracions amb altres docents via JSON.</li>
+    </ul>
+
+    <h3>Flux de treball</h3>
+    <table>
+      <tr><th>Phase</th><th>Qui</th><th>Què fa</th></tr>
+      <tr><td>1. Preparació</td><td>Docent</td><td>Genera el joc amb IA, configura síl·labes i paraules</td></tr>
+      <tr><td>2. Joc</td><td>Alumne</td><td>Construeix paraules, les classifica, envia pendents a validació</td></tr>
+      <tr><td>3. Validació</td><td>Docent</td><td>Revisa pendents, accepta o rebutja, ajusta configuració</td></tr>
+      <tr><td>4. Avaluació</td><td>Docent</td><td>Exporta resultats, analitza progrés, adapta l'activitat</td></tr>
+    </table>
+
+    <h3>Requisits tècnics</h3>
+    <ul>
+      <li>Un navegador modern (Chrome, Edge, Firefox, Safari).</li>
+      <li>Un arxiu HTML amb el joc (es genera amb IA o es comparteix entre docents).</li>
+      <li>No cal connexió a internet un cop es té l'arxiu.</li>
+      <li>No cal instal·lar res.</li>
+    </ul>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 2. EL PROMPT -->
+  <!-- ============================================ -->
+  <div class="card" id="s2">
+    <h2>🧩 2. El prompt per generar el joc</h2>
+    <p>Copia aquest prompt i enganxa'l en una IA (ChatGPT, Claude, Gemini...) per generar el joc complet. La IA et retornarà un arxiu HTML que pots guardar i usar directament.</p>
+
+    <div class="warn">⚠️ <strong>Important:</strong> Després de generar el joc, NO cal modificar el codi manualment. Tota la configuració es fa des del Mode Professor dins del propi joc.</div>
+
+    <div class="prompt-box" id="promptMain"><button class="btn-copy" onclick="copyPrompt('promptMain',this)">📋 Copiar</button>Crea una aplicació web en un únic arxiu HTML (HTML + CSS + JavaScript, sense dependències externes) per a alumnes de primària i ESO. L'aplicació és un joc educatiu de construcció de paraules en català a partir de síl·labes donades.
+
+## REQUISITS GENERALS
+- Tot en un sol fitxer HTML, sense llibreries externes.
+- Interfície visual amb colors, gradients, ombres, cantonades arrodonides i animacions suaus.
+- Lletra més gran del normal (mínim 20px de base).
+- Responsive per funcionar en ordinador, tauleta i mòbil.
+- Persistència amb localStorage: si l'alumne tanca i torna, continua on ho va deixar.
+- No es poden repetir paraules ja trobades.
+
+## FUNCIONALITAT PER A L'ALUMNE
+1. Pantalla d'inici: demana nom de l'alumne i curs/grup. Si hi ha sessió guardada, ofereix continuar-la.
+2. Zona de síl·labes: mostra les síl·labes com a fitxes de colors barrejades. L'alumne pot fer-hi clic per construir paraules.
+3. Camp de text: l'alumne escriu la paraula separant síl·labes amb guions (ex: ca-sa).
+4. Validació automàtica: comprova síl·labes permeses i paraula al diccionari actiu. Si no és al diccionari, ofereix enviar-la a pendents de validació.
+5. Columnes de classificació: 1, 2, 3, 4+ síl·labes.
+6. Comptadors i barra de progrés.
+7. Exportació en TXT (per defecte) i CSV.
+
+## FUNCIONALITAT PER AL PROFESSOR (Mode Professor)
+1. Mode de validació amb 3 opcions: Automàtic (només llistat integrat), Només professor, Combinat.
+2. Quadre per enganxar síl·labes personalitzades.
+3. Quadre per enganxar paraules del professor (una per línia, amb guions).
+4. Validació de pendents: acceptar o rebutjar paraules enviades pels alumnes.
+5. Afegir paraula manualment.
+6. Exportar/Importar configuració en JSON.
+
+## LLISTAT DE PARAULES PER DEFECTE
+Síl·labes: mos, pi, ve, ta, lo, ra, vent, gat, llo, la, pa, sa, ca, di, po, ga, ma, da, so, pe, co, got, te, na, ba, tu
+
+1 síl·laba: pi, vent, gat, la, pa, ca, ma, so, got, te, na, tu, mos, ve, lo, sa
+2 síl·labes: mosca, pipa, pica, piga, pila, pita, vela, vera, veta, tapa, tala, taca, taló, llosa, laca, lata, lapa, lama, casa, cama, capa, cada, cara, sana, sala, saló, saca, data, dada, dama, daga, gata, gala, gana, gasa, mapa, mata, maca, nata, poma, poca, poda, polo, posa, pota, sopa, sota, sola, soca, tema, tela, teca, tuba, tuca, tuna, racó, rata, rada, rama, rasa, dina, dita, diga, coca, copa, coma, cosa, coco, pana, papa, pasa, pata, paca
+3 síl·labes: pilota, picada, pipeta, pirata, gateta, mostela, cadira, patata, sabata, natura, nadala, tapeta, tetera, vegada, ratera
+4 síl·labes: sabateta, picapica, patatera, piconada
+
+## NOTES TÈCNIQUES
+- Normalitza accents amb NFD + eliminació de diacrítics.
+- Exportació CSV amb BOM (\uFEFF) i separador punt i coma (;).
+- Guarda tota la sessió a localStorage amb cada acció rellevant.
+
+## ESTIL VISUAL
+- Fons amb gradient, targetes blanques, fitxes de colors vius, columnes amb capçaleres de gradient diferent, botons amb gradients, animacions d'aparició, missatges de retroalimentació amb colors.</div>
+
+    <div class="tip">💡 <strong>Consell:</strong> Si la IA no et dona un arxiu descarregable, copia el codi que et mostra, enganxa'l al Bloc de notes i guarda'l com a <code>joc_paraules.html</code> (triant "Tots els fitxers" al tipus).</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 3. MODE PROFESSOR -->
+  <!-- ============================================ -->
+  <div class="card" id="s3">
+    <h2>⚙️ 3. Configuració bàsica: el Mode Professor</h2>
+    <p>Un cop tens el joc generat, tota la configuració es fa des del <strong>Mode Professor</strong> (botó 👨‍🏫 a la barra superior). No cal tocar codi.</p>
+
+    <h3>3.1 Modes de validació</h3>
+    <table>
+      <tr><th>Mode</th><th>Què valida</th><th>Quan usar-lo</th></tr>
+      <tr><td>🔵 Automàtic</td><td>Només el llistat integrat al codi</td><td>Primera sessió, per conèixer l'eina</td></tr>
+      <tr><td>🟢 Només professor</td><td>Només les paraules que tu has afegit</td><td>Quan vols controlar exactament el vocabulari</td></tr>
+      <tr><td>🟡 Combinat</td><td>Llistat integrat + les teves paraules</td><td>Quan vols ampliar el vocabulari sense perdre el de base</td></tr>
+    </table>
+
+    <h3>3.2 Configurar síl·labes personalitzades</h3>
+    <ol>
+      <li>Entra al Mode Professor.</li>
+      <li>Enganxa les síl·labes al quadre corresponent, separades per espais, comes o salts de línia.</li>
+      <li>Prem <strong>"Aplicar síl·labes"</strong>.</li>
+      <li>Si vols tornar a les de defecte, prem <strong>"Tornar a defecte"</strong>.</li>
+    </ol>
+
+    <h3>3.3 Configurar paraules del professor</h3>
+    <ol>
+      <li>Enganxa les paraules al quadre, <strong>una per línia</strong>, separades per guions entre síl·labes.</li>
+      <li>Format: <code>ca-sa</code>, <code>pi</code>, <code>sa-ba-te-ta</code></li>
+      <li>Prem <strong>"Afegir paraules"</strong>.</li>
+      <li>Revisa la llista actual i esborra les que no vulguis amb el botó ✖.</li>
+    </ol>
+
+    <h3>3.4 Validar paraules pendents</h3>
+    <p>Quan un alumne envia una paraula a validació, apareix al Mode Professor amb dos botons:</p>
+    <ul>
+      <li><strong>✅ Acceptar:</strong> la paraula s'afegeix al llistat del professor i passa a ser vàlida per a tothom.</li>
+      <li><strong>❌ Rebutjar:</strong> la paraula s'elimina de pendents.</li>
+    </ul>
+
+    <h3>3.5 Compartir configuració</h3>
+    <ul>
+      <li><strong>Exportar JSON:</strong> genera un fitxer amb la teva configuració (mode, síl·labes, paraules). Envia'l a un company.</li>
+      <li><strong>Importar JSON:</strong> enganxa el JSON d'un company al quadre i prem "Importar". Carrega tota la configuració.</li>
+    </ul>
+
+    <div class="tip">💡 <strong>Flux recomanat:</strong> Crea una configuració per a cada tema que treballis (animals, cos humà, sistema solar...) i exporta-la en JSON. Així tens una biblioteca de configuracions que pots reutilitzar cada curs.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 4. IDEES DE MILLORA -->
+  <!-- ============================================ -->
+  <div class="card" id="s4">
+    <h2>💡 4. Idees de millora amb text per modificar el prompt</h2>
+    <p>Un cop generat el joc, pots demanar a la IA que hi afegeixi funcions. Copia el text de cada idea i <strong>enganxa'l a continuació del prompt original</strong> (o envia'l com a segon missatge amb l'arxiu del joc adjunt).</p>
+
+    <!-- IDEA 1 -->
+    <div class="idea-card">
+      <h4>⏱️ 1. Temporitzador de compte enrere</h4>
+      <p><span class="tag blue">Dificultat: fàcil</span> Afegeix pressió temporal i fa el joc més emocionant.</p>
+      <div class="prompt-box tall" id="idea1"><button class="btn-copy" onclick="copyPrompt('idea1',this)">📋 Copiar</button>Afegeix un temporitzador de compte enrere de [X] minuts a la part superior del joc. Quan el temps s'acabi, el joc es bloqueja i mostra un resum amb les paraules trobades, la puntuació i les que falten. Afegeix un botó per reiniciar el temporitzador. El temps ha de ser configurable pel professor des del Mode Professor.</div>
+      <p><em>Canvia <strong>[X]</strong> pel nombre de minuts que vulguis (5, 10, 15...).</em></p>
+    </div>
+
+    <!-- IDEA 2 -->
+    <div class="idea-card">
+      <h4>🔊 2. Efectes de so</h4>
+      <p><span class="tag blue">Dificultat: fàcil</span> Retroalimentació auditiva per encerts i errors.</p>
+      <div class="prompt-box tall" id="idea2"><button class="btn-copy" onclick="copyPrompt('idea2',this)">📋 Copiar</button>Afegeix efectes de so generats amb Web Audio API (sense fitxers externs): un so curt i alegre quan l'alumne encerta una paraula, i un so suau d'error quan falla. Afegeix un botó a la barra superior per activar o desactivar el so. El so no ha de ser molest ni massa fort.</div>
+    </div>
+
+    <!-- IDEA 3 -->
+    <div class="idea-card">
+      <h4>🎚️ 3. Nivells de dificultat</h4>
+      <p><span class="tag green">Dificultat: mitjana</span> Adapta el joc a diferents ritmes d'aprenentatge.</p>
+      <div class="prompt-box tall" id="idea3"><button class="btn-copy" onclick="copyPrompt('idea3',this)">📋 Copiar</button>Afegeix tres nivells de dificultat que l'alumne tria a l'inici:
+- FÀCIL: les síl·labes es mostren ordenades i es veu quantes síl·labes té cada paraula.
+- MITJÀ: les síl·labes estan barrejades, però es veu quantes síl·labes té cada paraula.
+- DIFÍCIL: les síl·labes estan barrejades i NO es veu quantes síl·labes té la paraula.
+Guarda el nivell triat a la sessió i mostra'l a la barra superior.</div>
+    </div>
+
+    <!-- IDEA 4 -->
+    <div class="idea-card">
+      <h4>🏅 4. Sistema de puntuació i medalles</h4>
+      <p><span class="tag green">Dificultat: mitjana</span> Motivació extra amb recompenses visuals.</p>
+      <div class="prompt-box tall" id="idea4"><button class="btn-copy" onclick="copyPrompt('idea4',this)">📋 Copiar</button>Afegeix un sistema de puntuació: 1 punt per paraula d'1 síl·laba, 2 punts per 2 síl·labes, 3 per 3 síl·labes, 5 per 4 o més. Mostra la puntuació total a la barra superior. Afegeix medalles que es desbloquegen automàticament: 🥉 Bronze a 20 punts, 🥈 Plata a 40, 🥇 Or a 60, 💎 Diamant a 100. Mostra les medalles guanyades en un panell visible.</div>
+    </div>
+
+    <!-- IDEA 5 -->
+    <div class="idea-card">
+      <h4>💡 5. Botó de pista</h4>
+      <p><span class="tag blue">Dificultat: fàcil</span> Ajuda per a alumnes que es queden encallats.</p>
+      <div class="prompt-box tall" id="idea5"><button class="btn-copy" onclick="copyPrompt('idea5',this)">📋 Copiar</button>Afegeix un botó "Pista" al costat del camp de text. Quan l'alumne el prem, mostra la primera síl·laba d'una paraula del diccionari actiu que encara no ha trobat. Limita les pistes a 3 per sessió. Mostra un comptador de pistes restants al costat del botó.</div>
+    </div>
+
+    <!-- IDEA 6 -->
+    <div class="idea-card">
+      <h4>🎨 6. Emojis i temàtica visual</h4>
+      <p><span class="tag blue">Dificultat: fàcil</span> Adapta l'estètica al tema del vocabulari.</p>
+      <div class="prompt-box tall" id="idea6"><button class="btn-copy" onclick="copyPrompt('idea6',this)">📋 Copiar</button>Adapta la temàtica visual del joc al tema: [TEMA]. Canvia el títol, els emojis de les capçaleres de les columnes, els colors del fons i les icones dels botons perquè siguin coherents amb el tema. Per exemple, si el tema és el sistema solar, usa 🪐🌍🌙☀️ i colors foscos amb estrelles.</div>
+      <p><em>Canvia <strong>[TEMA]</strong> pel tema que treballis.</em></p>
+    </div>
+
+    <!-- IDEA 7 -->
+    <div class="idea-card">
+      <h4>👥 7. Mode cooperatiu / competitiu</h4>
+      <p><span class="tag orange">Dificultat: avançada</span> Per treballar en parella o fer competicions.</p>
+      <div class="prompt-box tall" id="idea7"><button class="btn-copy" onclick="copyPrompt('idea7',this)">📋 Copiar</button>Afegeix un mode per a dos jugadors. Afegeix un segon camp de text i un segon marcador a la pantalla. Cada jugador té el seu propi comptador de paraules i puntuació. Quan un jugador troba una paraula, es bloqueja per a l'altre (no la pot repetir). Al final, mostra un resum comparatiu dels dos jugadors.</div>
+    </div>
+
+    <!-- IDEA 8 -->
+    <div class="idea-card">
+      <h4>📊 8. Exportació ampliada per avaluar</h4>
+      <p><span class="tag green">Dificultat: mitjana</span> Més dades per a l'avaluació del docent.</p>
+      <div class="prompt-box tall" id="idea8"><button class="btn-copy" onclick="copyPrompt('idea8',this)">📋 Copiar</button>Millora l'exportació CSV per incloure les columnes següents: Nom alumne, Curs/Grup, Data, Hora, Paraula, Nombre de síl·labes, Categoria (automàtica/pendent/acceptada), Temps des de l'inici de sessió, i Errors abans de trobar-la. Afegeix també una exportació en format JSON amb tota la informació detallada per a anàlisi posterior.</div>
+    </div>
+
+    <div class="tip">💡 <strong>Com aplicar les millores:</strong>
+    <ol>
+      <li>Puja el teu arxiu HTML del joc a la IA (amb el botó 📎).</li>
+      <li>Copia el text de la millora que vulguis.</li>
+      <li>Enganxa'l com a missatge a la IA.</li>
+      <li>La IA et retornarà el codi modificat o un arxiu descarregable.</li>
+      <li>Guarda'l com a <code>.html</code> i prova'l.</li>
+    </ol></div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 5. CAS PRÀCTIC -->
+  <!-- ============================================ -->
+  <div class="card" id="s5">
+    <h2>🔬 5. Cas pràctic: Ciències Naturals — El Sistema Solar</h2>
+
+    <h3>📌 Fitxa de l'activitat</h3>
+    <table>
+      <tr><th>Camp</th><th>Valor</th></tr>
+      <tr><td>Àrea</td><td>Ciències Naturals</td></tr>
+      <tr><td>Curs</td><td>5è-6è de primària / 1r d'ESO</td></tr>
+      <tr><td>Tema</td><td>El Sistema Solar</td></tr>
+      <tr><td>Durada</td><td>1-2 sessions de 45-60 minuts</td></tr>
+      <tr><td>Objectius</td><td>Aprendre vocabulari del sistema solar en català, classificar cossos celestes, treballar la consciència sil·làbica</td></tr>
+      <tr><td>Competències</td><td>Competència lingüística, competència digital, competència en ciència i tecnologia</td></tr>
+    </table>
+
+    <h3>📌 Configuració del joc per a aquesta activitat</h3>
+    <p>A continuació tens les síl·labes i paraules que has d'enganxar al Mode Professor.</p>
+
+    <h4>🔤 Síl·labes (enganxa al quadre de síl·labes)</h4>
+    <div class="syl-box">sol lluna mart ter ra ve nus ju pi sa tur nep mer cu ri es tre lla co me ta pla ne ga là xia òr bi u as tro nau at mos fe</div>
+
+    <h4>📝 Paraules (enganxa al quadre de paraules, una per línia)</h4>
+    <div class="syl-box">sol
+mart
+ter-ra
+ve-nus
+u-ra
+sa-tur
+nep-tu
+llu-na
+ju-pi-ter
+mer-cu-ri
+pla-ne-ta
+co-me-ta
+es-tre-lla
+ga-là-xia
+òr-bi-ta
+as-tro-nau-ta
+at-mos-fe-ra</div>
+
+    <h4>⚙️ Passos per configurar</h4>
+    <ol class="steps">
+      <li>Obre el joc i prem el botó <strong>👨‍🏫 Professor</strong>.</li>
+      <li>Enganxa les <strong>síl·labes</strong> al quadre i prem "Aplicar síl·labes".</li>
+      <li>Enganxa les <strong>paraules</strong> (una per línia) al quadre i prem "Afegir paraules".</li>
+      <li>Canvia el mode a <strong>🟢 Només professor</strong> (així els alumnes només validen paraules del sistema solar, no les del llistat per defecte).</li>
+      <li>Prem <strong>💾 Guardar i tancar</strong>.</li>
+      <li>Exporta la configuració en JSON per tenir-la guardada i compartir-la amb altres docents.</li>
+    </ol>
+
+    <h3>📌 Seqüència didàctica</h3>
+
+    <div class="activity">
+      <h4>🟦 Activitat 1 — Escalfament (5-10 min)</h4>
+      <p><strong>Objectiu:</strong> Activar coneixements previs.</p>
+      <ul>
+        <li>Projecta el joc a la pissarra digital sense dir el tema.</li>
+        <li>Pregunta: <em>"Quines paraules creieu que es poden formar amb aquestes síl·labes?"</em></li>
+        <li>Els alumnes diuen paraules en veu alta. El docent les apunta a la pissarra.</li>
+        <li>Revela el tema: El Sistema Solar.</li>
+      </ul>
+    </div>
+
+    <div class="activity">
+      <h4>🟩 Activitat 2 — Joc individual o en parella (15-20 min)</h4>
+      <p><strong>Objectiu:</strong> Treballar el vocabulari de forma autònoma.</p>
+      <ul>
+        <li>Cada alumne (o parella) obre el joc al seu dispositiu.</li>
+        <li>Posa el seu nom i curs/grup.</li>
+        <li>Juga a trobar el màxim de paraules possibles.</li>
+        <li>Si troba una paraula que no és al diccionari però creu que és correcta, l'envia a validació.</li>
+        <li><strong>Variant competitiva:</strong> posa un temporitzador de 10 minuts i mira qui troba més paraules.</li>
+      </ul>
+    </div>
+
+    <div class="activity">
+      <h4>🟨 Activitat 3 — Posada en comú (10 min)</h4>
+      <p><strong>Objectiu:</strong> Consolidar el vocabulari i classificar els cossos celestes.</p>
+      <ul>
+        <li>Projecta el joc i mostra les columnes amb les paraules trobades.</li>
+        <li>Pregunta: <em>"Quines paraules falten per trobar?"</em></li>
+        <li>Classifica les paraules amb els alumnes: planetes, satèl·lits, estrelles, altres cossos.</li>
+        <li>Revisa les paraules pendents de validació i decideix amb el grup si són correctes.</li>
+      </ul>
+    </div>
+
+    <div class="activity">
+      <h4>🟥 Activitat 4 — Ampliació i creació (10-15 min)</h4>
+      <p><strong>Objectiu:</strong> Anar més enllà del vocabulari donat.</p>
+      <ul>
+        <li>Demana als alumnes que, amb les síl·labes disponibles, intentin crear <strong>paraules noves</strong> relacionades amb el tema (encara que no siguin al diccionari).</li>
+        <li>Les envien a validació i el docent les revisa.</li>
+        <li><strong>Variant ESO:</strong> els alumnes busquen informació sobre cada cos celest i escriuen una frase amb la paraula trobada.</li>
+        <li><strong>Variant primària:</strong> dibuixen el cos celest al costat de la paraula.</li>
+      </ul>
+    </div>
+
+    <h3>📌 Ampliació del vocabulari (opcional)</h3>
+    <p>Si vols ampliar el joc amb més paraules del sistema solar, afegeix aquestes línies al quadre de paraules del Mode Professor:</p>
+    <div class="syl-box">gra-ve-tat
+sa-tèl-lit
+u-ni-vers
+sis-te-ma
+e-clip-si
+me-te-or
+as-te-ro-i-de</div>
+    <p>I afegeix aquestes síl·labes al quadre de síl·labes:</p>
+    <div class="syl-box">gra ve tat sa tèl lit u ni vers sis e clip me te or as ro i de</div>
+
+    <h3>📌 Adaptacions per a altres temes de Ciències Naturals</h3>
+    <table>
+      <tr><th>Tema</th><th>Curs</th><th>Exemples de paraules</th></tr>
+      <tr><td>🫀 El cos humà</td><td>3r-4t primària</td><td>cap, nas, boca, o-re-lla, es-que-na, cor, pul-mó</td></tr>
+      <tr><td>🌿 Les plantes</td><td>3r-4t primària</td><td>flor, fu-lla, ar-bre, bran-ca, ar-rel, llavor</td></tr>
+      <tr><td>🦁 Els animals</td><td>1r-3r primària</td><td>gat, gos, lle-ó, ti-gre, ca-vall, pa-pa-llona</td></tr>
+      <tr><td>🌋 Els volcans i la Terra</td><td>5è-6è primària</td><td>vol-cà, la-va, ro-ca, ter-ra-ter-rèmol</td></tr>
+      <tr><td>🔬 La cèl·lula</td><td>1r-2n ESO</td><td>cèl-lu-la, nu-cle, mem-bra-na, ci-to-plas-ma</td></tr>
+      <tr><td>🌡️ Estats de la matèria</td><td>5è-6è primària / ESO</td><td>sò-lid, lí-quid, gas, e-va-po-ra-ció, fu-si-ó</td></tr>
+      <tr><td>⚡ Energia i forces</td><td>ESO</td><td>e-ner-gi-a, for-ça, gra-ve-tat, mag-ne-tis-me</td></tr>
+    </table>
+
+    <div class="tip">💡 <strong>Per generar vocabulari automàticament:</strong> Demana a la IA: <em>"Genera una llista de síl·labes i paraules en català sobre [TEMA] per a alumnes de [CURS]. Format: síl·labes separades per comes, paraules separades per guions, organitzades per nombre de síl·labes (1, 2, 3, 4). Comprova que totes les paraules es poden formar amb les síl·labes donades."</em></div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 6. AVALUACIÓ -->
+  <!-- ============================================ -->
+  <div class="card" id="s6">
+    <h2>📊 6. Avaluació i explotació de resultats</h2>
+
+    <h3>6.1 Exportar resultats</h3>
+    <p>Un cop acabada la sessió, cada alumne (o el docent) pot exportar els resultats:</p>
+    <ul>
+      <li><strong>📄 TXT:</strong> resum pla amb les paraules trobades i pendents. Ideal per imprimir o enganxar en un document.</li>
+      <li><strong>📊 CSV:</strong> dades estructurades amb columnes (alumne, curs, estat, síl·labes, paraula, separació, data). Ideal per obrir amb Excel o Calc i fer anàlisis.</li>
+    </ul>
+
+    <h3>6.2 Què pots avaluar amb el CSV</h3>
+    <table>
+      <tr><th>Aspecte</th><th>Com veure-ho al CSV</th></tr>
+      <tr><td>Vocabulari adquirit</td><td>Nombre de paraules trobades per alumne</td></tr>
+      <tr><td>Dificultat per síl·labes</td><td>Comparar paraules d'1, 2, 3, 4 síl·labes trobades</td></tr>
+      <tr><td>Paraules problemàtiques</td><td>Paraules pendents o no trobades pel grup</td></tr>
+      <tr><td>Progressió temporal</td><td>Columna de data/hora per veure quan s'ha trobat cada paraula</td></tr>
+      <tr><td>Participació</td><td>Nombre total de paraules per alumne vs. total possible</td></tr>
+    </table>
+
+    <h3>6.3 Rúbrica d'avaluació suggerida</h3>
+    <table>
+      <tr><th>Criteri</th><th>🥉 Bàsic</th><th>🥈 Mitjà</th><th>🥇 Avançat</th></tr>
+      <tr><td>Paraules trobades</td><td>Troba menys del 30%</td><td>Troba entre el 30% i el 70%</td><td>Troba més del 70%</td></tr>
+      <tr><td>Classificació sil·làbica</td><td>Confon síl·labes sovint</td><td>Classifica correctament la majoria</td><td>Classifica totes correctament</td></tr>
+      <tr><td>Autonomia</td><td>Necessita ajuda constant</td><td>Treballa sol amb alguna ajuda</td><td>Treballa de forma autònoma</td></tr>
+      <tr><td>Creativitat</td><td>No proposa paraules noves</td><td>Proposa alguna paraula nova</td><td>Proposa i valida paraules noves</td></tr>
+    </table>
+
+    <h3>6.4 Explotació posterior</h3>
+    <ul>
+      <li><strong>Reforç:</strong> Identifica les paraules que cap alumne ha trobat i treballa-les específicament la sessió següent.</li>
+      <li><strong>Ampliació:</strong> Si els alumnes han trobat totes les paraules ràpidament, afegeix-ne de noves al Mode Professor.</li>
+      <li><strong>Comparativa:</strong> Compara els resultats de dos grups classe per veure diferències i adaptar la metodologia.</li>
+      <li><strong>Portafoli:</strong> Guarda els CSV de cada sessió per veure l'evolució de cada alumne al llarg del curs.</li>
+    </ul>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 7. CONSELLS DIDÀCTICS -->
+  <!-- ============================================ -->
+  <div class="card" id="s7">
+    <h2>🎓 7. Consells didàctics</h2>
+
+    <h3>📌 Abans de la sessió</h3>
+    <ul>
+      <li><strong>Prova el joc tu primer/a</strong> per assegurar-te que les síl·labes i paraules funcionen correctament.</li>
+      <li><strong>Prepara una configuració JSON</strong> per a cada tema. Així pots canviar ràpidament entre temes.</li>
+      <li><strong>Decideix el mode de validació</strong> segons l'objectiu: "Només professor" per controlar el vocabulari, "Combinat" per ampliar.</li>
+    </ul>
+
+    <h3>📌 Durant la sessió</h3>
+    <ul>
+      <li><strong>Projecta el joc</strong> a la pissarra digital per fer la posada en comú.</li>
+      <li><strong>Passeja per l'aula</strong> i ajuda els alumnes que es quedin encallats. Suggerir: <em>"Prova amb la síl·laba X"</em>.</li>
+      <li><strong>Anima els alumnes a enviar paraules a validació</strong> encara que no estiguin segurs. És una oportunitat per aprendre.</li>
+      <li><strong>Si un alumne acaba molt ràpid,</strong> demana-li que ajudi un company o que creï paraules noves.</li>
+    </ul>
+
+    <h3>📌 Després de la sessió</h3>
+    <ul>
+      <li><strong>Revisa les paraules pendents</strong> al Mode Professor. Accepta les correctes i rebutja les incorrectes amb una explicació.</li>
+      <li><strong>Exporta els resultats</strong> i guarda'ls per fer seguiment.</li>
+      <li><strong>Adapta la configuració</strong> segons els resultats: si una paraula no l'ha trobat ningú, potser cal treballar-la més.</li>
+    </ul>
+
+    <h3>📌 Atenció a la diversitat</h3>
+    <table>
+      <tr><th>Situació</th><th>Adaptació</th></tr>
+      <tr><td>Alumne amb dificultats de lectoescriptura</td><td>Posa menys síl·labes i paraules més curtes. Fes servir el mode "Només professor" amb un vocabulari reduït.</td></tr>
+      <tr><td>Alumne avançat</td><td>Afegeix paraules més llargues o demana-li que creï frases amb les paraules trobades.</td></tr>
+      <tr><td>Alumne amb NEE</td><td>Possa'l en parella amb un company que l'ajudi. Utilitza el mode cooperatiu si l'has implementat.</td></tr>
+      <tr><td>Grup molt heterogeni</td><td>Crea dues configuracions: una bàsica i una ampliada. Cada alumne tria la seva.</td></tr>
+    </table>
+
+    <h3>📌 Treball col·laboratiu entre docents</h3>
+    <ul>
+      <li><strong>Comparteix configuracions JSON</strong> amb els companys del mateix nivell o cicle.</li>
+      <li><strong>Creeu una biblioteca de configuracions</strong> per temes i cursos en una carpeta compartida (Drive, OneDrive, etc.).</li>
+      <li><strong>Adaptau les configuracions</strong> segons el context de cada grup classe.</li>
+      <li><strong>Feu servir les idees de millora</strong> (secció 4) per anar enriquint el joc entre tots.</li>
+    </ul>
+  </div>
+
+  <!-- PEU -->
+  <div class="footer">
+    <p>Guia del Professorat — Constructor de Paraules amb IA · Eina educativa per a l'àrea de llengua catalana i transversal 🎓</p>
+    <p>Consell d'impressió: orientació <strong>vertical</strong>, marges <strong>normals</strong>. Els botons de copiar i imprimir no surten al paper.</p>
+  </div>
+
+</div>
+
+<script>
+function copyPrompt(id,btn){
+  const box=document.getElementById(id);
+  let text='';
+  box.childNodes.forEach(n=>{
+    if(n.nodeType===3)text+=n.textContent;
+    else if(!n.classList||!n.classList.contains('btn-copy'))text+=n.textContent;
+  });
+  text=text.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✅ Copiat!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copiar';btn.classList.remove('copied')},2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    btn.textContent='✅ Copiat!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copiar';btn.classList.remove('copied')},2000);
+  });
+}
+</script>
+</body>
+</html>

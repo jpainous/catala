@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de l'alumne — Personalitza el teu joc amb IA</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:18px;line-height:1.6;color:#222;background:#f0f4f8;padding:20px}
+  .container{max-width:840px;margin:0 auto}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+  .toolbar h1{font-size:1.5rem;color:#1a1a2e}
+  .btn-print{background:#2575fc;color:#fff;border:none;padding:12px 22px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer}
+  .btn-print:hover{background:#1a5fd4}
+  .card{background:#fff;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+  .card h2{font-size:1.3rem;margin-bottom:10px;color:#1a1a2e}
+  .card h3{font-size:1.1rem;margin:14px 0 6px;color:#333}
+  .card p,.card li{margin-bottom:6px}
+  .card ul,.card ol{padding-left:22px}
+  .tag{display:inline-block;background:#e3f2fd;color:#1565c0;border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:700;margin-right:6px}
+  .tag.green{background:#e8f5e9;color:#2e7d32}
+  .tag.orange{background:#fff3e0;color:#e65100}
+  .tag.purple{background:#f3e5f5;color:#7b1fa2}
+  .prompt-box{background:#f5f5f5;border:2px solid #ddd;border-radius:12px;padding:14px;margin:10px 0;position:relative;font-size:.9rem;white-space:pre-wrap;word-break:break-word;font-family:"Consolas","Courier New",monospace;line-height:1.5}
+  .btn-copy{position:absolute;top:8px;right:8px;background:#2575fc;color:#fff;border:none;border-radius:8px;padding:5px 12px;font-size:.8rem;cursor:pointer;font-weight:700}
+  .btn-copy:hover{background:#1a5fd4}
+  .btn-copy.copied{background:#4caf50}
+  .steps{counter-reset:step;list-style:none;padding-left:0}
+  .steps li{counter-increment:step;position:relative;padding-left:46px;margin-bottom:14px}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;background:#2575fc;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem}
+  .idea-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .idea{background:#fafafa;border:2px solid #eee;border-radius:12px;padding:14px}
+  .idea h4{font-size:1.05rem;margin-bottom:4px}
+  .idea p{font-size:.92rem;color:#555;margin:0}
+  .tip{background:#e8f5e9;border-left:5px solid #4caf50;border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:.95rem}
+  .warn{background:#fff3e0;border-left:5px solid #ff9800;border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:.95rem}
+  .info{background:#e3f2fd;border-left:5px solid #2196f3;border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0;font-size:.95rem}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+  th,td{border:1px solid #ddd;padding:8px 10px;text-align:left}
+  th{background:#f5f5f5;font-weight:700}
+  kbd{background:#eee;border:1px solid #ccc;border-radius:4px;padding:1px 6px;font-size:.88rem;font-family:inherit;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .footer{text-align:center;color:#888;font-size:.85rem;margin-top:20px;padding-bottom:20px}
+  .visual-box{background:#f9f9f9;border:2px dashed #ccc;border-radius:12px;padding:16px;margin:10px 0;text-align:center;font-size:1.05rem}
+  .visual-box .icon{font-size:2.2rem;display:block;margin-bottom:6px}
+
+  @media print{
+    body{background:#fff;font-size:13px;padding:0}
+    .toolbar .btn-print,.btn-copy{display:none!important}
+    .toolbar h1{font-size:1.2rem}
+    .card{box-shadow:none;border:1px solid #ddd;border-radius:8px;padding:14px;page-break-inside:avoid}
+    .prompt-box{border:1px solid #bbb;background:#fafafa;font-size:.8rem}
+    .idea-grid,.two-col{grid-template-columns:1fr}
+    a{color:#000;text-decoration:none}
+    .footer{margin-top:10px}
+  }
+  @media(max-width:600px){.two-col,.idea-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="toolbar">
+    <h1>📘 Guia de l'alumne: Personalitza el teu joc amb IA</h1>
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+
+  <!-- INTRO -->
+  <div class="card">
+    <h2>🎯 Què aprendràs?</h2>
+    <p>No cal que sàpigues programar! Amb una <strong>intel·ligència artificial</strong> (ChatGPT, Claude, Gemini...) pots fer canvis al joc de paraules: posar-lo en un altre idioma, crear vocabulari nou, afegir funcions...</p>
+    <p>Tu <strong>penses</strong> què vols, la IA <strong>escriu el codi</strong>, i tu el <strong>proves</strong>. Així de fàcil.</p>
+    <p>Aquesta guia t'explica <strong>des de zero</strong>: copiar i enganxar, crear un arxiu, pujar-lo a la IA i descarregar el resultat.</p>
+  </div>
+
+  <!-- QUÈ NECESSITES -->
+  <div class="card">
+    <h2>🧰 Què necessites?</h2>
+    <ul>
+      <li>Un ordinador amb navegador (Chrome, Edge, Firefox...).</li>
+      <li>Accés a una IA: <strong>ChatGPT</strong>, <strong>Claude</strong>, <strong>Gemini</strong> o la que el teu centre faci servir.</li>
+      <li>L'arxiu del joc de paraules (el fitxer <code>.html</code>).</li>
+      <li>Ganes de provar i equivocar-te! 😄</li>
+    </ul>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BLOC 1: COPIAR I ENGANTXAR -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>🖱️ 1. El bàsic: copiar i enganxar</h2>
+    <p>Abans de fer res amb la IA, has de saber <strong>copiar</strong> i <strong>enganxar</strong>. És l'acció que més faràs servir!</p>
+
+    <h3>📌 Pas 1: Seleccionar el text</h3>
+    <p>Per copiar un text, primer l'has de <strong>seleccionar</strong> (es posa de color blau).</p>
+    <ul>
+      <li><strong>Amb el ratolí:</strong> fes clic al principi, mantén premut i arrossega fins al final.</li>
+      <li><strong>Per seleccionar-ho TOT:</strong> prem <kbd>Ctrl</kbd> + <kbd>A</kbd> (Windows) o <kbd>Cmd</kbd> + <kbd>A</kbd> (Mac).</li>
+    </ul>
+
+    <h3>📌 Pas 2: Copiar</h3>
+    <p>Un cop seleccionat, copia'l amb una d'aquestes opcions:</p>
+    <table>
+      <tr><th>Mètode</th><th>Com fer-ho</th></tr>
+      <tr><td>⌨️ Teclat</td><td>Prem <kbd>Ctrl</kbd> + <kbd>C</kbd> (Windows) o <kbd>Cmd</kbd> + <kbd>C</kbd> (Mac)</td></tr>
+      <tr><td>🖱️ Ratolí</td><td>Clic dret sobre el text seleccionat → <strong>Copiar</strong></td></tr>
+    </table>
+
+    <h3>📌 Pas 3: Enganxar</h3>
+    <p>Ves al lloc on vols posar el text (el quadre de la IA, el Bloc de notes...) i enganxa'l:</p>
+    <table>
+      <tr><th>Mètode</th><th>Com fer-ho</th></tr>
+      <tr><td>⌨️ Teclat</td><td>Prem <kbd>Ctrl</kbd> + <kbd>V</kbd> (Windows) o <kbd>Cmd</kbd> + <kbd>V</kbd> (Mac)</td></tr>
+      <tr><td>🖱️ Ratolí</td><td>Clic dret dins el quadre → <strong>Enganxar</strong></td></tr>
+    </table>
+
+    <div class="tip">💡 <strong>Si t'equivoques:</strong> prem <kbd>Ctrl</kbd> + <kbd>Z</kbd> per desfer l'última acció. No passa res, sempre es pot tornar enrere!</div>
+
+    <h3>✍️ Prova-ho ara!</h3>
+    <p>Selecciona aquesta frase, copia-la i enganxa-la en un quadre de la IA per comprovar que funciona:</p>
+    <div class="prompt-box" id="promptProva"><button class="btn-copy" onclick="copyPrompt('promptProva',this)">📋 Copiar</button>Hola! Estic provant que sé copiar i enganxar. 🎉</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BLOC 2: CREAR UN ARXIU HTML -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>📄 2. Crear un arxiu HTML amb el Bloc de notes</h2>
+    <p>Un arxiu HTML és simplement un arxiu de text amb l'extensió <code>.html</code>. El pots crear amb el <strong>Bloc de notes</strong> (Windows) o el <strong>TextEdit</strong> (Mac).</p>
+
+    <div class="visual-box">
+      <span class="icon">📝 → 📄</span>
+      Codi del joc <strong>+</strong> Bloc de notes <strong>=</strong> arxiu <strong>.html</strong> que s'obre al navegador
+    </div>
+
+    <h3>🔷 A Windows (Bloc de notes)</h3>
+    <ol class="steps">
+      <li><strong>Obre el Bloc de notes.</strong> Prem la tecla <kbd>Windows</kbd>, escriu <strong>Bloc de notes</strong> (o <strong>Notepad</strong>) i fes-hi clic.</li>
+      <li><strong>Enganxa el codi del joc.</strong> Copia el codi HTML que t'ha donat la IA (o el professor) i enganxa'l al Bloc de notes amb <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+      <li><strong>Ves a guardar.</strong> Fes clic a <strong>Fitxer</strong> (a dalt a l'esquerra) → <strong>Anomena i desa...</strong> També pots prémer <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>.</li>
+      <li><strong>Canvia el tipus d'arxiu.</strong> A la finestra que s'obre, a la casella <strong>Tipus</strong>, canvia <em>"Documents de text (*.txt)"</em> per <strong>"Tots els fitxers (*.*)"</strong>. Això és molt important!</li>
+      <li><strong>Posa el nom amb .html.</strong> A la casella <strong>Nom</strong>, escriu el nom que vulguis acabat en <code>.html</code>. Per exemple: <strong>joc_paraules.html</strong></li>
+      <li><strong>Tria on guardar-lo.</strong> A la columna esquerra, tria <strong>Escriptori</strong> (és el més fàcil per trobar-lo després).</li>
+      <li><strong>Prem Desa.</strong> Ja tens el teu arxiu HTML!</li>
+    </ol>
+
+    <h3>🔶 A Mac (TextEdit)</h3>
+    <ol class="steps">
+      <li><strong>Obre TextEdit.</strong></li>
+      <li><strong>Canvia a text pla.</strong> Ves a <strong>Format</strong> → <strong>Text pla</strong> (o prem <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>). Això és important!</li>
+      <li><strong>Enganxa el codi</strong> amb <kbd>Cmd</kbd> + <kbd>V</kbd>.</li>
+      <li><strong>Guarda:</strong> <strong>Fitxer</strong> → <strong>Desa...</strong> → posa el nom acabat en <code>.html</code> → desmarca "Si no s'especifica extensió, utilitza .txt".</li>
+    </ol>
+
+    <h3>✅ Comprova que funciona</h3>
+    <ol>
+      <li>Ves a l'<strong>Escriptori</strong>.</li>
+      <li>Busca el teu arxiu. Si la icona és d'un <strong>navegador</strong> (Chrome, Edge, Firefox...), vol dir que és HTML. 🎉</li>
+      <li>Si la icona és d'un <strong>full de paper blanc</strong> 📄, vol dir que s'ha guardat com a <code>.txt</code>. Cal repetir el pas de guardar i assegurar-te que poses <code>.html</code> al final del nom.</li>
+      <li>Fes <strong>doble clic</strong> a l'arxiu per obrir-lo al navegador i comprovar que el joc funciona.</li>
+    </ol>
+
+    <div class="warn">⚠️ <strong>Error més comú:</strong> oblidar-se de canviar "Documents de text" a "Tots els fitxers" o no posar <code>.html</code> al final del nom. Si l'arxiu s'obre amb el Bloc de notes en lloc del navegador, aquest és el problema.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BLOC 3: BUSCAR L'ARXIU I PUJAR-LO A LA IA -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>📤 3. Buscar l'arxiu i pujar-lo a la IA</h2>
+    <p>Ara que tens l'arxiu HTML, pots <strong>pujar-lo a la IA</strong> perquè el llegeixi i hi treballi directament. Així no has de copiar tot el codi al xat.</p>
+
+    <h3>📌 Pas 1: Obre la IA</h3>
+    <p>Obre el navegador i ves a la IA que facis servir:</p>
+    <ul>
+      <li><strong>ChatGPT:</strong> <code>chat.openai.com</code></li>
+      <li><strong>Claude:</strong> <code>claude.ai</code></li>
+      <li><strong>Gemini:</strong> <code>gemini.google.com</code></li>
+    </ul>
+
+    <h3>📌 Pas 2: Troba el botó d'adjuntar</h3>
+    <p>Al costat del quadre on escrius els missatges, busca un d'aquests botons:</p>
+    <table>
+      <tr><th>IA</th><th>Botó</th><th>On és</th></tr>
+      <tr><td>ChatGPT</td><td>📎 (clip)</td><td>A l'esquerra del quadre de text</td></tr>
+      <tr><td>Claude</td><td>📎 (clip) o ➕</td><td>A l'esquerra del quadre de text</td></tr>
+      <tr><td>Gemini</td><td>➕ (més)</td><td>A l'esquerra del quadre de text</td></tr>
+    </table>
+
+    <h3>📌 Pas 3: Busca el teu arxiu</h3>
+    <p>Quan facis clic al botó, s'obrirà una finestra per buscar arxius:</p>
+    <ol>
+      <li>A la columna esquerra, fes clic a <strong>Escriptori</strong> (o on hagis guardat l'arxiu).</li>
+      <li>Busca el teu arxiu: <strong>joc_paraules.html</strong>.</li>
+      <li>Fes-hi clic per seleccionar-lo.</li>
+      <li>Prem <strong>Obrir</strong> o <strong>Afegir</strong>.</li>
+    </ol>
+
+    <h3>📌 Pas 4: Comprova que la IA l'ha rebut</h3>
+    <p>Veureu que apareix el nom de l'arxiu al costat del quadre de text. Això vol dir que la IA ja el té. Ara pots escriure el teu missatge i la IA treballarà amb l'arxiu que has pujat.</p>
+
+    <div class="tip">💡 <strong>Truca:</strong> També pots <strong>arrossegar</strong> l'arxiu directament des de l'Escriptori fins a la finestra de la IA. Només has de fer clic a l'arxiu, mantenir premut i arrossegar-lo.</div>
+
+    <h3>✍️ Missatge per enviar amb l'arxiu</h3>
+    <p>Un cop pujat l'arxiu, escriu un missatge com aquest:</p>
+    <div class="prompt-box" id="promptUpload"><button class="btn-copy" onclick="copyPrompt('promptUpload',this)">📋 Copiar</button>T'he adjuntat el meu joc de paraules en un arxiu HTML. Si us plau, llegeix-lo i confirma'm que l'has entès. Després et demanaré que hi facis canvis.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BLOC 4: TREBALLAR AMB L'ARXIU DES DE LA IA -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>🤖 4. Treballar amb l'arxiu des de la IA i descarregar el resultat</h2>
+    <p>Un cop la IA té el teu arxiu, pots demanar-li que el modifiqui. Hi ha <strong>dues maneres</strong> de rebre el resultat:</p>
+
+    <div class="two-col">
+      <div style="background:#e8f5e9;border-radius:12px;padding:14px">
+        <h4>🟢 Opció A: La IA et dona un arxiu descarregable</h4>
+        <p>Algunes IA (ChatGPT, Claude) poden generar un arxiu <code>.html</code> que pots descarregar directament. És l'opció més fàcil.</p>
+      </div>
+      <div style="background:#fff3e0;border-radius:12px;padding:14px">
+        <h4>🟠 Opció B: La IA et dona el codi al xat</h4>
+        <p>Si la IA no pot generar arxius, et mostrarà el codi al xat. L'hauràs de copiar i enganxar al Bloc de notes (com al punt 2).</p>
+      </div>
+    </div>
+
+    <h3>📌 Prompt per demanar un canvi</h3>
+    <p>Un cop la IA ha llegit el teu arxiu, copia i enganxa un prompt com aquest (canviant el que vulguis modificar):</p>
+    <div class="prompt-box" id="promptModify"><button class="btn-copy" onclick="copyPrompt('promptModify',this)">📋 Copiar</button>Tinc un joc de paraules en l'arxiu HTML que t'he adjuntat.
+
+Vull que facis els canvis següents:
+1. [ESCRIU AQUÍ EL PRIMER CANVI]
+2. [ESCRIU AQUÍ EL SEGON CANVI]
+
+Instruccions importants:
+- No canviïs la lògica del joc si no t'ho demano.
+- Retorna'm el codi HTML complet modificat.
+- Si la teva plataforma ho permet, genera un arxiu .html descarregable directament.</div>
+
+    <h3>📌 Exemples de canvis que pots demanar</h3>
+    <table>
+      <tr><th>Què vols</th><th>Què escriure al prompt</th></tr>
+      <tr><td>Canviar colors</td><td>"Canvia el fons a un gradient verd i blau"</td></tr>
+      <tr><td>Canviar idioma</td><td>"Tradueix tots els textos al castellà"</td></tr>
+      <tr><td>Afegir temporitzador</td><td>"Afegeix un compte enrere de 5 minuts"</td></tr>
+      <tr><td>Afegir sons</td><td>"Afegeix un so d'èxit quan l'alumne encerta"</td></tr>
+      <tr><td>Canviar el títol</td><td>"Canvia el títol per 'Joc de Nadal'"</td></tr>
+    </table>
+
+    <h3>🟢 Opció A: Descarregar l'arxiu modificat</h3>
+    <p>Si la IA pot generar un arxiu descarregable, veureu un <strong>enllaç blau</strong> o un <strong>botó de descàrrega</strong> (⬇️) al final de la resposta.</p>
+    <ol class="steps">
+      <li><strong>Fes clic a l'enllaç o botó de descàrrega.</strong> Pot dir "Download", "Descargar" o tenir una icona ⬇️.</li>
+      <li><strong>Espera que es descarregui.</strong> Pot trigar uns segons. Pot aparèixer una notificació a baix que diu "Fitxer descarregat".</li>
+      <li><strong>Busca l'arxiu a la carpeta Descàrregues.</strong> Obre l'<strong>Explorador de fitxers</strong> (Windows) o el <strong>Finder</strong> (Mac) i fes clic a <strong>Descàrregues</strong> a la columna esquerra.</li>
+      <li><strong>Obre l'arxiu.</strong> Fes doble clic a l'arxiu <code>.html</code> per obrir-lo al navegador i comprovar que els canvis funcionen.</li>
+    </ol>
+
+    <div class="info">ℹ️ <strong>On trobar l'arxiu descarregat?</strong> Per defecte, tots els arxius descarregats van a la carpeta <strong>Descàrregues</strong>. Si no el trobes, obre el navegador i prem <kbd>Ctrl</kbd> + <kbd>J</kbd> per veure la llista de descàrregues.</div>
+
+    <h3>🟠 Opció B: Copiar el codi del xat</h3>
+    <p>Si la IA et mostra el codi al xat en lloc de donar-te un arxiu:</p>
+    <ol class="steps">
+      <li><strong>Selecciona tot el codi</strong> que la IA t'ha donat. Fes clic al principi, mantén premut i arrossega fins al final. O prem <kbd>Ctrl</kbd> + <kbd>A</kbd> dins el bloc de codi.</li>
+      <li><strong>Copia'l</strong> amb <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li>
+      <li><strong>Obre el Bloc de notes</strong> i enganxa el codi amb <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li>
+      <li><strong>Guarda'l com a .html</strong> seguint els passos del punt 2 d'aquesta guia (Fitxer → Anomena i desa → Tots els fitxers → nom.html).</li>
+      <li><strong>Obre l'arxiu</strong> fent-hi doble clic per comprovar que funciona.</li>
+    </ol>
+
+    <div class="tip">💡 <strong>Consell:</strong> Si la IA et dona el codi en un bloc amb un botó "Copy" a la cantonada, fes-hi clic i es copiarà automàticament. Així no has de seleccionar manualment.</div>
+
+    <div class="warn">⚠️ <strong>Important:</strong> Abans de substituir el teu arxiu original, guarda'n una còpia. Fes clic dret a l'arxiu → <strong>Copia</strong> i després <strong>Enganxa</strong> a la mateixa carpeta. Així tindràs <em>joc_paraules.html</em> i <em>joc_paraules - còpia.html</em> per si de cas.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- COM DEMANAR CANVIS -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>⚙️ 5. Com demanar canvis: 4 passos sempre iguals</h2>
+    <ol class="steps">
+      <li><strong>Obre la IA</strong> i enganxa el <em>prompt</em> (la instrucció) que trobaràs en aquesta guia.</li>
+      <li><strong>Enganxa el teu codi</strong> o <strong>puja el teu arxiu</strong> si la IA t'ho demana.</li>
+      <li><strong>Copia el resultat</strong> que et dona la IA (o descarrega l'arxiu si t'ho ofereix).</li>
+      <li><strong>Guarda-ho com a .html</strong> i obre-ho amb el navegador per provar-ho.</li>
+    </ol>
+    <div class="tip">💡 Si el resultat no és el que volies, digues-li a la IA què ha de canviar. Per exemple: <em>"M'agrada, però vull que el fons sigui verd"</em>.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- EXEMPLE A -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>🌍 Exemple A: Posar la interfície en un altre idioma</h2>
+    <p><span class="tag">Dificultat: fàcil</span> <span class="tag green">La IA fa la feina</span></p>
+
+    <h3>Opció ràpida (amb arxiu pujat):</h3>
+    <ol>
+      <li>Puja el teu arxiu <code>.html</code> a la IA (punt 3).</li>
+      <li>Copia i enganxa aquest prompt:</li>
+    </ol>
+    <div class="prompt-box" id="promptA"><button class="btn-copy" onclick="copyPrompt('promptA',this)">📋 Copiar</button>Tinc un joc de paraules educatiu en l'arxiu HTML adjunt. Vull que tots els textos de la interfície estiguin en CASTELLÀ.
+
+No canviïs la lògica del joc ni el codi JavaScript. Només tradueix els textos visibles: títols, botons, etiquetes, missatges d'error i instruccions.
+
+Retorna'm el codi HTML complet modificat. Si pots, genera un arxiu .html descarregable.</div>
+    <ol start="3">
+      <li>La IA et donarà el codi o l'arxiu. Segueix el punt 4 per guardar-lo.</li>
+    </ol>
+    <div class="tip">💡 Canvia <strong>CASTELLÀ</strong> per <strong>ANGLÈS</strong>, <strong>FRANCÈS</strong>, <strong>ITALIÀ</strong> o qualsevol idioma.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- EXEMPLE B -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>📚 Exemple B: Preparar vocabulari amb ajuda de la IA</h2>
+    <p><span class="tag">Dificultat: molt fàcil</span> <span class="tag green">No cal tocar codi! Es fa des del Mode Professor</span></p>
+
+    <h3>Pas 1 — Copia aquest prompt i canvia el tema:</h3>
+    <div class="prompt-box" id="promptB"><button class="btn-copy" onclick="copyPrompt('promptB',this)">📋 Copiar</button>Vull crear un joc de paraules sobre ELS ANIMALS per a alumnes de 3r de primària en català.
+
+Necessito que em donis:
+
+1. Una llista de 15 síl·labes en català que serveixin per formar noms d'animals.
+   Format: separades per comes. Exemple: gat, gos, ca, bri, ta
+
+2. Una llista de 12-15 noms d'animals en català, organitzats per nombre de síl·labes:
+   - 1 síl·laba: (màxim 3 paraules)
+   - 2 síl·labes: (màxim 5 paraules)
+   - 3 síl·labes: (màxim 4 paraules)
+   - 4 síl·labes: (màxim 2 paraules, si n'hi ha)
+   Format: cada paraula separada per guions entre síl·labes. Exemple: ca-bri-ta
+
+IMPORTANT: Totes les paraules s'han de poder formar NOMÉS amb les síl·labes de la llista del punt 1. Comprova-ho abans de donar-me el resultat.</div>
+
+    <h3>Pas 2 — Posa-ho al joc (sense tocar codi!)</h3>
+    <ol>
+      <li>Obre el joc i entra al <strong>Mode Professor</strong> (botó 👨‍🏫).</li>
+      <li>Enganxa les <strong>síl·labes</strong> al quadre i prem "Aplicar".</li>
+      <li>Enganxa les <strong>paraules</strong> (una per línia, amb guions) i prem "Afegir".</li>
+      <li>Canvia el mode a <strong>🟢 Només professor</strong> o <strong>🟡 Combinat</strong>.</li>
+      <li>Prem <strong>💾 Guardar i tancar</strong>. Ja pots jugar!</li>
+    </ol>
+    <div class="tip">💡 Canvia <strong>"ELS ANIMALS"</strong> pel tema que vulguis: la fruita, els esports, el cos humà, Nadal...</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 4 IDEES MÉS -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>💡 4 idees més per provar amb la IA</h2>
+    <div class="idea-grid">
+      <div class="idea">
+        <h4>⏱️ C. Afegir un temporitzador</h4>
+        <p>Compte enrere de 5 minuts. Quan s'acabi, el joc es para i mostra la puntuació.</p>
+      </div>
+      <div class="idea">
+        <h4>🔊 D. Afegir sons</h4>
+        <p>Un so d'èxit quan encertes i un so d'error quan falles. Generats amb codi, sense fitxers externs.</p>
+      </div>
+      <div class="idea">
+        <h4>🏅 E. Sistema de medalles</h4>
+        <p>🥉 Bronze a les 10 paraules, 🥈 Plata a les 25, 🥇 Or a les 50.</p>
+      </div>
+      <div class="idea">
+        <h4>💡 F. Botó de pista</h4>
+        <p>Un botó que mostra la primera síl·laba d'una paraula que encara no has trobat.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- CONSELLS -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>🗣️ Consells per parlar amb la IA</h2>
+    <ul>
+      <li><strong>Sigues concret:</strong> "Vull el fons blau clar" és millor que "Vull que sigui bonic".</li>
+      <li><strong>Demana el codi complet:</strong> afegeix <em>"Retorna'm el codi HTML complet"</em> al prompt.</li>
+      <li><strong>Si no funciona, explica-ho:</strong> "He provat això però no funciona. Em dona aquest error: ..."</li>
+      <li><strong>Demana explicacions:</strong> "Explica'm què has canviat" t'ajuda a aprendre.</li>
+      <li><strong>Guarda còpies:</strong> abans de canviar res, copia l'arxiu original per si de cas.</li>
+    </ul>
+    <div class="warn">⚠️ Revisa sempre el resultat. La IA de vegades s'equivoca. Si el joc no funciona, demana-li que ho corregeixi.</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SOLUCIÓ DE PROBLEMES -->
+  <!-- ============================================ -->
+  <div class="card">
+    <h2>🔧 Què fer si no funciona?</h2>
+    <table>
+      <tr><th>Problema</th><th>Solució</th></tr>
+      <tr><td>L'arxiu s'obre amb el Bloc de notes</td><td>Falta l'extensió <code>.html</code>. Reanomena l'arxiu i afegeix <code>.html</code> al final.</td></tr>
+      <tr><td>No trobo l'arxiu descarregat</td><td>Obre la carpeta <strong>Descàrregues</strong> o prem <kbd>Ctrl</kbd> + <kbd>J</kbd> al navegador.</td></tr>
+      <tr><td>La IA no em deixa pujar l'arxiu</td><td>Comprova que l'arxiu no pesa massa. Si pesa més de 10 MB, prova de copiar el codi al xat en lloc de pujar l'arxiu.</td></tr>
+      <tr><td>El joc no funciona després del canvi</td><td>Demana a la IA: <em>"El codi no funciona. Revisa'l i corregeix-lo"</em> i enganxa el codi que tens.</td></tr>
+      <tr><td>Es veuen lletres estranyes</td><td>Assegura't de guardar en <strong>UTF-8</strong> (el Bloc de notes ho fa per defecte).</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    <p>Guia de l'alumne — Constructor de Paraules amb IA · Feta per a docents de català 🎓</p>
+    <p>Consell d'impressió: orientació <strong>vertical</strong>, marges <strong>normals</strong>. Els botons de copiar i imprimir no surten al paper.</p>
+  </div>
+
+</div>
+
+<script>
+function copyPrompt(id,btn){
+  const box=document.getElementById(id);
+  let text='';
+  box.childNodes.forEach(n=>{
+    if(n.nodeType===3)text+=n.textContent;
+    else if(!n.classList||!n.classList.contains('btn-copy'))text+=n.textContent;
+  });
+  text=text.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✅ Copiat!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copiar';btn.classList.remove('copied')},2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    btn.textContent='✅ Copiat!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='📋 Copiar';btn.classList.remove('copied')},2000);
+  });
+}
+</script>
+</body>
+</html>
