@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Dígrafs en Català</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:19px;line-height:1.6;color:#222;background:linear-gradient(135deg,#1a2a6c,#b21f1f,#fdbb2d);min-height:100vh;padding:16px}
+  .container{max-width:900px;margin:0 auto}
+  .card{background:#fff;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  h1{font-size:1.6rem;color:#1a1a2e;text-align:center;margin-bottom:4px}
+  .subtitle{text-align:center;color:#666;font-size:1rem;margin-bottom:14px}
+  .student-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .student-row label{font-weight:700;font-size:.95rem;display:block;margin-bottom:2px}
+  .student-row input{padding:10px;font-size:1.1rem;border:3px solid #ccc;border-radius:10px;width:100%}
+  .student-row input:focus{outline:none;border-color:#1a2a6c}
+  .student-row>div{flex:1;min-width:200px}
+
+  /* MODES */
+  .mode-bar{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+  .mode-btn{padding:12px 24px;border:none;border-radius:14px;font-size:1.1rem;font-weight:800;cursor:pointer;transition:all .15s;background:#e8e8e8;color:#555}
+  .mode-btn:hover{transform:translateY(-2px)}
+  .mode-btn.active{color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+  .mode-btn.study.active{background:linear-gradient(135deg,#667eea,#764ba2)}
+  .mode-btn.exercise.active{background:linear-gradient(135deg,#f093fb,#f5576c)}
+  .mode-btn.read.active{background:linear-gradient(135deg,#4facfe,#00f2fe)}
+
+  /* WORD DISPLAY */
+  .word-zone{text-align:center;padding:20px 0}
+  .word-display{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;font-size:2.6rem;font-weight:900;letter-spacing:2px;margin:16px 0}
+  .word-segment{padding:6px 10px;border-radius:10px}
+  .word-segment.normal{color:#333}
+  .word-segment.digraph{background:linear-gradient(135deg,#ffd89b,#19547b);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.2)}
+  .word-segment.blank{background:#f0f0f0;border:3px dashed #999;color:#999;min-width:60px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+  .word-segment.blank:hover{border-color:#1a2a6c;background:#e8f0fe}
+  .word-segment.blank.correct{background:#d4edda;border-color:#28a745;color:#155724}
+  .word-segment.blank.incorrect{background:#f8d7da;border-color:#dc3545;color:#721c24;animation:shake .3s}
+  .word-segment.blank.filled{border-style:solid}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* STUDY MODE */
+  .study-info{background:#f8f9fa;border-radius:12px;padding:14px;margin-top:12px;font-size:1rem;color:#555}
+  .study-info .digraph-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;justify-content:center}
+  .digraph-badge{padding:6px 14px;border-radius:999px;font-weight:900;font-size:1rem;color:#fff}
+
+  /* READ MODE */
+  .read-zone{text-align:center}
+  .read-word{font-size:3rem;font-weight:900;margin:20px 0;letter-spacing:3px}
+  .btn-speak{background:linear-gradient(135deg,#4facfe,#00f2fe);color:#fff;border:none;padding:14px 28px;border-radius:14px;font-size:1.2rem;font-weight:800;cursor:pointer;margin:8px}
+  .btn-speak:hover{transform:translateY(-2px)}
+
+  /* DIGRAPH PALETTE */
+  .palette{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+  .palette-btn{padding:14px 22px;border:none;border-radius:14px;font-size:1.4rem;font-weight:900;cursor:pointer;transition:all .12s;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.2);box-shadow:0 4px 10px rgba(0,0,0,.15)}
+  .palette-btn:hover{transform:translateY(-3px) scale(1.05)}
+  .palette-btn:active{transform:translateY(1px)}
+  .palette-btn.dg-G{background:linear-gradient(135deg,#667eea,#764ba2)}
+  .palette-btn.dg-J{background:linear-gradient(135deg,#11998e,#38ef7d)}
+  .palette-btn.dg-TG{background:linear-gradient(135deg,#f7971e,#ffd200);color:#333;text-shadow:none}
+  .palette-btn.dg-TJ{background:linear-gradient(135deg,#ee0979,#ff6a00)}
+  .palette-btn.dg-X{background:linear-gradient(135deg,#7f00ff,#e100ff)}
+  .palette-btn.dg-IX{background:linear-gradient(135deg,#fc466b,#3f5efb)}
+  .palette-btn.dg-TX{background:linear-gradient(135deg,#8e2de2,#4a00e0)}
+  .palette-btn.dg-IG{background:linear-gradient(135deg,#f953c6,#b91d73)}
+
+  /* NAVIGATION */
+  .nav-row{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0}
+  .nav-btn{background:#e8e8e8;border:none;padding:10px 20px;border-radius:12px;font-size:1.1rem;font-weight:700;cursor:pointer}
+  .nav-btn:hover{background:#d0d0d0}
+  .nav-counter{font-size:1.1rem;font-weight:700;color:#555}
+
+  /* PROGRESS */
+  .progress-bar-wrap{background:#e9e9e9;border-radius:10px;height:22px;overflow:hidden;margin:10px 0}
+  .progress-bar-fill{height:100%;background:linear-gradient(90deg,#11998e,#38ef7d);transition:width .3s;border-radius:10px}
+  .stats-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+  .stat-box{background:#f8f9fa;border-radius:12px;padding:10px 18px;text-align:center;min-width:100px}
+  .stat-box .val{font-size:1.5rem;font-weight:900}
+  .stat-box .lbl{font-size:.8rem;color:#777}
+  .stat-box.green .val{color:#28a745}
+  .stat-box.red .val{color:#dc3545}
+  .stat-box.blue .val{color:#007bff}
+
+  /* ACTIONS */
+  .actions-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .act-btn{padding:10px 18px;border:none;border-radius:12px;font-size:.95rem;font-weight:700;cursor:pointer;color:#fff}
+  .act-btn:hover{opacity:.85}
+  .act-btn.save{background:#28a745}
+  .act-btn.export{background:#007bff}
+  .act-btn.import{background:#6f42c1}
+  .act-btn.print{background:#fd7e14}
+  .act-btn.reset{background:#dc3545}
+
+  /* WORD LIST */
+  .word-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:14px}
+  .word-chip{padding:8px 12px;border-radius:10px;font-size:.9rem;font-weight:700;text-align:center;cursor:pointer;transition:all .12s;border:2px solid transparent}
+  .word-chip:hover{transform:translateY(-2px)}
+  .word-chip.pending{background:#f0f0f0;color:#888}
+  .word-chip.correct{background:#d4edda;color:#155724;border-color:#28a745}
+  .word-chip.incorrect{background:#f8d7da;color:#721c24;border-color:#dc3545}
+  .word-chip.current{border-color:#007bff;box-shadow:0 0 0 3px rgba(0,123,255,.3)}
+
+  /* FEEDBACK */
+  .feedback{text-align:center;padding:12px;border-radius:12px;font-weight:800;font-size:1.1rem;margin:10px 0;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#d4edda;color:#155724}
+  .feedback.ko{background:#f8d7da;color:#721c24}
+  .feedback.info{background:#d1ecf1;color:#0c5460}
+
+  /* PRINT AREA */
+  .print-area{display:none}
+  .print-area h2{font-size:1.2rem;margin-bottom:10px}
+  .print-area table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .print-area th,.print-area td{border:1px solid #999;padding:6px 8px;text-align:left}
+  .print-area th{background:#eee;font-weight:700}
+  .print-area .blank-cell{min-width:60px}
+
+  /* HIDDEN */
+  .hidden{display:none!important}
+
+  /* PRINT STYLES */
+  @media print{
+    body{background:#fff!important;padding:0;font-size:12pt}
+    .card{box-shadow:none;border:1px solid #ddd;border-radius:6px;padding:12px;page-break-inside:avoid}
+    .mode-bar,.palette,.nav-row,.actions-row,.feedback,.student-row input,.word-list{display:none!important}
+    .print-area{display:block!important}
+    .no-print{display:none!important}
+    .print-header{display:block!important;text-align:center;margin-bottom:16px}
+    .print-header h1{font-size:1.4rem}
+    .print-header .student-info{font-size:1rem;margin-top:6px}
+  }
+  .print-header{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- CAPÇALERA -->
+  <div class="card">
+    <h1>✏️ Dígrafs en Català</h1>
+    <p class="subtitle">G · J · TG · TJ · X · IX · TX · IG</p>
+    <div class="student-row">
+      <div>
+        <label for="studentName">👤 Nom de l'alumne</label>
+        <input type="text" id="studentName" placeholder="Escriu el teu nom" autocomplete="off">
+      </div>
+      <div>
+        <label for="classGroup">🎓 Curs / Grup</label>
+        <input type="text" id="classGroup" placeholder="Ex: 5è A" autocomplete="off">
+      </div>
+    </div>
+  </div>
+
+  <!-- MODES -->
+  <div class="card no-print">
+    <div class="mode-bar">
+      <button class="mode-btn study active" onclick="setMode('study')">📖 Estudiar</button>
+      <button class="mode-btn exercise" onclick="setMode('exercise')">✍️ Exercici</button>
+      <button class="mode-btn read" onclick="setMode('read')">🗣️ Llegir</button>
+    </div>
+
+    <!-- ZONA PRINCIPAL -->
+    <div id="mainZone"></div>
+
+    <!-- PALETA DE DÍGRAFS (només en mode exercici) -->
+    <div id="paletteZone" class="hidden">
+      <p style="text-align:center;font-weight:700;color:#555;margin-bottom:6px">Tria el dígraf correcte:</p>
+      <div class="palette" id="paletteContainer"></div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div id="feedback" class="feedback"></div>
+
+    <!-- NAVEGACIÓ -->
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevWord()">⬅️ Anterior</button>
+      <span class="nav-counter" id="navCounter">1 / 43</span>
+      <button class="nav-btn" onclick="nextWord()">Següent ➡️</button>
+    </div>
+
+    <!-- PROGRÉS -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box green"><div class="val" id="statCorrect">0</div><div class="lbl">Encertades</div></div>
+      <div class="stat-box red"><div class="val" id="statIncorrect">0</div><div class="lbl">Fallades</div></div>
+      <div class="stat-box blue"><div class="val" id="statPending">43</div><div class="lbl">Pendents</div></div>
+    </div>
+
+    <!-- LLISTA DE PARAULES -->
+    <details style="margin-top:10px">
+      <summary style="cursor:pointer;font-weight:700;color:#555">📋 Veure totes les paraules</summary>
+      <div class="word-list" id="wordList"></div>
+    </details>
+
+    <!-- ACCIONS -->
+    <div class="actions-row">
+      <button class="act-btn save" onclick="saveProgress()">💾 Guardar</button>
+      <button class="act-btn export" onclick="exportTxt()">📄 Exportar TXT</button>
+      <button class="act-btn import" onclick="document.getElementById('importFile').click()">📥 Importar</button>
+      <button class="act-btn print" onclick="window.print()">🖨️ Imprimir fitxa</button>
+      <button class="act-btn reset" onclick="resetProgress()">🔄 Reiniciar</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
+    </div>
+  </div>
+
+  <!-- ÀREA IMPRIMIBLE -->
+  <div class="card print-area" id="printArea">
+    <div class="print-header">
+      <h1>✏️ Fitxa de Dígrafs en Català</h1>
+      <p>G · J · TG · TJ · X · IX · TX · IG</p>
+      <div class="student-info">
+        <strong>Nom:</strong> <span id="printName">________________</span> &nbsp;&nbsp;
+        <strong>Curs:</strong> <span id="printClass">________________</span> &nbsp;&nbsp;
+        <strong>Data:</strong> <span id="printDate">____________</span>
+      </div>
+    </div>
+    <h2>Completa les paraules amb el dígraf correcte:</h2>
+    <table id="printTable">
+      <thead>
+        <tr><th style="width:40px">#</th><th>Paraula</th><th style="width:120px">Dígraf</th><th style="width:80px">Encert</th></tr>
+      </thead>
+      <tbody id="printBody"></tbody>
+    </table>
+    <p style="margin-top:12px;font-size:.85rem;color:#777">Dígrafs disponibles: G · J · TG · TJ · X · IX · TX · IG</p>
+  </div>
+
+</div>
+
+<script>
+// ============================
+// DADES
+// ============================
+const DIGRAPHS = ["G","J","TG","TJ","X","IX","TX","IG"];
+
+const WORDS = [
+  {word:"AIGUA",segments:["A","IG","UA"]},
+  {word:"NETEJAR",segments:["NETE","J","AR"]},
+  {word:"ESTIUEIG",segments:["ESTIUE","IG"]},
+  {word:"DESITJA",segments:["DESIT","J","A"]},
+  {word:"SALVATGE",segments:["SALVA","TG","E"]},
+  {word:"MENJAR",segments:["MEN","J","AR"]},
+  {word:"AIXETA",segments:["A","IX","ETA"]},
+  {word:"MAREIG",segments:["MARE","IG"]},
+  {word:"JUNTS",segments:["J","UNTS"]},
+  {word:"XICOT",segments:["X","ICOT"]},
+  {word:"IMAGINAR",segments:["IMA","G","INAR"]},
+  {word:"OFEREIX",segments:["OFERE","IX"]},
+  {word:"XIULAR",segments:["X","IULAR"]},
+  {word:"DIBUIXAR",segments:["DIBU","IX","AR"]},
+  {word:"JERSEI",segments:["J","ERSEI"]},
+  {word:"PETJADA",segments:["PE","TJ","ADA"]},
+  {word:"DEIXI",segments:["DE","IX","I"]},
+  {word:"VIGILANT",segments:["VI","G","ILANT"]},
+  {word:"ESTRANGER",segments:["ESTRAN","G","ER"]},
+  {word:"GIRAFA",segments:["G","IRAFA"]},
+  {word:"GREIX",segments:["G","RE","IX"]},
+  {word:"SUBJECTE",segments:["SUB","J","ECTE"]},
+  {word:"DESPATX",segments:["DESPA","TX"]},
+  {word:"VIATGE",segments:["VIA","TG","E"]},
+  {word:"MOTXILLA",segments:["MO","TX","ILLA"]},
+  {word:"FORMATGE",segments:["FORMA","TG","E"]},
+  {word:"FLETXA",segments:["FLE","TX","A"]},
+  {word:"PASSEIG",segments:["PASSE","IG"]},
+  {word:"BARREJA",segments:["BARRE","J","A"]},
+  {word:"PITJOR",segments:["PIT","J","OR"]},
+  {word:"MARXES",segments:["MAR","X","ES"]},
+  {word:"VIATJAR",segments:["VIA","TJ","AR"]},
+  {word:"CONGELAR",segments:["CON","G","ELAR"]},
+  {word:"QUEIXAL",segments:["QUE","IX","AL"]},
+  {word:"PLATJA",segments:["PLAT","J","A"]},
+  {word:"RAIG",segments:["RA","IG"]},
+  {word:"MITGES",segments:["MI","TG","ES"]},
+  {word:"VAIG",segments:["VA","IG"]},
+  {word:"EXEMPLE",segments:["E","X","EMPLE"]},
+  {word:"CAPUTXA",segments:["CAPU","TX","A"]},
+  {word:"PUNXA",segments:["PUN","TX","A"]},
+  {word:"JULIVERT",segments:["J","ULIVERT"]},
+  {word:"MAIG",segments:["MA","IG"]}
+];
+
+const STORAGE_KEY = "digrafsCatala_v1";
+
+// ============================
+// ESTAT
+// ============================
+let state = {
+  mode: "study",
+  currentIndex: 0,
+  currentDigraphIdx: 0,
+  answers: [],
+  progress: {}
+};
+
+// ============================
+// UTILITATS
+// ============================
+function isDigraph(seg) { return DIGRAPHS.includes(seg); }
+
+function getDigraphIndices(word) {
+  const idxs = [];
+  word.segments.forEach((s,i) => { if (isDigraph(s)) idxs.push(i); });
+  return idxs;
+}
+
+function getWordStatus(wordText) {
+  return state.progress[wordText] || { status: "pending", attempts: 0, errors: 0 };
+}
+
+function setWordStatus(wordText, status, errors) {
+  if (!state.progress[wordText]) state.progress[wordText] = { status: "pending", attempts: 0, errors: 0 };
+  state.progress[wordText].status = status;
+  state.progress[wordText].attempts++;
+  state.progress[wordText].errors += (errors || 0);
+}
+
+function saveToStorage() {
+  const data = {
+    studentName: document.getElementById("studentName").value,
+    classGroup: document.getElementById("classGroup").value,
+    progress: state.progress,
+    savedAt: new Date().toISOString()
+  };
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.studentName) document.getElementById("studentName").value = data.studentName;
+    if (data.classGroup) document.getElementById("classGroup").value = data.classGroup;
+    if (data.progress) state.progress = data.progress;
+  } catch(e) {}
+}
+
+// ============================
+// MODES
+// ============================
+function setMode(mode) {
+  state.mode = mode;
+  state.currentDigraphIdx = 0;
+  state.answers = [];
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+  document.querySelector(".mode-btn." + mode).classList.add("active");
+  document.getElementById("paletteZone").classList.toggle("hidden", mode !== "exercise");
+  render();
+}
+
+function render() {
+  const word = WORDS[state.currentIndex];
+  const zone = document.getElementById("mainZone");
+  const nav = document.getElementById("navCounter");
+  nav.textContent = (state.currentIndex + 1) + " / " + WORDS.length;
+
+  if (state.mode === "study") renderStudy(word, zone);
+  else if (state.mode === "exercise") renderExercise(word, zone);
+  else if (state.mode === "read") renderRead(word, zone);
+
+  renderWordList();
+  updateStats();
+  hideFeedback();
+}
+
+// ============================
+// MODE ESTUDIAR
+// ============================
+function renderStudy(word, zone) {
+  const digraphIdxs = getDigraphIndices(word);
+  let html = '<div class="word-zone"><div class="word-display">';
+  word.segments.forEach((seg, i) => {
+    if (isDigraph(seg)) {
+      html += `<span class="word-segment digraph">${seg}</span>`;
+    } else {
+      html += `<span class="word-segment normal">${seg}</span>`;
+    }
+  });
+  html += '</div>';
+
+  // Informació dels dígrafs
+  const digraphs = digraphIdxs.map(i => word.segments[i]);
+  html += '<div class="study-info">';
+  html += `<strong>Dígraf${digraphs.length > 1 ? 's' : ''} d'aquesta paraula:</strong>`;
+  html += '<div class="digraph-list">';
+  digraphs.forEach(d => {
+    html += `<span class="digraph-badge" style="background:${getDigraphColor(d)}">${d}</span>`;
+  });
+  html += '</div></div></div>';
+  zone.innerHTML = html;
+}
+
+function getDigraphColor(d) {
+  const colors = {G:"#667eea",J:"#11998e",TG:"#f7971e",TJ:"#ee0979",X:"#7f00ff",IX:"#fc466b",TX:"#8e2de2",IG:"#f953c6"};
+  return colors[d] || "#666";
+}
+
+// ============================
+// MODE EXERCICI
+// ============================
+function renderExercise(word, zone) {
+  const digraphIdxs = getDigraphIndices(word);
+  state.currentDigraphIdx = Math.min(state.currentDigraphIdx, digraphIdxs.length - 1);
+  state.answers = state.answers.slice(0, digraphIdxs.length);
+
+  let html = '<div class="word-zone"><div class="word-display">';
+  let blankCount = 0;
+
+  word.segments.forEach((seg, i) => {
+    if (isDigraph(seg)) {
+      const answer = state.answers[blankCount];
+      if (answer) {
+        const isCorrect = answer === seg;
+        html += `<span class="word-segment blank filled ${isCorrect ? 'correct' : 'incorrect'}">${answer}</span>`;
+      } else {
+        const isCurrent = blankCount === state.currentDigraphIdx;
+        html += `<span class="word-segment blank ${isCurrent ? 'current-blank' : ''}" style="${isCurrent ? 'border-color:#007bff;background:#e8f0fe' : ''}">?</span>`;
+      }
+      blankCount++;
+    } else {
+      html += `<span class="word-segment normal">${seg}</span>`;
+    }
+  });
+
+  html += '</div>';
+  html += `<p style="color:#777;font-size:.95rem">Dígraf ${state.currentDigraphIdx + 1} de ${digraphIdxs.length}</p>`;
+  html += '</div>';
+  zone.innerHTML = html;
+
+  renderPalette();
+}
+
+function renderPalette() {
+  const container = document.getElementById("paletteContainer");
+  container.innerHTML = '';
+  DIGRAPHS.forEach(d => {
+    const btn = document.createElement("button");
+    btn.className = "palette-btn dg-" + d;
+    btn.textContent = d;
+    btn.onclick = () => selectDigraph(d);
+    container.appendChild(btn);
+  });
+}
+
+function selectDigraph(d) {
+  const word = WORDS[state.currentIndex];
+  const digraphIdxs = getDigraphIndices(word);
+
+  if (state.currentDigraphIdx >= digraphIdxs.length) return;
+
+  const targetIdx = digraphIdxs[state.currentDigraphIdx];
+  const correctAnswer = word.segments[targetIdx];
+
+  state.answers[state.currentDigraphIdx] = d;
+
+  if (d === correctAnswer) {
+    state.currentDigraphIdx++;
+    if (state.currentDigraphIdx >= digraphIdxs.length) {
+      // Paraula completada
+      setWordStatus(word.word, "correct", 0);
+      showFeedback("🎉 Correcte! La paraula és " + word.word, "ok");
+      saveToStorage();
+      setTimeout(() => { nextWord(); }, 1500);
+    } else {
+      showFeedback("✅ Bé! Ara el següent dígraf.", "ok");
+    }
+  } else {
+    const st = getWordStatus(word.word);
+    setWordStatus(word.word, st.status === "correct" ? "correct" : "incorrect", 1);
+    showFeedback("❌ No és correcte. Torna-ho a provar.", "ko");
+    state.answers[state.currentDigraphIdx] = undefined;
+    saveToStorage();
+  }
+
+  render();
+}
+
+// ============================
+// MODE LLEGIR
+// ============================
+function renderRead(word, zone) {
+  let html = '<div class="read-zone">';
+  html += `<div class="read-word">${word.word}</div>`;
+  html += `<button class="btn-speak" onclick="speakWord('${word.word}')">🔊 Escoltar</button>`;
+  html += `<br><button class="btn-speak" style="background:linear-gradient(135deg,#11998e,#38ef7d)" onclick="markAsRead('${word.word}')">✅ Ja l'he llegida</button>`;
+  html += '</div>';
+  zone.innerHTML = html;
+}
+
+function speakWord(text) {
+  if (!('speechSynthesis' in window)) {
+    showFeedback("El teu navegador no suporta síntesi de veu.", "ko");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
+  utterance.lang = 'ca-ES';
+  utterance.rate = 0.8;
+  const voices = speechSynthesis.getVoices();
+  const caVoice = voices.find(v => v.lang && v.lang.startsWith('ca'));
+  if (caVoice) utterance.voice = caVoice;
+  speechSynthesis.speak(utterance);
+}
+
+function markAsRead(wordText) {
+  const st = getWordStatus(wordText);
+  if (st.status === "pending") {
+    setWordStatus(wordText, "correct", 0);
+    saveToStorage();
+  }
+  showFeedback("✅ Paraula marcada com a llegida!", "ok");
+  setTimeout(() => nextWord(), 1000);
+}
+
+// ============================
+// NAVEGACIÓ
+// ============================
+function prevWord() {
+  state.currentIndex = (state.currentIndex - 1 + WORDS.length) % WORDS.length;
+  state.currentDigraphIdx = 0;
+  state.answers = [];
+  render();
+}
+
+function nextWord() {
+  state.currentIndex = (state.currentIndex + 1) % WORDS.length;
+  state.currentDigraphIdx = 0;
+  state.answers = [];
+  render();
+}
+
+function goToWord(idx) {
+  state.currentIndex = idx;
+  state.currentDigraphIdx = 0;
+  state.answers = [];
+  render();
+}
+
+// ============================
+// FEEDBACK
+// ============================
+function showFeedback(msg, type) {
+  const fb = document.getElementById("feedback");
+  fb.textContent = msg;
+  fb.className = "feedback show " + type;
+}
+
+function hideFeedback() {
+  document.getElementById("feedback").className = "feedback";
+}
+
+// ============================
+// PROGRÉS I ESTADÍSTIQUES
+// ============================
+function updateStats() {
+  let correct = 0, incorrect = 0, pending = 0;
+  WORDS.forEach(w => {
+    const st = getWordStatus(w.word);
+    if (st.status === "correct") correct++;
+    else if (st.status === "incorrect") incorrect++;
+    else pending++;
+  });
+  document.getElementById("statCorrect").textContent = correct;
+  document.getElementById("statIncorrect").textContent = incorrect;
+  document.getElementById("statPending").textContent = pending;
+  const pct = WORDS.length ? (correct / WORDS.length * 100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+
+function renderWordList() {
+  const container = document.getElementById("wordList");
+  container.innerHTML = '';
+  WORDS.forEach((w, i) => {
+    const st = getWordStatus(w.word);
+    const chip = document.createElement("div");
+    chip.className = "word-chip " + st.status + (i === state.currentIndex ? " current" : "");
+    chip.textContent = w.word;
+    chip.onclick = () => goToWord(i);
+    container.appendChild(chip);
+  });
+}
+
+// ============================
+// GUARDAR / EXPORTAR / IMPORTAR
+// ============================
+function saveProgress() {
+  saveToStorage();
+  showFeedback("💾 Progrés guardat correctament!", "ok");
+}
+
+function exportTxt() {
+  const name = document.getElementById("studentName").value || "Sense nom";
+  const cls = document.getElementById("classGroup").value || "Sense curs";
+  const lines = [];
+  lines.push("FITXA DE DÍGRAFS EN CATALÀ");
+  lines.push("Nom: " + name);
+  lines.push("Curs: " + cls);
+  lines.push("Data: " + new Date().toLocaleDateString("ca-ES"));
+  lines.push("");
+  lines.push("PARAULA\tDÍGRAF(S)\tESTAT\tINTENTS\tERRORS");
+  lines.push("-------\t---------\t-----\t-------\t------");
+
+  WORDS.forEach(w => {
+    const st = getWordStatus(w.word);
+    const digraphs = getDigraphIndices(w).map(i => w.segments[i]).join(", ");
+    lines.push(`${w.word}\t${digraphs}\t${st.status}\t${st.attempts}\t${st.errors}`);
+  });
+
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "digrafs_" + (name.replace(/\s+/g, "_") || "alumne") + ".txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportJson() {
+  const data = {
+    studentName: document.getElementById("studentName").value,
+    classGroup: document.getElementById("classGroup").value,
+    progress: state.progress,
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "digrafs_progress.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importProgress(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.studentName) document.getElementById("studentName").value = data.studentName;
+      if (data.classGroup) document.getElementById("classGroup").value = data.classGroup;
+      if (data.progress) state.progress = data.progress;
+      saveToStorage();
+      render();
+      showFeedback("📥 Progrés importat correctament!", "ok");
+    } catch(err) {
+      showFeedback("❌ Error en importar el fitxer.", "ko");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function resetProgress() {
+  if (!confirm("Segur que vols reiniciar tot el progrés?")) return;
+  state.progress = {};
+  state.currentDigraphIdx = 0;
+  state.answers = [];
+  saveToStorage();
+  render();
+  showFeedback("🔄 Progrés reiniciat.", "info");
+}
+
+// ============================
+// IMPRESSIÓ
+// ============================
+function preparePrint() {
+  const name = document.getElementById("studentName").value || "________________";
+  const cls = document.getElementById("classGroup").value || "________________";
+  document.getElementById("printName").textContent = name;
+  document.getElementById("printClass").textContent = cls;
+  document.getElementById("printDate").textContent = new Date().toLocaleDateString("ca-ES");
+
+  const tbody = document.getElementById("printBody");
+  tbody.innerHTML = '';
+  WORDS.forEach((w, i) => {
+    const digraphIdxs = getDigraphIndices(w);
+    let wordDisplay = '';
+    let blankNum = 0;
+    w.segments.forEach((seg, si) => {
+      if (isDigraph(seg)) {
+        wordDisplay += '______';
+        blankNum++;
+      } else {
+        wordDisplay += seg;
+      }
+    });
+    const digraphs = digraphIdxs.map(idx => w.segments[idx]).join(", ");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${i + 1}</td><td style="font-size:1.1rem;font-weight:700;letter-spacing:1px">${wordDisplay}</td><td class="blank-cell"></td><td class="blank-cell" style="text-align:center">☐</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ============================
+// INICIALITZACIÓ
+// ============================
+function init() {
+  loadFromStorage();
+  render();
+  preparePrint();
+
+  // Carregar veus per a síntesi
+  if ('speechSynthesis' in window) {
+    speechSynthesis.getVoices();
+  }
+
+  // Guardar automàticament en canviar nom/curs
+  document.getElementById("studentName").addEventListener("change", saveToStorage);
+  document.getElementById("classGroup").addEventListener("change", saveToStorage);
+}
+
+// Generar veus quan estiguin disponibles
+if ('speechSynthesis' in window) {
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+
+init();
+</script>
+</body>
+</html>
