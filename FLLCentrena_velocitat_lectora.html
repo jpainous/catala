@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Entrenador de Velocitat Lectora — Infantil i Cicle Inicial</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* 2. User-requested dark reading box tokens (dark bg, white letters, 14px) */
+      --reader-bg: #1e1420;
+      --reader-bg-soft: #2b1d2e;
+      --reader-ink: #ffffff;
+      --reader-guide: rgb(255 255 255 / 0.22);
+      --reader-word-highlight: #f080c0;
+      --reader-font-size: 14px;
+
+      /* 3. Shared tokens */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .hero-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hero-title-wrap {
+      max-width: 65ch;
+    }
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .hero-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill svg { color: var(--primary); flex-shrink: 0; }
+
+    /* Workspace layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Card surface */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-grape {
+      box-shadow: var(--shadow-grape);
+    }
+    .card-sky {
+      box-shadow: var(--shadow-sky);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: 0 0 var(--space-md) 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* 12-sheet selector list */
+    .sheet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sheet-btn {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .sheet-btn:hover {
+      background: var(--surface-container-high);
+      transform: var(--pop-scale);
+    }
+    .sheet-btn:active {
+      transform: scale(0.98);
+    }
+    .sheet-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .sheet-btn.is-active .sheet-meta {
+      color: var(--on-primary);
+      opacity: 0.92;
+    }
+    .sheet-btn.is-active .sheet-num {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+    .sheet-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .sheet-num {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .sheet-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .sheet-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sheet-meta {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sheet-done-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--positive-bg);
+      color: var(--positive);
+      flex-shrink: 0;
+    }
+    .sheet-btn.is-active .sheet-done-badge {
+      background: var(--surface-container-low);
+      color: var(--positive);
+    }
+
+    /* Main Trainer Column */
+    .trainer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Active sheet header & progress */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge-pink {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-grape {
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .word-counter {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    /* Lollipop Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* DARK READING BOX: Dark background, white text, strictly 14px */
+    .dark-reader-box {
+      background-color: var(--reader-bg);
+      color: var(--reader-ink);
+      font-size: var(--reader-font-size);
+      border-radius: var(--rounded-lg);
+      min-height: 180px;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .dark-reader-box:hover {
+      transform: scale(1.005);
+    }
+    .reader-focus-bar {
+      width: 120px;
+      height: 2px;
+      background: var(--reader-guide);
+      border-radius: var(--rounded-full);
+    }
+    .reader-word-display {
+      font-family: var(--font-body);
+      font-size: var(--reader-font-size);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--reader-ink);
+      margin: var(--space-md) 0;
+      min-height: 24px;
+      letter-spacing: 0.01em;
+      word-break: break-word;
+    }
+    .reader-hint {
+      position: absolute;
+      bottom: var(--space-sm);
+      right: var(--space-md);
+      font-size: 11px;
+      color: var(--reader-guide);
+      pointer-events: none;
+    }
+
+    /* Completion Banner (inline, never alert()) */
+    .completion-banner {
+      display: none;
+      margin-top: var(--space-md);
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .completion-banner.is-visible {
+      display: flex;
+    }
+
+    /* Status message inline */
+    .status-note {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      min-height: 1.4em;
+    }
+    .status-note.is-warning {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    /* Primary Controls Row */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .transport-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover { background: var(--surface-container-high); }
+    .btn-voice {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-voice.is-on {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    /* Speed Control Panel */
+    .speed-card-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    input[type="range"].speed-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    input[type="number"].speed-number {
+      width: 96px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"].speed-number:focus {
+      border-color: var(--primary);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .speed-readout-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .wpm-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .wpm-value {
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .wpm-unit {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .chip:hover {
+      background: var(--surface-container-high);
+      transform: var(--pop-scale);
+    }
+    .chip.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Full text viewer inside dark box (14px white on dark) */
+    .fulltext-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .fulltext-panel {
+      display: none;
+      margin-top: var(--space-md);
+      background: var(--reader-bg);
+      color: var(--reader-ink);
+      font-size: var(--reader-font-size);
+      line-height: 1.85;
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .fulltext-panel.is-open {
+      display: block;
+    }
+    .word-token {
+      display: inline-block;
+      padding: 2px 6px;
+      margin: 2px;
+      border-radius: var(--rounded-full);
+      background: transparent;
+      color: var(--reader-ink);
+      font-size: var(--reader-font-size);
+      border: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-token:hover {
+      background: var(--reader-bg-soft);
+    }
+    .word-token.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Activity tip from source */
+    .source-footer {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sheet-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-header {
+        padding: var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .speed-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      input[type="number"].speed-number {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-header">
+      <div class="hero-title-wrap">
+        <span class="kicker">Educació Infantil i Cicle Inicial</span>
+        <h1 class="display">Entrenador de <em>Lectura</em></h1>
+        <p class="hero-subtitle">Tria una fitxa, ajusta la velocitat i llegeix cada paraula que apareix al quadre fosc.</p>
+      </div>
+      <div class="hero-summary">
+        <div class="stat-pill" id="completed-summary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span id="completed-count-text">0 de 12 fitxes completades</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Column 1: List of 12 reading sheets -->
+      <section class="card card-grape" aria-labelledby="sheets-heading">
+        <h2 class="section-title" id="sheets-heading">Les 12 fitxes</h2>
+        <p class="section-desc">Escull quina fitxa vols practicar avui.</p>
+        <ul class="sheet-list" id="sheet-list"></ul>
+      </section>
+
+      <!-- Column 2: Active Reader Stage + Controls -->
+      <div class="trainer-stack">
+        <!-- Reader Stage Card -->
+        <section class="card" aria-labelledby="active-sheet-title">
+          <div class="stage-header">
+            <div class="badge-row">
+              <span class="badge-pink" id="active-sheet-badge">Fitxa 1 de 12</span>
+              <span class="badge-grape" id="active-sheet-subtitle">Vocals i diftongs</span>
+            </div>
+            <div class="word-counter" id="word-counter">Paraula 1 de 57</div>
+          </div>
+
+          <h2 class="section-title" id="active-sheet-title">EXERCICI_lectura_01</h2>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <!-- Dark Box: white letters, 14px -->
+          <div class="dark-reader-box" id="dark-reader-box" onclick="togglePlayPause()" role="region" aria-label="Quadre de lectura" title="Clica per reproduir o pausar">
+            <div class="reader-focus-bar" aria-hidden="true"></div>
+            <div class="reader-word-display" id="reader-word-display" aria-live="polite">a</div>
+            <div class="reader-focus-bar" aria-hidden="true"></div>
+            <span class="reader-hint" id="reader-hint">Clica el quadre o prem Espai</span>
+          </div>
+
+          <div class="completion-banner" id="completion-banner">
+            <span id="completion-text">Molt bé! Has completat aquesta fitxa!</span>
+            <button type="button" class="btn btn-primary" id="next-sheet-btn" onclick="goToNextSheet()">Passar a la següent fitxa</button>
+          </div>
+
+          <div class="status-note" id="status-note"></div>
+
+          <!-- Transport & Voice Toggle Controls -->
+          <div class="controls-row">
+            <div class="transport-group">
+              <button type="button" class="btn btn-soft" id="btn-prev" onclick="prevWord()" aria-label="Paraula anterior">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                  <line x1="5" y1="19" x2="5" y2="5"></line>
+                </svg>
+                <span>Enrere</span>
+              </button>
+
+              <button type="button" class="btn btn-primary" id="btn-play" onclick="togglePlayPause()">
+                <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                <span id="play-label">Reproduir</span>
+              </button>
+
+              <button type="button" class="btn btn-soft" id="btn-next" onclick="nextWord()" aria-label="Paraula següent">
+                <span>Endavant</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                  <line x1="19" y1="5" x2="19" y2="19"></line>
+                </svg>
+              </button>
+
+              <button type="button" class="btn btn-soft" id="btn-restart" onclick="restartSheet()" aria-label="Tornar al principi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                <span>Reiniciar</span>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-voice" id="btn-voice" onclick="toggleVoice()" aria-pressed="false">
+              <svg id="icon-voice-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg id="icon-voice-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span id="voice-label">Veu en català: Apagada</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Speed Control Card -->
+        <section class="card card-sky" aria-labelledby="speed-heading">
+          <h2 class="section-title" id="speed-heading">Control de velocitat</h2>
+          <p class="section-desc">Ajusta el ritme de 0 a 100. El valor <strong>50</strong> equival a <strong>100 paraules per minut</strong>.</p>
+
+          <div class="speed-card-grid">
+            <div class="field-group">
+              <label class="field-label" for="speed-slider">Selector de velocitat (0 – 100)</label>
+              <div class="range-wrap">
+                <input type="range" id="speed-slider" class="speed-slider" min="0" max="100" step="1" value="50" oninput="syncSpeedFromSlider(this.value)">
+                <div class="range-ticks" aria-hidden="true">
+                  <span>0 (0 ppm)</span>
+                  <span>25 (50 ppm)</span>
+                  <span>50 (100 ppm)</span>
+                  <span>75 (150 ppm)</span>
+                  <span>100 (200 ppm)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="speed-number">Valor exacte</label>
+              <input type="number" id="speed-number" class="speed-number" min="0" max="100" step="1" value="50" oninput="syncSpeedFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="speed-readout-row">
+            <div class="wpm-pill" aria-live="polite">
+              <span class="wpm-value" id="wpm-display">100</span>
+              <span class="wpm-unit">paraules per minut (ppm)</span>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="Velocitats recomanades">
+              <button type="button" class="chip" data-speed="25" onclick="setSpeedPreset(25)">25 · Suau (50 ppm)</button>
+              <button type="button" class="chip" data-speed="30" onclick="setSpeedPreset(30)">30 · Guia (60 ppm)</button>
+              <button type="button" class="chip is-active" data-speed="50" onclick="setSpeedPreset(50)">50 · Normal (100 ppm)</button>
+              <button type="button" class="chip" data-speed="75" onclick="setSpeedPreset(75)">75 · Ràpid (150 ppm)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Full Text Inspection Panel (Dark bg, white letters, 14px) -->
+        <section class="card" aria-labelledby="fulltext-heading">
+          <div class="fulltext-header">
+            <div>
+              <h2 class="section-title" id="fulltext-heading">Text complet de la fitxa</h2>
+              <p class="section-desc" style="margin-bottom:0;">Pots obrir el text sencer i clicar qualsevol paraula per saltar-hi.</p>
+            </div>
+            <button type="button" class="btn btn-soft" id="btn-toggle-fulltext" onclick="toggleFullText()" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span id="fulltext-btn-label">Mostrar tot el text</span>
+            </button>
+          </div>
+          <div class="fulltext-panel" id="fulltext-panel" aria-live="off"></div>
+        </section>
+
+        <!-- Grounded Footer Note -->
+        <footer class="source-footer">
+          <span id="sheet-extra-activity">Activitat complementària de la fitxa: Puzzle de la formiga.</span>
+          <span>Font: fitxes d'entrenament lector EXERCICI_lectura_01 a EXERCICI_lectura_12.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SHEETS = [
+      {
+        id: 'EXERCICI_lectura_01',
+        num: 1,
+        title: `Fitxa 1 · Vocals i diftongs`,
+        shortDesc: `Vocals i diftongs`,
+        extraActivity: `Puzzle de la formiga`,
+        rawText: `a, e, ou, i, ou, o, u, o, ai, ou, au, ui, ou, ai, ui, au, ui, au, ou, ou, ai, ou, au, ui, ou, ai, ui, au, ui, au, ai, ui, ou, ui, ai, au, ai, ou, ui, au, a, e, au, ui, eu, a, e, u, au, ou, u, a, o, e, ui, eu, a`
+      },
+      {
+        id: 'EXERCICI_lectura_02',
+        num: 2,
+        title: `Fitxa 2 · Lletres P, L i M`,
+        shortDesc: `P, L, M i frases curtes`,
+        extraActivity: `Puzzle del camaleó`,
+        rawText: `pi, peu, Pau, pou, pupa, piu, pipí, papa, pop, pipa, pa, Pep, ala, Lola, Laia, lila, polo, pala, pila, lupa, oli, Pol, pela, plou, poma, mapa, mà, miau, mula, mal, Milú, molí, mula, meu, mel, meló, mama, mal, ploma, La mama mima la Laia. El papa pela el meló. En Pep pela la poma. La Lola mou la mà.`
+      },
+      {
+        id: 'EXERCICI_lectura_03',
+        num: 3,
+        title: `Fitxa 3 · Lletres S, N i D`,
+        shortDesc: `S, N, D i frases`,
+        extraActivity: `Puzzle del lleó`,
+        rawText: `sala, sola, sol, seu, sis, sopa, sal, suma, músic, pes, os, És la pala de la Paula. nen, nus, ona, piano, nena, Neus, poni, niu, mona, neu, El nen suma. La nena sopa. El nen mou el peu. La Neus seu. La Laia mima la nina. El nen pela la poma. dau, dòmino, seda, dos, deu, dona, didal, indi, El nen dina. Un indi seu. La mama neda. El dau és lila. La sopa és salada. El didal és nou. El nen dóna la poma. La nena diu adéu. La pala és del nen. El dau és de la nena. És el didal de la dona. El nen demana la poma.`
+      },
+      {
+        id: 'EXERCICI_lectura_04',
+        num: 4,
+        title: `Fitxa 4 · Lletres C i Q`,
+        shortDesc: `C forta i frases`,
+        extraActivity: `Fer una caricatura i posar-li nom`,
+        rawText: `copa, coca, cama, col, mosca, camí, capsa, suc, cuina, cap, cua, escola, copa, escala, cuc, sac, camió, clau, clip, El camió és meu. La copa és lila. La coca és seca. El nen cau. La cuca camina. La dona cus el sac. La mama cou. La nena cuida la nina. El nen cau de cul. La nena copia. El músic seu. El nen demana coca. La mama moca la nena. El músic mou el piano. En Pau copia la suma. El camió del nen és nou.`
+      },
+      {
+        id: 'EXERCICI_lectura_05',
+        num: 5,
+        title: `Fitxa 5 · Lletra T`,
+        shortDesc: `Paraules i frases amb T`,
+        extraActivity: `Joc de vaixells amb les taules de multiplicar del 3 i 4`,
+        rawText: `tela, teula, nit, lot, tele, maleta, moto, set, taula, taló, tap, estel, pinta, pilota, pot, dit, sot, nit, patinet, pastís, pitet, taula, La Paula té mal a la mà. La nena és alta. El pa és tou. La copa és neta. El pot és meu. La pilota és maca. El pastís és tou. El nen patina. La moto peta. El músic toca. La Paula tus. La Neus canta. La Laia salta. En Toni té tos. El nen tanca la maleta. La nena tasta el pastís. El nen estima la tieta. En Pau tapa el sot. És un plat petit. La nena tanca la tele. El papa tanca el pot. En Pep té mal al dit. Els nens són al pati. La planta és alta.`
+      },
+      {
+        id: 'EXERCICI_lectura_06',
+        num: 6,
+        title: `Fitxa 6 · Lletra B`,
+        shortDesc: `Paraules i frases amb B`,
+        extraActivity: `Jugar a les sopes de lletres`,
+        rawText: `Alba, sabó, bata, bota, bastó, balena, sabata, bec, timbal, El nen busca la pilota. En Pep toca el timbal. En Toni beu. La nena demana el sabó. La mama cus el botó. La Neus es posa les botes. En Toni salta el tub. El papa busca bolets al bosc. El papa buida el sac al camió. La mama posa les botes al nen. En Pau seu a la butaca. El nen es tapa la boca amb la mà. En Bernat busca la pilota. El botó és blau. El blat és sec. El bastó és blanc.`
+      },
+      {
+        id: 'EXERCICI_lectura_07',
+        num: 7,
+        title: `Fitxa 7 · Lletres R i RR`,
+        shortDesc: `R suau, R forta i travades`,
+        extraActivity: `Crear un dibuix i desar-lo en PDF`,
+        rawText: `Marta, torre, pera, sucre, rata, raïm, roca, roda, roba, serra, barret, sorra, carro, terrat, arròs, ràdio, pissarra, pera, cara, pirata, pintura, diari, cadira, barana, paperera, porta, carta, pernil, barca, corbata, pintor, cuiner, bomber, carter, sabater, paret, caramel, armari, pare, mare, torero, rentadora, prat, pruna, pedra, drac, drap, creu, cromo, tres, cabra, branca, La dona escolta la ràdio. En Ramon esborra la pissarra. En Pau té una samarreta marró. La Rosa renta la roba. En Roc té un carretó ple de sorra. El papa serra fustes. El papa es posa el barret al cap. La Laia demana més arròs. La mama posa el ram a la taula. En Pep corre i cau a terra. La Cora es renta el cap. El gos enterra un os amb les potes. Les peres són madures. La Neus porta un ram a la mare. Les cadires són altes. La Rosa porta el diari al pare. Els caramels són bons. La paperera és buida. La mare torra pa per la Núria. La Teresa porta una corona. El cuiner és a la cuina. L’Eli posa els cordons a les sabates. En Carles seu a la cadira i mira la tele. Els nens esperen l’autobús a la parada. En Daniel té la cara bruta de nata. Els nens sopen una truita de pernil. Les cabres pasturen a la vora del riu. Els cromos de la Laia són damunt la taula.`
+      },
+      {
+        id: 'EXERCICI_lectura_08',
+        num: 8,
+        title: `Fitxa 8 · H, LL, QU i V`,
+        shortDesc: `Dígrafs i consonants`,
+        extraActivity: `Jugar al 4 en ratlla`,
+        rawText: `Home, hort, herba, hipopòtam, hivern, hotel, Hi ha molts nens al pati. Hem pintat un mural. És hora d’anar al pati. L’Helena ha arribat a les deu. lluna, llum, llac, llenties, llapis, llauna, lleó, poll, anell, camell, conill, martell, mirall, cullera, pastilla, ulleres, paella, abella, titella, llesca, coll, Lluís, llet, lloro, llit, tall, orelles, Torelló, ull, quilo, esquirol, tomàquet, quiosc, paquet, mosquit, quatre, quadre, quadrat, quaranta, Miquel, És un quilo de pa. És un tomàquet madur. Són quatre pomes. És un paquet de pipes. És una taula quadrada. A la sala hi ha un quadre. És el quaranta-dos. verd, vestit, avi, violí, vuit, cavall, tovallola, vi, Eva, vermell, vaca, vedell, ovella, valent, verdura, àvia, revista,avellana, És el vestit de la Sònia. És el violí d’en Pau. És un cavall blanc. És una tovallola neta.`
+      },
+      {
+        id: 'EXERCICI_lectura_09',
+        num: 9,
+        title: `Fitxa 9 · F i NY`,
+        shortDesc: `Paraules i frases amb F i NY`,
+        extraActivity: `Crear una cara amb el programa Face`,
+        rawText: `fil, fum, flam, foc, fil, fulla, faldilla, forn, elefant, estufa, semàfor, bufanda, botifarra, baldufa, Ferran, Fina, forn, família, feina, farina, fideus, sofà, flauta, flor, fruita, fred, És una bufanda de llana. És la baldufa d’en Lluís. El semàfor és vell. L’estufa escalfa molt. La Clara toca la flauta. Avui hi ha flam per postres. banyera, lluny, pinya, canya, senyal, banyes, aranya, llenya, pany, puny, bony, castanya, banyera, muntanya, banyador, És un senyal de trànsit. És un munt de llenya seca. És una canya de pescar. Són castanyes torrades. És una pinya plena de pinyons. És una aranya peluda. La banyera és plena. Hi ha una plata de bunyols de crema. És el pany de la porta. Hi ha un bony a la porta del camió.`
+      },
+      {
+        id: 'EXERCICI_lectura_10',
+        num: 10,
+        title: `Fitxa 10 · G i GU`,
+        shortDesc: `Sons de la G i la GU`,
+        extraActivity: `Escolta i descobreix la història dels cavallers`,
+        rawText: `gat, tigre, gàbia, galetes, gall, goma, gos, agulla, cangur, margarida, formiga, regadora, àguila, Guillem, guineu, guinyol, mantega, guitarra, església, antiga, globus, gris, grua, grill, negre, regle, llarg, granota, guants, groc, aigua, guàrdia, guardiola, paraigües, aigüera, pingüí, regal, El gat té el pèl fi i la cua llarga. El canari no és a la gàbia. Les galetes són de mantega. El gall canta quiquiriquic. La goma és tova i esborra molt bé. El gat i el gos es barallen. L’agulla està enfilada amb fil blau. La formiga porta pa al niu. El cangur porta el cangur petit a la bossa. Hi ha moltes margarides a ca la florista. La Neus rega les flors de la classe. La Guillermina cada dia toca la guitarra. La guineu té una cua molt llarga. La Guida ha guanyat la cursa de sacs. A la festa hem rebentat globus grocs i vermells. A la guardiola hi ha deu euros.`
+      },
+      {
+        id: 'EXERCICI_lectura_11',
+        num: 11,
+        title: `Fitxa 11 · Ç, C, J i G`,
+        shortDesc: `S sorda i sons de J/G`,
+        extraActivity: `Descobrir els castells medievals de Catalunya`,
+        rawText: `llaç,  llençol, plaça, bicicleta, ocell, cireres, ceba, pastisser, cassola, bossa, pallasso, pissarra, tassa, cim, cinturó, força, braç, farmàcia, estació, Cèlia, cella, cistell, calçat, caçador, La tassa és plena de llet. La Laura escriu a la pissarra. És el pallasso del circ. A la cassola hi ha macarrons. El pastisser fa un tortell. En Pere té molta força. L’avi té cebes a l’hort. El cistell és ple de cireres. L’ocell és a la gàbia i refila. És una bicicleta de muntanya. A la plaça hi ha bancs per seure. El llençol s’asseca al sol. La Mercè porta un llaç a la cintura. Hi ha disset panets. Els nens canten una cançó a la classe de música. joc, jardí, mitjons, pluja, taronja, gerro, girafa, gelat, gira-sol, jersei, gegants, gimnàs, formatge, juliol, juny, platja, dijous, El joc de bitlles és de fusta. El jardí és ple de flors. Els mitjons són de llana. Avui plou i cau pluja menuda. La taronja és molt sucosa. La girafa té el coll molt llarg. Vull menjar un gelat de llimona. El jersei nou és mol calent. El gira-sol té moltes pipes. He comprat un gerro de vidre. Els gegants ballen per la festa major. Menjo formatge de bola.`
+      },
+      {
+        id: 'EXERCICI_lectura_12',
+        num: 12,
+        title: `Fitxa 12 · Lletres Z i X`,
+        shortDesc: `S sonora, Z i X`,
+        extraActivity: `Aprendre sobre els meridians i els paral·lels`,
+        rawText: `pinzell, música, masia, zebra, camisa, zoo, rosa, zero, casa, ase, dipòsit, rosa, benzina, esmorzar, onze, magatzem, dotze, L’ase és petit i gris. El dipòsit està ple fins a la meitat. La masia és al mig d’un pla. La Rosa és al jardí. La resta dóna zero. Al zoo hi ha molts animals. La zebra té la pell ratllada. El pinzell pinta molt bé. El pare posa benzina al camió. A les onze anem al pati. planxa, xofer, cotxe, motxilla, dutxa, Xavier, dibuix, maduixa, peix, aixeta, xocolata, xurreria, xiulet, bruixa, taxi, excursió, L’Aleix planxa la roba. El xofer del taxi xiula una cançó. És un cotxe molt ràpid. En Xavier es dutxa cada matí. Demà per anar d’excursió portaré l’entrepà a la motxilla. La Raquel dibuixa a la pissarra. Les maduixes són bones. La Xènia té un peix de colors. Hi ha l’aixeta oberta. Cada dia bereno pa amb xocolata. L’àrbitre té un xiulet. A la xurreria venen xurros i patates. La bruixa és dolenta.`
+      }
+    ];
+
+    function parseWords(rawText) {
+      return rawText
+        .split(/[\s,]+/)
+        .map(function (w) { return w.trim(); })
+        .filter(function (w) { return w.length > 0; });
+    }
+
+    const PARSED_SHEETS = SHEETS.map(function (s) {
+      return {
+        id: s.id,
+        num: s.num,
+        title: s.title,
+        shortDesc: s.shortDesc,
+        extraActivity: s.extraActivity,
+        words: parseWords(s.rawText)
+      };
+    });
+
+    const appState = {
+      activeSheetIndex: 0,
+      wordIndex: 0,
+      speed: 50,
+      voiceEnabled: false,
+      isPlaying: false,
+      showFullText: false,
+      completedIds: []
+    };
+
+    let playTimer = null;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    }
+
+    function speakWord(word) {
+      if (!appState.voiceEnabled) return;
+      if (!('speechSynthesis' in window)) {
+        setStatusNote(`El teu navegador no admet la síntesi de veu en català.`, true);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const cleanWord = word.replace(/[.,;:!?]+$/g, '');
+        const utter = new SpeechSynthesisUtterance(cleanWord || word);
+        utter.lang = 'ca-ES';
+        const caVoice = cachedVoices.find(function (v) {
+          return v.lang && v.lang.toLowerCase().startsWith('ca');
+        });
+        if (caVoice) {
+          utter.voice = caVoice;
+        }
+        const wpm = appState.speed * 2;
+        utter.rate = Math.min(1.85, Math.max(0.85, wpm / 90));
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        setStatusNote(`No s'ha pogut reproduir l'àudio en aquest dispositiu.`, true);
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function setStatusNote(msg, isWarning) {
+      const el = document.getElementById('status-note');
+      if (!el) return;
+      el.textContent = msg || '';
+      if (isWarning) {
+        el.classList.add('is-warning');
+      } else {
+        el.classList.remove('is-warning');
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          activeSheetIndex: appState.activeSheetIndex,
+          wordIndex: appState.wordIndex,
+          speed: appState.speed,
+          voiceEnabled: appState.voiceEnabled,
+          showFullText: appState.showFullText,
+          completedIds: appState.completedIds
+        });
+      } catch (e) {}
+    }
+
+    function getCurrentSheet() {
+      return PARSED_SHEETS[appState.activeSheetIndex] || PARSED_SHEETS[0];
+    }
+
+    function clearPlayTimer() {
+      if (playTimer !== null) {
+        clearTimeout(playTimer);
+        playTimer = null;
+      }
+    }
+
+    function scheduleNextStep() {
+      clearPlayTimer();
+      if (!appState.isPlaying) return;
+      const wpm = appState.speed * 2;
+      if (wpm <= 0) {
+        appState.isPlaying = false;
+        renderPlaybackUI();
+        setStatusNote(`La velocitat és a 0 (0 ppm). Apuja la velocitat per reproduir automàticament.`, true);
+        return;
+      }
+      const intervalMs = Math.round(60000 / wpm);
+      playTimer = setTimeout(function () {
+        const sheet = getCurrentSheet();
+        if (appState.wordIndex < sheet.words.length - 1) {
+          appState.wordIndex += 1;
+          renderCurrentWord(true);
+          scheduleNextStep();
+        } else {
+          appState.isPlaying = false;
+          markCurrentSheetCompleted();
+          renderPlaybackUI();
+          persistState();
+        }
+      }, intervalMs);
+    }
+
+    function markCurrentSheetCompleted() {
+      const sheet = getCurrentSheet();
+      if (appState.completedIds.indexOf(sheet.id) === -1) {
+        appState.completedIds.push(sheet.id);
+      }
+      const banner = document.getElementById('completion-banner');
+      const compText = document.getElementById('completion-text');
+      const nextBtn = document.getElementById('next-sheet-btn');
+      if (compText) {
+        compText.textContent = `Molt bé! Has acabat la Fitxa ${sheet.num}!`;
+      }
+      if (nextBtn) {
+        nextBtn.style.display = appState.activeSheetIndex < PARSED_SHEETS.length - 1 ? 'inline-flex' : 'none';
+      }
+      if (banner) {
+        banner.classList.add('is-visible');
+      }
+      renderSheetList();
+      renderCompletedSummary();
+    }
+
+    function hideCompletionBanner() {
+      const banner = document.getElementById('completion-banner');
+      if (banner) banner.classList.remove('is-visible');
+    }
+
+    function renderCompletedSummary() {
+      const el = document.getElementById('completed-count-text');
+      if (el) {
+        el.textContent = `${appState.completedIds.length} de ${PARSED_SHEETS.length} fitxes completades`;
+      }
+    }
+
+    function renderSheetList() {
+      const list = document.getElementById('sheet-list');
+      if (!list) return;
+      list.innerHTML = '';
+      PARSED_SHEETS.forEach(function (sheet, idx) {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sheet-btn' + (idx === appState.activeSheetIndex ? ' is-active' : '');
+        btn.setAttribute('aria-current', idx === appState.activeSheetIndex ? 'true' : 'false');
+        btn.onclick = function () { selectSheet(idx); };
+
+        const left = document.createElement('div');
+        left.className = 'sheet-left';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = 'sheet-num';
+        numBadge.textContent = String(sheet.num);
+
+        const info = document.createElement('div');
+        info.className = 'sheet-info';
+
+        const name = document.createElement('span');
+        name.className = 'sheet-name';
+        name.textContent = sheet.title;
+
+        const meta = document.createElement('span');
+        meta.className = 'sheet-meta';
+        meta.textContent = `${sheet.words.length} paraules`;
+
+        info.appendChild(name);
+        info.appendChild(meta);
+        left.appendChild(numBadge);
+        left.appendChild(info);
+        btn.appendChild(left);
+
+        if (appState.completedIds.indexOf(sheet.id) !== -1) {
+          const done = document.createElement('span');
+          done.className = 'sheet-done-badge';
+          done.title = `Fitxa completada`;
+          done.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          btn.appendChild(done);
+        }
+
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+
+    function renderCurrentWord(shouldSpeak) {
+      const sheet = getCurrentSheet();
+      const total = sheet.words.length;
+      if (appState.wordIndex >= total) appState.wordIndex = total - 1;
+      if (appState.wordIndex < 0) appState.wordIndex = 0;
+
+      const currentWord = sheet.words[appState.wordIndex] || '';
+      const wordDisplay = document.getElementById('reader-word-display');
+      if (wordDisplay) {
+        wordDisplay.textContent = currentWord;
+      }
+
+      const counter = document.getElementById('word-counter');
+      if (counter) {
+        counter.textContent = `Paraula ${appState.wordIndex + 1} de ${total}`;
+      }
+
+      const pct = total > 1 ? Math.round(((appState.wordIndex + 1) / total) * 100) : 100;
+      const fill = document.getElementById('progress-fill');
+      const bar = document.getElementById('progress-bar');
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      if (prevBtn) prevBtn.disabled = appState.wordIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.wordIndex >= total - 1;
+
+      updateFullTextHighlight();
+
+      if (shouldSpeak && appState.voiceEnabled) {
+        speakWord(currentWord);
+      }
+    }
+
+    function renderSheetHeader() {
+      const sheet = getCurrentSheet();
+      const badge = document.getElementById('active-sheet-badge');
+      const sub = document.getElementById('active-sheet-subtitle');
+      const title = document.getElementById('active-sheet-title');
+      const extra = document.getElementById('sheet-extra-activity');
+      if (badge) badge.textContent = `Fitxa ${sheet.num} de ${PARSED_SHEETS.length}`;
+      if (sub) sub.textContent = sheet.shortDesc;
+      if (title) title.textContent = sheet.id;
+      if (extra) extra.textContent = `Activitat complementària de la fitxa: ${sheet.extraActivity}.`;
+    }
+
+    function renderFullText() {
+      const panel = document.getElementById('fulltext-panel');
+      const btn = document.getElementById('btn-toggle-fulltext');
+      const lbl = document.getElementById('fulltext-btn-label');
+      if (!panel) return;
+
+      if (appState.showFullText) {
+        panel.classList.add('is-open');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (lbl) lbl.textContent = `Amagar el text`;
+      } else {
+        panel.classList.remove('is-open');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (lbl) lbl.textContent = `Mostrar tot el text`;
+      }
+
+      const sheet = getCurrentSheet();
+      panel.innerHTML = '';
+      sheet.words.forEach(function (w, idx) {
+        const token = document.createElement('button');
+        token.type = 'button';
+        token.className = 'word-token' + (idx === appState.wordIndex ? ' is-current' : '');
+        token.textContent = w;
+        token.dataset.index = String(idx);
+        token.onclick = function () { jumpToWord(idx); };
+        panel.appendChild(token);
+      });
+    }
+
+    function updateFullTextHighlight() {
+      const panel = document.getElementById('fulltext-panel');
+      if (!panel) return;
+      const tokens = panel.querySelectorAll('.word-token');
+      tokens.forEach(function (t, idx) {
+        if (idx === appState.wordIndex) {
+          t.classList.add('is-current');
+        } else {
+          t.classList.remove('is-current');
+        }
+      });
+    }
+
+    function renderPlaybackUI() {
+      const btnPlay = document.getElementById('btn-play');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const playLabel = document.getElementById('play-label');
+      const hint = document.getElementById('reader-hint');
+
+      if (appState.isPlaying) {
+        if (iconPlay) iconPlay.style.display = 'none';
+        if (iconPause) iconPause.style.display = 'inline';
+        if (playLabel) playLabel.textContent = `Pausa`;
+        if (btnPlay) btnPlay.setAttribute('aria-label', `Pausar la lectura`);
+        if (hint) hint.textContent = `Llegint… Clica per pausar`;
+      } else {
+        if (iconPlay) iconPlay.style.display = 'inline';
+        if (iconPause) iconPause.style.display = 'none';
+        if (playLabel) playLabel.textContent = `Reproduir`;
+        if (btnPlay) btnPlay.setAttribute('aria-label', `Reproduir la lectura`);
+        if (hint) hint.textContent = `Clica el quadre o prem Espai`;
+      }
+    }
+
+    function renderVoiceUI() {
+      const btn = document.getElementById('btn-voice');
+      const offIcon = document.getElementById('icon-voice-off');
+      const onIcon = document.getElementById('icon-voice-on');
+      const lbl = document.getElementById('voice-label');
+
+      if (appState.voiceEnabled) {
+        if (btn) {
+          btn.classList.add('is-on');
+          btn.setAttribute('aria-pressed', 'true');
+        }
+        if (offIcon) offIcon.style.display = 'none';
+        if (onIcon) onIcon.style.display = 'inline';
+        if (lbl) lbl.textContent = `Veu en català: Activada`;
+      } else {
+        if (btn) {
+          btn.classList.remove('is-on');
+          btn.setAttribute('aria-pressed', 'false');
+        }
+        if (offIcon) offIcon.style.display = 'inline';
+        if (onIcon) onIcon.style.display = 'none';
+        if (lbl) lbl.textContent = `Veu en català: Apagada`;
+      }
+    }
+
+    function renderSpeedUI() {
+      const wpm = appState.speed * 2;
+      const wpmEl = document.getElementById('wpm-display');
+      if (wpmEl) wpmEl.textContent = String(wpm);
+
+      const chips = document.querySelectorAll('.preset-row .chip');
+      chips.forEach(function (chip) {
+        const val = Number(chip.getAttribute('data-speed'));
+        if (val === appState.speed) {
+          chip.classList.add('is-active');
+        } else {
+          chip.classList.remove('is-active');
+        }
+      });
+    }
+
+    /* Hoisted event handlers (per Defensive JS) */
+    function selectSheet(index) {
+      if (index < 0 || index >= PARSED_SHEETS.length) return;
+      clearPlayTimer();
+      stopSpeech();
+      appState.isPlaying = false;
+      appState.activeSheetIndex = index;
+      appState.wordIndex = 0;
+      hideCompletionBanner();
+      setStatusNote('', false);
+      renderSheetList();
+      renderSheetHeader();
+      renderFullText();
+      renderCurrentWord(false);
+      renderPlaybackUI();
+      persistState();
+    }
+
+    function goToNextSheet() {
+      if (appState.activeSheetIndex < PARSED_SHEETS.length - 1) {
+        selectSheet(appState.activeSheetIndex + 1);
+      }
+    }
+
+    function togglePlayPause() {
+      const sheet = getCurrentSheet();
+      if (appState.isPlaying) {
+        appState.isPlaying = false;
+        clearPlayTimer();
+        stopSpeech();
+        renderPlaybackUI();
+        return;
+      }
+
+      if (appState.speed <= 0) {
+        setStatusNote(`La velocitat és a 0 (0 ppm). Mou el control per sobre de 0 per començar.`, true);
+        return;
+      }
+
+      setStatusNote('', false);
+      if (appState.wordIndex >= sheet.words.length - 1) {
+        appState.wordIndex = 0;
+        hideCompletionBanner();
+      }
+      appState.isPlaying = true;
+      renderPlaybackUI();
+      renderCurrentWord(true);
+      scheduleNextStep();
+    }
+
+    function prevWord() {
+      clearPlayTimer();
+      appState.isPlaying = false;
+      hideCompletionBanner();
+      if (appState.wordIndex > 0) {
+        appState.wordIndex -= 1;
+      }
+      renderPlaybackUI();
+      renderCurrentWord(true);
+      persistState();
+    }
+
+    function nextWord() {
+      clearPlayTimer();
+      appState.isPlaying = false;
+      const sheet = getCurrentSheet();
+      if (appState.wordIndex < sheet.words.length - 1) {
+        appState.wordIndex += 1;
+        renderCurrentWord(true);
+        if (appState.wordIndex === sheet.words.length - 1) {
+          markCurrentSheetCompleted();
+        }
+      }
+      renderPlaybackUI();
+      persistState();
+    }
+
+    function restartSheet() {
+      clearPlayTimer();
+      stopSpeech();
+      appState.isPlaying = false;
+      appState.wordIndex = 0;
+      hideCompletionBanner();
+      setStatusNote('', false);
+      renderPlaybackUI();
+      renderCurrentWord(false);
+      persistState();
+    }
+
+    function jumpToWord(idx) {
+      clearPlayTimer();
+      appState.isPlaying = false;
+      appState.wordIndex = idx;
+      hideCompletionBanner();
+      renderPlaybackUI();
+      renderCurrentWord(true);
+      persistState();
+    }
+
+    function toggleVoice() {
+      appState.voiceEnabled = !appState.voiceEnabled;
+      renderVoiceUI();
+      if (appState.voiceEnabled) {
+        loadVoices();
+        const sheet = getCurrentSheet();
+        const currentWord = sheet.words[appState.wordIndex];
+        if (currentWord) speakWord(currentWord);
+        setStatusNote(`Lectura en veu alta activada.`, false);
+      } else {
+        stopSpeech();
+        setStatusNote(`Lectura en veu alta apagada.`, false);
+      }
+      persistState();
+    }
+
+    function toggleFullText() {
+      appState.showFullText = !appState.showFullText;
+      renderFullText();
+      persistState();
+    }
+
+    function clampSpeed(val) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return 0;
+      return Math.max(0, Math.min(100, n));
+    }
+
+    function syncSpeedFromSlider(val) {
+      const clamped = clampSpeed(val);
+      appState.speed = clamped;
+      const numEl = document.getElementById('speed-number');
+      if (numEl) numEl.value = String(clamped);
+      applySpeedChange();
+    }
+
+    function syncSpeedFromNumber(val) {
+      if (val === '') return;
+      const clamped = clampSpeed(val);
+      appState.speed = clamped;
+      const sliderEl = document.getElementById('speed-slider');
+      if (sliderEl) sliderEl.value = String(clamped);
+      applySpeedChange();
+    }
+
+    function setSpeedPreset(val) {
+      const clamped = clampSpeed(val);
+      appState.speed = clamped;
+      const sliderEl = document.getElementById('speed-slider');
+      const numEl = document.getElementById('speed-number');
+      if (sliderEl) sliderEl.value = String(clamped);
+      if (numEl) numEl.value = String(clamped);
+      applySpeedChange();
+    }
+
+    function applySpeedChange() {
+      setStatusNote('', false);
+      renderSpeedUI();
+      if (appState.isPlaying) {
+        scheduleNextStep();
+      }
+      persistState();
+    }
+
+    document.addEventListener('keydown', function (e) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        nextWord();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        prevWord();
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.activeSheetIndex === 'number' && saved.activeSheetIndex >= 0 && saved.activeSheetIndex < PARSED_SHEETS.length) {
+              appState.activeSheetIndex = saved.activeSheetIndex;
+            }
+            if (typeof saved.wordIndex === 'number' && saved.wordIndex >= 0) {
+              appState.wordIndex = saved.wordIndex;
+            }
+            if (typeof saved.speed === 'number') {
+              appState.speed = clampSpeed(saved.speed);
+            }
+            if (typeof saved.voiceEnabled === 'boolean') {
+              appState.voiceEnabled = saved.voiceEnabled;
+            }
+            if (typeof saved.showFullText === 'boolean') {
+              appState.showFullText = saved.showFullText;
+            }
+            if (Array.isArray(saved.completedIds)) {
+              appState.completedIds = saved.completedIds;
+            }
+          }
+        } catch (e) {}
+      }
+
+      const sliderEl = document.getElementById('speed-slider');
+      const numEl = document.getElementById('speed-number');
+      if (sliderEl) sliderEl.value = String(appState.speed);
+      if (numEl) numEl.value = String(appState.speed);
+
+      renderCompletedSummary();
+      renderSheetList();
+      renderSheetHeader();
+      renderFullText();
+      renderCurrentWord(false);
+      renderPlaybackUI();
+      renderVoiceUI();
+      renderSpeedUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
