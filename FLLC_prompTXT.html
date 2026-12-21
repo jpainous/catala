@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="riso">
+<meta name="description" content="Full d'encàrrec per generar prompts per a la IA a partir de les 12 tipologies textuals, amb suport per a imatge i tira de còmic.">
+<title>Full d'Encàrrec IA — Tipologies Textuals</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --background: #f7f3ea;
+    --surface-container-low: #ffffff;
+    --surface-container: #efe8d8;
+    --surface-container-high: #fff8b3;
+    --on-surface: #1d2a5a;
+    --on-surface-variant: #3d4775;
+    --outline: #1d2a5a;
+    --outline-variant: #c3c6d9;
+    --primary: #006aa8;
+    --on-primary: #ffffff;
+    --primary-container: #ffe800;
+    --on-primary-container: #1d2a5a;
+    --secondary: #ff52b4;
+    --tertiary: #d00074;
+    --error: #c0262d;
+    --on-error: #ffffff;
+    --positive: #0c7c59;
+    --on-positive: #ffffff;
+    --positive-bg: #dff5ec;
+    --warning: #a35700;
+    --warning-bg: #fff1cc;
+    --focus: #006aa8;
+    --font-headline: 'Archivo', sans-serif;
+    --font-body: 'Work Sans', sans-serif;
+    --font-label: 'Space Mono', monospace;
+    --rounded: 0.25rem;
+    --rounded-lg: 0.5rem;
+    --rounded-full: 9999px;
+    --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+    --ink-border: 2px solid var(--outline);
+    --ink-border-thin: 1px solid var(--outline-variant);
+    --offset-pink: 5px 5px 0 var(--secondary);
+    --offset-blue: 5px 5px 0 var(--primary);
+    --offset-sm: 3px 3px 0 var(--primary);
+    --offset-sm-pink: 3px 3px 0 var(--secondary);
+    --offset-pressed: 1px 1px 0 var(--primary);
+    --focus-ring: 0 0 0 3px var(--focus);
+    --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+    --halftone-size: 6px 6px;
+    --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+    --headline-size: clamp(1.3rem, 1.08rem + 0.7vw, 1.75rem);
+    --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+    --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+    --label-size: 0.75rem;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { overflow-x: clip; margin: 0; padding: 0; }
+  body {
+    background-color: var(--background);
+    background-image: var(--halftone);
+    background-size: var(--halftone-size);
+    color: var(--on-surface);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+    max-width: 1240px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .page-grid * { min-width: 0; }
+  .misregister {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.03;
+    color: var(--primary);
+    text-shadow: var(--misregister);
+    margin: 0;
+  }
+  h1.misregister { font-size: var(--display-size); }
+  h2.misregister { font-size: var(--headline-size); }
+  h3 {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: var(--subhead-size);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--on-surface);
+    margin: 0;
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: var(--rounded-full);
+    padding: var(--space-xs) var(--space-sm);
+    line-height: 1.2;
+  }
+  .stamp-yellow { background: var(--primary-container); color: var(--on-primary-container); border: var(--ink-border); }
+  .kicker {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--tertiary);
+  }
+  .highlight-ink {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    padding: 0 var(--space-xs);
+    font-weight: 600;
+  }
+  .ink-block {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-pink);
+    padding: var(--space-lg);
+  }
+  .ink-block-blue {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-blue);
+    padding: var(--space-lg);
+  }
+  .ink-block-yellow {
+    background: var(--surface-container-high);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-blue);
+    padding: var(--space-lg);
+  }
+  .ink-block-sm {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-sm);
+    padding: var(--space-md);
+  }
+  .masthead {
+    display: grid;
+    gap: var(--space-md);
+    border-bottom: var(--ink-border);
+    padding-bottom: var(--space-lg);
+  }
+  .masthead-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .masthead-lede { max-width: 68ch; color: var(--on-surface-variant); margin: 0; }
+  button, input, select, textarea { font-family: inherit; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--rounded);
+    border: var(--ink-border);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  }
+  .btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-sm); }
+  .btn-primary { background: var(--secondary); color: var(--on-surface); box-shadow: var(--offset-sm); }
+  .btn-primary:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+  .btn-primary:active { transform: translate(2px, 2px); box-shadow: none; }
+  .btn-yellow { background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--offset-sm); }
+  .btn-yellow:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+  .btn-blue { background: var(--primary); color: var(--on-primary); box-shadow: var(--offset-sm-pink); }
+  .btn-blue:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+  .btn-outline { background: var(--surface-container-low); color: var(--on-surface); }
+  .btn-outline:hover { background: var(--surface-container); }
+  .btn-positive { background: var(--positive); color: var(--on-positive); box-shadow: var(--offset-sm); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .field-label {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--on-surface);
+  }
+  .input-control, .select-control, .textarea-control {
+    width: 100%;
+    background: var(--surface-container-low);
+    color: var(--on-surface);
+    border: var(--ink-border);
+    border-radius: var(--rounded);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    padding: var(--space-sm) var(--space-md);
+    transition: box-shadow var(--dur-micro) var(--ease-out);
+  }
+  .input-control, .select-control { min-height: 44px; }
+  .select-control { padding-right: var(--space-xl); cursor: pointer; }
+  .textarea-control { min-height: 90px; resize: vertical; line-height: 1.55; }
+  .input-control:focus, .select-control:focus, .textarea-control:focus { box-shadow: var(--offset-sm); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--ink-border);
+  }
+  .form-section { display: grid; gap: var(--space-lg); }
+  .form-card { display: grid; gap: var(--space-md); }
+  .form-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-sm); }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border: var(--ink-border-thin);
+    border-radius: var(--rounded);
+    background: var(--surface-container-low);
+    font-size: 0.9rem;
+  }
+  .check-item input { margin-top: 0.2rem; accent-color: var(--primary); }
+  .prompt-output {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-lg);
+    min-height: 240px;
+    white-space: pre-wrap;
+    font-family: var(--font-label);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--on-surface);
+    overflow-x: auto;
+  }
+  .prompt-output:empty::before {
+    content: "El prompt apareixerà aquí a mesura que omplis el full d'encàrrec.";
+    color: var(--on-surface-variant);
+    font-style: italic;
+    font-family: var(--font-body);
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--rounded);
+    border: var(--ink-border);
+    background: var(--surface-container);
+    color: var(--on-surface);
+  }
+  .status-pill.is-ok { background: var(--positive-bg); }
+  .status-pill.is-warn { background: var(--warning-bg); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .tag {
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--rounded-full);
+    border: var(--ink-border-thin);
+    background: var(--surface-container);
+    color: var(--on-surface-variant);
+  }
+  .panel-sticky { position: sticky; top: var(--space-md); max-height: calc(100vh - 2rem); overflow-y: auto; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+  .tips-list { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); font-size: 0.92rem; }
+  .footer-note {
+    border-top: var(--ink-border);
+    padding-top: var(--space-md);
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 960px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .panel-sticky { position: static; max-height: none; overflow-y: visible; }
+  }
+  @media (max-width: 640px) {
+    .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+    .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+  @media print {
+    body { background: #fff !important; background-image: none !important; }
+    .page-grid > *:not(#print-area) { display: none !important; }
+    #print-area { display: block !important; }
+    @page { margin: 2cm; }
+  }
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="stamp">Full d'encàrrec per a la IA · 12 Tipologies Textuals</span>
+      <span class="kicker">Ús ètic i guiat de la intel·ligència artificial</span>
+    </div>
+    <h1 class="misregister">Full d'Encàrrec IA</h1>
+    <p class="masthead-lede">
+      Omple aquest full com si fos una <span class="highlight-ink">comanda a un redactor</span>: qui escriu, per a qui, amb quin to, quina extensió i quines restriccions. El full genera un <strong>prompt estructurat</strong> que pots copiar i enganxar a la IA perquè ompli les parts de la tipologia textual. També pots demanar una <strong>imatge</strong> o una <strong>tira de còmic</strong>.
+    </p>
+  </header>
+
+  <section class="ink-block-yellow" aria-label="Guia ràpida d'ús">
+    <div class="form-card">
+      <div class="form-card-head">
+        <div>
+          <span class="kicker">Abans de començar</span>
+          <h3>Com es fa servir aquest full</h3>
+        </div>
+        <span class="stamp">3 passos</span>
+      </div>
+      <ol class="tips-list">
+        <li><strong>Omple el full d'encàrrec</strong> (tipologia, tema, subformat, extensió, to, restriccions).</li>
+        <li><strong>Copia el prompt</strong> que es genera a la dreta i enganxa'l a la IA que facis servir.</li>
+        <li><strong>Revisa i adapta</strong> el resultat: la IA és un ajut, no substitueix la teva veu. Cita sempre que calgui i no hi copiïs textos d'altres sense permís.</li>
+      </ol>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+        Consell: com més concret sigui l'encàrrec (públic, to, extensió, què ha d'evitar), més útil serà la resposta. Si la IA s'equivoca, torna a ajustar el full i torna-ho a provar.
+      </p>
+    </div>
+  </section>
+
+  <section class="form-section" aria-label="Full d'encàrrec">
+    <div class="section-head">
+      <div>
+        <span class="kicker">Pas 1 · Full d'encàrrec</span>
+        <h2 class="misregister">Dades de la comanda</h2>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetForm()">Buidar el full</button>
+    </div>
+
+    <div class="split">
+      <!-- ESQUERRA: FORMULARI -->
+      <div class="form-section">
+
+        <div class="ink-block form-card">
+          <div class="form-card-head">
+            <h3>Qui encarrega i per a qui</h3>
+            <span class="stamp stamp-yellow">Context</span>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="student-name">Alumne/a</label>
+              <input class="input-control" type="text" id="student-name" placeholder="Ex.: Laia Puigdomènech" oninput="renderPrompt()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="student-course">Curs / Grup</label>
+              <input class="input-control" type="text" id="student-course" placeholder="Ex.: 3r d'ESO B" oninput="renderPrompt()">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="audience">Públic destinatari</label>
+            <input class="input-control" type="text" id="audience" placeholder="Ex.: companys de classe, famílies, lector general, infants de 8 anys..." oninput="renderPrompt()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="purpose">Objectiu comunicatiu</label>
+            <input class="input-control" type="text" id="purpose" placeholder="Ex.: informar, convèncer, emocionar, explicar pas a pas, divertir..." oninput="renderPrompt()">
+          </div>
+        </div>
+
+        <div class="ink-block form-card">
+          <div class="form-card-head">
+            <h3>Tipologia i format</h3>
+            <span class="stamp stamp-yellow">Gènere</span>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label class="field-label" for="typology">Tipologia textual</label>
+              <select class="select-control" id="typology" onchange="onTypologyChange()"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="subformat">Subformat</label>
+              <select class="select-control" id="subformat" onchange="renderPrompt()"></select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="topic">Tema concret</label>
+            <input class="input-control" type="text" id="topic" placeholder="Ex.: El canvi climàtic a la meva ciutat" oninput="renderPrompt()">
+          </div>
+          <div class="grid-3">
+            <div class="field-group">
+              <label class="field-label" for="length">Extensió aproximada</label>
+              <select class="select-control" id="length" onchange="renderPrompt()">
+                <option value="">(sense especificar)</option>
+                <option value="50–100 paraules">50–100 paraules</option>
+                <option value="100–200 paraules">100–200 paraules</option>
+                <option value="150–300 paraules">150–300 paraules</option>
+                <option value="200–400 paraules">200–400 paraules</option>
+                <option value="300–600 paraules">300–600 paraules</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tone">To / registre</label>
+              <select class="select-control" id="tone" onchange="renderPrompt()">
+                <option value="">(sense especificar)</option>
+                <option value="neutre i objectiu">Neutre i objectiu</option>
+                <option value="proper i col·loquial">Proper i col·loquial</option>
+                <option value="formal i cortès">Formal i cortès</option>
+                <option value="literari i evocador">Literari i evocador</option>
+                <option value="persuasiu i emocional">Persuasiu i emocional</option>
+                <option value="divulgatiu i planer">Divulgatiu i planer</option>
+                <option value="humorístic i àgil">Humorístic i àgil</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="language">Llengua</label>
+              <select class="select-control" id="language" onchange="renderPrompt()">
+                <option value="català">Català</option>
+                <option value="castellà">Castellà</option>
+                <option value="anglès">Anglès</option>
+                <option value="bilingüe català/castellà">Bilingüe català/castellà</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="ink-block form-card">
+          <div class="form-card-head">
+            <h3>Restriccions i detalls</h3>
+            <span class="stamp stamp-yellow">Qualitat</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="must-include">Què hi ha d'aparèixer obligatòriament</label>
+            <textarea class="textarea-control" id="must-include" placeholder="Ex.: una dada sobre reciclatge, el nom d'un personatge, una cita d'un expert, una paraula clau..." oninput="renderPrompt()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="must-avoid">Què cal evitar</label>
+            <textarea class="textarea-control" id="must-avoid" placeholder="Ex.: faltes d'ortografia, col·loquialismes, opinions personals, anglicismes, més de 3 paràgrafs..." oninput="renderPrompt()"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="extra-context">Context extra (opcional)</label>
+            <textarea class="textarea-control" id="extra-context" placeholder="Ex.: és per a una exposició oral, ha d'anar acompanyat d'una foto, el públic són nens de 6è..." oninput="renderPrompt()"></textarea>
+          </div>
+        </div>
+
+        <div class="ink-block form-card">
+          <div class="form-card-head">
+            <h3>Imatge i tira de còmic</h3>
+            <span class="stamp stamp-yellow">Multimodal</span>
+          </div>
+          <div class="check-grid">
+            <label class="check-item">
+              <input type="checkbox" id="want-image" onchange="onImageToggle()">
+              <span><strong>Generar una imatge</strong> que acompanyi el text</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="want-comic" onchange="onComicToggle()">
+              <span><strong>Generar una tira de còmic</strong> (només per a subformat còmic o narratiu)</span>
+            </label>
+          </div>
+
+          <div id="image-options" class="hidden">
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="image-style">Estil visual</label>
+                <select class="select-control" id="image-style" onchange="renderPrompt()">
+                  <option value="fotografia realista">Fotografia realista</option>
+                  <option value="il·lustració aquarel·la">Il·lustració aquarel·la</option>
+                  <option value="còmic europeu">Còmic europeu</option>
+                  <option value="cartell riso">Cartell riso</option>
+                  <option value="3D minimalista">3D minimalista</option>
+                  <option value="collage vintage">Collage vintage</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="image-format">Format</label>
+                <select class="select-control" id="image-format" onchange="renderPrompt()">
+                  <option value="horitzontal 16:9">Horitzontal 16:9</option>
+                  <option value="quadrat 1:1">Quadrat 1:1</option>
+                  <option value="vertical 4:5">Vertical 4:5</option>
+                  <option value="portada 3:4">Portada 3:4</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="image-desc">Què ha de mostrar la imatge</label>
+              <textarea class="textarea-control" id="image-desc" placeholder="Ex.: un pati escolar amb arbres, alumnes llegint, llum de tarda..." oninput="renderPrompt()"></textarea>
+            </div>
+          </div>
+
+          <div id="comic-options" class="hidden">
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="field-label" for="comic-panels">Nombre de caselles</label>
+                <select class="select-control" id="comic-panels" onchange="renderPrompt()">
+                  <option value="4">4 caselles (2×2)</option>
+                  <option value="6">6 caselles (2×3)</option>
+                  <option value="8">8 caselles (2×4)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="comic-style">Estil de la tira</label>
+                <select class="select-control" id="comic-style" onchange="renderPrompt()">
+                  <option value="còmic europeu net">Còmic europeu net</option>
+                  <option value="manga escolar">Manga escolar</option>
+                  <option value="cartoon senzill">Cartoon senzill</option>
+                  <option value="riso de dos colors">Riso de dos colors</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="comic-synopsis">Sinopsi breu de la tira</label>
+              <textarea class="textarea-control" id="comic-synopsis" placeholder="Ex.: Un alumne arriba tard a classe i descobreix que el professor és un robot..." oninput="renderPrompt()"></textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DRETA: PROMPT GENERAT -->
+      <aside class="ink-block-blue panel-sticky" aria-label="Prompt generat">
+        <div class="form-card">
+          <div class="form-card-head">
+            <div>
+              <span class="kicker">Pas 2 · Prompt llest per copiar</span>
+              <h3>El teu encàrrec a la IA</h3>
+            </div>
+            <span class="stamp" id="prompt-word-count">0 paraules</span>
+          </div>
+
+          <div class="prompt-output" id="prompt-output" aria-live="polite"></div>
+
+          <div class="btn-row" style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyPrompt(this)">Copiar prompt</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPrompt()">Descarregar (.txt)</button>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="printPrompt()">Imprimir</button>
+          </div>
+
+          <span class="status-pill" id="prompt-status" aria-live="polite">Prompt en preparació</span>
+
+          <div class="ink-block-sm">
+            <span class="kicker">Recorda</span>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+              La IA et donarà un <strong>esborrany</strong>. Revisa'l, corregeix-lo i fes-lo teu: l'aprenentatge és la revisió, no el primer resultat.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <span>Full d'encàrrec IA · Tipologies Textuals · Ús educatiu.</span>
+    <span>Les dades es desen automàticament al navegador.</span>
+  </footer>
+
+</div>
+
+<script>
+  const TYPOLOGIES = [
+    {
+      id: "narratius",
+      title: "Textos narratius",
+      subformats: ["Conte o faula", "Microrelat", "Diari personal", "Còmic o novel·la gràfica", "Crònica narrativa", "Biografia"],
+      parts: ["Títol i veu narrativa", "Plantejament", "Nus o conflicte", "Clímax", "Desenllaç"],
+      defaultTone: "literari i evocador",
+      defaultLength: "150–300 paraules"
+    },
+    {
+      id: "descriptius",
+      title: "Textos descriptius",
+      subformats: ["Retrat de persona", "Descripció de paisatge", "Fitxa d'objecte", "Guia turística", "Ressenya descriptiva"],
+      parts: ["Presentació i impressió general", "Trets visibles ordenats", "Detalls sensorials i caràcter", "Valoració final"],
+      defaultTone: "literari i evocador",
+      defaultLength: "100–200 paraules"
+    },
+    {
+      id: "dialogals",
+      title: "Textos dialogals",
+      subformats: ["Escena teatral", "Guió de ràdio o podcast", "Entrevista", "Diàleg de còmic", "Conversa de xat"],
+      parts: ["Context i interlocutors", "Obertura i salutació", "Desenvolupament (torns i acotacions)", "Tancament i comiat"],
+      defaultTone: "proper i col·loquial",
+      defaultLength: "150–350 paraules"
+    },
+    {
+      id: "expositius",
+      title: "Textos expositius / informatius",
+      subformats: ["Entrada d'enciclopèdia", "Informe escolar", "Article de divulgació", "Fitxa informativa", "Pòster acadèmic"],
+      parts: ["Títol i definició inicial", "Introducció i context", "Desenvolupament (dades i exemples)", "Síntesi o conclusió"],
+      defaultTone: "neutre i objectiu",
+      defaultLength: "200–400 paraules"
+    },
+    {
+      id: "instructius",
+      title: "Textos instructius",
+      subformats: ["Recepta de cuina", "Manual d'instruccions", "Regles de joc", "Tutorial", "Protocol de seguretat"],
+      parts: ["Títol i objectiu final", "Materials o requisits", "Passos ordenats", "Consells i advertències"],
+      defaultTone: "divulgatiu i planer",
+      defaultLength: "100–250 paraules"
+    },
+    {
+      id: "argumentatius",
+      title: "Textos argumentatius",
+      subformats: ["Assaig breu", "Carta al director", "Editorial", "Ressenya crítica", "Debat escrit", "Manifest"],
+      parts: ["Presentació del tema i tesi", "Arguments a favor", "Contraargument i refutació", "Conclusió persuasiva"],
+      defaultTone: "persuasiu i emocional",
+      defaultLength: "250–450 paraules"
+    },
+    {
+      id: "persuasius",
+      title: "Textos persuasius i publicitaris",
+      subformats: ["Anunci", "Eslògan i jingle", "Campanya social", "Flyer", "Publicitat en xarxes"],
+      parts: ["Titular o reclam d'impacte", "Problema i solució", "Beneficis clau i credibilitat", "Eslògan i crida a l'acció"],
+      defaultTone: "persuasiu i emocional",
+      defaultLength: "50–150 paraules"
+    },
+    {
+      id: "poetics",
+      title: "Textos poètics i literaris",
+      subformats: ["Haiku", "Poema en vers lliure", "Cançó", "Cal·ligrama", "Endevinalla", "Slam poetry"],
+      parts: ["Títol i tria mètrica", "Obertura i imatge inicial", "Desenvolupament figurat i sonor", "Vers final (gir o ressò)"],
+      defaultTone: "literari i evocador",
+      defaultLength: "40–200 paraules"
+    },
+    {
+      id: "periodistics",
+      title: "Textos periodístics",
+      subformats: ["Notícia", "Reportatge", "Crònica", "Entrevista periodística", "Editorial", "Columna"],
+      parts: ["Avantítol, titular i subtítol", "Entradeta (les 6 W)", "Cos (piràmide invertida i cites)", "Tancament i context"],
+      defaultTone: "neutre i objectiu",
+      defaultLength: "200–400 paraules"
+    },
+    {
+      id: "digitals",
+      title: "Textos digitals i multimodals",
+      subformats: ["Post de xarxes", "Mem", "Thread", "Pàgina web o blog", "Guió de vídeo curt", "Infografia"],
+      parts: ["Ganxo inicial (hook)", "Component visual / multimodal", "Cos breu i escanejable", "Crida a la interacció i etiquetes"],
+      defaultTone: "proper i col·loquial",
+      defaultLength: "30–120 paraules"
+    },
+    {
+      id: "formals",
+      title: "Textos formals i administratius",
+      subformats: ["Carta formal", "Instància", "Currículum", "Correu electrònic formal", "Acta de reunió", "Contracte senzill"],
+      parts: ["Capçalera i dades identificatives", "Salutació i exposició dels fets", "Petició o acord concret", "Comiat formal i signatura"],
+      defaultTone: "formal i cortès",
+      defaultLength: "150–300 paraules"
+    },
+    {
+      id: "academics",
+      title: "Textos acadèmics",
+      subformats: ["Resum", "Esquema o mapa conceptual", "Treball de recerca", "Ressenya acadèmica", "Síntesi d'apunts"],
+      parts: ["Títol acadèmic i paraules clau", "Objectiu o pregunta de recerca", "Síntesi conceptual i anàlisi", "Conclusions i referències"],
+      defaultTone: "neutre i objectiu",
+      defaultLength: "300–600 paraules"
+    }
+  ];
+
+  const STORAGE_KEY = "full-encarrec-ia-tipologies-v1";
+
+  function getTypologyById(id) {
+    return TYPOLOGIES.find(function (t) { return t.id === id; }) || TYPOLOGIES[0];
+  }
+
+  function populateTypologySelect() {
+    const sel = document.getElementById("typology");
+    if (!sel) return;
+    sel.innerHTML = "";
+    TYPOLOGIES.forEach(function (t) {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = t.title;
+      sel.appendChild(opt);
+    });
+  }
+
+  function populateSubformatSelect(typologyId, selected) {
+    const t = getTypologyById(typologyId);
+    const sel = document.getElementById("subformat");
+    if (!sel) return;
+    sel.innerHTML = "";
+    t.subformats.forEach(function (sf) {
+      const opt = document.createElement("option");
+      opt.value = sf;
+      opt.textContent = sf;
+      if (selected && selected === sf) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function onTypologyChange() {
+    const typologyId = document.getElementById("typology").value;
+    populateSubformatSelect(typologyId);
+    // Ajustar valors per defecte si estan buits
+    const t = getTypologyById(typologyId);
+    const toneEl = document.getElementById("tone");
+    const lengthEl = document.getElementById("length");
+    if (toneEl && !toneEl.value) toneEl.value = t.defaultTone;
+    if (lengthEl && !lengthEl.value) lengthEl.value = t.defaultLength;
+    renderPrompt();
+    saveState();
+  }
+
+  function onImageToggle() {
+    const want = document.getElementById("want-image").checked;
+    document.getElementById("image-options").classList.toggle("hidden", !want);
+    renderPrompt();
+    saveState();
+  }
+
+  function onComicToggle() {
+    const want = document.getElementById("want-comic").checked;
+    document.getElementById("comic-options").classList.toggle("hidden", !want);
+    renderPrompt();
+    saveState();
+  }
+
+  function getFieldValue(id) {
+    const el = document.getElementById(id);
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function getCheckbox(id) {
+    const el = document.getElementById(id);
+    return el ? !!el.checked : false;
+  }
+
+  function buildPrompt() {
+    const typologyId = getFieldValue("typology");
+    const t = getTypologyById(typologyId);
+    const subformat = getFieldValue("subformat");
+    const topic = getFieldValue("topic");
+    const audience = getFieldValue("audience");
+    const purpose = getFieldValue("purpose");
+    const length = getFieldValue("length");
+    const tone = getFieldValue("tone");
+    const language = getFieldValue("language") || "català";
+    const mustInclude = getFieldValue("must-include");
+    const mustAvoid = getFieldValue("must-avoid");
+    const extraContext = getFieldValue("extra-context");
+    const studentName = getFieldValue("student-name");
+    const studentCourse = getFieldValue("student-course");
+    const wantImage = getCheckbox("want-image");
+    const wantComic = getCheckbox("want-comic");
+
+    const lines = [];
+    lines.push("=== FULL D'ENCÀRREC PER A LA IA ===");
+    lines.push("");
+    lines.push("ROL:");
+    lines.push("Ets un/a assistent/a de redacció escolar expert/a en tipologies textuals. Ajudes un/a alumne/a a produir un esborrany estructurat, no un text definitiu. Sempre respons en " + language + ", amb correcció ortogràfica i gramatical, i amb un to adequat al gènere demanat.");
+    lines.push("");
+    lines.push("CONTEXT:");
+    if (studentName) lines.push("- Alumne/a: " + studentName + (studentCourse ? " (" + studentCourse + ")" : ""));
+    if (audience) lines.push("- Públic destinatari: " + audience);
+    if (purpose) lines.push("- Objectiu comunicatiu: " + purpose);
+    if (!studentName && !audience && !purpose) lines.push("- (Context no especificat: assumeix un context escolar de secundària.)");
+    lines.push("");
+    lines.push("TASCA:");
+    lines.push("Redacta un text de la tipologia «" + t.title + "»" + (subformat ? " en el subformat «" + subformat + "»" : "") + (topic ? ", sobre el tema: " + topic : "") + ".");
+    lines.push("");
+    lines.push("ESTRUCTURA OBLIGATÒRIA (respecta aquestes parts i en aquest ordre):");
+    t.parts.forEach(function (part, idx) {
+      lines.push((idx + 1) + ". " + part);
+    });
+    lines.push("");
+    lines.push("CONDICIONS DE FORMAT:");
+    if (length) lines.push("- Extensió aproximada: " + length + ".");
+    if (tone) lines.push("- To i registre: " + tone + ".");
+    lines.push("- Llengua: " + language + ".");
+    lines.push("- Presenta el resultat amb una etiqueta per a cada part de l'estructura (per exemple: [Títol i veu narrativa]), seguida del contingut corresponent.");
+    lines.push("- No afegeixis explicacions teves fora del text demanat; si has de fer un comentari, posa'l al final sota l'etiqueta [Notes per a l'alumne/a].");
+    lines.push("");
+    if (mustInclude) {
+      lines.push("ELEMENTS OBLIGATORIS:");
+      lines.push(mustInclude);
+      lines.push("");
+    }
+    if (mustAvoid) {
+      lines.push("RESTRICCIONS (evita-ho):");
+      lines.push(mustAvoid);
+      lines.push("");
+    }
+    if (extraContext) {
+      lines.push("CONTEXT EXTRA:");
+      lines.push(extraContext);
+      lines.push("");
+    }
+
+    if (wantImage) {
+      const imageStyle = getFieldValue("image-style");
+      const imageFormat = getFieldValue("image-format");
+      const imageDesc = getFieldValue("image-desc");
+      lines.push("=== ENCÀRREC D'IMATGE (PROMPT VISUAL SEPARAT) ===");
+      lines.push("");
+      lines.push("Genera una imatge que acompanyi el text anterior. Descripció del contingut: " + (imageDesc || "(descriu l'escena principal del text)") + ".");
+      lines.push("Estil visual: " + imageStyle + ". Format: " + imageFormat + ".");
+      lines.push("No incloguis text dins la imatge tret que sigui imprescindible; si n'hi ha d'haver, que sigui curt i en " + language + ".");
+      lines.push("Retorna el prompt visual en un bloc separat, llest per enganxar en un generador d'imatges.");
+      lines.push("");
+    }
+
+    if (wantComic) {
+      const panels = getFieldValue("comic-panels") || "4";
+      const comicStyle = getFieldValue("comic-style");
+      const synopsis = getFieldValue("comic-synopsis");
+      lines.push("=== ENCÀRREC DE TIRA DE CÒMIC (" + panels + " CASELLES) ===");
+      lines.push("");
+      lines.push("Genera una tira de còmic de " + panels + " caselles" + (synopsis ? ", amb aquesta sinopsi: " + synopsis : "") + ".");
+      lines.push("Estil: " + comicStyle + ".");
+      lines.push("Per a cada casella, indica:");
+      lines.push("- Número de casella.");
+      lines.push("- Descripció visual breu (personatges, acció, fons).");
+      lines.push("- Bafarades o text que hi apareix (si n'hi ha).");
+      lines.push("- Tipus de pla (general, mitjà, primer pla) i angle si és rellevant.");
+      lines.push("Mantén la coherència de personatges i escenari entre caselles. Acaba amb un tancament clar (gir, acudit o conclusió).");
+      lines.push("Retorna també un prompt visual únic per generar la tira completa com una sola imatge, indicant la graella de " + panels + " caselles.");
+      lines.push("");
+    }
+
+    lines.push("=== REVISIÓ FINAL ===");
+    lines.push("Abans de retornar el text, comprova:");
+    lines.push("- Que hi són totes les parts de l'estructura.");
+    lines.push("- Que el registre i l'extensió s'ajusten a les condicions.");
+    lines.push("- Que no hi ha faltes greus ni col·loquialismes no demanats.");
+    lines.push("- Que el text és original i no copia fragments d'altres autors sense citar-los.");
+    lines.push("");
+    lines.push("Retorna el resultat final amb aquesta estructura: primer el text complet amb etiquetes per part, després [Notes per a l'alumne/a] amb 2-3 suggeriments de millora, i finalment els blocs d'imatge o còmic si s'han demanat.");
+
+    return lines.join("\n");
+  }
+
+  function renderPrompt() {
+    const output = document.getElementById("prompt-output");
+    const wcEl = document.getElementById("prompt-word-count");
+    const statusEl = document.getElementById("prompt-status");
+    if (!output) return;
+
+    const prompt = buildPrompt();
+    output.textContent = prompt;
+
+    const words = prompt.trim() ? prompt.trim().split(/\s+/).length : 0;
+    if (wcEl) wcEl.textContent = words + (words === 1 ? " paraula" : " paraules");
+
+    if (statusEl) {
+      const hasTypology = !!getFieldValue("typology");
+      const hasTopic = !!getFieldValue("topic");
+      statusEl.textContent = hasTypology && hasTopic ? "Prompt llest per copiar" : "Completa tipologia i tema per un prompt més útil";
+      statusEl.classList.toggle("is-ok", hasTypology && hasTopic);
+      statusEl.classList.toggle("is-warn", !(hasTypology && hasTopic));
+    }
+
+    saveState();
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      if (onSuccess) onSuccess();
+    } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyPrompt(btn) {
+    const output = document.getElementById("prompt-output");
+    const txt = output ? output.textContent : "";
+    function onCopied() {
+      if (btn) {
+        const orig = "Copiar prompt";
+        btn.textContent = "Prompt copiat!";
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+      const statusEl = document.getElementById("prompt-status");
+      if (statusEl) {
+        statusEl.textContent = "Prompt copiat al porta-retalls";
+        statusEl.classList.remove("is-warn");
+        statusEl.classList.add("is-ok");
+      }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(txt).then(onCopied).catch(function () { fallbackCopy(txt, onCopied); });
+    } else {
+      fallbackCopy(txt, onCopied);
+    }
+  }
+
+  function downloadFile(content, filename, contentType) {
+    try {
+      const blob = new Blob([content], { type: (contentType || "text/plain") + ";charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      return true;
+    } catch (err) { return false; }
+  }
+
+  function downloadPrompt() {
+    const output = document.getElementById("prompt-output");
+    const txt = output ? output.textContent : "";
+    const name = getFieldValue("student-name").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "alumne";
+    const ok = downloadFile(txt, "prompt-" + name + ".txt", "text/plain");
+    const statusEl = document.getElementById("prompt-status");
+    if (statusEl) {
+      statusEl.textContent = ok ? "Prompt descarregat (.txt)" : "No s'ha pogut descarregar";
+      statusEl.classList.toggle("is-ok", ok);
+      statusEl.classList.toggle("is-warn", !ok);
+    }
+  }
+
+  function printPrompt() {
+    const output = document.getElementById("prompt-output");
+    const txt = output ? output.textContent : "";
+    const printArea = document.createElement("div");
+    printArea.id = "print-area";
+    const h = document.createElement("h1");
+    h.textContent = "Full d'encàrrec IA — Prompt";
+    const pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap";
+    pre.style.fontFamily = "monospace";
+    pre.textContent = txt;
+    printArea.appendChild(h);
+    printArea.appendChild(pre);
+    document.body.appendChild(printArea);
+    window.print();
+    setTimeout(function () { printArea.remove(); }, 500);
+  }
+
+  function saveState() {
+    try {
+      const data = {
+        studentName: getFieldValue("student-name"),
+        studentCourse: getFieldValue("student-course"),
+        audience: getFieldValue("audience"),
+        purpose: getFieldValue("purpose"),
+        typology: getFieldValue("typology"),
+        subformat: getFieldValue("subformat"),
+        topic: getFieldValue("topic"),
+        length: getFieldValue("length"),
+        tone: getFieldValue("tone"),
+        language: getFieldValue("language"),
+        mustInclude: getFieldValue("must-include"),
+        mustAvoid: getFieldValue("must-avoid"),
+        extraContext: getFieldValue("extra-context"),
+        wantImage: getCheckbox("want-image"),
+        imageStyle: getFieldValue("image-style"),
+        imageFormat: getFieldValue("image-format"),
+        imageDesc: getFieldValue("image-desc"),
+        wantComic: getCheckbox("want-comic"),
+        comicPanels: getFieldValue("comic-panels"),
+        comicStyle: getFieldValue("comic-style"),
+        comicSynopsis: getFieldValue("comic-synopsis")
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (err) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const map = {
+        "student-name": data.studentName,
+        "student-course": data.studentCourse,
+        "audience": data.audience,
+        "purpose": data.purpose,
+        "typology": data.typology,
+        "topic": data.topic,
+        "length": data.length,
+        "tone": data.tone,
+        "language": data.language,
+        "must-include": data.mustInclude,
+        "must-avoid": data.mustAvoid,
+        "extra-context": data.extraContext,
+        "image-style": data.imageStyle,
+        "image-format": data.imageFormat,
+        "image-desc": data.imageDesc,
+        "comic-panels": data.comicPanels,
+        "comic-style": data.comicStyle,
+        "comic-synopsis": data.comicSynopsis
+      };
+      Object.keys(map).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el && map[id] !== undefined && map[id] !== null) el.value = map[id];
+      });
+      if (data.typology) {
+        populateSubformatSelect(data.typology, data.subformat);
+      }
+      const img = document.getElementById("want-image");
+      if (img) { img.checked = !!data.wantImage; document.getElementById("image-options").classList.toggle("hidden", !img.checked); }
+      const com = document.getElementById("want-comic");
+      if (com) { com.checked = !!data.wantComic; document.getElementById("comic-options").classList.toggle("hidden", !com.checked); }
+    } catch (err) {}
+  }
+
+  function resetForm() {
+    const ids = ["student-name","student-course","audience","purpose","topic","must-include","must-avoid","extra-context","image-desc","comic-synopsis"];
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    const toneEl = document.getElementById("tone");
+    const lengthEl = document.getElementById("length");
+    if (toneEl) toneEl.value = "";
+    if (lengthEl) lengthEl.value = "";
+    const img = document.getElementById("want-image");
+    if (img) { img.checked = false; document.getElementById("image-options").classList.add("hidden"); }
+    const com = document.getElementById("want-comic");
+    if (com) { com.checked = false; document.getElementById("comic-options").classList.add("hidden"); }
+    try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+    renderPrompt();
+  }
+
+  function init() {
+    populateTypologySelect();
+    loadState();
+    if (!document.getElementById("subformat").options.length) {
+      onTypologyChange();
+    } else {
+      renderPrompt();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+</script>
+</body>
+</html>

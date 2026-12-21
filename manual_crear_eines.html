@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="riso">
+<meta name="description" content="Guia per a docents: prompts mestre per generar eines educatives amb IA, prompts específics, personalització i consells per compartir.">
+<title>Guia de Prompts per a Docents — Eines Educatives amb IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --background: #f7f3ea;
+    --surface-container-low: #ffffff;
+    --surface-container: #efe8d8;
+    --surface-container-high: #fff8b3;
+    --on-surface: #1d2a5a;
+    --on-surface-variant: #3d4775;
+    --outline: #1d2a5a;
+    --outline-variant: #c3c6d9;
+    --primary: #006aa8;
+    --on-primary: #ffffff;
+    --primary-container: #ffe800;
+    --on-primary-container: #1d2a5a;
+    --secondary: #ff52b4;
+    --tertiary: #d00074;
+    --error: #c0262d;
+    --on-error: #ffffff;
+    --positive: #0c7c59;
+    --on-positive: #ffffff;
+    --positive-bg: #dff5ec;
+    --warning: #a35700;
+    --warning-bg: #fff1cc;
+    --focus: #006aa8;
+    --font-headline: 'Archivo', sans-serif;
+    --font-body: 'Work Sans', sans-serif;
+    --font-label: 'Space Mono', monospace;
+    --rounded: 0.25rem;
+    --rounded-lg: 0.5rem;
+    --rounded-full: 9999px;
+    --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+    --ink-border: 2px solid var(--outline);
+    --ink-border-thin: 1px solid var(--outline-variant);
+    --offset-pink: 5px 5px 0 var(--secondary);
+    --offset-blue: 5px 5px 0 var(--primary);
+    --offset-sm: 3px 3px 0 var(--primary);
+    --offset-sm-pink: 3px 3px 0 var(--secondary);
+    --offset-pressed: 1px 1px 0 var(--primary);
+    --focus-ring: 0 0 0 3px var(--focus);
+    --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+    --halftone-size: 6px 6px;
+    --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+    --headline-size: clamp(1.3rem, 1.08rem + 0.7vw, 1.75rem);
+    --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+    --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+    --label-size: 0.75rem;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { overflow-x: clip; margin: 0; padding: 0; }
+  body {
+    background-color: var(--background);
+    background-image: var(--halftone);
+    background-size: var(--halftone-size);
+    color: var(--on-surface);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-lg);
+    max-width: 1240px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .page-grid * { min-width: 0; }
+  .misregister {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1.03;
+    color: var(--primary);
+    text-shadow: var(--misregister);
+    margin: 0;
+  }
+  h1.misregister { font-size: var(--display-size); }
+  h2.misregister { font-size: var(--headline-size); }
+  h3 {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: var(--subhead-size);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--on-surface);
+    margin: 0;
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: var(--rounded-full);
+    padding: var(--space-xs) var(--space-sm);
+    line-height: 1.2;
+  }
+  .stamp-yellow { background: var(--primary-container); color: var(--on-primary-container); border: var(--ink-border); }
+  .kicker {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--tertiary);
+  }
+  .highlight-ink {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    padding: 0 var(--space-xs);
+    font-weight: 600;
+  }
+  .ink-block {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-pink);
+    padding: var(--space-lg);
+  }
+  .ink-block-blue {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-blue);
+    padding: var(--space-lg);
+  }
+  .ink-block-yellow {
+    background: var(--surface-container-high);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-blue);
+    padding: var(--space-lg);
+  }
+  .ink-block-sm {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-sm);
+    padding: var(--space-md);
+  }
+  .masthead {
+    display: grid;
+    gap: var(--space-md);
+    border-bottom: var(--ink-border);
+    padding-bottom: var(--space-lg);
+  }
+  .masthead-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .masthead-lede { max-width: 72ch; color: var(--on-surface-variant); margin: 0; }
+  button, input, select, textarea { font-family: inherit; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--rounded);
+    border: var(--ink-border);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  }
+  .btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-sm); }
+  .btn-primary { background: var(--secondary); color: var(--on-surface); box-shadow: var(--offset-sm); }
+  .btn-primary:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+  .btn-primary:active { transform: translate(2px, 2px); box-shadow: none; }
+  .btn-yellow { background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--offset-sm); }
+  .btn-yellow:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+  .btn-blue { background: var(--primary); color: var(--on-primary); box-shadow: var(--offset-sm-pink); }
+  .btn-blue:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+  .btn-outline { background: var(--surface-container-low); color: var(--on-surface); }
+  .btn-outline:hover { background: var(--surface-container); }
+  .btn-positive { background: var(--positive); color: var(--on-positive); box-shadow: var(--offset-sm); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+  .field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .field-label {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--on-surface);
+  }
+  .input-control, .select-control, .textarea-control {
+    width: 100%;
+    background: var(--surface-container-low);
+    color: var(--on-surface);
+    border: var(--ink-border);
+    border-radius: var(--rounded);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    padding: var(--space-sm) var(--space-md);
+    transition: box-shadow var(--dur-micro) var(--ease-out);
+  }
+  .input-control, .select-control { min-height: 44px; }
+  .select-control { padding-right: var(--space-xl); cursor: pointer; }
+  .textarea-control { min-height: 90px; resize: vertical; line-height: 1.55; }
+  .input-control:focus, .select-control:focus, .textarea-control:focus { box-shadow: var(--offset-sm); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: var(--space-md);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-sm);
+    padding: var(--space-md);
+  }
+  .toc-title {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tertiary);
+    margin: 0 0 var(--space-sm) 0;
+  }
+  .toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+  .toc-list a {
+    display: block;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--rounded);
+    color: var(--on-surface);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-left: 3px solid transparent;
+  }
+  .toc-list a:hover { background: var(--surface-container); border-left-color: var(--primary); }
+  .toc-list a.is-active { background: var(--primary-container); border-left-color: var(--primary); font-weight: 600; }
+  .content { display: grid; gap: var(--space-xl); }
+  .section { display: grid; gap: var(--space-md); scroll-margin-top: var(--space-md); }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--ink-border);
+  }
+  .prompt-card {
+    background: var(--surface-container-low);
+    border: var(--ink-border);
+    border-radius: var(--rounded-lg);
+    box-shadow: var(--offset-pink);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-md);
+  }
+  .prompt-card.alt { box-shadow: var(--offset-blue); }
+  .prompt-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .prompt-code {
+    background: var(--surface-container);
+    border: var(--ink-border-thin);
+    border-radius: var(--rounded);
+    padding: var(--space-md);
+    font-family: var(--font-label);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    color: var(--on-surface);
+    max-height: 520px;
+    overflow-y: auto;
+  }
+  .prompt-code:focus { outline: var(--focus-ring); outline-offset: 2px; }
+  .tips-list { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-sm); }
+  .tips-list li { line-height: 1.55; }
+  .callout {
+    background: var(--surface-container-high);
+    border: var(--ink-border);
+    border-left: 6px solid var(--primary);
+    border-radius: var(--rounded);
+    padding: var(--space-md);
+    font-size: 0.95rem;
+  }
+  .callout strong { color: var(--on-surface); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--rounded);
+    border: var(--ink-border);
+    background: var(--surface-container);
+    color: var(--on-surface);
+  }
+  .status-pill.is-ok { background: var(--positive-bg); }
+  .status-pill.is-warn { background: var(--warning-bg); }
+  .footer-note {
+    border-top: var(--ink-border);
+    padding-top: var(--space-md);
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  #print-area { display: none; }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .toc { position: static; max-height: none; }
+  }
+  @media (max-width: 640px) {
+    .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+    .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+  @media print {
+    body > .page-grid > *:not(#print-area) { display: none !important; }
+    body {
+      background: #fff !important;
+      background-image: none !important;
+      color: #000 !important;
+      font-size: 11pt;
+    }
+    #print-area { display: block !important; max-width: 100%; padding: 0; margin: 0; }
+    #print-area h1 { font-family: var(--font-headline); font-size: 18pt; margin: 0 0 8pt 0; color: #000; }
+    #print-area h2 { font-family: var(--font-headline); font-size: 14pt; margin: 14pt 0 6pt 0; color: #000; border-bottom: 1px solid #999; padding-bottom: 2pt; }
+    #print-area h3 { font-family: var(--font-headline); font-size: 12pt; margin: 10pt 0 4pt 0; color: #000; }
+    #print-area pre { white-space: pre-wrap; font-family: monospace; font-size: 9pt; border: 1px solid #ccc; padding: 6pt; background: #fafafa; page-break-inside: avoid; }
+    #print-area p, #print-area li { font-size: 10pt; line-height: 1.5; }
+    #print-area .print-meta { font-size: 9pt; color: #555; margin-bottom: 10pt; }
+    @page { margin: 2cm; }
+  }
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="stamp">Guia per a docents · Prompts i personalització</span>
+      <span class="kicker">Compartir eines educatives fetes amb IA</span>
+    </div>
+    <h1 class="misregister">Guia de Prompts per a Docents</h1>
+    <p class="masthead-lede">
+      Recull dels <span class="highlight-ink">prompts mestre i específics</span> per generar eines educatives amb IA, el bloc de personalització per adaptar-les a cada centre i un seguit de consells per compartir, versionar i documentar la feina amb companys docents.
+    </p>
+  </header>
+
+  <div class="layout">
+    <!-- ÍNDEX LATERAL -->
+    <nav class="toc" aria-label="Índex de continguts">
+      <p class="toc-title">Índex</p>
+      <ul class="toc-list" id="toc-list">
+        <li><a href="#introduccio" class="is-active">1. Introducció</a></li>
+        <li><a href="#prompt-mestre">2. Prompt mestre</a></li>
+        <li><a href="#personalitzacio">3. Bloc de personalització</a></li>
+        <li><a href="#prompt-especific">4. Prompt específic: Full d'Encàrrec IA</a></li>
+        <li><a href="#consells">5. Consells per compartir</a></li>
+        <li><a href="#checklist">6. Checklist abans de compartir</a></li>
+        <li><a href="#llicencia">7. Llicència i crèdit</a></li>
+        <li><a href="#notes">8. Notes del docent</a></li>
+      </ul>
+    </nav>
+
+    <!-- CONTINGUT -->
+    <main class="content">
+
+      <!-- 1. INTRODUCCIÓ -->
+      <section class="section" id="introduccio">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 1</span>
+            <h2 class="misregister">Introducció</h2>
+          </div>
+          <span class="stamp stamp-yellow">Per a qui</span>
+        </div>
+        <div class="ink-block-blue">
+          <p style="margin-top: 0;">
+            Aquesta guia recull els prompts que permeten generar eines web autocontingudes (un sol fitxer HTML) per treballar continguts de llengua i tipologies textuals amb IA. Està pensada perquè el professorat pugui <strong>reproduir, adaptar i compartir</strong> les eines sense partir de zero.
+          </p>
+          <p>
+            Hi trobaràs tres blocs de prompt: el <strong>mestre</strong> (serveix per a qualsevol eina), el de <strong>personalització</strong> (per adaptar una eina existent) i l'<strong>específic</strong> (per reproduir l'eina "Full d'Encàrrec IA"). Al final, consells per compartir i una checklist abans de publicar.
+          </p>
+          <div class="callout">
+            <strong>Idea clau:</strong> el prompt és el "contracte" entre el docent i la IA. Com més concret sigui, més útil serà el resultat. I com més compartit, millor: cada docent hi pot afegir la seva capa.
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROMPT MESTRE -->
+      <section class="section" id="prompt-mestre">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 2</span>
+            <h2 class="misregister">Prompt mestre</h2>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyPromptBlock('prompt-mestre-text', this)">Copiar</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPromptBlock('prompt-mestre-text', 'prompt-mestre-eines-aula.txt', 'text/plain')">Descarregar .txt</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPromptBlock('prompt-mestre-text', 'prompt-mestre-eines-aula.md', 'text/markdown')">Descarregar .md</button>
+          </div>
+        </div>
+        <p>
+          Serveix per generar <strong>qualsevol eina educativa autocontinguda</strong>. Omple els claudàtors amb el que calgui abans d'enganxar-lo a la IA.
+        </p>
+        <div class="prompt-card">
+          <div class="prompt-card-head">
+            <h3>Prompt mestre (plantilla)</h3>
+            <span class="stamp">Copiar i adaptar</span>
+          </div>
+          <pre class="prompt-code" id="prompt-mestre-text" tabindex="0">ROL
+Ets un/a desenvolupador/a web educatiu amb experiència en eines interactives d'aula, accessibilitat i disseny editorial. Treballes per a professorat de secundària que vol eines autocontingudes en un sol fitxer HTML.
+
+OBJECTIU
+Genera un únic fitxer HTML autocontingut (HTML + CSS + JavaScript en el mateix document, sense dependències externes tret de Google Fonts) que funcioni com a [DESCRIPCIÓ BREU DE L'EINA]. L'eina ha de ser usable per l'alumnat de secundària sense coneixements tècnics i ha de poder-se compartir entre docents per personalitzar-la.
+
+CONTEXT D'ÚS
+- Assignatura: [ex.: Llengua catalana i literatura]
+- Nivell: [ex.: 3r d'ESO]
+- Objectiu pedagògic: [ex.: practicar les 12 tipologies textuals, generar prompts per a la IA, etc.]
+- Idioma de la interfície: català
+- Idioma dels continguts generats: [català / castellà / anglès / configurable]
+
+ESPECIFICACIONS FUNCIONALS
+1. [Funció principal 1: què ha de fer l'usuari i què ha de produir l'eina]
+2. [Funció principal 2]
+3. [Funció principal 3]
+4. [Opcional: generació d'imatge / tira de còmic / exportació / impressió]
+5. Persistència: desament automàtic a localStorage i, si existeix window.notebookAppApi, també a l'API del quadern.
+6. Exportació: descàrrega .txt o .json amb fallback Blob/URL si no hi ha API.
+7. Impressió: botó "Imprimir / PDF" amb @media print que amagui la interfície i mostri només el contingut generat.
+8. Accessibilitat: etiquetes <label> associades, aria-live a missatges d'estat, aria-expanded/aria-controls als desplegables, focus visible, contrast suficient, navegació per teclat.
+9. Responsive: funcionar en mòbil, tauleta i escriptori (breakpoints a 960px i 640px).
+
+ESPECIFICACIONS DE DISSENY
+- Estil visual: [ex.: riso / editorial / minimalista / escolar]
+- Paleta: [ex.: fons #f7f3ea, tinta #1d2a5a, primari #006aa8, accent #ff52b4, groc #ffe800]
+- Tipografia: [ex.: Archivo per a titulars, Work Sans per a cos, Space Mono per a etiquetes]
+- Components: targetes amb vores de tinta, botons amb ombra desplaçada, etiquetes tipus "stamp", graella responsive.
+- To dels textos: proper, clar, sense tecnicismes innecessaris, adequat a secundària.
+
+RESTRICCIONS TÈCNIQUES
+- Un sol fitxer HTML, sense frameworks ni llibreries externes.
+- JavaScript vanilla, sense mòduls ES si no cal.
+- Sense ús de innerHTML amb dades introduïdes per l'usuari (preferir textContent o crear elements).
+- Validació d'entrades i neteja d'estat en importar dades.
+- Funcions amb noms descriptius en català o anglès, comentaris breus.
+- No superar ~1500 línies si és possible; si cal més, dividir en funcions clares.
+
+CRITERIS D'ACCEPTACIÓ
+- L'usuari pot completar el flux principal sense llegir documentació.
+- Els missatges d'estat informen de què ha passat (desat, copiat, error).
+- La impressió mostra només el contingut generat, amb capçalera d'alumne/curs/data.
+- El desament automàtic no perd dades en recarregar.
+- L'exportació funciona amb i sense API del quadern.
+- L'eina és usable amb teclat i lector de pantalla bàsic.
+
+LLIURAMENT
+Retorna només el codi complet del fitxer HTML, sense explicacions prèvies ni posteriors. Si has de fer suposicions, indica-les breument al final en un comentari HTML.</pre>
+        </div>
+        <div class="callout">
+          <strong>Consell:</strong> guarda aquest prompt en un fitxer <code>prompt-mestre-eines-aula-v1.md</code> al Drive del departament. Quan algú faci una variant, que la publiqui com a <code>v2</code>, <code>v3</code>…
+        </div>
+      </section>
+
+      <!-- 3. PERSONALITZACIÓ -->
+      <section class="section" id="personalitzacio">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 3</span>
+            <h2 class="misregister">Bloc de personalització</h2>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyPromptBlock('personalitzacio-text', this)">Copiar</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPromptBlock('personalitzacio-text', 'bloc-personalitzacio.txt', 'text/plain')">Descarregar .txt</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPromptBlock('personalitzacio-text', 'bloc-personalitzacio.md', 'text/markdown')">Descarregar .md</button>
+          </div>
+        </div>
+        <p>
+          Afegeix aquest bloc al final del prompt mestre quan vulguis <strong>adaptar una eina existent</strong> a les necessitats del teu centre. Omple només els camps que vols canviar.
+        </p>
+        <div class="prompt-card alt">
+          <div class="prompt-card-head">
+            <h3>Bloc de personalització</h3>
+            <span class="stamp">Adaptar</span>
+          </div>
+          <pre class="prompt-code" id="personalitzacio-text" tabindex="0">PERSONALITZACIÓ (omple el que calgui)
+- Canvia les 12 tipologies per: [llista pròpia o "les 12 estàndard"]
+- Afegeix/elimina subformats: [ex.: treu "slam poetry", afegeix "podcast"]
+- Canvia l'extensió recomanada per tipologia: [sí/no]
+- Afegeix camps de metadades: [extensió, registre, destinatari, temps verbal]
+- Canvia el tema transversal: [ex.: "La sequera" en lloc de "El canvi climàtic"]
+- Activa/desactiva el bloc d'imatge: [sí/no]
+- Activa/desactiva el bloc de tira de còmic: [sí/no], caselles per defecte: [4/6/8]
+- Afegeix un mode fosc: [sí/no]
+- Afegeix filtre/cerca al directori: [sí/no]
+- Canvia l'idioma de la interfície: [ca/es/en]
+- Afegeix un logotip o nom de centre: [text o "cap"]</pre>
+        </div>
+      </section>
+
+      <!-- 4. PROMPT ESPECÍFIC -->
+      <section class="section" id="prompt-especific">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 4</span>
+            <h2 class="misregister">Prompt específic: Full d'Encàrrec IA</h2>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyPromptBlock('prompt-especific-text', this)">Copiar</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPromptBlock('prompt-especific-text', 'prompt-especific-full-encarrec-ia.txt', 'text/plain')">Descarregar .txt</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadPromptBlock('prompt-especific-text', 'prompt-especific-full-encarrec-ia.md', 'text/markdown')">Descarregar .md</button>
+          </div>
+        </div>
+        <p>
+          Aquest és el prompt concret que reprodueix l'eina <strong>Full d'Encàrrec IA — Tipologies Textuals</strong>: formulari + generació de prompt estructurat + bloc d'imatge + tira de còmic.
+        </p>
+        <div class="prompt-card">
+          <div class="prompt-card-head">
+            <h3>Prompt específic</h3>
+            <span class="stamp">Reproduir eina</span>
+          </div>
+          <pre class="prompt-code" id="prompt-especific-text" tabindex="0">ROL
+Ets un/a desenvolupador/a web educatiu. Genera un únic fitxer HTML autocontingut.
+
+OBJECTIU
+Crea una eina anomenada "Full d'Encàrrec IA — Tipologies Textuals" que permeti a l'alumnat omplir un formulari per generar un prompt estructurat llest per copiar i enganxar a una IA. El prompt ha de servir perquè la IA ompli les parts d'una tipologia textual triada. També ha de permetre demanar una imatge i, opcionalment, una tira de còmic de 4, 6 o 8 caselles.
+
+FUNCIONS
+1. Formulari amb: alumne, curs, públic destinatari, objectiu comunicatiu, tipologia (12), subformat dependent de la tipologia, tema, extensió, to, llengua, elements obligatoris, restriccions, context extra.
+2. Generació en temps real d'un prompt estructurat amb: ROL, CONTEXT, TASCA, ESTRUCTURA OBLIGATÒRIA (les parts de la tipologia), CONDICIONS DE FORMAT, ELEMENTS OBLIGATORIS, RESTRICCIONS, CONTEXT EXTRA, REVISIÓ FINAL.
+3. Bloc opcional d'imatge: estil, format, descripció, i instrucció per retornar un prompt visual separat.
+4. Bloc opcional de tira de còmic: 4/6/8 caselles, estil, sinopsi, i instrucció per descriure cada casella (visual, bafarades, pla) i retornar un prompt visual únic per a la graella.
+5. Botons: copiar prompt (amb fallback), descarregar .txt, imprimir.
+6. Desament automàtic a localStorage.
+7. Comptador de paraules del prompt.
+8. Guia breu d'ús ètic de la IA (3 passos + consell).
+
+DISSENY
+Estil riso: fons #f7f3ea amb trama de punts, tinta #1d2a5a, primari #006aa8, accent #ff52b4, groc #ffe800. Tipografies Archivo, Work Sans, Space Mono. Targetes amb vores de tinta i ombra desplaçada. Layout en dues columnes (formulari esquerra, prompt sticky dreta) que col·lapsa a una columna per sota de 960px.
+
+RESTRICCIONS
+Un sol fitxer HTML, JS vanilla, sense innerHTML amb dades d'usuari, accessible (labels, aria-live, aria-expanded), responsive, amb @media print.
+
+LLIURAMENT
+Retorna només el codi HTML complet.</pre>
+        </div>
+      </section>
+
+      <!-- 5. CONSELLS -->
+      <section class="section" id="consells">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 5</span>
+            <h2 class="misregister">Consells per compartir</h2>
+          </div>
+          <span class="stamp stamp-yellow">Bones pràctiques</span>
+        </div>
+        <div class="ink-block-yellow">
+          <ul class="tips-list">
+            <li><strong>Versiona el prompt:</strong> guarda'l en un <code>.txt</code> o <code>.md</code> al Drive del departament amb un nom tipus <code>prompt-mestre-eines-aula-v1.md</code>. Quan algú faci una variant, que la publiqui com a <code>v2</code>, <code>v3</code>…</li>
+            <li><strong>Defineix un "contracte mínim":</strong> les 6 funcions bàsiques (formulari, generació, còpia, desament, exportació, impressió) i els 4 criteris d'accessibilitat. Això evita que cada persona reinventi l'eina.</li>
+            <li><strong>Separa el prompt mestre del prompt específic:</strong> el mestre serveix per a qualsevol eina; l'específic per a una de concreta. Així els docents poden crear eines noves sense partir de zero.</li>
+            <li><strong>Fes una plantilla de personalització</strong> (el bloc de la secció 3) perquè cada docent només hagi d'omplir els camps que vol canviar.</li>
+            <li><strong>Prova sempre amb un cas real</strong> abans de compartir: un alumne, un tema, una tipologia. Si el prompt generat no és útil, ajusta el prompt mestre, no l'eina.</li>
+            <li><strong>Documenta les decisions de disseny</strong> en un fitxer <code>README.md</code> al costat de l'HTML: per què riso, per què aquestes 12 tipologies, quins criteris d'accessibilitat s'han aplicat.</li>
+            <li><strong>Llicència:</strong> si el compartiu, poseu una llicència oberta (CC BY-SA 4.0, per exemple) i crèdit al departament.</li>
+            <li><strong>No publiquis dades d'alumnes:</strong> les eines han de funcionar amb dades fictícies o anònimes; el desament és local (localStorage) i no s'envia enlloc.</li>
+            <li><strong>Pensa en la mantenibilitat:</strong> un sol fitxer HTML és fàcil de copiar, però també de perdre. Guarda sempre una còpia al Drive i una altra al repositori del centre.</li>
+            <li><strong>Obre una bústia de suggeriments</strong> (formulari o correu) perquè els companys puguin proposar millores sense haver de tocar el codi.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. CHECKLIST -->
+      <section class="section" id="checklist">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 6</span>
+            <h2 class="misregister">Checklist abans de compartir</h2>
+          </div>
+          <span class="stamp stamp-yellow">Revisió</span>
+        </div>
+        <div class="ink-block">
+          <div class="grid-2" id="checklist-grid">
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>El prompt mestre està versionat i guardat al Drive.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>L'eina s'ha provat amb un cas real (alumne, tema, tipologia).</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>Els botons de copiar, descarregar i imprimir funcionen.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>El desament automàtic no perd dades en recarregar.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>L'eina és usable amb teclat i lector de pantalla bàsic.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>La impressió mostra només el contingut generat.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>Hi ha un README amb les decisions de disseny.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>La llicència i el crèdit estan posats.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>No es publiquen dades personals d'alumnes.</span>
+            </label>
+            <label class="check-item" style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem;border:1px solid var(--outline-variant);border-radius:var(--rounded);">
+              <input type="checkbox" onchange="saveChecklist()"> <span>Hi ha una bústia de suggeriments per a millores.</span>
+            </label>
+          </div>
+          <p style="margin: var(--space-md) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+            Les caselles es desen automàticament al navegador.
+          </p>
+        </div>
+      </section>
+
+      <!-- 7. LLICÈNCIA -->
+      <section class="section" id="llicencia">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 7</span>
+            <h2 class="misregister">Llicència i crèdit</h2>
+          </div>
+          <span class="stamp stamp-yellow">Compartir</span>
+        </div>
+        <div class="ink-block-blue">
+          <p style="margin-top: 0;">
+            Si compartiu aquesta guia o les eines que se'n deriven, poseu-hi una llicència oberta i crèdit. Proposta:
+          </p>
+          <div class="ink-block-sm">
+            <p style="margin: 0; font-family: var(--font-label); font-size: 0.85rem;">
+              <strong>Llicència:</strong> CC BY-SA 4.0 — podeu copiar, adaptar i redistribuir el material amb atribució i compartint igual.<br>
+              <strong>Crèdit:</strong> [Nom del departament / centre] · [Any] · Basat en el prompt mestre "Eines educatives amb IA".
+            </p>
+          </div>
+          <p style="margin-bottom: 0;">
+            Afegiu també un enllaç a la llicència completa: <code>https://creativecommons.org/licenses/by-sa/4.0/</code>
+          </p>
+        </div>
+      </section>
+
+      <!-- 8. NOTES -->
+      <section class="section" id="notes">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Secció 8</span>
+            <h2 class="misregister">Notes del docent</h2>
+          </div>
+          <span class="stamp stamp-yellow">Personal</span>
+        </div>
+        <div class="ink-block">
+          <p style="margin-top: 0;">
+            Espai per anotar idees, millores o recordatoris. Es desa automàticament al navegador.
+          </p>
+          <div class="field-group">
+            <label class="field-label" for="teacher-notes">Notes personals</label>
+            <textarea class="textarea-control" id="teacher-notes" style="min-height: 160px;" placeholder="Ex.: provar amb 4t ESO el trimestre que ve; afegir tipologia de text jurídic; parlar amb la coordinadora TIC..." oninput="saveNotes()"></textarea>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyNotes(this)">Copiar notes</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="downloadNotes()">Descarregar notes (.txt)</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer-note">
+    <span>Guia de Prompts per a Docents · Eines Educatives amb IA · Ús educatiu.</span>
+    <span>Les dades personals es desen només al navegador (localStorage).</span>
+  </footer>
+
+</div>
+
+<script>
+  const STORAGE_KEY_CHECKLIST = "guia-prompts-docents-checklist-v1";
+  const STORAGE_KEY_NOTES = "guia-prompts-docents-notes-v1";
+
+  function fallbackCopy(text, onSuccess) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      if (onSuccess) onSuccess();
+    } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, onSuccess) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(function () { fallbackCopy(text, onSuccess); });
+    } else {
+      fallbackCopy(text, onSuccess);
+    }
+  }
+
+  function copyPromptBlock(id, btn) {
+    const el = document.getElementById(id);
+    const txt = el ? el.textContent : "";
+    copyText(txt, function () {
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = "Copiat!";
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      }
+    });
+  }
+
+  function downloadFile(content, filename, contentType) {
+    try {
+      const blob = new Blob([content], { type: (contentType || "text/plain") + ";charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      return true;
+    } catch (err) { return false; }
+  }
+
+  function downloadPromptBlock(id, filename, contentType) {
+    const el = document.getElementById(id);
+    const txt = el ? el.textContent : "";
+    downloadFile(txt, filename, contentType);
+  }
+
+  function saveChecklist() {
+    try {
+      const boxes = document.querySelectorAll("#checklist-grid input[type=checkbox]");
+      const arr = [];
+      boxes.forEach(function (b) { arr.push(b.checked ? 1 : 0); });
+      localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(arr));
+    } catch (err) {}
+  }
+
+  function loadChecklist() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_CHECKLIST);
+      if (!raw) return;
+      const arr = JSON.parse(raw);
+      const boxes = document.querySelectorAll("#checklist-grid input[type=checkbox]");
+      boxes.forEach(function (b, i) { if (arr[i]) b.checked = true; });
+    } catch (err) {}
+  }
+
+  function saveNotes() {
+    try {
+      const el = document.getElementById("teacher-notes");
+      if (el) localStorage.setItem(STORAGE_KEY_NOTES, el.value);
+    } catch (err) {}
+  }
+
+  function loadNotes() {
+    try {
+      const el = document.getElementById("teacher-notes");
+      const val = localStorage.getItem(STORAGE_KEY_NOTES);
+      if (el && val) el.value = val;
+    } catch (err) {}
+  }
+
+  function copyNotes(btn) {
+    const el = document.getElementById("teacher-notes");
+    const txt = el ? el.value : "";
+    if (!txt.trim()) return;
+    copyText(txt, function () {
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = "Notes copiades!";
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      }
+    });
+  }
+
+  function downloadNotes() {
+    const el = document.getElementById("teacher-notes");
+    const txt = el ? el.value : "";
+    if (!txt.trim()) return;
+    downloadFile(txt, "notes-docent.txt", "text/plain");
+  }
+
+  // Índex lateral: ressaltar secció activa
+  function setupTocHighlight() {
+    const links = Array.from(document.querySelectorAll("#toc-list a"));
+    const sections = links.map(function (a) {
+      const id = a.getAttribute("href").slice(1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+
+    if (!("IntersectionObserver" in window) || sections.length === 0) return;
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  // Impressió: construir una versió imprimible completa
+  function buildPrintArea() {
+    const printArea = document.createElement("div");
+    printArea.id = "print-area";
+
+    const h1 = document.createElement("h1");
+    h1.textContent = "Guia de Prompts per a Docents — Eines Educatives amb IA";
+    printArea.appendChild(h1);
+
+    const meta = document.createElement("p");
+    meta.className = "print-meta";
+    meta.textContent = "Imprès el " + new Date().toLocaleDateString("ca-ES") + " · Ús educatiu · CC BY-SA 4.0";
+    printArea.appendChild(meta);
+
+    const sections = document.querySelectorAll("main.content > section");
+    sections.forEach(function (sec) {
+      const h2 = sec.querySelector("h2");
+      if (h2) {
+        const h = document.createElement("h2");
+        h.textContent = h2.textContent;
+        printArea.appendChild(h);
+      }
+      // Paràgrafs i llistes
+      sec.querySelectorAll("p, ul.tips-list, .callout").forEach(function (node) {
+        if (node.classList.contains("callout")) {
+          const p = document.createElement("p");
+          p.textContent = node.textContent;
+          printArea.appendChild(p);
+        } else if (node.tagName === "UL") {
+          const ul = document.createElement("ul");
+          node.querySelectorAll("li").forEach(function (li) {
+            const liNew = document.createElement("li");
+            liNew.textContent = li.textContent;
+            ul.appendChild(liNew);
+          });
+          printArea.appendChild(ul);
+        } else {
+          const p = document.createElement("p");
+          p.textContent = node.textContent;
+          printArea.appendChild(p);
+        }
+      });
+      // Blocs de prompt
+      sec.querySelectorAll("pre.prompt-code").forEach(function (pre) {
+        const h3 = document.createElement("h3");
+        h3.textContent = "Prompt";
+        printArea.appendChild(h3);
+        const preNew = document.createElement("pre");
+        preNew.textContent = pre.textContent;
+        printArea.appendChild(preNew);
+      });
+      // Checklist
+      sec.querySelectorAll("#checklist-grid .check-item").forEach(function (item) {
+        const p = document.createElement("p");
+        p.textContent = "☐ " + item.textContent.trim();
+        printArea.appendChild(p);
+      });
+    });
+
+    // Notes
+    const notesEl = document.getElementById("teacher-notes");
+    if (notesEl && notesEl.value.trim()) {
+      const h = document.createElement("h2");
+      h.textContent = "Notes del docent";
+      printArea.appendChild(h);
+      const pre = document.createElement("pre");
+      pre.textContent = notesEl.value;
+      printArea.appendChild(pre);
+    }
+
+    return printArea;
+  }
+
+  function printGuide() {
+    const existing = document.getElementById("print-area");
+    if (existing) existing.remove();
+    const printArea = buildPrintArea();
+    document.body.appendChild(printArea);
+    window.print();
+    setTimeout(function () { printArea.remove(); }, 600);
+  }
+
+  function init() {
+    loadChecklist();
+    loadNotes();
+    setupTocHighlight();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+</script>
+</body>
+</html>
