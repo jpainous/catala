@@ -3,16 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taller de Tipologies Textuals</title>
+  <title>Taller de Tipologies Textuals — Versió final</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-    }
-
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
     body {
       margin: 0;
       font-family: "Segoe UI", Arial, sans-serif;
@@ -21,23 +15,14 @@
       line-height: 1.45;
       font-size: 1rem;
     }
-
     header {
       background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
       color: white;
       padding: 28px 20px;
       text-align: center;
     }
-
-    header h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
-    }
-
-    header p {
-      margin: 0;
-      opacity: 0.95;
-    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.95; }
 
     .panel,
     .detail,
@@ -45,24 +30,16 @@
       background: white;
       border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+      box-shadow: 0 10px 30px rgba(31,41,55,0.08);
       margin: 18px auto;
       max-width: 1200px;
     }
 
     .panel h2,
     .detail h2,
-    .practice-panel h2 {
-      margin-top: 0;
-    }
+    .practice-panel h2 { margin-top: 0; }
 
-    .row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
+    .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .row > label {
       display: flex;
       flex-direction: column;
@@ -72,21 +49,16 @@
       flex: 1;
     }
 
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
       border: 2px solid #e5e7eb;
       border-radius: 12px;
       padding: 10px 12px;
       font: inherit;
-      background: #fff;
+      background: white;
     }
 
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
+    textarea { min-height: 95px; resize: vertical; }
 
     button {
       border: 0;
@@ -98,27 +70,10 @@
       transition: 0.2s;
       font-size: 1rem;
     }
-
-    button:hover {
-      transform: translateY(-1px);
-    }
-
-    button.primary {
-      background: #4f46e5;
-      color: white;
-    }
-
-    button.small {
-      padding: 8px 10px;
-      font-size: 0.92rem;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
+    button:hover { transform: translateY(-1px); }
+    button.primary { background: #4f46e5; color: white; }
+    button.small { padding: 8px 10px; font-size: 0.92rem; }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 
     .tabs {
       display: flex;
@@ -129,18 +84,13 @@
       padding: 0 16px;
       flex-wrap: wrap;
     }
-
     .tab {
       padding: 12px 18px;
       border-radius: 999px;
       background: white;
-      box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+      box-shadow: 0 10px 30px rgba(31,41,55,0.08);
     }
-
-    .tab.active {
-      background: #111827;
-      color: white;
-    }
+    .tab.active { background: #111827; color: white; }
 
     .tab-content {
       display: none;
@@ -148,10 +98,7 @@
       margin: 0 auto;
       padding: 0 16px 30px;
     }
-
-    .tab-content.active {
-      display: block;
-    }
+    .tab-content.active { display: block; }
 
     .cards {
       display: grid;
@@ -163,41 +110,19 @@
       background: white;
       border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
+      box-shadow: 0 10px 30px rgba(31,41,55,0.08);
       border-top: 6px solid #4f46e5;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .card-top {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .card-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .card h3 { margin: 0; flex: 1; }
+    .card p { margin: 0; color: #4b5563; min-height: 48px; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
 
-    .card h3 {
-      margin: 0;
-      flex: 1;
-    }
-
-    .card p {
-      margin: 0;
-      color: #4b5563;
-      min-height: 48px;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: auto;
-    }
-
-    .detail {
-      margin-top: 18px;
-    }
+    .detail { margin-top: 18px; }
 
     .detail-header {
       display: flex;
@@ -208,22 +133,9 @@
       margin-bottom: 18px;
     }
 
-    .detail-title {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .detail-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .big-emoji {
-      font-size: 2.2rem;
-    }
+    .detail-title { display: flex; gap: 12px; align-items: center; }
+    .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .big-emoji { font-size: 2.2rem; }
 
     .badge {
       display: inline-block;
@@ -250,23 +162,9 @@
       flex-wrap: wrap;
     }
 
-    .section-head h3 {
-      margin: 0;
-    }
+    .section-head h3 { margin: 0; }
 
-    .steps {
-      margin: 10px 0;
-      padding-left: 20px;
-    }
-
-    .steps li {
-      margin: 6px 0;
-    }
-
-    .schema {
-      display: grid;
-      gap: 10px;
-    }
+    .schema { display: grid; gap: 10px; }
 
     .schema-item {
       border-left: 6px solid #4f46e5;
@@ -275,25 +173,11 @@
       padding: 12px;
     }
 
-    .schema-item strong {
-      display: block;
-    }
+    .schema-item strong { display: block; }
+    .schema-item p { margin: 8px 0; }
+    .schema-item small { display: block; color: #6b7280; }
 
-    .schema-item p {
-      margin: 8px 0;
-    }
-
-    .schema-item small {
-      display: block;
-      color: #6b7280;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
       background: #eef2ff;
       border-radius: 999px;
@@ -326,10 +210,7 @@
       transition: width 0.3s;
     }
 
-    #progressText {
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
+    #progressText { font-weight: 700; margin-bottom: 14px; }
 
     .field {
       margin-bottom: 16px;
@@ -338,16 +219,8 @@
       border-radius: 16px;
     }
 
-    .field label {
-      font-weight: 800;
-      margin: 0;
-    }
-
-    .field small {
-      display: block;
-      color: #6b7280;
-      margin: 8px 0;
-    }
+    .field label { font-weight: 800; margin: 0; }
+    .field small { display: block; color: #6b7280; margin: 8px 0; }
 
     .speak-btn {
       background: #fff7ed;
@@ -357,10 +230,7 @@
       padding: 7px 10px;
     }
 
-    .speak-btn.icon {
-      padding: 5px 8px;
-    }
-
+    .speak-btn.icon { padding: 5px 8px; }
     .speak-btn.speaking {
       background: #22c55e;
       border-color: #16a34a;
@@ -374,6 +244,22 @@
       min-width: 70px;
       text-align: center;
     }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #f3f4f6; }
 
     .toast {
       position: fixed;
@@ -390,26 +276,288 @@
       z-index: 99;
     }
 
-    .toast.show {
-      opacity: 1;
+    .toast.show { opacity: 1; }
+    .muted { color: #6b7280; font-size: 0.92rem; }
+
+    #docModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      overflow: auto;
+      padding: 20px;
     }
 
-    .muted {
+    #docModal.open { display: block; }
+
+    .doc-modal-content { max-width: 900px; margin: 0 auto; }
+
+    .doc-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      border-radius: 16px 16px 0 0;
+      padding: 16px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .doc-modal-header h2 { margin: 0; }
+
+    .doc-modal-toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      background: #f9fafb;
+      padding: 14px 16px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .doc-preview {
+      background: white;
+      padding: 28px;
+      border-radius: 0 0 16px 16px;
+      min-height: 400px;
+      line-height: 1.6;
+    }
+
+    .doc-cover {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .doc-cover h1 {
+      margin: 0;
+      font-size: 2.3rem;
+      line-height: 1.2;
+    }
+
+    .doc-subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #4f46e5;
+      margin: 8px 0;
+    }
+
+    .doc-meta {
+      color: #4b5563;
+      margin-top: 14px;
+    }
+
+    .doc-body { max-width: 760px; margin: 0 auto; }
+
+    .doc-section {
+      margin-bottom: 20px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .doc-section h3 {
+      margin: 0 0 6px;
+      color: #4f46e5;
+      font-size: 1.1rem;
+    }
+
+    .doc-section p {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .visual-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .visual-comic {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .visual-panel {
+      border: 3px solid #111827;
+      border-radius: 12px;
+      min-height: 170px;
+      padding: 12px;
+      background: white;
+    }
+
+    .visual-panel h4 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: #6b7280;
+      text-transform: uppercase;
+    }
+
+    .visual-panel p {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .visual-poster {
+      border: 6px solid #111827;
+      border-radius: 18px;
+      padding: 34px 22px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .poster-top { font-size: 1.4rem; font-weight: 800; }
+    .poster-image { font-size: 3rem; }
+    .poster-image-desc { color: #4b5563; max-width: 500px; }
+    .poster-slogan { font-size: 2rem; font-weight: 900; line-height: 1.2; }
+    .poster-data { color: #374151; }
+    .poster-cta {
+      font-weight: 800;
+      background: #111827;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+
+    .visual-meme {
+      border: 3px solid #111827;
+      background: #e5e7eb;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      gap: 18px;
+    }
+
+    .meme-img {
+      font-size: 3rem;
+      font-weight: 400;
+      text-transform: none;
+      color: #374151;
+    }
+
+    .meme-img small {
+      display: block;
+      font-size: 1rem;
+      color: #4b5563;
+    }
+
+    .visual-menu {
+      border: 5px double #92400e;
+      border-radius: 18px;
+      padding: 30px;
+      min-height: 520px;
+      background: #fff7ed;
+    }
+
+    .visual-menu h2 { margin: 0 0 18px; text-align: center; }
+    .visual-menu h3 { margin: 18px 0 6px; color: #92400e; }
+    .visual-menu p { margin: 0; white-space: pre-line; }
+
+    .visual-poem {
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      font-size: 1.35rem;
+      line-height: 1.9;
+    }
+
+    .visual-poem h2 { margin: 0; font-size: 1.8rem; }
+    .visual-poem p { margin: 0; white-space: pre-line; }
+
+    .visual-schema {
+      display: grid;
+      gap: 14px;
+      min-height: 520px;
+      align-content: start;
+    }
+
+    .schema-node {
+      border: 2px solid #4f46e5;
+      border-radius: 14px;
+      padding: 14px;
+      white-space: pre-line;
+    }
+
+    .schema-node.main {
+      background: #eef2ff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    .visual-meta {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
       color: #6b7280;
       font-size: 0.92rem;
+      text-align: right;
+    }
+
+    @media print {
+      body.doc-printing > *:not(#docModal) {
+        display: none !important;
+      }
+
+      body.doc-printing {
+        background: white !important;
+      }
+
+      #docModal {
+        position: static !important;
+        overflow: visible !important;
+        background: white !important;
+        padding: 0 !important;
+      }
+
+      .doc-modal-content { max-width: 100% !important; }
+
+      .doc-modal-header,
+      .doc-modal-toolbar {
+        display: none !important;
+      }
+
+      .doc-preview {
+        border-radius: 0 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+      }
+
+      .doc-cover { min-height: 90vh; }
+      .visual-comic { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 900px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>🧠 Taller de Tipologies Textuals</h1>
-    <p>Aprèn l’estructura, escriu la teva pràctica, escolta-la i guarda el teu progrés</p>
+    <h1>🧠 Taller de Tipologies i Subgrups Textuals</h1>
+    <p>Versió única: tipologies, subgrups, pràctica, document final, veu i comparador</p>
   </header>
 
   <section class="panel">
@@ -432,7 +580,7 @@
       <input type="file" id="importFile" accept=".json,application/json" hidden />
     </div>
     <p class="muted">
-      L’estat es guarda en aquest navegador. L’exportació genera un arxiu JSON que pots compartir o importar en un altre ordinador.
+      Aquesta versió inclou pràctica escrita, document final amb portada, exportació TXT i impressió / PDF.
     </p>
   </section>
 
@@ -446,13 +594,14 @@
       <button id="stopSpeechBtn">🔇 Atura la lectura</button>
     </div>
     <p class="muted">
-      El botó 🔊 llegeix en veu alta el bloc corresponent. La mida de la lletra es pot guardar amb la sessió.
+      El botó 🔊 llegeix el bloc corresponent. La mida de la lletra es pot guardar amb la sessió.
     </p>
   </section>
 
   <nav class="tabs">
-    <button class="tab active" data-tab="tipologies">📚 Tipologies</button>
+    <button class="tab active" data-tab="tipologies">📚 Tipologies i subgrups</button>
     <button class="tab" data-tab="practica">✍️ Pràctica escrita</button>
+    <button class="tab" data-tab="comparador">🧭 Comparador</button>
   </nav>
 
   <main>
@@ -466,8 +615,8 @@
         <h2>✍️ Pràctica escrita</h2>
 
         <div class="row">
-          <label style="min-width: 280px;">
-            Tipologia textual
+          <label style="min-width: 320px;">
+            Tipologia i subgrup
             <select id="practiceSelect"></select>
           </label>
         </div>
@@ -489,6 +638,7 @@
         <div id="progressText"></div>
 
         <div class="buttons">
+          <button id="openDocBtn" class="primary">📄 Genera document</button>
           <button id="exampleBtn">💡 Omple amb exemple</button>
           <button id="clearBtn">🧹 Neteja la pràctica</button>
           <button id="goGuideBtn">📚 Veure guia</button>
@@ -498,712 +648,451 @@
         <form id="practiceForm" style="margin-top: 18px;"></form>
       </div>
     </section>
+
+    <section id="comparador" class="tab-content">
+      <div class="panel">
+        <h2>🧭 Comparador de subgrups</h2>
+        <div class="row">
+          <label>
+            Tipologia
+            <select id="compareSelect"></select>
+          </label>
+        </div>
+        <div id="compareContent"></div>
+      </div>
+    </section>
   </main>
+
+  <div id="docModal">
+    <div class="doc-modal-content">
+      <div class="doc-modal-header">
+        <h2>📄 Document final</h2>
+        <button id="closeDocModal" type="button">✖️ Tanca</button>
+      </div>
+      <div class="doc-modal-toolbar">
+        <button id="downloadTxtBtn" type="button" class="primary">⬇️ TXT</button>
+        <button id="printDocBtn" type="button">🖨️ Imprimir / PDF</button>
+        <span id="docModeNote" class="muted"></span>
+      </div>
+      <div id="docPreview" class="doc-preview"></div>
+    </div>
+  </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = "tipologies-textuals-session-v2";
+    const STORAGE_KEY = "tipologies-ultima-versio-v1";
 
-    const TIPOLOGIES = [
-      {
-        id: "narratiu",
-        nom: "Text narratiu",
-        emoji: "📖",
-        color: "#7c3aed",
-        frase: "Explica una història amb personatges, conflicte i canvi.",
-        comTreballar: [
-          "Llegiu un model i identifiqueu plantejament, nus i desenllaç.",
-          "Planifiqueu personatges, espai, temps i conflicte.",
-          "Utilitzeu connectors temporals: primer, mentrestant, de sobte, finalment.",
-          "Revisau que el final tingui sentit i aporti emoció."
-        ],
-        estructura: [
-          {
-            id: "titol",
-            nom: "Títol",
-            desc: "Nom breu i suggeridor per atraure el lector.",
-            placeholder: "Ex.: El misteri de la biblioteca",
-            exemple: "El misteri de la biblioteca"
-          },
-          {
-            id: "plantejament",
-            nom: "Plantejament",
-            desc: "Presenta els personatges, el lloc, el temps i la situació inicial.",
-            placeholder: "Qui? On? Quan? Què passa al principi?",
-            exemple: "La Laia arriba a la biblioteca nova del barri i troba una porta entreoberta."
-          },
-          {
-            id: "nus",
-            nom: "Nus",
-            desc: "Desenvolupa el problema, les accions i la tensió.",
-            placeholder: "Quin problema apareix? Què fan els personatges?",
-            exemple: "Descobreix que els llibres canvien de lloc cada nit i decideix quedar-se amagada."
-          },
-          {
-            id: "desenllac",
-            nom: "Desenllaç",
-            desc: "Resolveix el conflicte o deixa un final interessant.",
-            placeholder: "Com acaba? Què aprenen?",
-            exemple: "La Laia descobreix que la bibliotecària protegeix un llibre màgic."
-          },
-          {
-            id: "recurs",
-            nom: "Recurs expressiu",
-            desc: "Afegeix diàleg, frase feta, comparació o emoció.",
-            placeholder: "Ex.: El cor li anava a cent",
-            exemple: "El cor li anava a cent, però va decidir ser valenta."
-          }
-        ],
-        temes: [
-          "Una excursió inesperada",
-          "Un objecte perdut",
-          "Un missatge secret",
-          "Un dia amb sort"
+    const D = [
+      [
+        "narratiu", "Text narratiu", "📖", "#7c3aed",
+        "Explica històries amb personatges, conflicte i canvi.",
+        "Explicar fets reals o imaginaris amb una transformació o conflicte.",
+        "Personatges, espai, temps, conflicte, seqüència narrativa.",
+        "Connectors temporals, diàleg, descripcions, emocions.",
+        "Lectors de narracions; companys, docent o públic escolar.",
+        "Informal o literari segons el subgènere.",
+        "primer, després, mentrestant, de sobte, finalment",
+        "Massa personatges al principi, conflicte poc clar, final precipitat.",
+        ["Títol", "Situació inicial", "Desenvolupament", "Final"],
+        [
+          ["conte", "Conte", "Narració breu amb plantejament, nus i desenllaç.", "Un objecte màgic|Una amistat inesperada", "El rellotge que no s’aturava~L’Aina troba un rellotge antic.~Cada vegada que el toca, el temps avança.~Aprèn a aprofitar el temps."],
+          ["microrelat", "Microrelat", "Narració molt breu amb final suggeridor.", "Una nit estranya|Una trobada impossible", "La porta~Cada nit, la porta quedava tancada.~Una veu coneguda em cridava des de fora.~En obrir, vaig veure’m esperant."],
+          ["llegenda", "Llegenda", "Narració tradicional amb elements meravellosos.", "Una font màgica|Un bosc que parla", "La font encantada~Al poble es diu que la font concedeix desitjos.~Una nit, l’aigua va començar a brillar.~Qui hi va en silenci troba pau."],
+          ["comic", "Còmic", "Narració amb vinyetes, diàlegs i imatges.", "Una aventura|Un misteri a l’escola", "El misteri del pati~Dos amics troben una mapa.~Segueixen pistes i apareix un obstacle.~Descobreixen un llibre com a tresor."],
+          ["diari-personal", "Diari personal", "Relat íntim escrit dia a dia.", "Un dia important|Un canvi personal", "Dilluns, 12 de març~Avui he pres una decisió important.~Estava nerviós, però ara estic més tranquil.~Demà intentaré ser més valent."]
         ]
-      },
-      {
-        id: "descriptiu",
-        nom: "Text descriptiu",
-        emoji: "🖼️",
-        color: "#0ea5e9",
-        frase: "Mostra com és una persona, lloc, objecte o escena.",
-        comTreballar: [
-          "Tria què vols descriure i observa-ho amb atenció.",
-          "Ordena la informació: del general al detall o de fora cap a dins.",
-          "Utilitza adjectius, comparacions i vocabulari precís.",
-          "Inclou sensacions: vista, so, olor, tacte o gust.",
-          "Tanca amb una valoració personal o una imatge final."
-        ],
-        estructura: [
-          {
-            id: "titol",
-            nom: "Títol",
-            desc: "Nom del lloc, persona o objecte descrit.",
-            placeholder: "Ex.: La botiga de les meravelles",
-            exemple: "La botiga de les meravelles"
-          },
-          {
-            id: "presentacio",
-            nom: "Presentació",
-            desc: "Què és? On és? Per què és important?",
-            placeholder: "Presenta allò que descriuràs",
-            exemple: "És una botiga petita al carrer Major, amagada darrere una porta verda."
-          },
-          {
-            id: "trets",
-            nom: "Trets principals",
-            desc: "Característiques principals: forma, color, mida, caràcter...",
-            placeholder: "Com és? Quines qualitats té?",
-            exemple: "Les prestatgeries arriben fins al sostre i tot fa olor de paper nou."
-          },
-          {
-            id: "sensacions",
-            nom: "Sensacions",
-            desc: "Què es veu, se sent, es toca o s’olora?",
-            placeholder: "Sentits: vista, so, olor, tacte...",
-            exemple: "Quan entres, se sent una música suau i la llum és daurada."
-          },
-          {
-            id: "valoracio",
-            nom: "Valoració final",
-            desc: "Per què és especial? Què et fa sentir?",
-            placeholder: "Opinió o impressió final",
-            exemple: "Sempre hi trobes alguna cosa que no sabies que buscaves."
-          }
-        ],
-        temes: [
-          "El meu lloc preferit",
-          "Una botiga màgica",
-          "Un personatge divertit",
-          "Un paisatge de somni"
+      ],
+      [
+        "descriptiu", "Text descriptiu", "🖼️", "#0ea5e9",
+        "Mostra com és una persona, lloc, objecte o escena.",
+        "Mostrar les qualitats d’una persona, lloc, objecte o escena.",
+        "Detalls, ordre espacial o lògic, vocabulari precís, sensacions.",
+        "Adjectius, comparacions, expressions d’ubicació.",
+        "Lector que vol imaginar o conèixer un lloc, persona o objecte.",
+        "Precís i sensorial; pot ser literari o informatiu.",
+        "al centre, a la dreta, al fons, a més, finalment",
+        "Llista desordenada de detalls, abusar d’adjectius buits, no transmetre cap sensació.",
+        ["Títol", "Presentació", "Detalls principals", "Sensació o valoració"],
+        [
+          ["retrat", "Retrat de persona", "Descriu l’aspecte i la manera de ser d’algú.", "Un familiar|Un personatge divertit", "La meva àvia~És una persona tranquil·la.~Té les mans suaus i parla a poc a poc.~Al seu costat tot sembla més calm."],
+          ["lloc", "Descripció d’un lloc", "Descriu un espai i les sensacions que produeix.", "El meu lloc preferit|Un lloc misteriós", "La biblioteca del barri~És un espai petit i lluminós.~Prestatgeries altes i cadires verdes.~Quan hi entro, em vénen ganes de llegir."],
+          ["objecte", "Descripció d’un objecte", "Descriu un objecte i la seva utilitat.", "Un objecte preferit|Un regal especial", "La motxilla nova~És una motxilla blava per a l’institut.~Té dues butxaques i cremalleres grises.~Em permet portar-ho tot ordenat."],
+          ["paisatge", "Paisatge / escena", "Descriu un paisatge o una escena.", "Una posta de sol|Un mercat", "La posta de sol~El cel es tenyeix de taronja.~Els núvols semblen flames.~Tot es torna tranquil i una mica màgic."],
+          ["guia-turistica", "Guia turística", "Descripció útil per visitar un lloc.", "El barri de l’escola|Una ciutat imaginària", "Visita el centre històric~És un lloc ple de vida i història.~Plaça major, mercat i muralla.~És millor visitar-lo al matí."]
         ]
-      },
-      {
-        id: "dialogal",
-        nom: "Text dialogal",
-        emoji: "💬",
-        color: "#f59e0b",
-        frase: "Reprodueix una conversa entre dues o més veus.",
-        comTreballar: [
-          "Definiu la situació: qui parla, on i per què.",
-          "Marqueu bé els torns de paraula.",
-          "Useu acotacions per indicar gestos, to o moviment.",
-          "Adapte el registre: formal, col·loquial, divertit...",
-          "Tanqueu la conversa amb una sorpresa, acord o conflicte."
-        ],
-        estructura: [
-          {
-            id: "titol",
-            nom: "Títol de l’escena",
-            desc: "Nom de la conversa o situació.",
-            placeholder: "Ex.: Entrevista a un drac",
-            exemple: "Entrevista a un drac"
-          },
-          {
-            id: "context",
-            nom: "Context",
-            desc: "Què passa abans de parlar? Qui són els interlocutors?",
-            placeholder: "On són? Per què parlen?",
-            exemple: "Una periodista puja a la muntanya per entrevistar un drac jubilat."
-          },
-          {
-            id: "torns",
-            nom: "Diàleg",
-            desc: "Conversa principal amb les veus diferenciades.",
-            placeholder: "Escriu les intervencions de cada personatge",
-            exemple: "—És cert que abans cremaves castells? —Va ser un error de joventut."
-          },
-          {
-            id: "acotacions",
-            nom: "Acotacions",
-            desc: "Indicacions entre parèntesis o guions sobre gestos i tons.",
-            placeholder: "Ex.: (Somriu) / (En veu baixa)",
-            exemple: "(El drac somriu i abaixa les ales.)"
-          },
-          {
-            id: "tancament",
-            nom: "Tancament",
-            desc: "Final de la conversa: acord, sorpresa, comiat...",
-            placeholder: "Com acaba la conversa?",
-            exemple: "La periodista marxa amb una exclusiva i una ploma cremada."
-          }
-        ],
-        temes: [
-          "Una entrevista impossible",
-          "Una discussió per un joc",
-          "Una trobada amb algú famós",
-          "Un malentès a classe"
+      ],
+      [
+        "dialogal", "Text dialogal", "💬", "#f59e0b",
+        "Reprodueix una conversa entre dues o més veus.",
+        "Reproduir converses, entrevistes o intercanvis comunicatius.",
+        "Torns de parla, context, registre, acotacions o missatges.",
+        "Guions, preguntes, respostes, signes d’expressió.",
+        "Interlocutors d’una conversa, entrevista o representació.",
+        "Segons la situació: informal, formal o teatral.",
+        "per tant, però, a més, d’acord, entesos",
+        "No marcar torns, abusar de monòlegs, no indicar gestos o context.",
+        ["Títol", "Context", "Intervencions", "Tancament"],
+        [
+          ["teatre", "Diàleg teatral", "Conversa pensada per ser representada.", "Una entrevista fantàstica|Un malentès", "L’entrevista impossible~Una periodista entrevista un drac.~—És cert que cremaves castells? —Va ser un error.~La periodista marxa sorpresa."],
+          ["entrevista", "Entrevista", "Intercanvi de preguntes i respostes.", "Entrevista a un esportista|Entrevista a un artista", "Entrevista a una cuinera~Parlem amb la cuinera de l’escola.~—Quin plat t’agrada més? —L’arròs de verdures.~Gràcies per compartir els teus secrets."],
+          ["conversa-digital", "Conversa digital", "Diàleg en un xat o entorn digital.", "Organitzar una sortida|Un malentès digital", "Xat de classe~Un grup organitza una sortida.~—Demà portem el material? —Sí, a les 9.~Perfecte, ens veiem a l’entrada."],
+          ["podcast", "Podcast / ràdio", "Conversa o monòleg pensat per ser escoltat.", "Un podcast de misteri|Entrevista a un expert", "Misteris de l’institut~Avui parlarem d’un soroll estrany.~—Ho vas sentir? —Sí, semblava un cop sec.~Gràcies per escoltar-nos."],
+          ["conversa-telefonica", "Conversa telefònica", "Diàleg oral sense imatge.", "Demanar informació|Resoldre un malentès", "Trucada per confirmar~Truco per confirmar l’hora de la sortida.~La sortida serà a les 9.30 i cal portar el tiquet.~Moltes gràcies. Adéu."]
         ]
-      },
-      {
-        id: "expositiu",
-        nom: "Text expositiu",
-        emoji: "🧪",
-        color: "#10b981",
-        frase: "Explica un tema de manera clara i ordenada.",
-        comTreballar: [
-          "Busca informació fiable i pren notes.",
-          "Organitza les idees amb un esquema.",
-          "Explica de manera clara, sense opinions personals.",
-          "Posa exemples perquè s’entengui millor.",
-          "Tanca amb un resum de les idees principals."
-        ],
-        estructura: [
-          {
-            id: "titol",
-            nom: "Títol",
-            desc: "Títol clar del tema.",
-            placeholder: "Ex.: Els volcans",
-            exemple: "Els volcans"
-          },
-          {
-            id: "introduccio",
-            nom: "Introducció",
-            desc: "Què és el tema? Per què és interessant?",
-            placeholder: "Presenta el tema",
-            exemple: "Un volcà és una obertura a l’escorça terrestre per on surt magma."
-          },
-          {
-            id: "desenvolupament",
-            nom: "Desenvolupament",
-            desc: "Explica les idees principals ordenadament.",
-            placeholder: "Idees principals, parts, causes, tipus...",
-            exemple: "Hi ha volcans actius, adormits i extingits. Les erupcions poden ser efusives o explosives."
-          },
-          {
-            id: "exemples",
-            nom: "Exemples",
-            desc: "Dades, comparacions o casos concrets.",
-            placeholder: "Exemples o dades per entendre-ho millor",
-            exemple: "El volcà de la Garrotxa és un exemple de volcà adormit."
-          },
-          {
-            id: "conclusio",
-            nom: "Conclusió",
-            desc: "Resum final o idea important.",
-            placeholder: "Quina idea s’ha d’emportar el lector?",
-            exemple: "Conèixer els volcans ajuda a prevenir riscos i entendre la Terra."
-          }
-        ],
-        temes: [
-          "Els volcans",
-          "Com funciona Internet",
-          "El son",
-          "Els robots"
+      ],
+      [
+        "expositiu", "Text expositiu", "🧪", "#10b981",
+        "Explica un tema de manera clara i ordenada.",
+        "Informar o explicar un tema de manera clara i objectiva.",
+        "Introducció, desenvolupament, exemples, conclusió.",
+        "Connectors explicatius, exemples, vocabulari específic.",
+        "Lector que vol aprendre sobre un tema.",
+        "Objectiu, clar i formal.",
+        "en primer lloc, per exemple, és a dir, en conclusió",
+        "Barrejar opinió sense indicar-ho, desordre de les idees, manca d’exemples.",
+        ["Títol", "Introducció", "Desenvolupament", "Conclusió"],
+        [
+          ["divulgacio", "Article de divulgació", "Explica un tema per fer-lo entendre.", "El son|Els volcans", "El son~Dormir és necessari per aprendre.~El cervell organitza la memòria i el cos es recupera.~Dormir bé ajuda a estar més atent."],
+          ["presentacio", "Presentació oral escrita", "Text per acompanyar una exposició.", "Els robots|El reciclatge", "Els robots~Avui us presentarem els robots que ajuden les persones.~Què són, tipus i usos.~Els robots poden ser una gran ajuda."],
+          ["infografia-textual", "Infografia textual", "Text esquemàtic amb suport visual.", "Estalvi d’aigua|Reciclatge", "Com estalviar aigua~Petites accions estalvien aigua.~Tancar l’aixeta, dutxa curta, reutilitzar.~Cada gota compta."],
+          ["enciclopedia", "Entrada enciclopèdica", "Explicació breu i objectiva d’un tema.", "Un animal|Un invent", "El volcà~Un volcà és una obertura per on surt magma.~Pot ser actiu, adormit o extingit.~A la Garrotxa hi ha volcans adormits."],
+          ["fitxa-tecnica", "Fitxa tècnica", "Dades organitzades d’un tema.", "Un animal|Un invent", "Fitxa del dofí~Mamífer marí.~Longitud: 2-3 metres. Alimentació: peix.~És una espècie protegida."]
         ]
-      },
-      {
-        id: "instructiu",
-        nom: "Text instructiu",
-        emoji: "📋",
-        color: "#f97316",
-        frase: "Guia pas a pas per fer una acció o resoldre una tasca.",
-        comTreballar: [
-          "Pensa què vols ensenyar a fer pas a pas.",
-          "Escriu l’objectiu i els materials necessaris.",
-          "Ordena els passos amb números o connectors.",
-          "Utilitza verbs d’acció: agafa, retalla, barreja, prem...",
-          "Afegeix un consell o avís important."
-        ],
-        estructura: [
-          {
-            id: "titol",
-            nom: "Títol",
-            desc: "Nom de la instrucció o tutorial.",
-            placeholder: "Ex.: Com fer un avió de paper",
-            exemple: "Com fer un avió de paper"
-          },
-          {
-            id: "objectiu",
-            nom: "Objectiu",
-            desc: "Què aconseguirà la persona que ho segueixi?",
-            placeholder: "Què volem aconseguir?",
-            exemple: "Construir un avió de paper que voli recte."
-          },
-          {
-            id: "materials",
-            nom: "Materials",
-            desc: "Què cal tenir abans de començar?",
-            placeholder: "Llista de materials",
-            exemple: "Un full de paper rectangular, mans netes i una superfície plana."
-          },
-          {
-            id: "passos",
-            nom: "Passos",
-            desc: "Seqüència clara d’accions.",
-            placeholder: "1... 2... 3...",
-            exemple: "1. Plega el paper per la meitat. 2. Marca bé les línies. 3. Plega les ales cap avall."
-          },
-          {
-            id: "consell",
-            nom: "Consell final",
-            desc: "Truc, advertència o recomanació final.",
-            placeholder: "Consell o avís",
-            exemple: "Si no vola bé, prova de plegar les ales una mica més cap amunt."
-          }
-        ],
-        temes: [
-          "Fer un avió de paper",
-          "Preparar una limonada",
-          "Crear un joc de taula",
-          "Fer una manualitat reciclada"
+      ],
+      [
+        "instructiu", "Text instructiu", "📋", "#f97316",
+        "Guia pas a pas per fer una acció.",
+        "Guiar accions, procediments o normes.",
+        "Objectiu, materials, passos, comprovació o advertència.",
+        "Imperatiu, numeració, verbs d’acció.",
+        "Persona que ha de seguir instruccions.",
+        "Directe, clar i breu.",
+        "primer, segon, després, finalment, si...",
+        "Ometre passos, no indicar materials, donar ordres ambigües.",
+        ["Títol", "Objectiu o materials", "Passos", "Consell o comprovació"],
+        [
+          ["recepta", "Recepta", "Instruccions per elaborar menjar o beguda.", "Una recepta senzilla|Un berenar saludable", "Limonada fresca~Aigua, llimones, sucre i gel.~1. Espremeu les llimones. 2. Barregeu amb aigua.~Si queda àcida, afegiu més aigua."],
+          ["tutorial", "Tutorial", "Passos per aprendre a fer una tasca.", "Un avió de paper|Una manualitat reciclada", "Com fer un avió de paper~Un full de paper i mans netes.~1. Plega el paper. 2. Marca les línies. 3. Fes les ales.~Llança’l suaument i observa si vola recte."],
+          ["normes-joc", "Normes d’un joc", "Regles per jugar de manera clara.", "Un joc de pistes|Un joc de taula", "El tresor amagat~Targetes, cronòmetre i 4-6 jugadors.~1. Es formen equips. 2. Cada pista porta a una altra.~Guanya qui troba el tresor primer."],
+          ["manual-us", "Manual d’ús", "Instruccions per utilitzar un aparell o servei.", "Ús d’una taquilla|Ús d’un projector", "Com usar el projector~Cable, botó d’encesa, comandament.~1. Connecta el cable. 2. Prem el botó.~No miris directament la llum."],
+          ["protocol", "Protocol d’actuació", "Passos per actuar davant una situació.", "Emergència a l’aula|Sortida del centre", "Actuació davant alarma~Situació: alarma d’incendi.~Atura l’activitat, surt ordenadament.~Espera la confirmació del professor."]
         ]
-      },
-      {
-        id: "argumentatiu",
-        nom: "Text argumentatiu",
-        emoji: "⚖️",
-        color: "#ef4444",
-        frase: "Defensa una opinió amb raons i arguments.",
-        comTreballar: [
-          "Tria un tema que generi debat.",
-          "Formula una tesi clara: la teva opinió.",
-          "Busca arguments sòlids i exemples.",
-          "Anticipa una opinió contrària i respon.",
-          "Tanca amb una conclusió convincent."
-        ],
-        estructura: [
-          {
-            id: "titol",
-            nom: "Títol",
-            desc: "Títol que presenti el debat.",
-            placeholder: "Ex.: Haurien de tenir més temps de pati?",
-            exemple: "Haurien de tenir més temps de pati?"
-          },
-          {
-            id: "tesi",
-            nom: "Tesi",
-            desc: "Opinió principal que defenses.",
-            placeholder: "Què penses sobre el tema?",
-            exemple: "Crec que l’alumnat hauria de tenir més temps de pati per aprendre millor."
-          },
-          {
-            id: "arguments",
-            nom: "Arguments",
-            desc: "Raons, dades o exemples que donen suport a la tesi.",
-            placeholder: "Per què ho defenso?",
-            exemple: "El descans ajuda a concentrar-se, millora la convivència i redueix l’estrès."
-          },
-          {
-            id: "contraargument",
-            nom: "Contraargument",
-            desc: "Idea contrària possible i resposta.",
-            placeholder: "Què diria algú que no hi està d’acord?",
-            exemple: "Algú podria dir que es perd temps de classe, però un descans de qualitat millora el rendiment."
-          },
-          {
-            id: "conclusio",
-            nom: "Conclusió",
-            desc: "Tancament que reforça la tesi.",
-            placeholder: "Quina idea final vols deixar?",
-            exemple: "Per tant, més pati no és perdre temps, és invertir en benestar i aprenentatge."
-          }
-        ],
-        temes: [
-          "S’haurien de prohibir els deures?",
-          "Més temps de pati",
-          "Mòbils a l’aula: sí o no?",
-          "Esports obligatoris o optatius"
+      ],
+      [
+        "argumentatiu", "Text argumentatiu", "⚖️", "#ef4444",
+        "Defensa una opinió amb raons.",
+        "Defensar una opinió o tesi amb arguments.",
+        "Tesi, arguments, exemples, contraarguments, conclusió.",
+        "Connectors causals i d’oposició, to respectuós.",
+        "Públic que pot compartir o qüestionar una opinió.",
+        "Formal o divulgatiu, respectuós.",
+        "perquè, ja que, però, en canvi, per tant",
+        "Donar opinions sense raons, no anticipar contraarguments, to agressiu.",
+        ["Títol", "Tesi", "Arguments", "Conclusió"],
+        [
+          ["article-opinio", "Article d’opinió", "Opinió raonada sobre un tema.", "Més temps de pati|Mòbils a classe", "Més temps de pati~Crec que cal més temps de pati.~El descans millora la concentració i la convivència.~Més pati és invertir en benestar."],
+          ["carta-director", "Carta al director", "Text formal per expressar una opinió o petició.", "Millorar la biblioteca|Neteja del pati", "La biblioteca escolar~Escric perquè falten llibres juvenils.~Molts alumnes demanen novel·les i no les troben.~Demano recursos per ampliar la biblioteca."],
+          ["debat-escrit", "Debat escrit", "Posició argumentada davant un tema polèmic.", "Uniformes|Deures a casa", "Uniformes sí o no~Estic a favor de no portar uniforme.~La roba no impedeix aprendre; la comoditat ajuda.~El més important és respectar i aprendre."],
+          ["editorial", "Editorial", "Opinió institucional sobre un tema.", "Cura del pati|Lectura setmanal", "Un pati més net~Cal corresponsabilitzar-se de la neteja del pati.~Un espai net millora la convivència i la salut.~Proposem torns de cura i més papereres."],
+          ["ressenya-critica", "Ressenya crítica", "Opinió raonada sobre una obra.", "Un llibre llegit|Una pel·lícula", "La casa del temps~Una família descobreix secrets antics.~El ritme és lent, però els personatges són vius.~La recomano a qui li agradin els misteris."]
         ]
-      },
-      {
-        id: "publicitari",
-        nom: "Text publicitari",
-        emoji: "📢",
-        color: "#ec4899",
-        frase: "Persuadeix per vendre, anunciar o promoure una idea.",
-        comTreballar: [
-          "Defineix el producte, servei o idea.",
-          "Pensa a qui va dirigit.",
-          "Destaca un benefici clar.",
-          "Crea un slogan curt i memorable.",
-          "Combina text i imatge amb una crida a l’acció."
-        ],
-        estructura: [
-          {
-            id: "producte",
-            nom: "Producte o idea",
-            desc: "Què s’anuncia?",
-            placeholder: "Nom del producte, servei o campanya",
-            exemple: "Ampolla reutilitzable Aigua Viva"
-          },
-          {
-            id: "public",
-            nom: "Públic",
-            desc: "A qui va dirigit?",
-            placeholder: "A qui vols convèncer?",
-            exemple: "Alumnat i famílies que volen reduir plàstics."
-          },
-          {
-            id: "benefici",
-            nom: "Benefici",
-            desc: "Què guanya qui el compra o utilitza?",
-            placeholder: "Quin avantatge té?",
-            exemple: "Manté l’aigua freda tot el dia i ajuda el planeta."
-          },
-          {
-            id: "slogan",
-            nom: "Slogan",
-            desc: "Frase curta i enganxosa.",
-            placeholder: "Frase memorable",
-            exemple: "Beu, reutilitza, respira."
-          },
-          {
-            id: "imatge",
-            nom: "Imatge o recurs visual",
-            desc: "Descripció de la imatge o recurs visual.",
-            placeholder: "Quina imatge acompanyaria l’anunci?",
-            exemple: "Fons blau, ampolla brillant i un planeta somrient."
-          }
-        ],
-        temes: [
-          "Una ampolla reutilitzable",
-          "Un club de lectura",
-          "Una app per estudiar",
-          "Una campanya de reciclatge"
+      ],
+      [
+        "publicitari", "Text publicitari", "📢", "#ec4899",
+        "Persuadeix per anunciar o promoure.",
+        "Persuadir per vendre, anunciar o promoure una idea.",
+        "Producte o idea, públic, benefici, eslògan, imatge.",
+        "Imperatiu, repeticions, frases curtes, ganxo.",
+        "Públic concret a qui es vol persuadir.",
+        "Suggerent, directe i creatiu.",
+        "descobreix, aconsegueix, participa, no esperis més",
+        "Missatge confús, manca de benefici clar, excés de text.",
+        ["Producte o idea", "Públic", "Benefici", "Eslògan o crida"],
+        [
+          ["anunci", "Anunci gràfic", "Combina text i imatge per promocionar.", "Una ampolla reutilitzable|Un club de lectura", "Ampolla reutilitzable~Alumnat que vol reduir plàstics.~Manté l’aigua freda i ajuda el planeta.~Beu, reutilitza, respira."],
+          ["campanya", "Campanya / eslògan", "Missatge breu per promoure una idea.", "Reciclatge|Estalvi d’aigua", "Reciclar més~Tot l’institut.~Reciclar bé fa el centre més net.~Separa avui, respira demà."],
+          ["falca-radiofonica", "Falca radiofònica", "Anunci breu pensat per ser escoltat.", "Biblioteca|Esport escolar", "Biblioteca oberta~Comunitat escolar.~La biblioteca porta històries i calma.~Vine i descobreix-la."],
+          ["publicitat-digital", "Publicitat digital", "Anunci breu per a xarxes o web.", "Una app escolar|Una campanya verda", "App de tutors~Alumnes amb dubtes.~Connecta alumnes i professors ràpidament.~Descarrega-la i prova-la avui."],
+          ["cartell-publicitari", "Cartell publicitari", "Anunci visual per a espais impresos.", "Una activitat escolar|Una campanya solidària", "Festival de primavera~Famílies i alumnat.~Música, tallers i bona convivència.~Viu la primavera amb música."]
         ]
-      },
-      {
-        id: "poetic",
-        nom: "Text poètic",
-        emoji: "🎶",
-        color: "#8b5cf6",
-        frase: "Juga amb el llenguatge per crear emocions i imatges.",
-        comTreballar: [
-          "Tria una emoció, imatge o idea central.",
-          "Juga amb comparacions, metàfores i sentits.",
-          "Pensa en el ritme: paraules curtes, llargues, repeticions.",
-          "Pots usar rima o vers lliure.",
-          "Tanca amb un vers que sorprengui."
-        ],
-        estructura: [
-          {
-            id: "titol",
-            nom: "Títol",
-            desc: "Títol poètic.",
-            placeholder: "Ex.: La pluja",
-            exemple: "La pluja"
-          },
-          {
-            id: "idea",
-            nom: "Idea central",
-            desc: "Idea o emoció central.",
-            placeholder: "Què vols expressar?",
-            exemple: "La pluja com una música que calma."
-          },
-          {
-            id: "imatges",
-            nom: "Imatges",
-            desc: "Imatges sensorials i comparacions.",
-            placeholder: "Quines imatges veus, sents o imagines?",
-            exemple: "Les gotes semblen dits petits trucant al vidre."
-          },
-          {
-            id: "musicalitat",
-            nom: "Musicalitat",
-            desc: "Ritme, rima, repetició o so.",
-            placeholder: "Rima, repetició o ritme",
-            exemple: "Plou, plou, i el món s’adorm."
-          },
-          {
-            id: "tancament",
-            nom: "Vers final",
-            desc: "Vers final que deixa una sensació.",
-            placeholder: "Tanca amb una imatge o emoció",
-            exemple: "I el cel, cansat, s’adorm."
-          }
-        ],
-        temes: [
-          "La pluja",
-          "Un record",
-          "El futur",
-          "El silenci"
+      ],
+      [
+        "poetic", "Text poètic", "🎶", "#8b5cf6",
+        "Juga amb el llenguatge per crear emocions.",
+        "Crear emocions, imatges i musicalitat amb el llenguatge.",
+        "Versos, imatges, ritme, rima o disposició visual.",
+        "Metàfores, comparacions, repetició, simbolisme.",
+        "Lector sensible a emocions i imatges.",
+        "Literari, simbòlic i personal.",
+        "com, sembla, potser, encara, però",
+        "Explicar massa el sentiment, repetir clixés, manca de ritme.",
+        ["Títol", "Idea central", "Imatges o versos", "Vers final"],
+        [
+          ["poema-lliure", "Poema lliure", "Poema sense rima obligatòria.", "La pluja|Un record", "La pluja~La pluja calma el dia.~Les gotes semblen dits petits trucant al vidre.~I el cel, cansat, s’adorm."],
+          ["haiku", "Haiku", "Poema breu de tres versos.", "La natura|El matí", "Matí~Instant de matí.~Sol sobre la teulada / un ocell desperta el carrer.~la ciutat respira"],
+          ["calligrama", "Cal·ligrama", "Poema visual amb forma.", "La pluja|Un arbre", "La pluja~El text cau com gotes.~Plou a poc a poc, el dia es fa gris.~La calma de la pluja."],
+          ["canco", "Cançó", "Poema pensat per ser cantat.", "Una amistat|Un viatge", "El camí~Un viatge personal.~Camino a poc a poc quan surt el sol.~El camí es fa clar quan cantes tu."],
+          ["poesia-visual", "Poesia visual", "Poema on la forma crea sentit.", "Un arbre|La ciutat", "La ciutat~La ciutat com un laberint.~Les paraules formen carrers estrets.~Sensació de perdre’s i trobar una sortida."]
         ]
-      },
-      {
-        id: "periodistic",
-        nom: "Text periodístic",
-        emoji: "📰",
-        color: "#334155",
-        frase: "Informa sobre un fet de manera clara i objectiva.",
-        comTreballar: [
-          "Busca un fet noticiable: nou, proper o interessant.",
-          "Respon les preguntes clau: qui, què, quan, on, com i per què.",
-          "Ordena la informació del més important al detall.",
-          "Inclou veus o citacions.",
-          "Revisa titular i entradeta perquè enganxin."
-        ],
-        estructura: [
-          {
-            id: "titular",
-            nom: "Titular",
-            desc: "Frase breu i informativa.",
-            placeholder: "Titular clar i directe",
-            exemple: "L’institut estrenarà una biblioteca sostenible"
-          },
-          {
-            id: "entradeta",
-            nom: "Entradeta",
-            desc: "Primer paràgraf amb les dades essencials.",
-            placeholder: "Qui? Què? Quan? On?",
-            exemple: "El centre obrirà una nova biblioteca amb material reciclat i plaques solars el proper mes."
-          },
-          {
-            id: "cos",
-            nom: "Cos de la notícia",
-            desc: "Ampliació de la notícia amb detalls.",
-            placeholder: "Detalls, dades, explicacions",
-            exemple: "L’espai tindrà zona de lectura, ordinadors i un racó de revistes."
-          },
-          {
-            id: "veus",
-            nom: "Veus o citacions",
-            desc: "Declaracions d’una persona relacionada.",
-            placeholder: "Què diu algú sobre el fet?",
-            exemple: "Volem que sigui un lloc viu, diu la directora."
-          },
-          {
-            id: "tancament",
-            nom: "Tancament",
-            desc: "Dada final, pròxima cita o conseqüència.",
-            placeholder: "Què passarà ara?",
-            exemple: "La inauguració es farà el primer dia de primavera."
-          }
-        ],
-        temes: [
-          "Nova biblioteca escolar",
-          "Victòria esportiva",
-          "Projecte científic",
-          "Sortida cultural"
+      ],
+      [
+        "periodistic", "Text periodístic", "📰", "#334155",
+        "Informa sobre fets d’actualitat.",
+        "Informar sobre fets, persones o esdeveniments.",
+        "Titular, entradeta, cos, dades, veus o valoració segons gènere.",
+        "Objectivitat o punt de vista, citacions, ordre clar.",
+        "Lector d’actualitat que vol informar-se.",
+        "Clar, objectiu i precís.",
+        "segons, a més, mentrestant, finalment",
+        "Confondre informació i opinió, no respondre qui, què, quan, on.",
+        ["Titular", "Entradeta", "Cos", "Tancament"],
+        [
+          ["noticia", "Notícia", "Informa d’un fet de manera objectiva.", "Nova biblioteca|Torneig esportiu", "Nova biblioteca escolar~L’institut estrenarà una biblioteca renovada.~Tindrà més llibres, zona de lectura i ordinadors.~La inauguració serà oberta a les famílies."],
+          ["entrevista-periodistica", "Entrevista periodística", "Preguntes i respostes sobre un tema.", "Projecte de lectura|Sortida cultural", "Parlem amb la directora~La directora explica el projecte de lectura.~—Quan començarà? —El gener.~La directora anima l’alumnat a participar."],
+          ["reportatge", "Reportatge", "Informació amplia amb veus i detalls.", "La cuina de l’escola|Un projecte de ciència", "Un dia a la cuina de l’escola~Com es prepara cada dia el menú escolar.~La cuinera diu que el més important és l’equip.~Cada dia es preparen més de 200 racions."],
+          ["cronica", "Crònica", "Narra un fet real amb punt de vista.", "Un partit|Una sortida", "Una tarda de bàsquet inoblidable~El pavelló estava ple i els ànims alts.~L’equip va remuntar al darrer minut.~Va ser una victòria d’equip i de nervis."],
+          ["columna-opinio", "Columna d’opinió", "Text breu amb veu pròpia.", "L’ús del mòbil|La vida al barri", "Pantalles i silencis~Cada dia mirem més pantalles i escoltem menys.~La tecnologia ajuda, però també ens distreu.~Potser cal apagar per escoltar."]
         ]
-      },
-      {
-        id: "digital",
-        nom: "Text digital",
-        emoji: "📱",
-        color: "#06b6d4",
-        frase: "Comunica en xarxes, webs o formats multimodals.",
-        comTreballar: [
-          "Defineix l’objectiu: informar, convèncer, divertir...",
-          "Escriu un ganxo inicial molt breu.",
-          "Combina text curt, imatge, vídeo o GIF.",
-          "Usa hashtags o paraules clau.",
-          "Tanca amb una crida a l’acció."
-        ],
-        estructura: [
-          {
-            id: "ganxo",
-            nom: "Ganxo",
-            desc: "Primera frase que atura l’atenció.",
-            placeholder: "Primera frase impactant",
-            exemple: "I si poguéssim fer que tot l’institut recicli més?"
-          },
-          {
-            id: "missatge",
-            nom: "Missatge principal",
-            desc: "Contingut principal en poques línies.",
-            placeholder: "Què vols comunicar?",
-            exemple: "Aquesta setmana farem un repte de reciclatge per cursos."
-          },
-          {
-            id: "recurs",
-            nom: "Recurs visual",
-            desc: "Element visual o multimodal.",
-            placeholder: "Foto, vídeo, GIF, meme...",
-            exemple: "Foto dels contenidors decorats per l’alumnat."
-          },
-          {
-            id: "hashtags",
-            nom: "Hashtags",
-            desc: "Paraules clau o etiquetes.",
-            placeholder: "#Etiqueta",
-            exemple: "#RepteVerd #InstitutSostenible"
-          },
-          {
-            id: "crida",
-            nom: "Crida a l’acció",
-            desc: "Què vols que faci el lector?",
-            placeholder: "Comparteix, participa, comenta...",
-            exemple: "Comparteix la teva idea i participa."
-          }
-        ],
-        temes: [
-          "Campanya de reciclatge",
-          "Repte lector",
-          "Sortida cultural",
-          "Torneig esportiu"
+      ],
+      [
+        "digital", "Text digital", "📱", "#06b6d4",
+        "Comunica en xarxes i entorns digitals.",
+        "Comunicar en entorns digitals amb brevetat i ganxo.",
+        "Ganxo, missatge breu, recurs visual, crida a l’acció.",
+        "Hashtags, frases curtes, imatges, emojis opcionals.",
+        "Usuari de xarxes o entorns digitals.",
+        "Breu, directe i proper.",
+        "descobreix, mira, comparteix, comenta",
+        "Text massa llarg, manca de ganxo, no indicar acció.",
+        ["Ganxo", "Missatge", "Recurs visual", "Crida a l’acció"],
+        [
+          ["post", "Post", "Publicació breu per a xarxes.", "Repte de reciclatge|Sortida cultural", "Vols participar?~Aquesta setmana fem un repte de reciclatge.~Foto dels contenidors decorats.~Comparteix la teva idea amb #RepteVerd."],
+          ["fil", "Fil digital", "Seqüència breu de missatges connectats.", "Llegir més|Estudiar millor", "5 idees per llegir més~Si vols llegir més, prova aquestes idees.~1. Porta sempre un llibre. 2. Llegeix 10 minuts.~Quina idea provaràs primer?"],
+          ["mem", "Mem", "Imatge amb text humorístic o crític.", "Oblidar material|Exàmens", "Quan oblides el material~Quan el professor diu: treieu el quadern.~Cara de sorpresa davant la motxilla buida.~Jo buscant la llibreta en una altra dimensió."],
+          ["bloc", "Bloc", "Article digital amb to personal.", "El meu lector preferit|Consells d’estudi", "5 trucs per estudiar millor~Estudiar no hauria de ser etern si tens rutina.~Fes descansos, explica-ho a algú i dorm bé.~Quin truc utilitzes tu? Deixa-ho als comentaris."],
+          ["guio-video", "Guió de vídeo curt", "Text per gravar un vídeo breu.", "Un tutorial ràpid|Una campanya escolar", "3 consells per llegir més~Pla de la motxilla: “Vols llegir més?”~1. Porta un llibre. 2. Llegeix abans de dormir.~Text: “Comença avui.” i música."]
         ]
-      },
-      {
-        id: "formal",
-        nom: "Text formal",
-        emoji: "📩",
-        color: "#64748b",
-        frase: "Comunica una petició, reclamació o informació institucional.",
-        comTreballar: [
-          "Identifica el destinatari i l’objectiu del text.",
-          "Usa un to respectuós i clar.",
-          "Explica els fets o la necessitat amb ordre.",
-          "Formula la petició concretament.",
-          "Tanca amb un comiat formal i signatura."
-        ],
-        estructura: [
-          {
-            id: "assumpte",
-            nom: "Assumpte",
-            desc: "Resum molt breu del motiu.",
-            placeholder: "Assumpte clar",
-            exemple: "Sol·licitud de visita a la biblioteca municipal"
-          },
-          {
-            id: "salutacio",
-            nom: "Salutació",
-            desc: "Encapçalament adequat.",
-            placeholder: "Benvolgut/da...",
-            exemple: "Benvolguda directora:"
-          },
-          {
-            id: "exposicio",
-            nom: "Exposició",
-            desc: "Explicació del motiu o context.",
-            placeholder: "Per què escrius?",
-            exemple: "Els alumnes de 2n d’ESO estem treballant un projecte sobre lectura."
-          },
-          {
-            id: "peticio",
-            nom: "Petició",
-            desc: "Què demanes exactament?",
-            placeholder: "Què necessites?",
-            exemple: "Sol·licitem una visita guiada per conèixer els serveis de la biblioteca."
-          },
-          {
-            id: "comiat",
-            nom: "Comiat",
-            desc: "Comiat i signatura.",
-            placeholder: "Comiat formal",
-            exemple: "Cordialment, Grup de 2n d’ESO"
-          }
-        ],
-        temes: [
-          "Sol·licitar una visita",
-          "Reclamar un objecte perdut",
-          "Demanar col·laboració",
-          "Convidar una persona a xerrar"
+      ],
+      [
+        "formal", "Text formal", "📩", "#64748b",
+        "Comunica peticions o informació institucional.",
+        "Comunicar-se amb institucions o persones amb formalitat.",
+        "Assumpte, salutació, exposició, petició, comiat.",
+        "Fórmules de cortesia, dades concretes, to respectuós.",
+        "Institució, responsable o persona amb càrrec.",
+        "Formal, respectuós i objectiu.",
+        "benvolgut/da, per mitjà d’aquesta, cordialment",
+        "To massa informal, no indicar dades concretes, petició difusa.",
+        ["Assumpte", "Salutació", "Exposició", "Petició o comiat"],
+        [
+          ["sollicitud", "Sol·licitud", "Petició formal dirigida a una institució.", "Visita a la biblioteca|Demanar material", "Sol·licitud de visita~Benvolguda directora:~Els alumnes de 2n fem un projecte sobre lectura.~Sol·licitem una visita guiada. Cordialment."],
+          ["correu-formal", "Correu formal", "Missatge formal per correu electrònic.", "Consulta d’una sortida|Demanar informació", "Consulta sobre la sortida~Bon dia, senyor García:~Voldria saber quina hora de trobada hi haurà.~Moltes gràcies. Atentament, Marta."],
+          ["reclamacio", "Reclamació", "Text formal per expressar una queixa.", "Objecte perdut|Error en una nota", "Reclamació per material perdut~Benvolguts responsables de secretaria:~El dia 10 vaig perdre una jaqueta a la sala d’actes.~Demano informació sobre objectes perduts."],
+          ["acta", "Acta", "Registre formal d’una reunió.", "Acta de delegats|Acta d’una assemblea", "Acta de delegats~Dia 12, sala 3, amb delegats de 1r a 4t.~Estat de les papereres i tornejos esportius.~Es demanarà més paperera i un torneig mensual."],
+          ["curriculum", "Currículum vitae", "Resum de dades personals i mèrits.", "Sol·licitar un taller|Presentar-se a delegat", "Currículum escolar~Nom, curs, correu escolar.~Educació primària i 1r d’ESO. Delegat de classe.~Treball en equip, responsabilitat."]
         ]
-      },
-      {
-        id: "academic",
-        nom: "Text acadèmic",
-        emoji: "🎓",
-        color: "#059669",
-        frase: "Organitza informació per aprendre, investigar o sintetitzar.",
-        comTreballar: [
-          "Formula una pregunta o problema de recerca.",
-          "Consulta fonts fiables i pren notes.",
-          "Ordena la informació amb apartats.",
-          "Mostra evidències: dades, exemples, citacions.",
-          "Conclou amb una resposta fonamentada."
-        ],
-        estructura: [
-          {
-            id: "pregunta",
-            nom: "Pregunta inicial",
-            desc: "Pregunta o problema inicial.",
-            placeholder: "Què vols investigar?",
-            exemple: "Per què és important llegir cada dia?"
-          },
-          {
-            id: "fonts",
-            nom: "Fonts",
-            desc: "On has buscat informació?",
-            placeholder: "Llibres, webs, articles...",
-            exemple: "Llibres de l’aula, articles de divulgació i biblioteca escolar."
-          },
-          {
-            id: "desenvolupament",
-            nom: "Desenvolupament",
-            desc: "Explicació ordenada de la informació.",
-            placeholder: "Idees principals ordenades",
-            exemple: "La lectura diària millora el vocabulari, la comprensió i la concentració."
-          },
-          {
-            id: "evidencia",
-            nom: "Evidència",
-            desc: "Dades o exemples que ho demostren.",
-            placeholder: "Dades, exemples o fonts",
-            exemple: "Diversos estudis indiquen que llegir 15 minuts diaris augmenta el vocabulari."
-          },
-          {
-            id: "conclusio",
-            nom: "Conclusió",
-            desc: "Resposta final argumentada.",
-            placeholder: "Què has après?",
-            exemple: "Llegir cada dia és una eina senzilla per aprendre més i millor."
-          }
-        ],
-        temes: [
-          "Per què és important llegir?",
-          "Causes de la contaminació",
-          "Beneficis de l’esport",
-          "Com afecta el son a l’estudi"
+      ],
+      [
+        "academic", "Text acadèmic", "🎓", "#059669",
+        "Organitza informació per aprendre o investigar.",
+        "Organitzar, sintetitzar o investigar coneixement.",
+        "Tema, idees principals, desenvolupament, fonts o conclusió.",
+        "Connectors d’ordre, vocabulari específic, síntesi.",
+        "Docent o comunitat educativa.",
+        "Acadèmic, clar i objectiu.",
+        "en primer lloc, a més, per tant, en conclusió",
+        "Copiar sense elaborar, no citar fonts, conclusió no relacionada.",
+        ["Tema", "Idea principal", "Desenvolupament", "Conclusió"],
+        [
+          ["resum", "Resum", "Síntesi de les idees principals.", "El canvi climàtic|La lectura", "El canvi climàtic~El canvi climàtic augmenta la temperatura del planeta.~Causes, conseqüències i solucions.~Cal reduir emissions i cuidar els espais naturals."],
+          ["treball-recerca", "Treball de recerca", "Text organitzat amb fonts i conclusions.", "Beneficis de la lectura|Contaminació", "Per què és important llegir?~Llibres, articles i biblioteca escolar.~La lectura millora vocabulari, comprensió i concentració.~Llegir cada dia és una eina útil per aprendre."],
+          ["comentari-text", "Comentari de text", "Anàlisi i valoració d’un text.", "Un poema|Una notícia", "Comentari d’un poema~El poema parla del pas del temps.~Té dues estrofes i fa servir metàfores.~El poema transmet melangia amb imatges senzilles."],
+          ["esquema", "Esquema / mapa conceptual", "Organització visual d’idees.", "La cèl·lula|El canvi climàtic", "El canvi climàtic~Augment de la temperatura global.~Causes, conseqüències, solucions.~Les emissions causen canvis que afecten els ecosistemes."],
+          ["treball-sintesi", "Treball de síntesi", "Recapitulació ordenada d’un tema.", "El sistema solar|La Roma antiga", "El sistema solar~Explicaré què és el sistema solar.~El Sol, planetes interiors i exteriors.~El sistema solar és un conjunt en moviment constant."]
         ]
-      }
+      ]
     ];
 
-    const DEFAULT_STATE = {
-      student: {
-        name: "",
-        course: ""
+    const TEMES_GENERALS = {
+      narratiu: ["Un secret per descobrir", "Un viatge inesperat"],
+      descriptiu: ["Un racó especial", "Un detall que passa desapercebut"],
+      dialogal: ["Una conversa difícil", "Una trobada sorprenent"],
+      expositiu: ["Un invent útil", "Un fenomen natural"],
+      instructiu: ["Una tasca quotidiana", "Un repte per aprendre"],
+      argumentatiu: ["Una decisió polèmica", "Una proposta de millora"],
+      publicitari: ["Una idea sostenible", "Una activitat del centre"],
+      poetic: ["Una emoció", "Un instant del dia"],
+      periodistic: ["Un fet del barri", "Una iniciativa escolar"],
+      digital: ["Un repte viral", "Una campanya positiva"],
+      formal: ["Una petició necessària", "Una incidència per resoldre"],
+      academic: ["Un tema de ciències", "Un tema social"]
+    };
+
+    const SUBGRUPS_MILLORATS = {
+      comic: {
+        temes: ["Una excursió inesperada", "Un robot a classe"],
+        plantilla: [
+          "Títol",
+          "Vinyeta 1: plantejament",
+          "Vinyeta 2: conflicte",
+          "Vinyeta 3: tensió",
+          "Vinyeta 4: desenllaç"
+        ],
+        exemples: [
+          "El misteri del pati",
+          "Dos amics troben una mapa sota un banc.",
+          "Les fletxes els porten cap a la biblioteca.",
+          "Un prestatge es mou i apareix una porta secreta.",
+          "El tresor és un llibre brillant."
+        ],
+        exempleComplet: `Vinyeta 1: Dos amics troben una mapa sota un banc del pati.
+Vinyeta 2: Segueixen les fletxes fins a la biblioteca.
+Vinyeta 3: Un prestatge es mou i apareix una porta secreta.
+Vinyeta 4: Dins hi ha un llibre brillant: "El tresor de llegir".`
       },
-      selected: "narratiu",
-      drafts: {},
-      ui: {
-        fontScale: 1
+
+      podcast: {
+        temes: ["El so de la biblioteca", "L’entrevista a un inventor"],
+        plantilla: [
+          "Títol",
+          "Introducció",
+          "Pregunta 1",
+          "Resposta o misteri",
+          "Tancament"
+        ],
+        exemples: [
+          "Misteris de l’institut",
+          "Benvinguts! Avui parlem d’un soroll estrany a la biblioteca.",
+          "Algú ha vist els llibres canviar de lloc?",
+          "Una alumna explica que cada divendres apareix un llibre diferent.",
+          "Si en saps alguna cosa, escriu-nos. Ens sentim aviat."
+        ],
+        exempleComplet: `Introducció: Benvinguts a Misteris de l’institut. Avui parlem d’un soroll que se sent a la biblioteca.
+Pregunta: Algú ha vist els llibres canviar de lloc?
+Resposta: Una alumna explica que cada divendres apareix un llibre diferent sobre la mateixa taula.
+Tancament: Si en saps alguna cosa, escriu-nos. Ens sentim la setmana vinent.`
+      },
+
+      "cartell-publicitari": {
+        temes: ["Torneig solidari", "Setmana de la ciència"],
+        plantilla: [
+          "Producte o activitat",
+          "Imatge central",
+          "Eslògan",
+          "Dades útils",
+          "Crida a l’acció"
+        ],
+        exemples: [
+          "Campanya: Planta avui, respira demà",
+          "Un grup d’alumnes planta un arbre al pati.",
+          "Planta avui, respira demà.",
+          "Divendres, 12 h, pati de l’institut.",
+          "Porta una ampolla reutilitzable i uneix-t’hi."
+        ],
+        exempleComplet: `Imatge central: Un grup d’alumnes planta un arbre al pati.
+Eslògan: "Planta avui, respira demà".
+Dades: Divendres, 12 h, pati de l’institut.
+Crida: Porta una ampolla reutilitzable i uneix-t’hi.`
+      },
+
+      mem: {
+        temes: ["Connexió lenta", "Treball en grup"],
+        plantilla: [
+          "Idea central",
+          "Text superior",
+          "Text inferior",
+          "Descripció visual"
+        ],
+        exemples: [
+          "Quan oblides el material a classe",
+          "Quan el professor diu: treieu el quadern",
+          "Jo buscant la llibreta en una altra dimensió",
+          "Cara de sorpresa davant una motxilla buida"
+        ],
+        exempleComplet: `Text superior: Quan el professor diu: "treieu el quadern".
+Text inferior: Jo buscant la llibreta en una altra dimensió.
+Imatge: Cara de sorpresa davant una motxilla buida.`
+      },
+
+      "guio-video": {
+        temes: ["Repte d’estudi", "Cura del pati"],
+        plantilla: [
+          "Títol",
+          "Pla inicial",
+          "Pla 2",
+          "Pla 3",
+          "Pla final"
+        ],
+        exemples: [
+          "3 consells per llegir més",
+          "Pla de la motxilla oberta. Veu: Vols llegir més?",
+          "La mà agafa un llibre fi. Text: Comença per 10 minuts.",
+          "El llibre a la tauleta de nit. Text: Abans de dormir.",
+          "Pantalla final: Comença avui. Música suau."
+        ],
+        exempleComplet: `Pla 1: Pla de la motxilla oberta. Veu: "Vols llegir més?"
+Pla 2: La mà agafa un llibre fi. Text: "Comença per 10 minuts".
+Pla 3: El llibre a la tauleta de nit. Text: "Abans de dormir".
+Pla final: Pantalla: "Comença avui". Música suau.`
       }
     };
 
+    const TIPOLOGIES = D.map(t => ({
+      id: t[0],
+      nom: t[1],
+      emoji: t[2],
+      color: t[3],
+      frase: t[4],
+      finalitat: t[5],
+      trets: t[6],
+      recursos: t[7],
+      destinatari: t[8],
+      registre: t[9],
+      connectors: t[10],
+      errors: t[11],
+      plantilla: t[12],
+      subtipus: t[13].map(s => ({
+        id: s[0],
+        nom: s[1],
+        frase: s[2],
+        finalitat: s[2],
+        temes: (s[3] || "").split("|").filter(Boolean),
+        exemples: (s[4] || "").split("~"),
+        trets: t[6],
+        recursos: t[7],
+        destinatari: t[8],
+        registre: t[9],
+        connectors: t[10],
+        errors: t[11]
+      }))
+    }));
+
+    TIPOLOGIES.forEach(tipologia => {
+      const temesGenerals = TEMES_GENERALS[tipologia.id] || [];
+
+      tipologia.subtipus.forEach(sub => {
+        const millora = SUBGRUPS_MILLORATS[sub.id] || {};
+        const temesEspecifics = millora.temes || [];
+
+        sub.temes = [...new Set([...(sub.temes || []), ...temesGenerals, ...temesEspecifics])];
+
+        const { temes, ...rest } = millora;
+        Object.assign(sub, rest);
+      });
+    });
+
+    const DEFAULT_STATE = {
+      student: { name: "", course: "" },
+      selectedType: "narratiu",
+      selectedSub: "conte",
+      compareType: "narratiu",
+      drafts: {},
+      ui: { fontScale: 1 }
+    };
+
     let state = clone(DEFAULT_STATE);
+    let detailMode = "type";
     let activeSpeakBtn = null;
     let availableVoices = [];
 
@@ -1211,28 +1100,50 @@
       return JSON.parse(JSON.stringify(obj));
     }
 
-    function selectedT() {
-      return TIPOLOGIES.find(t => t.id === state.selected) || TIPOLOGIES[0];
-    }
-
-    function getDraft(id) {
-      if (!state.drafts[id]) {
-        state.drafts[id] = {
-          tema: "",
-          fields: {}
-        };
-      }
-      return state.drafts[id];
-    }
-
     function toast(message) {
       const el = document.getElementById("toast");
       el.textContent = message;
       el.classList.add("show");
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => {
-        el.classList.remove("show");
-      }, 2200);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function getType(id) {
+      return TIPOLOGIES.find(t => t.id === id) || TIPOLOGIES[0];
+    }
+
+    function getSub(typeId, subId) {
+      const t = getType(typeId);
+      return t.subtipus.find(s => s.id === subId) || t.subtipus[0];
+    }
+
+    function selectedType() {
+      return getType(state.selectedType);
+    }
+
+    function selectedSub() {
+      const t = selectedType();
+      return getSub(t.id, state.selectedSub);
+    }
+
+    function getSubFields(t, s) {
+      const plantilla = s.plantilla || t.plantilla;
+      const exemples = s.exemples || [];
+
+      return plantilla.map((nom, i) => ({
+        id: "camp" + i,
+        nom,
+        desc: `Desenvolupa aquí "${nom}".`,
+        placeholder: exemples[i] ? `Ex.: ${exemples[i]}` : `Escriu ${nom.toLowerCase()}`,
+        exemple: exemples[i] || ""
+      }));
+    }
+
+    function getDraft(subId) {
+      if (!state.drafts[subId]) {
+        state.drafts[subId] = { tema: "", fields: {} };
+      }
+      return state.drafts[subId];
     }
 
     function loadVoices() {
@@ -1255,21 +1166,13 @@
     }
 
     function setActiveButton(btn) {
-      if (activeSpeakBtn) {
-        activeSpeakBtn.classList.remove("speaking");
-      }
-
+      if (activeSpeakBtn) activeSpeakBtn.classList.remove("speaking");
       activeSpeakBtn = btn;
-
-      if (btn) {
-        btn.classList.add("speaking");
-      }
+      if (btn) btn.classList.add("speaking");
     }
 
     function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
       setActiveButton(null);
     }
 
@@ -1280,7 +1183,6 @@
       }
 
       const cleaned = (text || "").replace(/\s+/g, " ").trim();
-
       if (!cleaned) {
         toast("No hi ha text per llegir");
         return;
@@ -1293,38 +1195,26 @@
       utterance.lang = "ca-ES";
 
       const voice = chooseVoice();
-      if (voice) {
-        utterance.voice = voice;
-      }
+      if (voice) utterance.voice = voice;
 
       utterance.rate = 1;
-
-      utterance.onend = () => {
-        setActiveButton(null);
-      };
-
-      utterance.onerror = () => {
-        setActiveButton(null);
-      };
+      utterance.onend = () => setActiveButton(null);
+      utterance.onerror = () => setActiveButton(null);
 
       speechSynthesis.speak(utterance);
     }
 
     function getCleanText(block) {
       const cloneBlock = block.cloneNode(true);
-      const removeSelectors = "button, .no-read, select, input, textarea";
-      cloneBlock.querySelectorAll(removeSelectors).forEach(el => el.remove());
+      cloneBlock.querySelectorAll("button, .no-read, select, input, textarea").forEach(el => el.remove());
       return cloneBlock.textContent.replace(/\s+/g, " ").trim();
     }
 
     function applyFontScale() {
       const scale = Number(state.ui.fontScale) || 1;
       document.documentElement.style.fontSize = `${16 * scale}px`;
-
       const indicator = document.getElementById("fontIndicator");
-      if (indicator) {
-        indicator.textContent = `${Math.round(scale * 100)}%`;
-      }
+      if (indicator) indicator.textContent = `${Math.round(scale * 100)}%`;
     }
 
     function switchTab(tab) {
@@ -1351,34 +1241,30 @@
           <div class="card-top">
             <span>${t.emoji}</span>
             <h3>${t.nom}</h3>
-            <button type="button" class="speak-btn icon" title="Llegeix la targeta">🔊</button>
+            <button type="button" class="speak-btn icon" title="Llegeix la tipologia">🔊</button>
           </div>
           <p>${t.frase}</p>
           <div class="card-actions">
-            <button type="button" class="small guide-btn">📚 Veure guia</button>
-            <button type="button" class="small primary practice-btn">✍️ Practicar</button>
+            <button type="button" class="small open-type" data-type="${t.id}">📂 Veure subgrups</button>
+            <button type="button" class="small primary practice-first" data-type="${t.id}" data-sub="${t.subtipus[0].id}">✍️ Practicar</button>
           </div>
         `;
-
-        card.querySelector(".guide-btn").addEventListener("click", () => {
-          stopSpeech();
-          state.selected = t.id;
-          renderDetail();
-          switchTab("tipologies");
-          document.getElementById("detail").scrollIntoView({ behavior: "smooth" });
-        });
-
-        card.querySelector(".practice-btn").addEventListener("click", () => {
-          startPractice(t.id);
-        });
 
         cards.appendChild(card);
       });
     }
 
     function renderDetail() {
-      const t = selectedT();
       const detail = document.getElementById("detail");
+      if (detailMode === "sub") {
+        renderSubDetail(detail);
+      } else {
+        renderTypeDetail(detail);
+      }
+    }
+
+    function renderTypeDetail(detail) {
+      const t = selectedType();
 
       detail.innerHTML = `
         <div class="detail-header" data-speak-block>
@@ -1390,81 +1276,158 @@
             </div>
           </div>
           <div class="detail-actions">
-            <button type="button" class="speak-btn" title="Llegeix la introducció">🔊 Llegeix</button>
-            <button type="button" class="primary" id="detailPracticeBtn">
-              ✍️ Practicar aquesta tipologia
-            </button>
+            <button type="button" class="speak-btn" title="Llegeix la tipologia">🔊 Llegeix</button>
+          </div>
+        </div>
+
+        <h3>Subgrups disponibles</h3>
+        <div class="cards">
+          ${t.subtipus.map(s => `
+            <article class="card" style="border-top-color:${t.color}">
+              <div class="card-top">
+                <h3>${s.nom}</h3>
+              </div>
+              <p>${s.frase}</p>
+              <div class="card-actions">
+                <button type="button" class="small open-sub" data-type="${t.id}" data-sub="${s.id}">📚 Fitxa</button>
+                <button type="button" class="small primary practice-sub" data-type="${t.id}" data-sub="${s.id}">✍️ Practicar</button>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderSubDetail(detail) {
+      const t = selectedType();
+      const s = selectedSub();
+      const fields = getSubFields(t, s);
+
+      const section = (title, text) => {
+        if (!text) return "";
+        return `
+          <section data-speak-block>
+            <div class="section-head">
+              <h3>${title}</h3>
+              <button type="button" class="speak-btn">🔊</button>
+            </div>
+            <p>${text}</p>
+          </section>
+        `;
+      };
+
+      const multilineSection = (title, text) => {
+        if (!text) return "";
+        return `
+          <section data-speak-block>
+            <div class="section-head">
+              <h3>${title}</h3>
+              <button type="button" class="speak-btn">🔊</button>
+            </div>
+            <p style="white-space: pre-line;">${text}</p>
+          </section>
+        `;
+      };
+
+      detail.innerHTML = `
+        <div class="detail-header" data-speak-block>
+          <div class="detail-title">
+            <span class="big-emoji">${t.emoji}</span>
+            <div>
+              <h2>${s.nom}</h2>
+              <span class="badge" style="background:${t.color}">${t.nom}</span>
+            </div>
+          </div>
+          <div class="detail-actions">
+            <button type="button" class="speak-btn" title="Llegeix la capçalera">🔊 Llegeix</button>
+            <button type="button" id="backTypeBtn">↩️ Subgrups</button>
+            <button type="button" class="primary" id="subPracticeBtn" data-type="${t.id}" data-sub="${s.id}">✍️ Practicar</button>
           </div>
         </div>
 
         <div class="grid-2">
           <div>
-            <section data-speak-block>
-              <div class="section-head">
-                <h3>🛠️ Com treballar-la</h3>
-                <button type="button" class="speak-btn" title="Llegeix com treballar-la">🔊 Llegeix</button>
-              </div>
-              <ol class="steps">
-                ${t.comTreballar.map(item => `<li>${item}</li>`).join("")}
-              </ol>
-            </section>
+            ${section("🎯 Finalitat", s.finalitat)}
+            ${section("🧩 Trets principals", t.trets)}
+            ${section("🧠 Recursos lingüístics", t.recursos)}
+            ${section("👥 Destinatari", t.destinatari)}
+            ${section("🗣️ Registre", t.registre)}
+            ${section("🔗 Connectors recomanats", t.connectors)}
+            ${section("⚠️ Errors freqüents", t.errors)}
+            ${multilineSection("📜 Exemple complet", s.exempleComplet)}
 
-            <section data-speak-block>
-              <div class="section-head">
-                <h3>🎯 Temes suggerits</h3>
-                <button type="button" class="speak-btn" title="Llegeix els temes suggerits">🔊 Llegeix</button>
-              </div>
-              <div class="chips">
-                ${t.temes.map(tema => `<span class="chip">${tema}</span>`).join("")}
-              </div>
-            </section>
+            ${
+              s.temes && s.temes.length
+                ? `
+                  <section data-speak-block>
+                    <div class="section-head">
+                      <h3>🎲 Temes suggerits</h3>
+                      <button type="button" class="speak-btn">🔊</button>
+                    </div>
+                    <div class="chips">
+                      ${s.temes.map(tema => `<span class="chip">${tema}</span>`).join("")}
+                    </div>
+                  </section>
+                `
+                : ""
+            }
           </div>
 
           <section data-speak-block>
             <div class="section-head">
-              <h3>🧱 Esquema d’estructura</h3>
+              <h3>🧱 Esquema del subgrup</h3>
               <button type="button" class="speak-btn" title="Llegeix tot l’esquema">🔊 Llegeix tot</button>
             </div>
             <div class="schema">
-              ${t.estructura.map((f, i) => `
-                <div class="schema-item" style="border-left-color:${t.color}" data-speak-block>
-                  <div class="schema-head">
-                    <strong>${i + 1}. ${f.nom}</strong>
-                    <button type="button" class="speak-btn icon" title="Llegeix aquest apartat">🔊</button>
-                  </div>
-                  <p>${f.desc}</p>
-                  <small>Exemple: ${f.exemple}</small>
-                </div>
-              `).join("")}
+              ${fields
+                .map(
+                  (f, i) => `
+                    <div class="schema-item" style="border-left-color:${t.color}" data-speak-block>
+                      <div class="schema-head">
+                        <strong>${i + 1}. ${f.nom}</strong>
+                        <button type="button" class="speak-btn icon" title="Llegeix aquest apartat">🔊</button>
+                      </div>
+                      <p>${f.desc}</p>
+                      <small>Exemple: ${f.exemple}</small>
+                    </div>
+                  `
+                )
+                .join("")}
             </div>
           </section>
         </div>
       `;
-
-      document.getElementById("detailPracticeBtn").addEventListener("click", () => {
-        startPractice(t.id);
-      });
     }
 
     function renderPracticeSelect() {
       const select = document.getElementById("practiceSelect");
-      select.innerHTML = TIPOLOGIES.map(t => {
-        return `<option value="${t.id}">${t.emoji} ${t.nom}</option>`;
+      const t = selectedType();
+      const s = selectedSub();
+
+      select.innerHTML = TIPOLOGIES.map(type => {
+        return `
+          <optgroup label="${type.emoji} ${type.nom}">
+            ${type.subtipus.map(sub => `<option value="${type.id}:${sub.id}">${sub.nom}</option>`).join("")}
+          </optgroup>
+        `;
       }).join("");
-      select.value = state.selected;
+
+      select.value = `${t.id}:${s.id}`;
     }
 
     function renderPractice() {
-      const t = selectedT();
+      const t = selectedType();
+      const s = selectedSub();
+      const fields = getSubFields(t, s);
+      const draft = getDraft(s.id);
       const form = document.getElementById("practiceForm");
-      const draft = getDraft(t.id);
 
-      document.getElementById("practiceSelect").value = t.id;
+      document.getElementById("practiceSelect").value = `${t.id}:${s.id}`;
       document.getElementById("topicInput").value = draft.tema || "";
 
       form.innerHTML = "";
 
-      t.estructura.forEach(f => {
+      fields.forEach(f => {
         const wrap = document.createElement("div");
         wrap.className = "field";
         wrap.style.borderLeft = `6px solid ${t.color}`;
@@ -1497,32 +1460,288 @@
     }
 
     function updateProgress() {
-      const t = selectedT();
-      const draft = getDraft(t.id);
-      const total = t.estructura.length;
+      const t = selectedType();
+      const s = selectedSub();
+      const fields = getSubFields(t, s);
+      const draft = getDraft(s.id);
+      const total = fields.length;
 
-      const filled = t.estructura.filter(f => {
+      const filled = fields.filter(f => {
         return (draft.fields[f.id] || "").trim().length > 0;
       }).length;
 
       const percent = total ? Math.round((filled / total) * 100) : 0;
-
       document.getElementById("progressBar").style.width = percent + "%";
 
       let message = "";
-
-      if (percent === 0) {
-        message = "Comença omplint el primer apartat. Tu pots! 💪";
-      } else if (percent < 40) {
-        message = "Bona marxa! Segueix així. ✨";
-      } else if (percent < 100) {
-        message = "Ja en tens una bona part. Revisa els detalls. 🔍";
-      } else {
-        message = "Genial! Has completat l’esquema. 🎉";
-      }
+      if (percent === 0) message = "Comença omplint el primer apartat. Tu pots! 💪";
+      else if (percent < 40) message = "Bona marxa! Segueix així. ✨";
+      else if (percent < 100) message = "Ja en tens una bona part. Revisa els detalls. 🔍";
+      else message = "Genial! Has completat l’esquema. 🎉";
 
       document.getElementById("progressText").textContent =
         `${filled}/${total} apartats plens · ${percent}% · ${message}`;
+    }
+
+    function renderCompareSelect() {
+      const select = document.getElementById("compareSelect");
+      select.innerHTML = TIPOLOGIES.map(t => `<option value="${t.id}">${t.emoji} ${t.nom}</option>`).join("");
+      select.value = state.compareType || TIPOLOGIES[0].id;
+    }
+
+    function renderCompare() {
+      const t = getType(state.compareType || TIPOLOGIES[0].id);
+      const content = document.getElementById("compareContent");
+
+      content.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Subgrup</th>
+              <th>Finalitat / descripció</th>
+              <th>Temes suggerits</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${t.subtipus.map(s => `
+              <tr>
+                <td><strong>${s.nom}</strong></td>
+                <td>${s.frase}</td>
+                <td>${s.temes.join("<br>")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function esc(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getDocData() {
+      const t = selectedType();
+      const s = selectedSub();
+      const fields = getSubFields(t, s);
+      const draft = getDraft(s.id);
+
+      return {
+        t,
+        s,
+        fields,
+        draft,
+        topic: (draft.tema || "").trim(),
+        values: fields.map(f => (draft.fields[f.id] || "").trim())
+      };
+    }
+
+    function standardTXT(d) {
+      const date = new Date().toLocaleDateString("ca-ES");
+      const title = d.topic || d.s.nom;
+
+      const lines = [
+        title.toUpperCase(),
+        `${d.t.nom} · ${d.s.nom}`,
+        `Alumne: ${state.student.name || "Alumne/a"}`,
+        `Curs: ${state.student.course || "Curs"}`,
+        `Data: ${date}`,
+        ""
+      ];
+
+      if (d.topic) {
+        lines.push("TEMA", d.topic, "");
+      }
+
+      d.fields.forEach(f => {
+        const value = (d.draft.fields[f.id] || "").trim() || "—";
+        lines.push(f.nom.toUpperCase(), value, "");
+      });
+
+      return lines.join("\n");
+    }
+
+    function standardHTML(d) {
+      const date = new Date().toLocaleDateString("ca-ES");
+      const title = d.topic || d.s.nom;
+
+      return `
+        <div class="doc-cover">
+          <h1>${esc(title)}</h1>
+          <div class="doc-subtitle">${esc(d.t.nom)} · ${esc(d.s.nom)}</div>
+          <div class="doc-meta">
+            Nom: ${esc(state.student.name || "Alumne/a")}<br>
+            Curs: ${esc(state.student.course || "Curs")}<br>
+            Data: ${esc(date)}
+          </div>
+        </div>
+
+        <div class="doc-body">
+          ${
+            d.topic
+              ? `<section class="doc-section"><h3>Tema</h3><p>${esc(d.topic)}</p></section>`
+              : ""
+          }
+
+          ${d.fields
+            .map(f => {
+              const value = (d.draft.fields[f.id] || "").trim() || "—";
+              return `<section class="doc-section"><h3>${esc(f.nom)}</h3><p>${esc(value)}</p></section>`;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+
+    const VISUAL_RENDERERS = {
+      comic: function (d) {
+        const v = d.values;
+        return `
+          <div class="visual-title">${esc(v[0] || d.s.nom)}</div>
+          <div class="visual-comic">
+            <div class="visual-panel"><h4>Vinyeta 1</h4><p>${esc(v[1] || "—")}</p></div>
+            <div class="visual-panel"><h4>Vinyeta 2</h4><p>${esc(v[2] || "—")}</p></div>
+            <div class="visual-panel"><h4>Vinyeta 3</h4><p>${esc(v[3] || "—")}</p></div>
+            <div class="visual-panel"><h4>Vinyeta 4</h4><p>${esc(v[4] || "—")}</p></div>
+          </div>
+        `;
+      },
+
+      "cartell-publicitari": function (d) {
+        const v = d.values;
+        return `
+          <div class="visual-poster">
+            <div class="poster-top">${esc(v[0] || "Producte o activitat")}</div>
+            <div class="poster-image">🖼️</div>
+            <div class="poster-image-desc">${esc(v[1] || "")}</div>
+            <div class="poster-slogan">${esc(v[2] || "")}</div>
+            <div class="poster-data">${esc(v[3] || "")}</div>
+            <div class="poster-cta">${esc(v[4] || "")}</div>
+          </div>
+        `;
+      },
+
+      mem: function (d) {
+        const v = d.values;
+        return `
+          <div class="visual-meme">
+            <div>${esc(v[1] || "TEXT SUPERIOR")}</div>
+            <div class="meme-img">
+              🖼️
+              <small>${esc(v[3] || "")}</small>
+            </div>
+            <div>${esc(v[2] || "TEXT INFERIOR")}</div>
+          </div>
+        `;
+      },
+
+      recepta: function (d) {
+        const v = d.values;
+        return `
+          <div class="visual-menu">
+            <h2>${esc(v[0] || "Recepta / menú")}</h2>
+            <h3>Ingredients / objectiu</h3>
+            <p>${esc(v[1] || "—")}</p>
+            <h3>Passos</h3>
+            <p>${esc(v[2] || "—")}</p>
+            <h3>Consell final</h3>
+            <p>${esc(v[3] || "—")}</p>
+          </div>
+        `;
+      },
+
+      "poesia-visual": function (d) {
+        const v = d.values;
+        return `
+          <div class="visual-poem">
+            <h2>${esc(v[0] || "")}</h2>
+            <p>${esc(v[1] || "")}</p>
+            <p>${esc(v[2] || "")}</p>
+            <p>${esc(v[3] || "")}</p>
+          </div>
+        `;
+      },
+
+      esquema: function (d) {
+        const v = d.values;
+        return `
+          <div class="visual-schema">
+            <div class="schema-node main">${esc(v[0] || "Tema")}</div>
+            <div class="schema-node">${esc(v[1] || "—")}</div>
+            <div class="schema-node">${esc(v[2] || "—")}</div>
+            <div class="schema-node">${esc(v[3] || "—")}</div>
+          </div>
+        `;
+      }
+    };
+
+    function renderDocPreview() {
+      const d = getDocData();
+      const preview = document.getElementById("docPreview");
+      const note = document.getElementById("docModeNote");
+      const renderer = VISUAL_RENDERERS[d.s.id];
+
+      if (renderer) {
+        const meta = `
+          <div class="visual-meta">
+            Nom: ${esc(state.student.name || "Alumne/a")} ·
+            Curs: ${esc(state.student.course || "Curs")} ·
+            Data: ${esc(new Date().toLocaleDateString("ca-ES"))}
+          </div>
+        `;
+        preview.innerHTML = renderer(d) + meta;
+        note.textContent = "Aquest subgrup es mostra en versió visual.";
+      } else {
+        preview.innerHTML = standardHTML(d);
+        note.textContent = "Document estàndard amb portada.";
+      }
+    }
+
+    function openDocModal() {
+      renderDocPreview();
+      document.getElementById("docModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDocModal() {
+      document.getElementById("docModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function downloadTXT() {
+      const d = getDocData();
+      const text = standardTXT(d);
+
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const safeName = (state.student.name || "alumne")
+        .replace(/[^a-z0-9]/gi, "-")
+        .toLowerCase();
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `document-${safeName}-${d.s.id}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(url);
+
+      toast("⬇️ Document TXT descarregat");
+    }
+
+    function printDoc() {
+      document.body.classList.add("doc-printing");
+
+      setTimeout(() => {
+        window.print();
+        document.body.classList.remove("doc-printing");
+      }, 80);
     }
 
     function renderAll() {
@@ -1533,6 +1752,8 @@
       renderDetail();
       renderPracticeSelect();
       renderPractice();
+      renderCompareSelect();
+      renderCompare();
       applyFontScale();
     }
 
@@ -1540,24 +1761,20 @@
       stopSpeech();
 
       const base = clone(DEFAULT_STATE);
-
       state = Object.assign(base, parsed || {});
 
-      state.student = Object.assign(
-        { name: "", course: "" },
-        (parsed && parsed.student) || {}
-      );
-
+      state.student = Object.assign({ name: "", course: "" }, (parsed && parsed.student) || {});
       state.drafts = (parsed && parsed.drafts) || {};
+      state.ui = Object.assign({ fontScale: 1 }, (parsed && parsed.ui) || {});
 
-      state.ui = Object.assign(
-        { fontScale: 1 },
-        (parsed && parsed.ui) || {}
-      );
+      const type = TIPOLOGIES.find(t => t.id === state.selectedType) || TIPOLOGIES[0];
+      state.selectedType = type.id;
 
-      if (!TIPOLOGIES.some(t => t.id === state.selected)) {
-        state.selected = TIPOLOGIES[0].id;
-      }
+      const sub = type.subtipus.find(s => s.id === state.selectedSub) || type.subtipus[0];
+      state.selectedSub = sub.id;
+
+      const compareType = TIPOLOGIES.find(t => t.id === state.compareType) || TIPOLOGIES[0];
+      state.compareType = compareType.id;
 
       renderAll();
     }
@@ -1565,14 +1782,12 @@
     function saveState() {
       state.student.name = document.getElementById("studentName").value;
       state.student.course = document.getElementById("studentCourse").value;
-
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       toast("💾 Estat guardat");
     }
 
     function recoverState() {
       const raw = localStorage.getItem(STORAGE_KEY);
-
       if (!raw) {
         toast("No hi ha cap estat guardat");
         return;
@@ -1600,7 +1815,7 @@
 
       const link = document.createElement("a");
       link.href = url;
-      link.download = `sessio-tipologies-${safeName}.json`;
+      link.download = `sessio-tipologies-ultima-versio-${safeName}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -1626,9 +1841,30 @@
       reader.readAsText(file);
     }
 
-    function startPractice(id) {
+    function openType(typeId) {
       stopSpeech();
-      state.selected = id;
+      const t = getType(typeId);
+      state.selectedType = t.id;
+      state.selectedSub = t.subtipus[0].id;
+      detailMode = "type";
+      renderDetail();
+      document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function openSub(typeId, subId) {
+      stopSpeech();
+      state.selectedType = typeId;
+      state.selectedSub = subId;
+      detailMode = "sub";
+      renderDetail();
+      document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function startPractice(typeId, subId) {
+      stopSpeech();
+      state.selectedType = typeId;
+      state.selectedSub = subId;
+      detailMode = "sub";
       renderDetail();
       renderPracticeSelect();
       renderPractice();
@@ -1687,32 +1923,40 @@
     });
 
     document.getElementById("practiceSelect").addEventListener("change", e => {
-      stopSpeech();
-      state.selected = e.target.value;
+      const [typeId, subId] = e.target.value.split(":");
+      state.selectedType = typeId;
+      state.selectedSub = subId;
+      detailMode = "sub";
       renderDetail();
       renderPractice();
     });
 
+    document.getElementById("compareSelect").addEventListener("change", e => {
+      state.compareType = e.target.value;
+      renderCompare();
+    });
+
     document.getElementById("topicInput").addEventListener("input", e => {
-      getDraft(state.selected).tema = e.target.value;
+      getDraft(selectedSub().id).tema = e.target.value;
     });
 
     document.getElementById("topicBtn").addEventListener("click", () => {
-      const t = selectedT();
-      const tema = t.temes[Math.floor(Math.random() * t.temes.length)];
+      const s = selectedSub();
+      const tema = s.temes[Math.floor(Math.random() * s.temes.length)];
       const input = document.getElementById("topicInput");
 
       input.value = tema;
-      getDraft(t.id).tema = tema;
-
+      getDraft(s.id).tema = tema;
       toast("✨ Tema proposat");
     });
 
     document.getElementById("exampleBtn").addEventListener("click", () => {
-      const t = selectedT();
-      const draft = getDraft(t.id);
+      const t = selectedType();
+      const s = selectedSub();
+      const fields = getSubFields(t, s);
+      const draft = getDraft(s.id);
 
-      t.estructura.forEach(f => {
+      fields.forEach(f => {
         const el = document.getElementById(`field-${f.id}`);
         if (el) {
           el.value = f.exemple || "";
@@ -1726,23 +1970,74 @@
 
     document.getElementById("clearBtn").addEventListener("click", () => {
       stopSpeech();
-      const t = selectedT();
-      state.drafts[t.id] = {
-        tema: "",
-        fields: {}
-      };
+      const s = selectedSub();
+      state.drafts[s.id] = { tema: "", fields: {} };
       renderPractice();
       toast("🧹 Pràctica netejada");
     });
 
     document.getElementById("goGuideBtn").addEventListener("click", () => {
       stopSpeech();
+      detailMode = "sub";
       renderDetail();
       switchTab("tipologies");
-      document.getElementById("detail").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("openDocBtn").addEventListener("click", openDocModal);
+    document.getElementById("closeDocModal").addEventListener("click", closeDocModal);
+    document.getElementById("downloadTxtBtn").addEventListener("click", downloadTXT);
+    document.getElementById("printDocBtn").addEventListener("click", printDoc);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeDocModal();
+      }
+    });
+
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("doc-printing");
     });
 
     document.addEventListener("click", e => {
+      const openTypeBtn = e.target.closest(".open-type");
+      if (openTypeBtn) {
+        openType(openTypeBtn.dataset.type);
+        return;
+      }
+
+      const practiceFirstBtn = e.target.closest(".practice-first");
+      if (practiceFirstBtn) {
+        startPractice(practiceFirstBtn.dataset.type, practiceFirstBtn.dataset.sub);
+        return;
+      }
+
+      const openSubBtn = e.target.closest(".open-sub");
+      if (openSubBtn) {
+        openSub(openSubBtn.dataset.type, openSubBtn.dataset.sub);
+        return;
+      }
+
+      const practiceSubBtn = e.target.closest(".practice-sub");
+      if (practiceSubBtn) {
+        startPractice(practiceSubBtn.dataset.type, practiceSubBtn.dataset.sub);
+        return;
+      }
+
+      const backTypeBtn = e.target.closest("#backTypeBtn");
+      if (backTypeBtn) {
+        detailMode = "type";
+        renderDetail();
+        document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      const subPracticeBtn = e.target.closest("#subPracticeBtn");
+      if (subPracticeBtn) {
+        startPractice(subPracticeBtn.dataset.type, subPracticeBtn.dataset.sub);
+        return;
+      }
+
       const speakBtn = e.target.closest(".speak-btn");
       if (!speakBtn) return;
 
@@ -1761,25 +2056,23 @@
         const desc = smallEl ? smallEl.textContent.trim() : "";
         const value = controlEl ? controlEl.value.trim() : "";
 
-        text = [
-          label,
-          desc,
-          value || "Encara no hi ha text escrit."
-        ]
+        text = [label, desc, value || "Encara no hi ha text escrit."]
           .filter(Boolean)
           .join(". ");
       } else if (mode === "practice") {
-        const t = selectedT();
+        const t = selectedType();
+        const s = selectedSub();
+        const fields = getSubFields(t, s);
         const topicControl = document.getElementById("topicInput");
         const topic = topicControl ? topicControl.value.trim() : "";
 
-        const parts = [`${t.nom}. Pràctica escrita.`];
+        const parts = [`${s.nom}. Pràctica escrita.`];
 
         if (topic) {
           parts.push(`Tema: ${topic}`);
         }
 
-        t.estructura.forEach(f => {
+        fields.forEach(f => {
           const control = document.getElementById(`field-${f.id}`);
           const value = control ? control.value.trim() : "";
           parts.push(`${f.nom}. ${value || "Encara no hi ha text escrit."}`);
