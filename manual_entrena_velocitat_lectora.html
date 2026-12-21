@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Manual d’ús — Entrenador de Velocitat Lectora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --inset-positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Reader stage tokens */
+      --reader-bg: #0b0c0c;
+      --reader-ink: #ffffff;
+      --reader-muted: #b1b4b6;
+      --reader-border: #505a5f;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e4f2eb;
+      --warning: #9e4b00;
+      --focus: var(--focus-yellow);
+
+      /* Type scale (narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top index bar (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: var(--space-md) 0 var(--space-sm) 0;
+      max-width: 24ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hint {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      max-width: 65ch;
+    }
+
+    /* Links */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Buttons (Handbook Treatment 3) */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      min-height: 44px;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .button--active-toggle {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Step badges (Handbook Treatment 1) */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Inset callouts (Handbook Treatment 2) */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--positive-container);
+    }
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--surface-container-low);
+    }
+    .inset__title {
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Hero / Header + TOC two-column asymmetry */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .manual-toc {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .manual-toc__title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .manual-toc__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .manual-toc__list li {
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin: 0;
+    }
+    .manual-toc__list li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .manual-toc__num {
+      font-weight: 800;
+      color: var(--primary);
+      margin-right: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Print status banner */
+    .print-status {
+      display: none;
+      border-left: var(--inset-rule);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      margin-top: var(--space-md);
+    }
+    .print-status.is-visible {
+      display: block;
+    }
+
+    /* Manual Sections */
+    .manual-section {
+      border-top: 3px solid var(--on-surface);
+      padding-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-head__title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .section-head__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .section-head__meta {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Two-column asymmetric grid inside sections */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Key figures / summary list */
+    .key-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .key-figure__label {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .key-figure__desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Tables (Handbook spec: no vertical lines, grey hairlines, bold header with black underline) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      vertical-align: bottom;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      padding-right: 0;
+    }
+
+    /* Numbered steps list */
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .step-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .step-item__title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Form controls (Handbook spec: 2px solid outline, square, label above) */
+    .field-group {
+      margin-bottom: var(--space-md);
+    }
+    .field-group--error {
+      border-left: var(--inset-error-rule);
+      padding-left: var(--space-md);
+    }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: var(--space-xs);
+    }
+    .field-hint {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .field-error {
+      display: none;
+      color: var(--error);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-xs);
+    }
+    .field-group--error .field-error {
+      display: block;
+    }
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Interactive Tool Sandbox inside Manual */
+    .simulator-shell {
+      border: 2px solid var(--outline);
+      background: var(--background);
+      padding: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .simulator-shell__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Dark Reading Stage (explicitly requested: quadre de fons fosc amb lletres blanques) */
+    .reader-stage {
+      background: var(--reader-bg);
+      color: var(--reader-ink);
+      border: 2px solid var(--reader-border);
+      min-height: 200px;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .reader-stage__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--reader-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .reader-stage__word {
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1.15;
+      color: var(--reader-ink);
+      text-align: center;
+      word-break: break-word;
+      min-height: 1.4em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm) 0;
+    }
+    .reader-stage__progress {
+      width: 100%;
+      height: 6px;
+      background: var(--reader-border);
+      overflow: hidden;
+    }
+    .reader-stage__progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--reader-ink);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Control grid */
+    .controls-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .control-readout {
+      display: inline-block;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-low);
+      padding: 2px var(--space-sm);
+      margin-left: var(--space-xs);
+    }
+
+    /* Sheet explorer */
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .sheet-card {
+      background: var(--surface-container-low);
+      border-left: 5px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .sheet-card.is-selected {
+      border-left-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .sheet-card__code {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sheet-card__title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+    .sheet-card__sample {
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    /* Session manager */
+    .session-form-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+    }
+    .summary-list__row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .summary-list__key {
+      font-weight: 700;
+    }
+    .summary-list__val {
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* 6 Practical Ideas */
+    .idea-card {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .idea-card__head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .idea-card__title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    /* Collapsible details */
+    details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin: var(--space-md) 0;
+    }
+    summary {
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      list-style-position: inside;
+    }
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .manual-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-layout,
+      .two-col,
+      .simulator-grid,
+      .session-form-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .reader-stage {
+        padding: var(--space-lg) var(--space-md);
+        min-height: 170px;
+      }
+      .button-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Stylesheet: supports both full manual and single-section printing */
+    @media print {
+      @page {
+        margin: 16mm 14mm;
+      }
+      html, body {
+        background: var(--background);
+        color: var(--on-surface);
+        font-size: 11pt;
+        line-height: 1.45;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        gap: var(--space-lg);
+      }
+      .no-print {
+        display: none !important;
+      }
+      .hero-layout,
+      .two-col,
+      .simulator-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      body.is-printing-single .manual-section:not(.is-print-target) {
+        display: none !important;
+      }
+      body.is-printing-single .manual-toc,
+      body.is-printing-single .hero-lede-block {
+        display: none !important;
+      }
+      .inset,
+      .key-figure,
+      .idea-card,
+      .sheet-card,
+      .step-item,
+      tr {
+        break-inside: avoid;
+      }
+      .simulator-shell {
+        border: 1px solid var(--on-surface);
+        padding: var(--space-md);
+      }
+      .reader-stage {
+        min-height: 120px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .section-head__num,
+      .step-badge,
+      .status-tag {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      details > *:not(summary) {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & TOP INDEX BAR -->
+    <header>
+      <div class="index-header">
+        <span>Manual d’ús per a docents i alumnat</span>
+        <span class="status-tag">Infantil i Cicle Inicial</span>
+      </div>
+
+      <div class="hero-layout">
+        <div>
+          <h1>Entrenador de Velocitat Lectora</h1>
+          <div class="hero-lede-block">
+            <p class="lede">
+              Guia pràctica i interactiva per aprendre a fer servir, configurar i personalitzar l’eina de lectura ràpida paraula per paraula a l’aula i a casa, amb 12 fitxes progressives i gestió de sessions portables.
+            </p>
+            <div class="inset">
+              <div class="inset__title">Independent del nom del fitxer</div>
+              <p style="margin-bottom: 0;">
+                Aquest manual no depèn de cap nom de fitxer fix. Pots desar o reanomenar l’arxiu HTML de l’eina (per exemple, per grup, trimestre o idioma) i totes les funcions, fitxes i sessions exportades continuaran operant exactament igual.
+              </p>
+            </div>
+          </div>
+
+          <div class="button-row no-print" style="margin-top: var(--space-md);">
+            <button type="button" class="button" onclick="printFullManual()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              Imprimir tot el manual
+            </button>
+            <button type="button" class="button button--secondary" onclick="jumpToSimulator()">
+              Provar el simulador en viu
+            </button>
+          </div>
+
+          <div id="print-status" class="print-status no-print" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="manual-toc" aria-label="Índex del manual">
+          <h2 class="manual-toc__title">Contingut del manual</h2>
+          <ol class="manual-toc__list">
+            <li><a href="#apartat-1"><span class="manual-toc__num">1.</span> Introducció i objectiu pedagògic</a></li>
+            <li><a href="#apartat-2"><span class="manual-toc__num">2.</span> Com es fa servir pas a pas</a></li>
+            <li><a href="#apartat-3"><span class="manual-toc__num">3.</span> Controls principals de lectura</a></li>
+            <li><a href="#apartat-4"><span class="manual-toc__num">4.</span> Gestió de sessions de l’alumne</a></li>
+            <li><a href="#apartat-5"><span class="manual-toc__num">5.</span> 6 idees per personalitzar l’eina</a></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <!-- APARTAT 1 -->
+    <section id="apartat-1" class="manual-section" aria-labelledby="titol-apartat-1">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__num" aria-hidden="true">1</span>
+          <div>
+            <span class="section-head__meta">Apartat 1 · Marc pedagògic</span>
+            <h2 id="titol-apartat-1">Introducció i objectiu pedagògic per a infantil i cicle inicial</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary no-print" onclick="printSingleSection('apartat-1', 'Apartat 1: Introducció i objectiu pedagògic')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir aquest apartat
+        </button>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p>
+            L’<strong>Entrenador de Velocitat Lectora</strong> és una eina digital pensada perquè els infants d’Educació Infantil i Cicle Inicial automatitzin el reconeixement visual de vocals, síl·labes, paraules i frases curtes a un ritme controlat i progressiu.
+          </p>
+          <p>
+            En lloc de mostrar una pàgina plena de línies que sovint fa perdre el fil als lectors novells, l’eina presenta el text <strong>paraula per paraula</strong> dins d’un quadre de fons fosc amb lletres blanques. Aquest enfocament concentra la mirada en un únic estímul cada vegada i permet ajustar la cadència a les capacitats reals de cada alumne.
+          </p>
+
+          <h3>Objectius pedagògics i habilitats treballades</h3>
+          <ul>
+            <li><strong>Descodificació i fluïdesa lectora:</strong> passar de la lectura sil·làbica de vocals i diftongs (Fitxa 01) al reconeixement global de paraules familiars i frases completes (Fitxes 02 a 12).</li>
+            <li><strong>Lectura compartida amb el docent:</strong> llegir en veu alta el que apareix en pantalla de manera adequada, comprovant comprensió i articulació amb la mestra o el mestre.</li>
+            <li><strong>Autoregulació del ritme:</strong> aprendre a modificar la velocitat de lectura per trobar un equilibri entre rapidesa i comprensió.</li>
+            <li><strong>Competència digital inicial:</strong> seleccionar exercicis, introduir text o copiar i enganxar continguts, desplaçar-se per la pantalla, activar suports de veu i desar l’activitat pròpia.</li>
+            <li><strong>Hàbit d’avaluació i constància:</strong> registrar la velocitat assolida en cada sessió i combinar la lectura amb una activitat final lúdica o de recerca (puzles, jocs de lògica, càlcul, dibuix o descoberta cultural).</li>
+          </ul>
+        </div>
+
+        <aside>
+          <div class="key-figure">
+            <div class="key-figure__label">Itinerari complet</div>
+            <div class="key-figure__value">12 fitxes</div>
+            <p class="key-figure__desc">Seqüència progressiva des de vocals i diftongs fins a dígrafs complexos i frases llargues.</p>
+          </div>
+          <div class="key-figure">
+            <div class="key-figure__label">Velocitat base de referència</div>
+            <div class="key-figure__value">40–100 PPM</div>
+            <p class="key-figure__desc">Inici recomanat entre 40 i 60 paraules per minut (nivells 20–30) i consolidació a 100 PPM (nivell 50).</p>
+          </div>
+          <div class="inset">
+            <div class="inset__title">Rúbrica d’aula de referència</div>
+            <p style="margin-bottom: 0;">
+              Cada fitxa original avalua vuit o nou passos concrets: obrir l’eina, preparar o enganxar el text, posar en marxa la reproducció, ajustar la velocitat, llegir adequadament amb el docent, registrar la velocitat utilitzada i completar l’activitat complementària.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- APARTAT 2 -->
+    <section id="apartat-2" class="manual-section" aria-labelledby="titol-apartat-2">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__num" aria-hidden="true">2</span>
+          <div>
+            <span class="section-head__meta">Apartat 2 · Guia operativa i 12 fitxes</span>
+            <h2 id="titol-apartat-2">Com es fa servir pas a pas</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary no-print" onclick="printSingleSection('apartat-2', 'Apartat 2: Com es fa servir pas a pas')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir aquest apartat
+        </button>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <div>
+            <h3 class="step-item__title">Obre l’eina al navegador</h3>
+            <p>
+              Fes doble clic sobre l’arxiu HTML de l’Entrenador de Velocitat Lectora (funciona amb qualsevol nom de fitxer, encara que l’hagis reanomenat). No cal connexió a internet un cop desat a l’ordinador o tauleta de l’aula.
+            </p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <div>
+            <h3 class="step-item__title">Tria una fitxa del llistat o introdueix text lliure</h3>
+            <p>
+              Al selector principal trobaràs les <strong>12 fitxes progressives</strong> (de <code>EXERCICI_lectura_01</code> a <code>EXERCICI_lectura_12</code>). Quan en selecciones una, el seu text es carrega automàticament. Si vols crear un exercici nou, escriu o enganxa qualsevol llista de paraules o frases dins el camp de <strong>text lliure</strong>.
+            </p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <div>
+            <h3 class="step-item__title">Observa el quadre de fons fosc amb lletres blanques</h3>
+            <p>
+              Prem el botó d’inici perquè les paraules vagin apareixent d’una en una al centre del <strong>quadre de lectura fosc</strong>. El contrast alt (lletres blanques sobre fons negre) redueix l’enlluernament de la pantalla, evita que l’alumne salti de línia i facilita el focus visual en cada mot.
+            </p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">4</span>
+          <div>
+            <h3 class="step-item__title">Ajusta el ritme i completa l’activitat final</h3>
+            <p>
+              Si les paraules passen massa de pressa o massa a poc a poc, pausa o ajusta el regulador de velocitat i la grandària de la lletra. En acabar la lectura davant del docent, l’alumne anota la velocitat assolida i realitza l’activitat de tancament vinculada a la fitxa.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <h3>Les 12 fitxes de lectura progressiva (fonts del curs)</h3>
+      <p class="hint">
+        Fes clic a qualsevol fitxa per carregar-la al simulador interactiu d’aquest manual i veure’n el text complet i l’activitat complementària associada.
+      </p>
+
+      <div id="sheets-grid" class="sheet-grid" role="list"></div>
+
+      <details>
+        <summary>Veure la taula resum de totes 12 fitxes (objectiu fonètic i activitat complementària)</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fitxa</th>
+                <th>Contingut lingüístic principal</th>
+                <th>Activitat complementària</th>
+                <th class="num-col">Paraules</th>
+              </tr>
+            </thead>
+            <tbody id="sheets-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- INTERACTIVE LIVE SIMULATOR -->
+      <div id="simulador-en-viu" class="simulator-shell">
+        <div class="simulator-shell__header">
+          <div>
+            <span class="status-tag">Simulador interactiu integrat</span>
+            <h3 style="margin: var(--space-xs) 0 0 0;">Prova en viu: quadre de lectura fons fosc i text lliure</h3>
+          </div>
+          <span id="sim-active-label" class="hint" style="margin: 0; font-weight: 700;">Fitxa 01 carregada</span>
+        </div>
+
+        <div class="simulator-grid">
+          <!-- Left: Dark reading box + playback controls -->
+          <div>
+            <div class="reader-stage" aria-live="off">
+              <div class="reader-stage__meta">
+                <span id="sim-counter">Paraula 0 de 0</span>
+                <span id="sim-speed-badge">Nivell 30 · 60 PPM</span>
+              </div>
+              <div id="reader-word" class="reader-stage__word">Preparat</div>
+              <div class="reader-stage__progress" aria-hidden="true">
+                <div id="reader-progress-fill" class="reader-stage__progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="button-row no-print" style="margin-top: var(--space-md);">
+              <button type="button" id="btn-sim-play" class="button" onclick="togglePlayback()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Iniciar lectura
+              </button>
+              <button type="button" class="button button--secondary" onclick="stepWord(-1)">
+                Anterior
+              </button>
+              <button type="button" class="button button--secondary" onclick="stepWord(1)">
+                Següent
+              </button>
+              <button type="button" class="button button--secondary" onclick="resetPlayback()">
+                Reiniciar
+              </button>
+            </div>
+            <p id="sim-playback-note" class="hint" style="margin-top: var(--space-sm); margin-bottom: 0;">
+              Prem «Iniciar lectura» per veure com apareixen les paraules d’una en una sobre fons fosc.
+            </p>
+          </div>
+
+          <!-- Right: Sheet selector + Free text input -->
+          <div class="no-print">
+            <div class="field-group">
+              <label class="field-label" for="sheet-select">Tria una fitxa del llistat (1–12)</label>
+              <select id="sheet-select" class="select-input" onchange="selectSheetById(this.value)"></select>
+            </div>
+
+            <div id="custom-text-group" class="field-group">
+              <label class="field-label" for="custom-text-input">Entrada de text lliure (o edita la fitxa)</label>
+              <span class="field-hint">Pots escriure paraules separades per comes o espais per crear un exercici nou a l’instant.</span>
+              <span id="custom-text-error" class="field-error">Escriu almenys una paraula per poder iniciar la lectura.</span>
+              <textarea id="custom-text-input" class="textarea-input" oninput="handleCustomTextInput()"></textarea>
+            </div>
+
+            <div class="button-row">
+              <button type="button" class="button button--secondary" onclick="clearCustomText()">
+                Buidar per escriure text nou
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTAT 3 -->
+    <section id="apartat-3" class="manual-section" aria-labelledby="titol-apartat-3">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__num" aria-hidden="true">3</span>
+          <div>
+            <span class="section-head__meta">Apartat 3 · Configuració i accessibilitat</span>
+            <h2 id="titol-apartat-3">Controls principals: velocitat, grandària i veu alta</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary no-print" onclick="printSingleSection('apartat-3', 'Apartat 3: Controls principals')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir aquest apartat
+        </button>
+      </div>
+
+      <p>
+        L’eina disposa de tres controls essencials pensats per adaptar cada sessió a l’edat, la destresa visual i el moment d’aprenentatge de cada infant. Els controls interactius de sota modifiquen directament el simulador de l’Apartat 2 perquè en comprovis l’efecte.
+      </p>
+
+      <!-- Live synchronized controls -->
+      <div class="simulator-shell no-print" style="margin-top: var(--space-md);">
+        <h3 style="margin-top: 0;">Prova dels tres controls principals</h3>
+        <div class="controls-panel" style="border-top: 0; padding-top: 0; margin-top: 0;">
+          <div class="field-group" style="margin-bottom: 0;">
+            <label class="field-label" for="ctrl-speed">
+              Regulador de velocitat (0–100)
+              <span id="out-speed" class="control-readout">30 (60 PPM)</span>
+            </label>
+            <span class="field-hint">50 equival a 100 paraules per minut (PPM).</span>
+            <input type="range" id="ctrl-speed" class="range-input" min="0" max="100" step="1" value="30" oninput="updateSpeedFromSlider(this.value)">
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <label class="field-label" for="ctrl-size">
+              Regulador de grandària del text
+              <span id="out-size" class="control-readout">44 px</span>
+            </label>
+            <span class="field-hint">Ajusta la mida de les lletres dins del quadre fosc (24–72 px).</span>
+            <input type="range" id="ctrl-size" class="range-input" min="24" max="72" step="2" value="44" oninput="updateSizeFromSlider(this.value)">
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <span class="field-label">Lectura en veu alta</span>
+            <span class="field-hint">Activa o desactiva la síntesi de veu en català mentre apareix cada paraula.</span>
+            <button type="button" id="btn-tts-toggle" class="button button--secondary" aria-pressed="false" onclick="toggleReadAloud()">
+              Veu alta: Desactivada
+            </button>
+            <p id="tts-status-note" class="hint" style="margin-top: var(--space-xs); margin-bottom: 0;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top: var(--space-lg);">
+        <div>
+          <h3>1. Regulador de velocitat (escala de 0 a 100)</h3>
+          <p>
+            El regulador lineal transforma un valor senzill de <strong>0 a 100</strong> en paraules per minut reals segons la regla <code>PPM = nivell × 2</code> (amb un mínim segur per a lectura lenta o pausa al valor 0). Així, els infants només han de recordar un número senzill entre 0 i 100 mentre el docent disposa del càlcul exacte en PPM.
+          </p>
+          <ul>
+            <li><strong>Valor 20 (40 PPM):</strong> velocitat d’inici tranquil·la per a vocals i primeres síl·labes d’Infantil.</li>
+            <li><strong>Valor 30 (60 PPM):</strong> velocitat de referència habitual a les fitxes de Cicle Inicial.</li>
+            <li><strong>Valor 50 (100 PPM):</strong> punt mitjà del regulador; objectiu de fluïdesa consolidada.</li>
+            <li><strong>Valors 75–100 (150–200 PPM):</strong> reptes avançats d’agilitat visual per a paraules conegudes.</li>
+          </ul>
+
+          <h3>2. Regulador de grandària del text</h3>
+          <p>
+            Permet ampliar o reduir la mida de la lletra al quadre fosc. A <strong>Educació Infantil</strong> convé treballar amb mides grans (52–72 px) per reforçar el traç de cada lletra. A <strong>Cicle Inicial</strong>, quan les fitxes inclouen paraules llargues com <em>hipopòtam</em> o <em>rentadora</em>, una mida mitjana (38–48 px) evita que la paraula es trenqui en dues línies.
+          </p>
+
+          <h3>3. Activació / desactivació de la lectura en veu alta</h3>
+          <p>
+            Amb un sol clic s’activa o desactiva la lectura oral automàtica. Quan està <strong>activada</strong>, l’eina pronuncia cada paraula en el moment que es mostra en pantalla, creant un pont multisensorial entre grafema i fonema. Quan està <strong>desactivada</strong>, l’alumne llegeix en silenci o en veu alta davant del docent sense ajuda sonora.
+          </p>
+        </div>
+
+        <div>
+          <h3>Taula d’equivalències velocitat ↔ PPM</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Regulador</th>
+                  <th>PPM</th>
+                  <th>Temps / paraula</th>
+                  <th>Ús recomanat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>0</strong></td>
+                  <td>Pausa / pas manual</td>
+                  <td>—</td>
+                  <td>Lectura guiada mot a mot</td>
+                </tr>
+                <tr>
+                  <td><strong>20</strong></td>
+                  <td>40 PPM</td>
+                  <td>1,50 s</td>
+                  <td>Infantil (Fitxa 01–02)</td>
+                </tr>
+                <tr>
+                  <td><strong>30</strong></td>
+                  <td>60 PPM</td>
+                  <td>1,00 s</td>
+                  <td>Referència base de fitxes</td>
+                </tr>
+                <tr>
+                  <td><strong>40</strong></td>
+                  <td>80 PPM</td>
+                  <td>0,75 s</td>
+                  <td>Cicle Inicial en progrés</td>
+                </tr>
+                <tr>
+                  <td><strong>50</strong></td>
+                  <td><strong>100 PPM</strong></td>
+                  <td><strong>0,60 s</strong></td>
+                  <td><strong>Punt central: lectura fluida</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>75</strong></td>
+                  <td>150 PPM</td>
+                  <td>0,40 s</td>
+                  <td>Repàs ràpid de vocabulari</td>
+                </tr>
+                <tr>
+                  <td><strong>100</strong></td>
+                  <td>200 PPM</td>
+                  <td>0,30 s</td>
+                  <td>Repte d’entrenament màxim</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTAT 4 -->
+    <section id="apartat-4" class="manual-section" aria-labelledby="titol-apartat-4">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__num" aria-hidden="true">4</span>
+          <div>
+            <span class="section-head__meta">Apartat 4 · Seguiment i portabilitat</span>
+            <h2 id="titol-apartat-4">Gestió de sessions: alumne, guardar, exportar i importar</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary no-print" onclick="printSingleSection('apartat-4', 'Apartat 4: Gestió de sessions')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir aquest apartat
+        </button>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p>
+            A les aules d’Informàtica o amb tauletes compartides, diferents infants fan servir el mateix dispositiu i l’arxiu HTML es pot copiar o reanomenar d’un curs a un altre. Per això l’eina separa les dades de cada alumne en <strong>fitxers de sessió portables</strong>.
+          </p>
+
+          <h3>Funcions de la barra de sessió</h3>
+          <ul class="summary-list">
+            <li class="summary-list__row">
+              <span class="summary-list__key">Camp del nom de l’alumne</span>
+              <span class="summary-list__val">Identifica l’infant abans de desar o exportar.</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">Botó «Guardar»</span>
+              <span class="summary-list__val">Registra a l’instant la configuració actual, el text i la velocitat.</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">Botó «Exportar»</span>
+              <span class="summary-list__val">Descarrega un fitxer anomenat amb el nom de l’alumne i la data (ex.: <code>Laia_2026-12-20.json</code>).</span>
+            </li>
+            <li class="summary-list__row">
+              <span class="summary-list__key">Botó «Importar»</span>
+              <span class="summary-list__val">Recupera qualsevol sessió desada prèviament i restaura els paràmetres exactes.</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside>
+          <div class="inset inset--positive">
+            <div class="inset__title">Convenció de nom automàtica</div>
+            <p style="margin-bottom: 0;">
+              Quan exportes una sessió, l’eina genera el nom del fitxer combinant el <strong>nom de l’alumne</strong> i la <strong>data del dia</strong> (<code>NomAlumne_AAAA-MM-DD.json</code>). Això facilita arxivar el progrés setmanal a la carpeta de classe sense sobrescriure sessions anteriors.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE SESSION MANAGER DEMO -->
+      <div class="simulator-shell no-print" style="margin-top: var(--space-lg);">
+        <h3 style="margin-top: 0;">Espai interactiu de gestió de sessions</h3>
+        <p class="hint">
+          Introdueix un nom d’alumne per provar com es desa, s’exporta amb nom i data, i es torna a importar una sessió amb els paràmetres actuals del simulador.
+        </p>
+
+        <div class="session-form-row">
+          <div id="student-name-group" class="field-group" style="margin-bottom: 0;">
+            <label class="field-label" for="student-name-input">Nom de l’alumne</label>
+            <span id="student-name-error" class="field-error">Escriu el nom de l’alumne abans de guardar o exportar la sessió.</span>
+            <input type="text" id="student-name-input" class="text-input" value="" oninput="clearStudentNameError()">
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="button button--secondary" onclick="saveCurrentSession()">
+              Guardar sessió
+            </button>
+            <button type="button" class="button button--secondary" onclick="exportCurrentSession()">
+              Exportar sessió
+            </button>
+            <button type="button" class="button button--secondary" onclick="triggerImportFile()">
+              Importar sessió
+            </button>
+            <input type="file" id="import-session-file" accept=".json,.txt" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;" onchange="importSessionFile(this)">
+          </div>
+        </div>
+
+        <div id="session-feedback" class="inset" style="display: none; margin-top: var(--space-md);" role="status" aria-live="polite"></div>
+
+        <div style="margin-top: var(--space-lg);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <h4 style="margin: 0; font-size: 1.0625rem; font-weight: 800;">Historial de sessions guardades</h4>
+            <button type="button" id="btn-clear-sessions" class="button button--secondary" onclick="clearSavedSessions(this)" style="min-height: 44px; font-size: 0.875rem; display: none;">
+              Esborrar historial
+            </button>
+          </div>
+          <div id="sessions-list-container" style="margin-top: var(--space-sm);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APARTAT 5 -->
+    <section id="apartat-5" class="manual-section" aria-labelledby="titol-apartat-5">
+      <div class="section-head">
+        <div class="section-head__title-wrap">
+          <span class="section-head__num" aria-hidden="true">5</span>
+          <div>
+            <span class="section-head__meta">Apartat 5 · Creativitat i autonomia</span>
+            <h2 id="titol-apartat-5">6 idees pràctiques perquè l’alumnat personalitzi l’eina</h2>
+          </div>
+        </div>
+        <button type="button" class="button button--secondary no-print" onclick="printSingleSection('apartat-5', 'Apartat 5: 6 idees per personalitzar l’eina')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Imprimir aquest apartat
+        </button>
+      </div>
+
+      <p>
+        Més enllà de seguir les 12 fitxes base, l’alumnat pot fer seva l’eina o construir-ne una versió adaptada als seus interessos. Aquestes sis propostes converteixen l’entrenament lector en un projecte personal i significatiu.
+      </p>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="idea-card">
+          <div>
+            <div class="idea-card__head">
+              <span class="step-badge" aria-hidden="true">1</span>
+              <h3 class="idea-card__title">Triar temàtica pròpia amb text lliure</h3>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              Cada infant escull un tema que l’apassioni —dinosaures, planetes, animals del bosc, esports o noms de la colla— i escriu una llista de 15 paraules i 5 frases curtes al camp de text lliure.
+            </p>
+          </div>
+          <button type="button" class="button button--secondary no-print" onclick="loadIdeaPreset('tema')">
+            Carregar exemple al simulador
+          </button>
+        </article>
+
+        <article class="idea-card">
+          <div>
+            <div class="idea-card__head">
+              <span class="step-badge" aria-hidden="true">2</span>
+              <h3 class="idea-card__title">Crear reptes de velocitat personals</h3>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              Establir una escala d’objectius setmanals: començar una fitxa a nivell 25 (50 PPM), repetir-la a nivell 35 (70 PPM) quan es llegeixi sense dubtes, i intentar el repte d’or a nivell 50 (100 PPM).
+            </p>
+          </div>
+          <button type="button" class="button button--secondary no-print" onclick="loadIdeaPreset('repte')">
+            Aplicar repte 50 (100 PPM)
+          </button>
+        </article>
+
+        <article class="idea-card">
+          <div>
+            <div class="idea-card__head">
+              <span class="step-badge" aria-hidden="true">3</span>
+              <h3 class="idea-card__title">Ajustar colors i mida a les preferències visuals</h3>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              Provar diferents mides de lletra per trobar la més còmoda sense fatiga visual. Si l’alumnat o el docent edita una versió pròpia de l’HTML, pot provar fons blau marí fosc o lletra groga sobre negre.
+            </p>
+          </div>
+          <button type="button" class="button button--secondary no-print" onclick="loadIdeaPreset('mida')">
+            Provar lletra gran (60 px)
+          </button>
+        </article>
+
+        <article class="idea-card">
+          <div>
+            <div class="idea-card__head">
+              <span class="step-badge" aria-hidden="true">4</span>
+              <h3 class="idea-card__title">Provar diferents veus o llegir en parelles</h3>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              Alternar lectures amb la veu alta activada (per escoltar l’accentuació correcta) i lectures en parella: un infant llegeix el quadre fosc i el company marca el ritme o en grava un àudio curt per autoavaluar-se.
+            </p>
+          </div>
+          <button type="button" class="button button--secondary no-print" onclick="loadIdeaPreset('veu')">
+            Activar veu alta de prova
+          </button>
+        </article>
+
+        <article class="idea-card">
+          <div>
+            <div class="idea-card__head">
+              <span class="step-badge" aria-hidden="true">5</span>
+              <h3 class="idea-card__title">Dissenyar la seva pròpia «Fitxa 13»</h3>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              Seguint el patró de les 12 fitxes del manual, dissenyar una Fitxa 13 en tres parts: 12 paraules d’un mateix so o camp semàntic, 6 frases curtes i un repte final creatiu per compartir amb la classe.
+            </p>
+          </div>
+          <button type="button" class="button button--secondary no-print" onclick="loadIdeaPreset('fitxa13')">
+            Carregar plantilla Fitxa 13
+          </button>
+        </article>
+
+        <article class="idea-card">
+          <div>
+            <div class="idea-card__head">
+              <span class="step-badge" aria-hidden="true">6</span>
+              <h3 class="idea-card__title">Portar un diari de progrés exportant sessions</h3>
+            </div>
+            <p style="margin-top: var(--space-sm);">
+              Cada divendres, escriure el nom propi, guardar i exportar la sessió amb la data del dia. Al final del trimestre es crea una carpeta personal que mostra l’evolució des de les primeres vocals fins a les frases llargues.
+            </p>
+          </div>
+          <button type="button" class="button button--secondary no-print" onclick="scrollToSessions()">
+            Anar al gestor de sessions
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <footer class="manual-footer">
+      <p style="margin-bottom: var(--space-xs);">
+        <strong>Fonts pedagògiques:</strong> Seqüència de les 12 fitxes d’entrenament lector (<code>EXERCICI_lectura_01</code> a <code>EXERCICI_lectura_12</code>), rúbriques d’activitat i habilitats digitals per a Educació Infantil i Cicle Inicial.
+      </p>
+      <p style="margin-bottom: 0;">
+        Manual elaborat per imprimir-se sencer o per apartats individuals sense vinculació a cap nom de fitxer fix.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SHEETS = [
+      {
+        id: `01`,
+        code: `EXERCICI_lectura_01`,
+        title: `Fitxa 01 · Vocals i diftongs`,
+        focus: `Vocals aïllades i combinacions vocàliques (ai, au, eu, ou, ui)`,
+        activity: `Puzle de la formiga`,
+        text: `a, e, ou, i, ou, o, u, o, ai, ou, au, ui, ou, ai, ui, au, ui, au, ou, ou, ai, ou, au, ui, ou, ai, ui, au, ui, au, ai, ui, ou, ui, ai, au, ai, ou, ui, au, a, e, au, ui, eu, a, e, u, au, ou, u, a, o, e, ui, eu, a`
+      },
+      {
+        id: `02`,
+        code: `EXERCICI_lectura_02`,
+        title: `Fitxa 02 · Sons P, L, M`,
+        focus: `Paraules curtes amb P, L, M i primeres oracions simples`,
+        activity: `Puzle del camaleó`,
+        text: `pi, peu, Pau, pou, pupa, piu, pipí, papa, pop, pipa, pa, Pep, ala, Lola, Laia, lila, polo, pala, pila, lupa, oli, Pol, pela, plou, poma, mapa, mà, miau, mula, mal, Milú, molí, mula, meu, mel, meló, mama, mal, ploma, La mama mima la Laia. El papa pela el meló. En Pep pela la poma. La Lola mou la mà.`
+      },
+      {
+        id: `03`,
+        code: `EXERCICI_lectura_03`,
+        title: `Fitxa 03 · Sons S, N, D`,
+        focus: `Paraules i frases curtes amb S, N, D i articles`,
+        activity: `Puzle del lleó`,
+        text: `sala, sola, sol, seu, sis, sopa, sal, suma, músic, pes, os, És la pala de la Paula. nen, nus, ona, piano, nena, Neus, poni, niu, mona, neu, El nen suma. La nena sopa. El nen mou el peu. La Neus seu. La Laia mima la nina. El nen pela la poma. dau, dòmino, seda, dos, deu, dona, didal, indi, El nen dina. Un indi seu. La mama neda. El dau és lila. La sopa és salada. El didal és nou. El nen dóna la poma. La nena diu adéu. La pala és del nen. El dau és de la nena. És el didal de la dona. El nen demana la poma.`
+      },
+      {
+        id: `04`,
+        code: `EXERCICI_lectura_04`,
+        title: `Fitxa 04 · Sons C (ca, co, cu) i CL`,
+        focus: `Oclusiva velar sorda C, grup CL i oracions quotidianes`,
+        activity: `Crear una caricatura digital i posar-li nom`,
+        text: `copa, coca, cama, col, mosca, camí, capsa, suc, cuina, cap, cua, escola, copa, escala, cuc, sac, camió, clau, clip, El camió és meu. La copa és lila. La coca és seca. El nen cau. La cuca camina. La dona cus el sac. La mama cou. La nena cuida la nina. El nen cau de cul. La nena copia. El músic seu. El nen demana coca. La mama moca la nena. El músic mou el piano. En Pau copia la suma. El camió del nen és nou.`
+      },
+      {
+        id: `05`,
+        code: `EXERCICI_lectura_05`,
+        title: `Fitxa 05 · Lletra T i grup PL`,
+        focus: `Paraules amb T inicial/final, grup PL i frases d’acció`,
+        activity: `Joc de vaixells amb les taules de multiplicar del 3 i 4`,
+        text: `tela, teula, nit, lot, tele, maleta, moto, set, taula, taló, tap, estel, pinta, pilota, pot, dit, sot, nit, patinet, pastís, pitet, taula, La Paula té mal a la mà. La nena és alta. El pa és tou. La copa és neta. El pot és meu. La pilota és maca. El pastís és tou. El nen patina. La moto peta. El músic toca. La Paula tus. La Neus canta. La Laia salta. En Toni té tos. El nen tanca la maleta. La nena tasta el pastís. El nen estima la tieta. En Pau tapa el sot. És un plat petit. La nena tanca la tele. El papa tanca el pot. En Pep té mal al dit. Els nens són al pati. La planta és alta.`
+      },
+      {
+        id: `06`,
+        code: `EXERCICI_lectura_06`,
+        title: `Fitxa 06 · Lletra B i grup BL`,
+        focus: `Sons B i BL en paraules i frases de la vida diària`,
+        activity: `Sopes de lletres`,
+        text: `Alba, sabó, bata, bota, bastó, balena, sabata, bec, timbal, El nen busca la pilota. En Pep toca el timbal. En Toni beu. La nena demana el sabó. La mama cus el botó. La Neus es posa les botes. En Toni salta el tub. El papa busca bolets al bosc. El papa buida el sac al camió. La mama posa les botes al nen. En Pau seu a la butaca. El nen es tapa la boca amb la mà. En Bernat busca la pilota. El botó és blau. El blat és sec. El bastó és blanc.`
+      },
+      {
+        id: `07`,
+        code: `EXERCICI_lectura_07`,
+        title: `Fitxa 07 · R, RR i grups PR, DR, CR, TR, BR`,
+        focus: `R forta, R suau, doble RR i grups consonàntics amb R`,
+        activity: `Crear un dibuix digital i imprimir-lo a PDF`,
+        text: `Marta, torre, pera, sucre, rata, raïm, roca, roda, roba, serra, barret, sorra, carro, terrat, arròs, ràdio, pissarra, pera, cara, pirata, pintura, diari, cadira, barana, paperera, porta, carta, pernil, barca, corbata, pintor, cuiner, bomber, carter, sabater, paret, caramel, armari, pare, mare, torero, rentadora, prat, pruna, pedra, drac, drap, creu, cromo, tres, cabra, branca, La dona escolta la ràdio. En Ramon esborra la pissarra. En Pau té una samarreta marró. La Rosa renta la roba. En Roc té un carretó ple de sorra. El papa serra fustes. El papa es posa el barret al cap. La Laia demana més arròs. La mama posa el ram a la taula. En Pep corre i cau a terra. La Cora es renta el cap. El gos enterra un os amb les potes. Les peres són madures. La Neus porta un ram a la mare. Les cadires són altes. La Rosa porta el diari al pare. Els caramels són bons. La paperera és buida. La mare torra pa per la Núria. La Teresa porta una corona. El cuiner és a la cuina. L’Eli posa els cordons a les sabates. En Carles seu a la cadira i mira la tele. Els nens esperen l’autobús a la parada. En Daniel té la cara bruta de nata. Els nens sopen una truita de pernil. Les cabres pasturen a la vora del riu. Els cromos de la Laia són damunt la taula.`
+      },
+      {
+        id: `08`,
+        code: `EXERCICI_lectura_08`,
+        title: `Fitxa 08 · Lletres H, LL, QU, V`,
+        focus: `H muda, dígraf LL, grup QU i consonant V`,
+        activity: `Jugar al 4 en ratlla contra l’ordinador`,
+        text: `Home, hort, herba, hipopòtam, hivern, hotel, Hi ha molts nens al pati. Hem pintat un mural. És hora d’anar al pati. L’Helena ha arribat a les deu. lluna, llum, llac, llenties, llapis, llauna, lleó, poll, anell, camell, conill, martell, mirall, cullera, pastilla, ulleres, paella, abella, titella, llesca, coll, Lluís, llet, lloro, llit, tall, orelles, Torelló, ull, quilo, esquirol, tomàquet, quiosc, paquet, mosquit, quatre, quadre, quadrat, quaranta, Miquel, És un quilo de pa. És un tomàquet madur. Són quatre pomes. És un paquet de pipes. És una taula quadrada. A la sala hi ha un quadre. És el quaranta-dos. verd, vestit, avi, violí, vuit, cavall, tovallola, vi, Eva, vermell, vaca, vedell, ovella, valent, verdura, àvia, revista, avellana, És el vestit de la Sònia. És el violí d’en Pau. És un cavall blanc. És una tovallola neta.`
+      },
+      {
+        id: `09`,
+        code: `EXERCICI_lectura_09`,
+        title: `Fitxa 09 · Lletra F, FL i dígraf NY`,
+        focus: `Fricativa F, grup FL i dígraf palatal NY`,
+        activity: `Crear una cara amb programa de retrat i desar en PDF`,
+        text: `fil, fum, flam, foc, fil, fulla, faldilla, forn, elefant, estufa, semàfor, bufanda, botifarra, baldufa, Ferran, Fina, forn, família, feina, farina, fideus, sofà, flauta, flor, fruita, fred, És una bufanda de llana. És la baldufa d’en Lluís. El semàfor és vell. L’estufa escalfa molt. La Clara toca la flauta. Avui hi ha flam per postres. banyera, lluny, pinya, canya, senyal, banyes, aranya, llenya, pany, puny, bony, castanya, banyera, muntanya, banyador, És un senyal de trànsit. És un munt de llenya seca. És una canya de pescar. Són castanyes torrades. És una pinya plena de pinyons. És una aranya peluda. La banyera és plena. Hi ha una plata de bunyols de crema. És el pany de la porta. Hi ha un bony a la porta del camió.`
+      },
+      {
+        id: `10`,
+        code: `EXERCICI_lectura_10`,
+        title: `Fitxa 10 · Sons G, GU, GR, GÜ`,
+        focus: `G forta/suau, dígraf GU, grup GR i dièresi GÜ`,
+        activity: `Escolta i comprensió oral d’una narració interactiva`,
+        text: `gat, tigre, gàbia, galetes, gall, goma, gos, agulla, cangur, margarida, formiga, regadora, àguila, Guillem, guineu, guinyol, mantega, guitarra, església, antiga, globus, gris, grua, grill, negre, regle, llarg, granota, guants, groc, aigua, guàrdia, guardiola, paraigües, aigüera, pingüí, regal, El gat té el pèl fi i la cua llarga. El canari no és a la gàbia. Les galetes són de mantega. El gall canta quiquiriquic. La goma és tova i esborra molt bé. El gat i el gos es barallen. L’agulla està enfilada amb fil blau. La formiga porta pa al niu. El cangur porta el cangur petit a la bossa. Hi ha moltes margarides a ca la florista. La Neus rega les flors de la classe. La Guillermina cada dia toca la guitarra. La guineu té una cua molt llarga. La Guida ha guanyat la cursa de sacs. A la festa hem rebentat globus grocs i vermells. A la guardiola hi ha deu euros.`
+      },
+      {
+        id: `11`,
+        code: `EXERCICI_lectura_11`,
+        title: `Fitxa 11 · Sons Ç, CE/CI, SS i J/G`,
+        focus: `S sorda (ç, c, ss) i sons palatals (j, ge, gi)`,
+        activity: `Explorar castells medievals de Catalunya i comentar el preferit`,
+        text: `llaç, llençol, plaça, bicicleta, ocell, cireres, ceba, pastisser, cassola, bossa, pallasso, pissarra, tassa, cim, cinturó, força, braç, farmàcia, estació, Cèlia, cella, cistell, calçat, caçador, La tassa és plena de llet. La Laura escriu a la pissarra. És el pallasso del circ. A la cassola hi ha macarrons. El pastisser fa un tortell. En Pere té molta força. L’avi té cebes a l’hort. El cistell és ple de cireres. L’ocell és a la gàbia i refila. És una bicicleta de muntanya. A la plaça hi ha bancs per seure. El llençol s’asseca al sol. La Mercè porta un llaç a la cintura. Hi ha disset panets. Els nens canten una cançó a la classe de música. joc, jardí, mitjons, pluja, taronja, gerro, girafa, gelat, gira-sol, jersei, gegants, gimnàs, formatge, juliol, juny, platja, dijous, El joc de bitlles és de fusta. El jardí és ple de flors. Els mitjons són de llana. Avui plou i cau pluja menuda. La taronja és molt sucosa. La girafa té el coll molt llarg. Vull menjar un gelat de llimona. El jersei nou és mol calent. El gira-sol té moltes pipes. He comprat un gerro de vidre. Els gegants ballen per la festa major. Menjo formatge de bola.`
+      },
+      {
+        id: `12`,
+        code: `EXERCICI_lectura_12`,
+        title: `Fitxa 12 · S sonora / Z i X / IX`,
+        focus: `S sonora entre vocals, lletra Z, X i dígraf IX`,
+        activity: `Explorar meridians i paral·lels i explicar-ho al professorat`,
+        text: `pinzell, música, masia, zebra, camisa, zoo, rosa, zero, casa, ase, dipòsit, rosa, benzina, esmorzar, onze, magatzem, dotze, L’ase és petit i gris. El dipòsit està ple fins a la meitat. La masia és al mig d’un pla. La Rosa és al jardí. La resta dóna zero. Al zoo hi ha molts animals. La zebra té la pell ratllada. El pinzell pinta molt bé. El pare posa benzina al camió. A les onze anem al pati. planxa, xofer, cotxe, motxilla, dutxa, Xavier, dibuix, maduixa, peix, aixeta, xocolata, xurreria, xiulet, bruixa, taxi, excursió, L’Aleix planxa la roba. El xofer del taxi xiula una cançó. És un cotxe molt ràpid. En Xavier es dutxa cada matí. Demà per anar d’excursió portaré l’entrepà a la motxilla. La Raquel dibuixa a la pissarra. Les maduixes són bones. La Xènia té un peix de colors. Hi ha l’aixeta oberta. Cada dia bereno pa amb xocolata. L’àrbitre té un xiulet. A la xurreria venen xurros i patates. La bruixa és dolenta.`
+      }
+    ];
+
+    const appState = {
+      selectedSheetId: `01`,
+      customText: SHEETS[0].text,
+      speedLevel: 30,
+      fontSizePx: 44,
+      readAloud: false,
+      studentName: ``,
+      savedSessions: [],
+      words: [],
+      currentIndex: 0,
+      isPlaying: false,
+      timerId: null
+    };
+
+    function tokenizeText(raw) {
+      if (!raw) return [];
+      return raw
+        .replace(/\n+/g, ` `)
+        .split(/[\s]+/)
+        .map(function (token) { return token.trim(); })
+        .filter(function (token) { return token.length > 0; });
+    }
+
+    function speedLevelToPpm(level) {
+      const n = Number(level);
+      if (isNaN(n) || n <= 0) return 0;
+      return Math.round(n * 2);
+    }
+
+    function speedLevelToIntervalMs(level) {
+      const ppm = speedLevelToPpm(level);
+      if (ppm <= 0) return 0;
+      return Math.round(60000 / ppm);
+    }
+
+    function formatTodayIso() {
+      const d = new Date();
+      const yyyy = String(d.getFullYear());
+      const mm = String(d.getMonth() + 1).padStart(2, `0`);
+      const dd = String(d.getDate()).padStart(2, `0`);
+      return yyyy + `-` + mm + `-` + dd;
+    }
+
+    function sanitizeFilenamePart(name) {
+      return name
+        .trim()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/[^a-zA-Z0-9_-]+/g, `_`)
+        .replace(/^_+|_+$/g, ``) || `alumne`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedSheetId: appState.selectedSheetId,
+            customText: appState.customText,
+            speedLevel: appState.speedLevel,
+            fontSizePx: appState.fontSizePx,
+            readAloud: appState.readAloud,
+            studentName: appState.studentName,
+            savedSessions: appState.savedSessions
+          });
+        } catch (err) {
+          /* Ignore transient host persistence errors */
+        }
+      }
+    }
+
+    function renderSheetsList() {
+      const grid = document.getElementById(`sheets-grid`);
+      const select = document.getElementById(`sheet-select`);
+      const tbody = document.getElementById(`sheets-table-body`);
+
+      if (grid) {
+        grid.innerHTML = ``;
+        SHEETS.forEach(function (sheet) {
+          const card = document.createElement(`article`);
+          card.className = `sheet-card` + (appState.selectedSheetId === sheet.id ? ` is-selected` : ``);
+          card.setAttribute(`role`, `listitem`);
+
+          const tokens = tokenizeText(sheet.text);
+          const preview = tokens.slice(0, 7).join(` `) + `…`;
+
+          card.innerHTML =
+            `<div>` +
+            `<div class="sheet-card__code">` + sheet.code + `</div>` +
+            `<h4 class="sheet-card__title">` + sheet.title + `</h4>` +
+            `<p class="sheet-card__sample">` + preview + `</p>` +
+            `</div>` +
+            `<div>` +
+            `<p class="hint" style="margin-bottom: var(--space-sm); font-size: 0.875rem;">Activitat: ` + sheet.activity + `</p>` +
+            `<button type="button" class="button button--secondary no-print" style="width: 100%; min-height: 44px;" onclick="selectSheetById('` + sheet.id + `', true)">` +
+            (appState.selectedSheetId === sheet.id ? `Fitxa carregada` : `Carregar al simulador`) +
+            `</button>` +
+            `</div>`;
+          grid.appendChild(card);
+        });
+      }
+
+      if (select) {
+        select.innerHTML = ``;
+        SHEETS.forEach(function (sheet) {
+          const opt = document.createElement(`option`);
+          opt.value = sheet.id;
+          opt.textContent = sheet.title + ` (` + sheet.code + `)`;
+          if (appState.selectedSheetId === sheet.id) opt.selected = true;
+          select.appendChild(opt);
+        });
+        const customOpt = document.createElement(`option`);
+        customOpt.value = `custom`;
+        customOpt.textContent = `Text lliure personalitzat`;
+        if (appState.selectedSheetId === `custom`) customOpt.selected = true;
+        select.appendChild(customOpt);
+      }
+
+      if (tbody) {
+        tbody.innerHTML = ``;
+        SHEETS.forEach(function (sheet) {
+          const tr = document.createElement(`tr`);
+          const count = tokenizeText(sheet.text).length;
+          tr.innerHTML =
+            `<td><strong>` + sheet.title + `</strong><br><span class="hint" style="font-size: 0.8125rem;">` + sheet.code + `</span></td>` +
+            `<td>` + sheet.focus + `</td>` +
+            `<td>` + sheet.activity + `</td>` +
+            `<td class="num-col">` + count + `</td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    function updateSimulatorDisplay() {
+      appState.words = tokenizeText(appState.customText);
+      if (appState.currentIndex >= appState.words.length) {
+        appState.currentIndex = 0;
+      }
+
+      const wordEl = document.getElementById(`reader-word`);
+      const counterEl = document.getElementById(`sim-counter`);
+      const speedBadgeEl = document.getElementById(`sim-speed-badge`);
+      const progressEl = document.getElementById(`reader-progress-fill`);
+      const activeLabelEl = document.getElementById(`sim-active-label`);
+
+      if (wordEl) {
+        wordEl.style.fontSize = appState.fontSizePx + `px`;
+        if (appState.words.length === 0) {
+          wordEl.textContent = `Sense text`;
+        } else {
+          wordEl.textContent = appState.words[appState.currentIndex];
+        }
+      }
+
+      if (counterEl) {
+        const displayIdx = appState.words.length > 0 ? appState.currentIndex + 1 : 0;
+        counterEl.textContent = `Paraula ` + displayIdx + ` de ` + appState.words.length;
+      }
+
+      if (speedBadgeEl) {
+        const ppm = speedLevelToPpm(appState.speedLevel);
+        speedBadgeEl.textContent = ppm > 0
+          ? `Nivell ` + appState.speedLevel + ` · ` + ppm + ` PPM`
+          : `Nivell 0 · Pas manual`;
+      }
+
+      if (progressEl) {
+        const pct = appState.words.length > 0
+          ? Math.round(((appState.currentIndex + 1) / appState.words.length) * 100)
+          : 0;
+        progressEl.style.width = pct + `%`;
+      }
+
+      if (activeLabelEl) {
+        if (appState.selectedSheetId === `custom`) {
+          activeLabelEl.textContent = `Text lliure personalitzat`;
+        } else {
+          const found = SHEETS.find(function (s) { return s.id === appState.selectedSheetId; });
+          activeLabelEl.textContent = found ? found.title : `Fitxa seleccionada`;
+        }
+      }
+    }
+
+    function speakWord(word) {
+      if (!appState.readAloud || !word) return;
+      if (typeof window.speechSynthesis === `undefined` || typeof SpeechSynthesisUtterance === `undefined`) {
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(word);
+        utter.lang = `ca-ES`;
+        utter.rate = Math.min(1.6, Math.max(0.75, 0.8 + (appState.speedLevel / 100) * 0.6));
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        /* Ignore speech synthesis unavailability in sandbox */
+      }
+    }
+
+    function stopPlayback() {
+      appState.isPlaying = false;
+      if (appState.timerId) {
+        clearTimeout(appState.timerId);
+        appState.timerId = null;
+      }
+      const btn = document.getElementById(`btn-sim-play`);
+      if (btn) {
+        btn.innerHTML =
+          `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Iniciar lectura`;
+      }
+    }
+
+    function scheduleNextTick() {
+      if (!appState.isPlaying) return;
+      const interval = speedLevelToIntervalMs(appState.speedLevel);
+      if (interval <= 0) {
+        stopPlayback();
+        const note = document.getElementById(`sim-playback-note`);
+        if (note) note.textContent = `Amb la velocitat a 0, fes servir «Següent» per avançar paraula per paraula o puja el regulador.`;
+        return;
+      }
+
+      appState.timerId = setTimeout(function () {
+        if (!appState.isPlaying) return;
+        if (appState.currentIndex + 1 < appState.words.length) {
+          appState.currentIndex += 1;
+          updateSimulatorDisplay();
+          speakWord(appState.words[appState.currentIndex]);
+          scheduleNextTick();
+        } else {
+          stopPlayback();
+          const note = document.getElementById(`sim-playback-note`);
+          if (note) note.textContent = `Lectura completada. Pots prémer «Reiniciar» o canviar la velocitat per tornar-hi.`;
+        }
+      }, interval);
+    }
+
+    function togglePlayback() {
+      const group = document.getElementById(`custom-text-group`);
+      appState.words = tokenizeText(appState.customText);
+
+      if (appState.words.length === 0) {
+        if (group) group.classList.add(`field-group--error`);
+        const note = document.getElementById(`sim-playback-note`);
+        if (note) note.textContent = `Cal escriure o seleccionar un text abans d’iniciar la lectura.`;
+        return;
+      }
+      if (group) group.classList.remove(`field-group--error`);
+
+      if (appState.isPlaying) {
+        stopPlayback();
+        const note = document.getElementById(`sim-playback-note`);
+        if (note) note.textContent = `Lectura en pausa a la paraula ` + (appState.currentIndex + 1) + `.`;
+        return;
+      }
+
+      if (appState.speedLevel <= 0) {
+        const note = document.getElementById(`sim-playback-note`);
+        if (note) note.textContent = `El regulador està a 0 (pas manual). Puja el regulador de velocitat per reproduir automàticament.`;
+        return;
+      }
+
+      if (appState.currentIndex >= appState.words.length - 1) {
+        appState.currentIndex = 0;
+      }
+
+      appState.isPlaying = true;
+      const btn = document.getElementById(`btn-sim-play`);
+      if (btn) {
+        btn.innerHTML =
+          `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg> Pausar`;
+      }
+      updateSimulatorDisplay();
+      speakWord(appState.words[appState.currentIndex]);
+      const note = document.getElementById(`sim-playback-note`);
+      if (note) note.textContent = `Reproduint a ` + speedLevelToPpm(appState.speedLevel) + ` paraules per minut.`;
+      scheduleNextTick();
+    }
+
+    function stepWord(delta) {
+      stopPlayback();
+      appState.words = tokenizeText(appState.customText);
+      if (appState.words.length === 0) return;
+      const next = appState.currentIndex + delta;
+      if (next >= 0 && next < appState.words.length) {
+        appState.currentIndex = next;
+        updateSimulatorDisplay();
+        speakWord(appState.words[appState.currentIndex]);
+      }
+    }
+
+    function resetPlayback() {
+      stopPlayback();
+      appState.currentIndex = 0;
+      updateSimulatorDisplay();
+      const note = document.getElementById(`sim-playback-note`);
+      if (note) note.textContent = `Lectura reiniciada a la primera paraula.`;
+    }
+
+    function selectSheetById(sheetId, scrollToSim) {
+      stopPlayback();
+      if (sheetId === `custom`) {
+        appState.selectedSheetId = `custom`;
+      } else {
+        const found = SHEETS.find(function (s) { return s.id === sheetId; });
+        if (!found) return;
+        appState.selectedSheetId = found.id;
+        appState.customText = found.text;
+        const ta = document.getElementById(`custom-text-input`);
+        if (ta) ta.value = found.text;
+      }
+      const group = document.getElementById(`custom-text-group`);
+      if (group) group.classList.remove(`field-group--error`);
+      appState.currentIndex = 0;
+      renderSheetsList();
+      updateSimulatorDisplay();
+      persistState();
+      if (scrollToSim) {
+        jumpToSimulator();
+      }
+    }
+
+    function handleCustomTextInput() {
+      const ta = document.getElementById(`custom-text-input`);
+      if (!ta) return;
+      stopPlayback();
+      appState.customText = ta.value;
+      appState.selectedSheetId = `custom`;
+      appState.currentIndex = 0;
+      const group = document.getElementById(`custom-text-group`);
+      if (group && tokenizeText(appState.customText).length > 0) {
+        group.classList.remove(`field-group--error`);
+      }
+      renderSheetsList();
+      updateSimulatorDisplay();
+      persistState();
+    }
+
+    function clearCustomText() {
+      stopPlayback();
+      appState.customText = ``;
+      appState.selectedSheetId = `custom`;
+      appState.currentIndex = 0;
+      const ta = document.getElementById(`custom-text-input`);
+      if (ta) {
+        ta.value = ``;
+        ta.focus();
+      }
+      renderSheetsList();
+      updateSimulatorDisplay();
+      persistState();
+    }
+
+    function updateSpeedFromSlider(val) {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      appState.speedLevel = num;
+      const out = document.getElementById(`out-speed`);
+      const ppm = speedLevelToPpm(num);
+      if (out) {
+        out.textContent = ppm > 0 ? (num + ` (` + ppm + ` PPM)`) : `0 (Pas manual)`;
+      }
+      updateSimulatorDisplay();
+      if (appState.isPlaying) {
+        clearTimeout(appState.timerId);
+        scheduleNextTick();
+      }
+      persistState();
+    }
+
+    function updateSizeFromSlider(val) {
+      const px = Math.max(24, Math.min(72, parseInt(val, 10) || 44));
+      appState.fontSizePx = px;
+      const out = document.getElementById(`out-size`);
+      if (out) out.textContent = px + ` px`;
+      updateSimulatorDisplay();
+      persistState();
+    }
+
+    function syncReadAloudButton() {
+      const btn = document.getElementById(`btn-tts-toggle`);
+      const note = document.getElementById(`tts-status-note`);
+      if (!btn) return;
+      btn.setAttribute(`aria-pressed`, appState.readAloud ? `true` : `false`);
+      if (appState.readAloud) {
+        btn.className = `button button--active-toggle`;
+        btn.textContent = `Veu alta: Activada`;
+        if (note) {
+          const hasSpeech = typeof window.speechSynthesis !== `undefined`;
+          note.textContent = hasSpeech
+            ? `Cada paraula es llegirà en veu alta en mostrar-se.`
+            : `Estat activat (aquest navegador o entorn no té síntesi de veu disponible).`;
+        }
+      } else {
+        btn.className = `button button--secondary`;
+        btn.textContent = `Veu alta: Desactivada`;
+        if (note) note.textContent = `Lectura visual silenciosa o guiada pel docent.`;
+      }
+    }
+
+    function toggleReadAloud() {
+      appState.readAloud = !appState.readAloud;
+      if (!appState.readAloud && typeof window.speechSynthesis !== `undefined`) {
+        try { window.speechSynthesis.cancel(); } catch (err) {}
+      } else if (appState.readAloud && appState.words.length > 0) {
+        speakWord(appState.words[appState.currentIndex]);
+      }
+      syncReadAloudButton();
+      persistState();
+    }
+
+    function jumpToSimulator() {
+      const el = document.getElementById(`simulador-en-viu`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function scrollToSessions() {
+      const el = document.getElementById(`apartat-4`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function loadIdeaPreset(kind) {
+      if (kind === `tema`) {
+        appState.selectedSheetId = `custom`;
+        appState.customText = `diplodocus, triceratops, meteorit, fòssil, petjada, volcà, selva, Els dinosaures menjaven plantes o carn. Avui busquem fòssils al museu.`;
+        const ta = document.getElementById(`custom-text-input`);
+        if (ta) ta.value = appState.customText;
+        appState.currentIndex = 0;
+        renderSheetsList();
+        updateSimulatorDisplay();
+        jumpToSimulator();
+      } else if (kind === `repte`) {
+        const slider = document.getElementById(`ctrl-speed`);
+        if (slider) slider.value = `50`;
+        updateSpeedFromSlider(50);
+        jumpToSimulator();
+      } else if (kind === `mida`) {
+        const slider = document.getElementById(`ctrl-size`);
+        if (slider) slider.value = `60`;
+        updateSizeFromSlider(60);
+        jumpToSimulator();
+      } else if (kind === `veu`) {
+        if (!appState.readAloud) {
+          toggleReadAloud();
+        }
+        jumpToSimulator();
+      } else if (kind === `fitxa13`) {
+        appState.selectedSheetId = `custom`;
+        appState.customText = `estrella, planeta, coet, lluna, cometa, sol, astronauta, òrbita, nau, telescopi, El coet puja molt amunt. La lluna brilla a la nit. Veiem les estrelles amb el telescopi.`;
+        const ta = document.getElementById(`custom-text-input`);
+        if (ta) ta.value = appState.customText;
+        appState.currentIndex = 0;
+        renderSheetsList();
+        updateSimulatorDisplay();
+        jumpToSimulator();
+      }
+      persistState();
+    }
+
+    /* Session Management */
+    function clearStudentNameError() {
+      const grp = document.getElementById(`student-name-group`);
+      if (grp) grp.classList.remove(`field-group--error`);
+      const inp = document.getElementById(`student-name-input`);
+      if (inp) {
+        appState.studentName = inp.value;
+        persistState();
+      }
+    }
+
+    function showSessionFeedback(message, isError) {
+      const box = document.getElementById(`session-feedback`);
+      if (!box) return;
+      box.style.display = `block`;
+      box.className = `inset` + (isError ? ` inset--error` : ` inset--positive`);
+      box.textContent = message;
+    }
+
+    function buildSessionPayload(studentName) {
+      return {
+        eina: `Entrenador de Velocitat Lectora`,
+        alumne: studentName,
+        data: formatTodayIso(),
+        fitxa: appState.selectedSheetId,
+        text: appState.customText,
+        velocitatNivell: appState.speedLevel,
+        velocitatPPM: speedLevelToPpm(appState.speedLevel),
+        midaTextPx: appState.fontSizePx,
+        veuAlta: appState.readAloud
+      };
+    }
+
+    function renderSavedSessions() {
+      const container = document.getElementById(`sessions-list-container`);
+      const clearBtn = document.getElementById(`btn-clear-sessions`);
+      if (!container) return;
+
+      if (appState.savedSessions.length === 0) {
+        if (clearBtn) clearBtn.style.display = `none`;
+        container.innerHTML =
+          `<div class="inset" style="margin: 0;">` +
+          `<div class="inset__title">Encara no hi ha cap sessió guardada</div>` +
+          `<p style="margin-bottom: 0;">Escriu el nom de l’alumne al camp superior i prem «Guardar sessió» per desar la configuració actual.</p>` +
+          `</div>`;
+        return;
+      }
+
+      if (clearBtn) clearBtn.style.display = `inline-flex`;
+      let rows = ``;
+      appState.savedSessions.forEach(function (sess, idx) {
+        rows +=
+          `<tr>` +
+          `<td><strong>` + escapeHtml(sess.alumne) + `</strong></td>` +
+          `<td>` + escapeHtml(sess.data) + `</td>` +
+          `<td>` + (sess.fitxa === `custom` ? `Text lliure` : `Fitxa ` + escapeHtml(sess.fitxa)) + `</td>` +
+          `<td class="num-col">` + sess.velocitatNivell + ` (` + sess.velocitatPPM + ` PPM)</td>` +
+          `<td class="num-col">` +
+          `<button type="button" class="button button--secondary" style="min-height: 44px; font-size: 0.875rem;" onclick="loadSavedSession(` + idx + `)">Carregar</button>` +
+          `</td>` +
+          `</tr>`;
+      });
+
+      container.innerHTML =
+        `<div class="table-wrap" style="margin: 0;">` +
+        `<table>` +
+        `<thead><tr><th>Alumne</th><th>Data</th><th>Fitxa</th><th class="num-col">Velocitat</th><th class="num-col">Acció</th></tr></thead>` +
+        `<tbody>` + rows + `</tbody>` +
+        `</table>` +
+        `</div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function saveCurrentSession() {
+      const inp = document.getElementById(`student-name-input`);
+      const grp = document.getElementById(`student-name-group`);
+      const name = inp ? inp.value.trim() : ``;
+
+      if (!name) {
+        if (grp) grp.classList.add(`field-group--error`);
+        if (inp) inp.focus();
+        return;
+      }
+      if (grp) grp.classList.remove(`field-group--error`);
+
+      appState.studentName = name;
+      const payload = buildSessionPayload(name);
+      appState.savedSessions.unshift(payload);
+      if (appState.savedSessions.length > 20) {
+        appState.savedSessions = appState.savedSessions.slice(0, 20);
+      }
+
+      renderSavedSessions();
+      persistState();
+      showSessionFeedback(`Sessió de «` + name + `» (` + payload.data + `) guardada correctament a ` + payload.velocitatPPM + ` PPM.`, false);
+    }
+
+    function exportCurrentSession() {
+      const inp = document.getElementById(`student-name-input`);
+      const grp = document.getElementById(`student-name-group`);
+      const name = inp ? inp.value.trim() : ``;
+
+      if (!name) {
+        if (grp) grp.classList.add(`field-group--error`);
+        if (inp) inp.focus();
+        return;
+      }
+      if (grp) grp.classList.remove(`field-group--error`);
+
+      const payload = buildSessionPayload(name);
+      const filename = `sessio_` + sanitizeFilenamePart(name) + `_` + payload.data + `.json`;
+      const content = JSON.stringify(payload, null, 2);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      showSessionFeedback(`Fitxer exportat amb el nom: ` + filename, false);
+    }
+
+    function applyImportedPayload(data) {
+      if (!data || typeof data !== `object` || typeof data.text !== `string`) {
+        showSessionFeedback(`El fitxer seleccionat no té un format de sessió vàlid. Comprova que sigui un fitxer exportat des de l’eina.`, true);
+        return;
+      }
+      stopPlayback();
+      appState.studentName = typeof data.alumne === `string` ? data.alumne : ``;
+      const inp = document.getElementById(`student-name-input`);
+      if (inp) inp.value = appState.studentName;
+
+      appState.selectedSheetId = typeof data.fitxa === `string` ? data.fitxa : `custom`;
+      appState.customText = data.text;
+      const ta = document.getElementById(`custom-text-input`);
+      if (ta) ta.value = appState.customText;
+
+      const speed = typeof data.velocitatNivell === `number` ? data.velocitatNivell : 30;
+      const speedSlider = document.getElementById(`ctrl-speed`);
+      if (speedSlider) speedSlider.value = String(speed);
+      updateSpeedFromSlider(speed);
+
+      const size = typeof data.midaTextPx === `number` ? data.midaTextPx : 44;
+      const sizeSlider = document.getElementById(`ctrl-size`);
+      if (sizeSlider) sizeSlider.value = String(size);
+      updateSizeFromSlider(size);
+
+      appState.readAloud = Boolean(data.veuAlta);
+      syncReadAloudButton();
+      appState.currentIndex = 0;
+      renderSheetsList();
+      updateSimulatorDisplay();
+      persistState();
+      showSessionFeedback(`Sessió restaurada per a «` + (appState.studentName || `Alumne`) + `» (` + (data.data || formatTodayIso()) + `).`, false);
+    }
+
+    function triggerImportFile() {
+      const inp = document.getElementById(`import-session-file`);
+      if (inp) inp.click();
+    }
+
+    function importSessionFile(inputEl) {
+      if (!inputEl || !inputEl.files || inputEl.files.length === 0) return;
+      const file = inputEl.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(String(e.target.result));
+          applyImportedPayload(parsed);
+        } catch (err) {
+          showSessionFeedback(`No s’ha pogut llegir el fitxer de sessió. Assegura’t que sigui un arxiu JSON vàlid.`, true);
+        }
+        inputEl.value = ``;
+      };
+      reader.readAsText(file);
+    }
+
+    function loadSavedSession(idx) {
+      const sess = appState.savedSessions[idx];
+      if (!sess) return;
+      applyImportedPayload(sess);
+    }
+
+    function clearSavedSessions(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Torna a clicar per confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Esborrar historial`;
+      appState.savedSessions = [];
+      renderSavedSessions();
+      persistState();
+      showSessionFeedback(`S’ha buidat l’historial de sessions guardades.`, false);
+    }
+
+    /* Print Management (Full manual & per-section) */
+    function clearPrintMode() {
+      document.body.classList.remove(`is-printing-single`);
+      const sections = document.querySelectorAll(`.manual-section`);
+      sections.forEach(function (sec) {
+        sec.classList.remove(`is-print-target`);
+      });
+    }
+
+    function setPrintStatus(msg) {
+      const el = document.getElementById(`print-status`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`is-visible`);
+    }
+
+    function printFullManual() {
+      clearPrintMode();
+      setPrintStatus(`Preparat per imprimir el manual complet (Apartats 1 a 5).`);
+      try {
+        window.print();
+      } catch (err) {}
+    }
+
+    function printSingleSection(sectionId, label) {
+      clearPrintMode();
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      document.body.classList.add(`is-printing-single`);
+      target.classList.add(`is-print-target`);
+      setPrintStatus(`Preparat per imprimir només: ` + label + `.`);
+      try {
+        window.print();
+      } catch (err) {}
+      setTimeout(clearPrintMode, 1500);
+    }
+
+    window.addEventListener(`afterprint`, clearPrintMode);
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedSheetId === `string`) appState.selectedSheetId = saved.selectedSheetId;
+            if (typeof saved.customText === `string`) appState.customText = saved.customText;
+            if (typeof saved.speedLevel === `number`) appState.speedLevel = saved.speedLevel;
+            if (typeof saved.fontSizePx === `number`) appState.fontSizePx = saved.fontSizePx;
+            if (typeof saved.readAloud === `boolean`) appState.readAloud = saved.readAloud;
+            if (typeof saved.studentName === `string`) appState.studentName = saved.studentName;
+            if (Array.isArray(saved.savedSessions)) appState.savedSessions = saved.savedSessions;
+          }
+        } catch (err) {
+          /* Fallback to default state if host state fails */
+        }
+      }
+
+      const ta = document.getElementById(`custom-text-input`);
+      if (ta) ta.value = appState.customText;
+
+      const speedSlider = document.getElementById(`ctrl-speed`);
+      if (speedSlider) speedSlider.value = String(appState.speedLevel);
+      const outSpeed = document.getElementById(`out-speed`);
+      if (outSpeed) {
+        const ppm = speedLevelToPpm(appState.speedLevel);
+        outSpeed.textContent = ppm > 0 ? (appState.speedLevel + ` (` + ppm + ` PPM)`) : `0 (Pas manual)`;
+      }
+
+      const sizeSlider = document.getElementById(`ctrl-size`);
+      if (sizeSlider) sizeSlider.value = String(appState.fontSizePx);
+      const outSize = document.getElementById(`out-size`);
+      if (outSize) outSize.textContent = appState.fontSizePx + ` px`;
+
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput) nameInput.value = appState.studentName;
+
+      syncReadAloudButton();
+      renderSheetsList();
+      updateSimulatorDisplay();
+      renderSavedSessions();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
