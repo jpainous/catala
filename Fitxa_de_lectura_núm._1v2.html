@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Fitxa de lectura núm. 1 — Comprensió lectora d'etiquetes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* 2. Shared semantic, packaging & layout tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ea;
+      --warning: #944400;
+      --warning-container: #fef3e6;
+      --error-container: #fbeae7;
+      --error-rule: 5px solid var(--error);
+      --positive-rule: 5px solid var(--positive);
+      --warning-rule: 5px solid var(--warning);
+      --focus: var(--primary);
+
+      /* Packaging illustration tokens */
+      --pkg-stage-bg: #eef2f6;
+      --pkg-stage-border: #cfd6de;
+      --pkg-blue: #003b7a;
+      --pkg-blue-mid: #145da0;
+      --pkg-blue-light: #e5eff8;
+      --pkg-red: #c8102e;
+      --pkg-gold: #f0b400;
+      --pkg-sticker-yellow: #ffe135;
+      --pkg-metal-light: #e6e9ed;
+      --pkg-metal-mid: #bcc3cc;
+      --pkg-metal-dark: #7d8691;
+      --pkg-white: #ffffff;
+      --pkg-ink: #111827;
+      --pkg-ink-soft: #4b5563;
+      --pkg-tuna: #f2a791;
+      --pkg-tuna-shadow: #d77e66;
+      --pkg-lettuce: #5b8c3e;
+      --pkg-clue-fill: rgba(255, 221, 0, 0.38);
+      --pkg-clue-stroke: #d4351c;
+
+      /* Type scale (Focused Tool + generous educational legibility) */
+      --display-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Top index header */
+    .site-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+      width: 100%;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+    }
+    .index-header {
+      border-bottom: 1px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .page-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .page-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Full-width original product showcase */
+    .product-showcase {
+      width: 100%;
+      background: var(--pkg-stage-bg);
+      border-bottom: 2px solid var(--outline);
+      container-type: inline-size;
+    }
+    .showcase-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--pkg-stage-border);
+    }
+    .showcase-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .showcase-caption span {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+    .showcase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .clue-banner {
+      display: none;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: 1px solid var(--tertiary);
+      font-size: var(--body-size);
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .clue-banner.is-visible {
+      display: flex;
+    }
+    .clue-banner-text strong {
+      font-weight: 700;
+    }
+
+    .product-spread {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2px;
+      background: var(--pkg-stage-border);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .product-panel {
+      background: var(--pkg-white);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-width: 0;
+    }
+    .product-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .product-showcase.is-zoomed .product-spread {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--pkg-stage-bg);
+    }
+    .product-showcase.is-zoomed .product-panel {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      border: 1px solid var(--pkg-stage-border);
+    }
+
+    @container (max-width: 920px) {
+      .product-spread {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+        padding: var(--space-sm);
+        background: var(--pkg-stage-bg);
+      }
+      .product-panel {
+        border: 1px solid var(--pkg-stage-border);
+      }
+    }
+
+    /* SVG packaging styles using CSS variables */
+    .svg-blue { fill: var(--pkg-blue); }
+    .svg-blue-mid { fill: var(--pkg-blue-mid); }
+    .svg-blue-light { fill: var(--pkg-blue-light); }
+    .svg-red { fill: var(--pkg-red); }
+    .svg-gold { fill: var(--pkg-gold); }
+    .svg-sticker { fill: var(--pkg-sticker-yellow); }
+    .svg-metal-light { fill: var(--pkg-metal-light); }
+    .svg-metal-mid { fill: var(--pkg-metal-mid); }
+    .svg-metal-dark { fill: var(--pkg-metal-dark); }
+    .svg-white { fill: var(--pkg-white); }
+    .svg-ink { fill: var(--pkg-ink); }
+    .svg-ink-soft { fill: var(--pkg-ink-soft); }
+    .svg-tuna { fill: var(--pkg-tuna); }
+    .svg-tuna-shadow { fill: var(--pkg-tuna-shadow); }
+    .svg-lettuce { fill: var(--pkg-lettuce); }
+
+    .svg-stroke-ink { stroke: var(--pkg-ink); fill: none; }
+    .svg-stroke-blue { stroke: var(--pkg-blue); fill: none; }
+    .svg-stroke-red { stroke: var(--pkg-red); fill: none; }
+    .svg-stroke-metal { stroke: var(--pkg-metal-dark); fill: none; }
+
+    .clue-zone {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 3;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .clue-zone.is-active {
+      fill: var(--pkg-clue-fill);
+      stroke: var(--pkg-clue-stroke);
+      stroke-dasharray: 6 3;
+    }
+
+    /* Main reading comprehension section */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .worksheet-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .inset p {
+      margin: 0;
+    }
+    .inset p + p {
+      margin-top: var(--space-sm);
+    }
+
+    /* Student identity & progress panel */
+    .meta-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-left: var(--inset-rule);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .meta-panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .progress-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .kpi-label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Form fields */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: block;
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: inherit;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    textarea.text-input {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+    .text-input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Question list */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .question-item {
+      padding: var(--space-md) 0 var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      transition: padding-left var(--dur-micro) var(--ease-out);
+    }
+    .question-item.state-correct {
+      border-left: var(--positive-rule);
+      padding-left: var(--space-md);
+    }
+    .question-item.state-partial {
+      border-left: var(--warning-rule);
+      padding-left: var(--space-md);
+    }
+    .question-item.state-incorrect {
+      border-left: var(--error-rule);
+      padding-left: var(--space-md);
+    }
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .question-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .question-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .question-input-wrap {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .button:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .button--compact {
+      min-height: 44px;
+      font-size: 0.9375rem;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    /* Feedback messages */
+    .feedback-msg {
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      display: none;
+    }
+    .feedback-msg.is-visible {
+      display: block;
+    }
+    .feedback-msg.is-correct {
+      color: var(--positive);
+    }
+    .feedback-msg.is-partial {
+      color: var(--warning);
+    }
+    .feedback-msg.is-incorrect {
+      color: var(--error);
+    }
+    .feedback-detail {
+      display: block;
+      font-weight: 400;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    .global-banner {
+      display: none;
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+    }
+    .global-banner.is-visible {
+      display: block;
+    }
+    .global-banner.is-all-correct {
+      border-left: var(--positive-rule);
+      background: var(--positive-container);
+    }
+    .global-banner h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+    .global-banner p {
+      margin: 0;
+    }
+
+    /* Solutions drawer / section */
+    .solutions-panel {
+      display: none;
+      margin-top: var(--space-xl);
+      border-top: 3px solid var(--primary);
+      padding-top: var(--space-lg);
+    }
+    .solutions-panel.is-visible {
+      display: block;
+    }
+    .solutions-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-md);
+    }
+    .solutions-table th,
+    .solutions-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .solutions-table th {
+      font-weight: 700;
+      border-bottom: 2px solid var(--on-surface);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .worksheet-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: var(--space-md);
+      }
+      .showcase-toolbar {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-xl);
+      }
+      .question-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Print styling for schools */
+    @media print {
+      .showcase-toolbar,
+      .clue-banner,
+      .action-bar,
+      .btn-clue {
+        display: none !important;
+      }
+      .product-spread {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="index-header">
+        <span>FITXA DE LECTURA NÚM. 1</span>
+        <span class="status-tag">Comprensió lectora d'etiquetes</span>
+      </div>
+      <h1 class="page-title">L'etiqueta d'una llauna de tonyina</h1>
+      <p class="page-subtitle">Activitat educativa per interpretar dades comercials, nutricionals i de fabricació en un envàs real.</p>
+    </div>
+  </header>
+
+  <!-- Full-width original product image (Calvo tuna tin from Ficha 1, text kept in original Spanish) -->
+  <section class="product-showcase" id="product-showcase" aria-label="Imatge original del producte de la Fitxa 1 en castellà">
+    <div class="showcase-toolbar">
+      <p class="showcase-caption">
+        Imatge original del producte (Fitxa 1) · <span>Text de l'envàs conservat en castellà</span>
+      </p>
+      <div class="showcase-actions">
+        <button type="button" class="button button--secondary button--compact" id="btn-zoom" onclick="toggleShowcaseZoom()">
+          Amplia l'etiqueta
+        </button>
+      </div>
+    </div>
+
+    <div class="clue-banner" id="clue-banner" role="status" aria-live="polite">
+      <span class="clue-banner-text" id="clue-banner-text"></span>
+      <button type="button" class="button button--secondary button--compact" onclick="clearClueHighlight()">
+        Amaga la pista
+      </button>
+    </div>
+
+    <div class="product-spread">
+      <!-- PANEL 1: Llauna oberta / Tapa / Preu PVP i Abre hop! -->
+      <div class="product-panel">
+        <svg viewBox="0 0 460 350" role="img" aria-labelledby="svg-panel-1-title">
+          <title id="svg-panel-1-title">Llauna Calvo Atún Claro en aceite vegetal amb preu PVP 1.34 euros i sistema Abre hop!</title>
+
+          <!-- Background subtle tin shadow -->
+          <rect x="0" y="0" width="460" height="350" class="svg-white"></rect>
+
+          <!-- Top-right "Abre hop! Nueva apertura ¡más fácil!" seal -->
+          <g transform="translate(305, 16)">
+            <circle cx="65" cy="54" r="50" class="svg-red"></circle>
+            <circle cx="65" cy="54" r="44" class="svg-gold"></circle>
+            <circle cx="65" cy="54" r="39" class="svg-red"></circle>
+            <text x="65" y="34" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" class="svg-white">Abre</text>
+            <text x="65" y="53" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="19" font-weight="900" class="svg-sticker">hop!</text>
+            <text x="65" y="69" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="8.5" font-weight="700" class="svg-white">Nueva apertura</text>
+            <text x="65" y="81" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="9" font-weight="800" class="svg-sticker">¡más fácil!</text>
+          </g>
+
+          <!-- Top-left code badge V2 / A -->
+          <text x="20" y="32" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" class="svg-ink-soft">V2</text>
+          <text x="45" y="32" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" class="svg-ink-soft">A</text>
+
+          <!-- Retail Price Tag 1.34 € PVP -->
+          <g transform="translate(18, 48)">
+            <rect x="0" y="0" width="124" height="62" rx="4" class="svg-sticker"></rect>
+            <rect x="0" y="0" width="124" height="62" rx="4" class="svg-stroke-ink" stroke-width="2"></rect>
+            <text x="62" y="37" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="28" font-weight="900" class="svg-ink">1.34 €</text>
+            <text x="62" y="54" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" class="svg-red">PVP</text>
+            <rect id="clue-1" class="clue-zone" x="-5" y="-5" width="134" height="72" rx="6"></rect>
+          </g>
+
+          <!-- Cylindrical Tuna Can Illustration -->
+          <g transform="translate(30, 124)">
+            <!-- Can body -->
+            <path d="M 35 64 L 35 168 A 165 44 0 0 0 365 168 L 365 64 Z" class="svg-blue"></path>
+            <!-- Red lower ribbon on can -->
+            <path d="M 35 138 A 165 44 0 0 0 365 138 L 365 168 A 165 44 0 0 1 35 168 Z" class="svg-red"></path>
+            <!-- Can metallic top rim -->
+            <ellipse cx="200" cy="64" rx="165" ry="44" class="svg-metal-mid"></ellipse>
+            <ellipse cx="200" cy="62" rx="156" ry="39" class="svg-metal-light"></ellipse>
+            <ellipse cx="200" cy="62" rx="146" ry="34" class="svg-white"></ellipse>
+            <!-- Easy-open pull ring -->
+            <ellipse cx="295" cy="57" rx="22" ry="9" class="svg-stroke-metal" stroke-width="3"></ellipse>
+            <circle cx="305" cy="57" r="4" class="svg-metal-dark"></circle>
+
+            <!-- Lid printed artwork -->
+            <rect x="115" y="42" width="110" height="32" rx="14" class="svg-red"></rect>
+            <text x="170" y="65" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="22" font-weight="900" font-style="italic" class="svg-white">Calvo</text>
+            <text x="195" y="88" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="800" class="svg-blue">Atún Claro en aceite vegetal</text>
+
+            <!-- Front label text + serving suggestion illustration -->
+            <rect x="64" y="108" width="96" height="32" rx="14" class="svg-red"></rect>
+            <text x="112" y="131" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="21" font-weight="900" font-style="italic" class="svg-white">Calvo</text>
+            <text x="112" y="156" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="14" font-weight="800" class="svg-white">Atún Claro</text>
+            <text x="112" y="172" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10.5" font-weight="700" class="svg-sticker">en aceite vegetal</text>
+
+            <!-- Illustrated dish with tuna fillets -->
+            <ellipse cx="272" cy="144" rx="68" ry="26" class="svg-white"></ellipse>
+            <ellipse cx="272" cy="144" rx="56" ry="20" class="svg-blue-light"></ellipse>
+            <path d="M 230 144 Q 248 128 265 144 Q 248 154 230 144 Z" class="svg-lettuce"></path>
+            <ellipse cx="264" cy="140" rx="22" ry="11" class="svg-tuna"></ellipse>
+            <ellipse cx="288" cy="145" rx="21" ry="10" class="svg-tuna-shadow"></ellipse>
+            <ellipse cx="276" cy="136" rx="18" ry="9" class="svg-tuna"></ellipse>
+          </g>
+
+          <!-- Serving suggestion disclaimer at bottom -->
+          <text x="230" y="338" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" font-style="italic" class="svg-ink-soft">La fotografía se muestra a modo de sugerencia de presentación.</text>
+        </svg>
+      </div>
+
+      <!-- PANEL 2: Etiqueta principal (Ingredients, Valor Nutricional, Pes i Capacitat) -->
+      <div class="product-panel">
+        <svg viewBox="0 0 480 350" role="img" aria-labelledby="svg-panel-2-title">
+          <title id="svg-panel-2-title">Etiqueta nutricional, ingredients, pes net, pes escorregut i capacitat de la llauna Calvo</title>
+
+          <rect x="0" y="0" width="480" height="350" class="svg-white"></rect>
+          <!-- Outer label frame -->
+          <rect x="8" y="8" width="464" height="334" class="svg-blue-light"></rect>
+          <rect x="8" y="8" width="464" height="334" class="svg-stroke-blue" stroke-width="2.5"></rect>
+
+          <!-- Top brand header band -->
+          <rect x="8" y="8" width="464" height="62" class="svg-blue"></rect>
+          <rect x="22" y="18" width="114" height="42" rx="18" class="svg-red"></rect>
+          <text x="79" y="47" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="27" font-weight="900" font-style="italic" class="svg-white">Calvo</text>
+          <text x="152" y="38" font-family="Public Sans, sans-serif" font-size="22" font-weight="900" class="svg-white">Atún Claro</text>
+          <text x="152" y="57" font-family="Public Sans, sans-serif" font-size="14" font-weight="700" class="svg-sticker">en aceite vegetal</text>
+
+          <!-- Ingredients Box -->
+          <g transform="translate(22, 84)">
+            <rect x="0" y="0" width="436" height="48" class="svg-white"></rect>
+            <rect x="0" y="0" width="436" height="48" class="svg-stroke-blue" stroke-width="1.5"></rect>
+            <text x="12" y="20" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" class="svg-blue">Ingredientes:</text>
+            <text x="12" y="38" font-family="Public Sans, sans-serif" font-size="14" font-weight="600" class="svg-ink">Atún Claro, aceite vegetal y sal.</text>
+            <rect id="clue-3" class="clue-zone" x="-4" y="-4" width="444" height="56"></rect>
+          </g>
+
+          <!-- Nutritional Table (Left column) -->
+          <g transform="translate(22, 146)">
+            <rect x="0" y="0" width="232" height="148" class="svg-white"></rect>
+            <rect x="0" y="0" width="232" height="148" class="svg-stroke-blue" stroke-width="1.5"></rect>
+            <rect x="0" y="0" width="232" height="34" class="svg-blue-mid"></rect>
+            <text x="10" y="15" font-family="Public Sans, sans-serif" font-size="11" font-weight="800" class="svg-white">Valor Nutricional medio</text>
+            <text x="10" y="28" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" class="svg-white">por 100g. de producto:</text>
+
+            <text x="10" y="56" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink">Energía</text>
+            <text x="220" y="56" text-anchor="end" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" class="svg-ink">204 Kcal</text>
+            <line x1="8" y1="64" x2="224" y2="64" class="svg-stroke-blue" stroke-width="0.75" opacity="0.35"></line>
+
+            <text x="10" y="83" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink">Proteínas</text>
+            <text x="220" y="83" text-anchor="end" font-family="Public Sans, sans-serif" font-size="13.5" font-weight="800" class="svg-ink">24,0 g</text>
+            <rect id="clue-5" class="clue-zone" x="4" y="67" width="224" height="23"></rect>
+            <line x1="8" y1="92" x2="224" y2="92" class="svg-stroke-blue" stroke-width="0.75" opacity="0.35"></line>
+
+            <text x="10" y="111" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="700" class="svg-ink">Hidratos de carbono</text>
+            <text x="220" y="111" text-anchor="end" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" class="svg-ink">0,0 g</text>
+            <line x1="8" y1="120" x2="224" y2="120" class="svg-stroke-blue" stroke-width="0.75" opacity="0.35"></line>
+
+            <text x="10" y="138" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink">Grasas</text>
+            <text x="220" y="138" text-anchor="end" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" class="svg-ink">12,0 g</text>
+          </g>
+
+          <!-- Weight & Capacity Box (Right column) -->
+          <g transform="translate(268, 146)">
+            <rect x="0" y="0" width="190" height="148" class="svg-white"></rect>
+            <rect x="0" y="0" width="190" height="148" class="svg-stroke-blue" stroke-width="1.5"></rect>
+
+            <text x="12" y="28" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink">Peso Neto:</text>
+            <text x="178" y="28" text-anchor="end" font-family="Public Sans, sans-serif" font-size="14" font-weight="800" class="svg-ink">160 g e</text>
+            <line x1="10" y1="40" x2="180" y2="40" class="svg-stroke-blue" stroke-width="0.75" opacity="0.35"></line>
+
+            <text x="12" y="64" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-ink">Peso Escurrido:</text>
+            <text x="178" y="64" text-anchor="end" font-family="Public Sans, sans-serif" font-size="14" font-weight="800" class="svg-ink">104 g</text>
+            <line x1="10" y1="76" x2="180" y2="76" class="svg-stroke-blue" stroke-width="0.75" opacity="0.35"></line>
+
+            <text x="12" y="102" font-family="Public Sans, sans-serif" font-size="13" font-weight="700" class="svg-blue">Capacidad:</text>
+            <text x="178" y="102" text-anchor="end" font-family="Public Sans, sans-serif" font-size="15" font-weight="900" class="svg-blue">170 ml</text>
+            <rect id="clue-4" class="clue-zone" x="4" y="82" width="182" height="30"></rect>
+
+            <line x1="10" y1="116" x2="180" y2="116" class="svg-stroke-blue" stroke-width="0.75" opacity="0.35"></line>
+            <text x="12" y="136" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" class="svg-ink-soft">Conservación: lugar fresco</text>
+          </g>
+
+          <!-- Bottom Best-before pointer -->
+          <g transform="translate(22, 304)">
+            <rect x="0" y="0" width="436" height="28" class="svg-white"></rect>
+            <rect x="0" y="0" width="436" height="28" class="svg-stroke-blue" stroke-width="1"></rect>
+            <text x="12" y="18" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" class="svg-ink">Consumir preferentemente antes de finales de:</text>
+            <text x="424" y="18" text-anchor="end" font-family="Public Sans, sans-serif" font-size="12" font-weight="800" class="svg-red">ver base →</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- PANEL 3: Base de la llauna, data límit, dades del fabricant i codi de barres -->
+      <div class="product-panel">
+        <svg viewBox="0 0 460 350" role="img" aria-labelledby="svg-panel-3-title">
+          <title id="svg-panel-3-title">Base de la llauna amb data límit de consum 30/07/2010, dades de Calvo Distribución Alimentaria SLU i codi de barres</title>
+
+          <rect x="0" y="0" width="460" height="350" class="svg-white"></rect>
+
+          <!-- Top stamped base section -->
+          <g transform="translate(14, 12)">
+            <rect x="0" y="0" width="432" height="106" rx="6" class="svg-metal-light"></rect>
+            <rect x="0" y="0" width="432" height="106" rx="6" class="svg-stroke-metal" stroke-width="2"></rect>
+            <text x="216" y="22" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="800" class="svg-blue">Calvo Atún Claro en aceite vegetal</text>
+            <text x="216" y="42" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" class="svg-ink">Consumir preferentemente antes de finales de:</text>
+
+            <rect x="76" y="52" width="280" height="40" class="svg-white"></rect>
+            <rect x="76" y="52" width="280" height="40" class="svg-stroke-ink" stroke-width="1.5" stroke-dasharray="3 2"></rect>
+            <text x="216" y="79" text-anchor="middle" font-family="monospace" font-size="21" font-weight="900" letter-spacing="1" class="svg-ink">L-P185  30/07/2010</text>
+            <rect id="clue-2" class="clue-zone" x="70" y="47" width="292" height="50"></rect>
+          </g>
+
+          <!-- Factory / Owner Info Box -->
+          <g transform="translate(14, 130)">
+            <rect x="0" y="0" width="432" height="122" class="svg-blue-light"></rect>
+            <rect x="0" y="0" width="432" height="122" class="svg-stroke-blue" stroke-width="1.5"></rect>
+
+            <rect x="14" y="12" width="76" height="26" rx="12" class="svg-red"></rect>
+            <text x="52" y="30" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="15" font-weight="900" font-style="italic" class="svg-white">Calvo</text>
+
+            <text x="14" y="56" font-family="Public Sans, sans-serif" font-size="13" font-weight="800" class="svg-ink">CALVO DISTRIBUCIÓN ALIMENTARIA SLU.</text>
+            <text x="14" y="75" font-family="Public Sans, sans-serif" font-size="12" font-weight="600" class="svg-ink-soft">CTRA. DE FINISTERRE KM. 34.5</text>
+            <text x="14" y="92" font-family="Public Sans, sans-serif" font-size="12" font-weight="600" class="svg-ink-soft">CARBALLO - A CORUÑA ESPAÑA</text>
+            <text x="14" y="111" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" class="svg-blue">www.calvo.es</text>
+            <rect id="clue-6" class="clue-zone" x="8" y="38" width="298" height="25"></rect>
+
+            <!-- EU Health Mark Oval -->
+            <g transform="translate(324, 34)">
+              <ellipse cx="48" cy="34" rx="44" ry="26" class="svg-white"></ellipse>
+              <ellipse cx="48" cy="34" rx="44" ry="26" class="svg-stroke-ink" stroke-width="2"></ellipse>
+              <text x="48" y="24" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="800" class="svg-ink">ES</text>
+              <text x="48" y="39" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10.5" font-weight="800" class="svg-ink">12.00390/C</text>
+              <text x="48" y="52" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10.5" font-weight="800" class="svg-ink">CE</text>
+            </g>
+          </g>
+
+          <!-- Barcode 8410090 051004 -->
+          <g transform="translate(14, 264)">
+            <rect x="0" y="0" width="432" height="74" class="svg-white"></rect>
+            <rect x="0" y="0" width="432" height="74" class="svg-stroke-ink" stroke-width="1"></rect>
+            <g transform="translate(112, 8)">
+              <rect x="0" y="0" width="3" height="44" class="svg-ink"></rect>
+              <rect x="6" y="0" width="2" height="44" class="svg-ink"></rect>
+              <rect x="13" y="0" width="5" height="40" class="svg-ink"></rect>
+              <rect x="22" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="28" y="0" width="4" height="40" class="svg-ink"></rect>
+              <rect x="36" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="42" y="0" width="6" height="40" class="svg-ink"></rect>
+              <rect x="52" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="58" y="0" width="3" height="40" class="svg-ink"></rect>
+              <rect x="66" y="0" width="5" height="40" class="svg-ink"></rect>
+              <rect x="75" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="81" y="0" width="4" height="40" class="svg-ink"></rect>
+              <rect x="90" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="96" y="0" width="3" height="44" class="svg-ink"></rect>
+              <rect x="102" y="0" width="2" height="44" class="svg-ink"></rect>
+              <rect x="109" y="0" width="4" height="40" class="svg-ink"></rect>
+              <rect x="117" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="123" y="0" width="6" height="40" class="svg-ink"></rect>
+              <rect x="133" y="0" width="3" height="40" class="svg-ink"></rect>
+              <rect x="140" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="146" y="0" width="5" height="40" class="svg-ink"></rect>
+              <rect x="155" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="161" y="0" width="4" height="40" class="svg-ink"></rect>
+              <rect x="169" y="0" width="3" height="40" class="svg-ink"></rect>
+              <rect x="176" y="0" width="2" height="40" class="svg-ink"></rect>
+              <rect x="182" y="0" width="5" height="40" class="svg-ink"></rect>
+              <rect x="192" y="0" width="3" height="44" class="svg-ink"></rect>
+              <rect x="198" y="0" width="2" height="44" class="svg-ink"></rect>
+              <text x="100" y="59" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2" class="svg-ink">8 410090 051004</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Below the full-width image: Activity & Reading Comprehension Questions in Catalan -->
+  <main class="page-grid">
+    <div class="worksheet-layout">
+
+      <section aria-labelledby="heading-activity">
+        <h2 class="section-heading" id="heading-activity">OBSERVO I CONTESTO:</h2>
+
+        <div class="inset">
+          <p><strong>Instruccions de l'activitat:</strong> Observa amb atenció la imatge completa de la llauna de tonyina de la part superior i respon a les sis preguntes en català (també s'accepten els noms literals de l'etiqueta).</p>
+          <p>Si tens dubtes amb alguna dada, prem el botó <strong>Mostra pista</strong> per ressaltar a l'etiqueta el lloc exacte on es troba la informació.</p>
+        </div>
+
+        <form id="comprehension-form" onsubmit="handleFormSubmit(event)" novalidate>
+          <ol class="questions-list">
+
+            <!-- Pregunta 1 -->
+            <li class="question-item" id="item-q1">
+              <div class="question-header">
+                <span class="step-badge" aria-hidden="true">1</span>
+                <p class="question-title">Quin és el preu de la llauna de TONYINA en oli vegetal?</p>
+              </div>
+              <div class="question-controls">
+                <div class="question-input-wrap field-group">
+                  <label class="field-label" for="input-q1">Resposta a la pregunta 1</label>
+                  <p class="field-hint">Exemple de format: 1,34 €</p>
+                  <input class="text-input" type="text" id="input-q1" name="q1" autocomplete="off" oninput="handleAnswerInput(1, this.value)">
+                </div>
+                <button type="button" class="button button--secondary button--compact btn-clue" onclick="showClue(1)">
+                  Mostra pista
+                </button>
+              </div>
+              <div class="feedback-msg" id="feedback-q1" role="status" aria-live="polite"></div>
+            </li>
+
+            <!-- Pregunta 2 -->
+            <li class="question-item" id="item-q2">
+              <div class="question-header">
+                <span class="step-badge" aria-hidden="true">2</span>
+                <p class="question-title">Quina és la data límit de consum?</p>
+              </div>
+              <div class="question-controls">
+                <div class="question-input-wrap field-group">
+                  <label class="field-label" for="input-q2">Resposta a la pregunta 2</label>
+                  <p class="field-hint">Fixa't en el segell imprès a la base de l'envàs (dia/mes/any).</p>
+                  <input class="text-input" type="text" id="input-q2" name="q2" autocomplete="off" oninput="handleAnswerInput(2, this.value)">
+                </div>
+                <button type="button" class="button button--secondary button--compact btn-clue" onclick="showClue(2)">
+                  Mostra pista
+                </button>
+              </div>
+              <div class="feedback-msg" id="feedback-q2" role="status" aria-live="polite"></div>
+            </li>
+
+            <!-- Pregunta 3 -->
+            <li class="question-item" id="item-q3">
+              <div class="question-header">
+                <span class="step-badge" aria-hidden="true">3</span>
+                <p class="question-title">Quins ingredients té el contingut de la llauna?</p>
+              </div>
+              <div class="question-controls">
+                <div class="question-input-wrap field-group">
+                  <label class="field-label" for="input-q3">Resposta a la pregunta 3</label>
+                  <p class="field-hint">Escriu tots els ingredients que figuren a l'etiqueta.</p>
+                  <textarea class="text-input" id="input-q3" name="q3" rows="2" oninput="handleAnswerInput(3, this.value)"></textarea>
+                </div>
+                <button type="button" class="button button--secondary button--compact btn-clue" onclick="showClue(3)">
+                  Mostra pista
+                </button>
+              </div>
+              <div class="feedback-msg" id="feedback-q3" role="status" aria-live="polite"></div>
+            </li>
+
+            <!-- Pregunta 4 -->
+            <li class="question-item" id="item-q4">
+              <div class="question-header">
+                <span class="step-badge" aria-hidden="true">4</span>
+                <p class="question-title">Quina és la capacitat de la llauna?</p>
+              </div>
+              <div class="question-controls">
+                <div class="question-input-wrap field-group">
+                  <label class="field-label" for="input-q4">Resposta a la pregunta 4</label>
+                  <p class="field-hint">No ho confonguis amb el pes net ni amb el pes escorregut.</p>
+                  <input class="text-input" type="text" id="input-q4" name="q4" autocomplete="off" oninput="handleAnswerInput(4, this.value)">
+                </div>
+                <button type="button" class="button button--secondary button--compact btn-clue" onclick="showClue(4)">
+                  Mostra pista
+                </button>
+              </div>
+              <div class="feedback-msg" id="feedback-q4" role="status" aria-live="polite"></div>
+            </li>
+
+            <!-- Pregunta 5 -->
+            <li class="question-item" id="item-q5">
+              <div class="question-header">
+                <span class="step-badge" aria-hidden="true">5</span>
+                <p class="question-title">Quantes proteïnes té per cada 100 g de producte?</p>
+              </div>
+              <div class="question-controls">
+                <div class="question-input-wrap field-group">
+                  <label class="field-label" for="input-q5">Resposta a la pregunta 5</label>
+                  <p class="field-hint">Consulta la taula de valor nutricional mitjà.</p>
+                  <input class="text-input" type="text" id="input-q5" name="q5" autocomplete="off" oninput="handleAnswerInput(5, this.value)">
+                </div>
+                <button type="button" class="button button--secondary button--compact btn-clue" onclick="showClue(5)">
+                  Mostra pista
+                </button>
+              </div>
+              <div class="feedback-msg" id="feedback-q5" role="status" aria-live="polite"></div>
+            </li>
+
+            <!-- Pregunta 6 -->
+            <li class="question-item" id="item-q6">
+              <div class="question-header">
+                <span class="step-badge" aria-hidden="true">6</span>
+                <p class="question-title">Qui és el propietari de la fàbrica?</p>
+              </div>
+              <div class="question-controls">
+                <div class="question-input-wrap field-group">
+                  <label class="field-label" for="input-q6">Resposta a la pregunta 6</label>
+                  <p class="field-hint">Cerca el nom complet de l'empresa que elabora el producte.</p>
+                  <input class="text-input" type="text" id="input-q6" name="q6" autocomplete="off" oninput="handleAnswerInput(6, this.value)">
+                </div>
+                <button type="button" class="button button--secondary button--compact btn-clue" onclick="showClue(6)">
+                  Mostra pista
+                </button>
+              </div>
+              <div class="feedback-msg" id="feedback-q6" role="status" aria-live="polite"></div>
+            </li>
+
+          </ol>
+
+          <div class="action-bar">
+            <button type="submit" class="button" id="btn-check-all">
+              Comprova les respostes
+            </button>
+            <button type="button" class="button button--secondary" id="btn-toggle-solutions" onclick="toggleSolutions()">
+              Mostra el solucionari
+            </button>
+            <button type="button" class="button button--secondary" id="btn-export" onclick="exportWorksheet()">
+              Descarrega el resum
+            </button>
+            <button type="button" class="button button--secondary" id="btn-reset" onclick="resetWorksheet(this)">
+              Reinicia la fitxa
+            </button>
+          </div>
+        </form>
+
+        <div class="global-banner" id="global-banner" role="status" aria-live="polite">
+          <h3 id="global-banner-title"></h3>
+          <p id="global-banner-body"></p>
+        </div>
+
+        <section class="solutions-panel" id="solutions-panel" aria-labelledby="heading-solutions">
+          <h3 class="section-heading" id="heading-solutions">Solucionari de la Fitxa núm. 1</h3>
+          <p>A continuació tens les respostes de referència en català i la dada exacta tal com apareix a l'etiqueta original en castellà.</p>
+          <table class="solutions-table">
+            <thead>
+              <tr>
+                <th scope="col">Pregunta</th>
+                <th scope="col">Resposta esperada</th>
+                <th scope="col">Text literal a l'etiqueta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Preu de la llauna</td>
+                <td><strong>1,34 €</strong></td>
+                <td>1.34 € PVP</td>
+              </tr>
+              <tr>
+                <td>2. Data límit de consum</td>
+                <td><strong>30 de juliol de 2010 (30/07/2010)</strong></td>
+                <td>L-P185 30/07/2010</td>
+              </tr>
+              <tr>
+                <td>3. Ingredients</td>
+                <td><strong>Tonyina clara, oli vegetal i sal</strong></td>
+                <td>Atún Claro, aceite vegetal y sal.</td>
+              </tr>
+              <tr>
+                <td>4. Capacitat</td>
+                <td><strong>170 ml</strong></td>
+                <td>Capacidad: 170 ml</td>
+              </tr>
+              <tr>
+                <td>5. Proteïnes (per 100 g)</td>
+                <td><strong>24,0 g (o 24 g)</strong></td>
+                <td>Proteínas 24,0 g</td>
+              </tr>
+              <tr>
+                <td>6. Propietari de la fàbrica</td>
+                <td><strong>Calvo Distribución Alimentaria SLU (Calvo)</strong></td>
+                <td>CALVO DISTRIBUCIÓN ALIMENTARIA SLU.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- Classroom Identification & Live Progress Panel -->
+      <section class="meta-panel" aria-labelledby="heading-progress">
+        <h3 id="heading-progress">Dades de l'alumnat i progrés</h3>
+
+        <div class="progress-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">Respostes</span>
+            <span class="kpi-value" id="stat-answered">0 / 6</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Encerts</span>
+            <span class="kpi-value" id="stat-correct">—</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="student-name">Nom i cognoms</label>
+          <input class="text-input" type="text" id="student-name" placeholder="Opcional per a l'informe" oninput="handleMetaInput()">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="student-group">Curs / Grup</label>
+          <input class="text-input" type="text" id="student-group" placeholder="Ex.: 4t de Primària A" oninput="handleMetaInput()">
+        </div>
+
+        <div class="inset" style="margin-bottom: 0; background: var(--background);">
+          <p><strong>Vocabulari útil de l'etiqueta:</strong></p>
+          <p><em>PVP</em>: Preu de venda al públic.<br>
+          <em>Peso neto</em>: Pes total del contingut.<br>
+          <em>Peso escurrido</em>: Pes de la tonyina sense l'oli.<br>
+          <em>Capacidad</em>: Volum interior de la llauna (ml).</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CLUE_DESCRIPTIONS = {
+      1: `Pregunta 1: Mira l'adhesiu groc situat a la part superior esquerra del producte amb el PVP.`,
+      2: `Pregunta 2: Fixa't en el segell de tinta a la base de la llauna (L-P185 i la data).`,
+      3: `Pregunta 3: Llegeix el requadre «Ingredientes» sota el logotip blau superior.`,
+      4: `Pregunta 4: Consulta la tercera dada del requadre dret, sota el pes net i el pes escorregut.`,
+      5: `Pregunta 5: Observa la segona fila de la taula «Valor Nutricional medio por 100g. de producto».`,
+      6: `Pregunta 6: Llegeix el nom de l'empresa que figura damunt l'adreça de Carballo (A Coruña).`
+    };
+
+    const appState = {
+      studentName: ``,
+      studentGroup: ``,
+      answers: {
+        1: ``,
+        2: ``,
+        3: ``,
+        4: ``,
+        5: ``,
+        6: ``
+      },
+      checked: false,
+      showSolutions: false,
+      zoomed: false,
+      activeClue: null
+    };
+
+    let resetTimer = null;
+
+    function normalizeText(value) {
+      return String(value || ``)
+        .toLowerCase()
+        .normalize(`NFD`)
+        .replace(/[\u0300-\u036f]/g, ``)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function evaluateQuestion(qNum, rawValue) {
+      const val = normalizeText(rawValue);
+      if (!val) {
+        return {
+          status: `empty`,
+          message: `Encara no has escrit cap resposta.`,
+          detail: `Revisa l'etiqueta i escriu-hi la dada corresponent.`
+        };
+      }
+
+      if (qNum === 1) {
+        const cleaned = val.replace(/\s+/g, ``).replace(`euros`, ``).replace(`euro`, ``).replace(`€`, ``);
+        if (cleaned === `1,34` || cleaned === `1.34` || /\b1[.,]34\b/.test(val)) {
+          return {
+            status: `correct`,
+            message: `Correcte!`,
+            detail: `El preu de venda al públic (PVP) és d'1,34 €.`
+          };
+        }
+        return {
+          status: `incorrect`,
+          message: `Revisa la dada.`,
+          detail: `Cerca l'etiqueta groga del PVP a la part superior esquerra de la imatge.`
+        };
+      }
+
+      if (qNum === 2) {
+        const hasExactDate = /30\s*[/.-]\s*0?7\s*[/.-]\s*2010/.test(val) ||
+          (val.includes(`30`) && (val.includes(`juliol`) || val.includes(`julio`)) && val.includes(`2010`));
+        if (hasExactDate) {
+          return {
+            status: `correct`,
+            message: `Correcte!`,
+            detail: `La data límit de consum preferent és el 30/07/2010 (30 de juliol de 2010).`
+          };
+        }
+        if (val.includes(`base`)) {
+          return {
+            status: `partial`,
+            message: `Gairebé!`,
+            detail: `L'etiqueta frontal diu «ver base», però a la base de la llauna hi ha la data exacta (dia/mes/any).`
+          };
+        }
+        return {
+          status: `incorrect`,
+          message: `Revisa la dada.`,
+          detail: `Mira el requadre de la base de la llauna a la part dreta de la imatge.`
+        };
+      }
+
+      if (qNum === 3) {
+        const hasTuna = val.includes(`tonyina`) || val.includes(`atun`);
+        const hasOil = val.includes(`oli`) || val.includes(`aceite`);
+        const hasSalt = /\bsal\b/.test(val) || val.includes(`y sal`) || val.includes(`i sal`);
+        const count = [hasTuna, hasOil, hasSalt].filter(Boolean).length;
+
+        if (count === 3) {
+          return {
+            status: `correct`,
+            message: `Correcte!`,
+            detail: `Té tots tres ingredients: tonyina clara, oli vegetal i sal.`
+          };
+        }
+        if (count >= 1) {
+          return {
+            status: `partial`,
+            message: `Resposta incompleta (${count} de 3 ingredients).`,
+            detail: `Assegura't d'incloure tots tres elements: la tonyina clara, l'oli vegetal i la sal.`
+          };
+        }
+        return {
+          status: `incorrect`,
+          message: `Revisa els ingredients.`,
+          detail: `Consulta la secció «Ingredientes» sota la capçalera blava de l'etiqueta central.`
+        };
+      }
+
+      if (qNum === 4) {
+        const has170 = /\b170\b/.test(val);
+        const hasUnit = val.includes(`ml`) || val.includes(`mil·lilitre`) || val.includes(`millilitre`) || val.includes(`mililitro`);
+        if (has170 && hasUnit) {
+          return {
+            status: `correct`,
+            message: `Correcte!`,
+            detail: `La capacitat de la llauna és de 170 ml.`
+          };
+        }
+        if (has170) {
+          return {
+            status: `partial`,
+            message: `Falta indicar la unitat de mesura.`,
+            detail: `El número 170 és correcte, però afegeix-hi la unitat (ml).`
+          };
+        }
+        if (val.includes(`160`) || val.includes(`104`)) {
+          return {
+            status: `incorrect`,
+            message: `Això és el pes, no la capacitat.`,
+            detail: `160 g és el pes net i 104 g el pes escorregut. Busca la línia «Capacidad» (en ml).`
+          };
+        }
+        return {
+          status: `incorrect`,
+          message: `Revisa la dada.`,
+          detail: `Busca «Capacidad» a la columna dreta de l'etiqueta central.`
+        };
+      }
+
+      if (qNum === 5) {
+        const has24 = /\b24([.,]0+)?\b/.test(val);
+        if (has24) {
+          return {
+            status: `correct`,
+            message: `Correcte!`,
+            detail: `Conté 24,0 g de proteïnes per cada 100 g de producte.`
+          };
+        }
+        if (val.includes(`204`)) {
+          return {
+            status: `incorrect`,
+            message: `Aquesta és l'energia (kcal).`,
+            detail: `204 Kcal correspon a l'energia. Fixa't en la segona fila, on posa «Proteínas».`
+          };
+        }
+        return {
+          status: `incorrect`,
+          message: `Revisa la dada.`,
+          detail: `Consulta la fila «Proteínas» a la taula de valor nutricional mitjà.`
+        };
+      }
+
+      if (qNum === 6) {
+        if (val.includes(`calvo`)) {
+          if (val.includes(`distribucion alimentaria`)) {
+            return {
+              status: `correct`,
+              message: `Molt ben completat!`,
+              detail: `El titular de la fàbrica és Calvo Distribución Alimentaria SLU.`
+            };
+          }
+          return {
+            status: `correct`,
+            message: `Correcte!`,
+            detail: `És Calvo (concretament, Calvo Distribución Alimentaria SLU).`
+          };
+        }
+        return {
+          status: `incorrect`,
+          message: `Revisa les dades del fabricant.`,
+          detail: `Mira el requadre de la part dreta on surt l'adreça de Carballo (A Coruña).`
+        };
+      }
+
+      return { status: `empty`, message: ``, detail: `` };
+    }
+
+    function renderFeedback(qNum, result) {
+      const item = document.getElementById(`item-q${qNum}`);
+      const box = document.getElementById(`feedback-q${qNum}`);
+      if (!item || !box) return;
+
+      item.classList.remove(`state-correct`, `state-partial`, `state-incorrect`);
+      box.classList.remove(`is-visible`, `is-correct`, `is-partial`, `is-incorrect`);
+
+      if (!appState.checked) {
+        box.innerHTML = ``;
+        return;
+      }
+
+      if (result.status === `correct`) {
+        item.classList.add(`state-correct`);
+        box.classList.add(`is-visible`, `is-correct`);
+      } else if (result.status === `partial`) {
+        item.classList.add(`state-partial`);
+        box.classList.add(`is-visible`, `is-partial`);
+      } else {
+        item.classList.add(`state-incorrect`);
+        box.classList.add(`is-visible`, `is-incorrect`);
+      }
+
+      box.innerHTML = ``;
+      const strong = document.createElement(`span`);
+      strong.textContent = result.message;
+      const detail = document.createElement(`span`);
+      detail.className = `feedback-detail`;
+      detail.textContent = result.detail;
+      box.appendChild(strong);
+      box.appendChild(detail);
+    }
+
+    function updateProgressSummary() {
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      for (let i = 1; i <= 6; i++) {
+        const val = String(appState.answers[i] || ``).trim();
+        if (val.length > 0) answeredCount++;
+        const res = evaluateQuestion(i, val);
+        if (appState.checked && res.status === `correct`) correctCount++;
+        renderFeedback(i, res);
+      }
+
+      const answeredEl = document.getElementById(`stat-answered`);
+      const correctEl = document.getElementById(`stat-correct`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const bannerEl = document.getElementById(`global-banner`);
+      const bannerTitleEl = document.getElementById(`global-banner-title`);
+      const bannerBodyEl = document.getElementById(`global-banner-body`);
+
+      if (answeredEl) answeredEl.textContent = `${answeredCount} / 6`;
+      if (correctEl) correctEl.textContent = appState.checked ? `${correctCount} / 6` : `—`;
+      if (fillEl) fillEl.style.width = `${Math.round((answeredCount / 6) * 100)}%`;
+
+      if (bannerEl && bannerTitleEl && bannerBodyEl) {
+        if (!appState.checked) {
+          bannerEl.classList.remove(`is-visible`, `is-all-correct`);
+        } else {
+          bannerEl.classList.add(`is-visible`);
+          if (correctCount === 6) {
+            bannerEl.classList.add(`is-all-correct`);
+            bannerTitleEl.textContent = `Excel·lent! Has completat totes 6 preguntes correctament.`;
+            bannerBodyEl.textContent = `Has interpretat amb precisió el preu, la data límit, els ingredients, la capacitat, les proteïnes i el fabricant de l'etiqueta.`;
+          } else {
+            bannerEl.classList.remove(`is-all-correct`);
+            bannerTitleEl.textContent = `Resultat de la revisió: ${correctCount} de 6 encerts`;
+            bannerBodyEl.textContent = `Revisa les preguntes marcades amb una franja groga o vermella i fes servir «Mostra pista» si necessites localitzar la dada a la llauna.`;
+          }
+        }
+      }
+    }
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState({
+          studentName: appState.studentName,
+          studentGroup: appState.studentGroup,
+          answers: appState.answers,
+          checked: appState.checked,
+          showSolutions: appState.showSolutions,
+          zoomed: appState.zoomed,
+          activeClue: appState.activeClue
+        }).catch(function () {});
+      }
+    }
+
+    function handleAnswerInput(qNum, value) {
+      appState.answers[qNum] = value;
+      if (appState.checked) {
+        const res = evaluateQuestion(qNum, value);
+        renderFeedback(qNum, res);
+      }
+      updateProgressSummary();
+      saveState();
+    }
+
+    function handleMetaInput() {
+      const nameEl = document.getElementById(`student-name`);
+      const groupEl = document.getElementById(`student-group`);
+      appState.studentName = nameEl ? nameEl.value : ``;
+      appState.studentGroup = groupEl ? groupEl.value : ``;
+      saveState();
+    }
+
+    function handleFormSubmit(event) {
+      if (event) event.preventDefault();
+      appState.checked = true;
+      updateProgressSummary();
+      saveState();
+      const banner = document.getElementById(`global-banner`);
+      if (banner) {
+        banner.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function applyClueVisuals() {
+      for (let i = 1; i <= 6; i++) {
+        const zone = document.getElementById(`clue-${i}`);
+        if (zone) {
+          if (appState.activeClue === i) {
+            zone.classList.add(`is-active`);
+          } else {
+            zone.classList.remove(`is-active`);
+          }
+        }
+      }
+      const banner = document.getElementById(`clue-banner`);
+      const bannerText = document.getElementById(`clue-banner-text`);
+      if (banner && bannerText) {
+        if (appState.activeClue && CLUE_DESCRIPTIONS[appState.activeClue]) {
+          bannerText.textContent = CLUE_DESCRIPTIONS[appState.activeClue];
+          banner.classList.add(`is-visible`);
+        } else {
+          banner.classList.remove(`is-visible`);
+        }
+      }
+    }
+
+    function showClue(qNum) {
+      appState.activeClue = qNum;
+      applyClueVisuals();
+      saveState();
+      const showcase = document.getElementById(`product-showcase`);
+      if (showcase) {
+        showcase.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function clearClueHighlight() {
+      appState.activeClue = null;
+      applyClueVisuals();
+      saveState();
+    }
+
+    function applyZoomVisuals() {
+      const showcase = document.getElementById(`product-showcase`);
+      const btnZoom = document.getElementById(`btn-zoom`);
+      if (showcase) {
+        showcase.classList.toggle(`is-zoomed`, Boolean(appState.zoomed));
+      }
+      if (btnZoom) {
+        btnZoom.textContent = appState.zoomed ? `Mostra els 3 panells junts` : `Amplia l'etiqueta`;
+      }
+    }
+
+    function toggleShowcaseZoom() {
+      appState.zoomed = !appState.zoomed;
+      applyZoomVisuals();
+      saveState();
+    }
+
+    function applySolutionsVisuals() {
+      const panel = document.getElementById(`solutions-panel`);
+      const btn = document.getElementById(`btn-toggle-solutions`);
+      if (panel) {
+        panel.classList.toggle(`is-visible`, Boolean(appState.showSolutions));
+      }
+      if (btn) {
+        btn.textContent = appState.showSolutions ? `Amaga el solucionari` : `Mostra el solucionari`;
+      }
+    }
+
+    function toggleSolutions() {
+      appState.showSolutions = !appState.showSolutions;
+      applySolutionsVisuals();
+      saveState();
+      if (appState.showSolutions) {
+        const panel = document.getElementById(`solutions-panel`);
+        if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function exportWorksheet() {
+      const questions = [
+        `1. Quin és el preu de la llauna de TONYINA en oli vegetal?`,
+        `2. Quina és la data límit de consum?`,
+        `3. Quins ingredients té el contingut de la llauna?`,
+        `4. Quina és la capacitat de la llauna?`,
+        `5. Quantes proteïnes té per cada 100 g de producte?`,
+        `6. Qui és el propietari de la fàbrica?`
+      ];
+
+      const lines = [
+        `FITXA DE LECTURA NÚM. 1 — COMPRENSIÓ LECTORA D'ETIQUETES`,
+        `===========================================================`,
+        `Alumne/a: ${appState.studentName || `(no especificat)`}`,
+        `Curs / Grup: ${appState.studentGroup || `(no especificat)`}`,
+        ``
+      ];
+
+      let hits = 0;
+      for (let i = 1; i <= 6; i++) {
+        const ans = appState.answers[i] || `(sense resposta)`;
+        const res = evaluateQuestion(i, appState.answers[i]);
+        if (res.status === `correct`) hits++;
+        const badge = res.status === `correct` ? `[CORRECTE]` : `[REVISAR]`;
+        lines.push(questions[i - 1]);
+        lines.push(`Resposta: ${ans}  ${appState.checked ? badge : ``}`);
+        lines.push(``);
+      }
+
+      if (appState.checked) {
+        lines.push(`Puntuació total: ${hits} / 6 encerts`);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `fitxa-lectura-1-resum.txt`
+        });
+      }
+    }
+
+    function resetWorksheet(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem un altre cop per reiniciar`;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          btn.dataset.armed = `false`;
+          btn.textContent = `Reinicia la fitxa`;
+        }, 4000);
+        return;
+      }
+
+      clearTimeout(resetTimer);
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reinicia la fitxa`;
+
+      appState.answers = { 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: `` };
+      appState.checked = false;
+      appState.showSolutions = false;
+      appState.activeClue = null;
+
+      for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`input-q${i}`);
+        if (input) input.value = ``;
+      }
+
+      applyClueVisuals();
+      applySolutionsVisuals();
+      updateProgressSummary();
+      saveState();
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+
+      if (typeof saved.studentName === `string`) appState.studentName = saved.studentName;
+      if (typeof saved.studentGroup === `string`) appState.studentGroup = saved.studentGroup;
+      if (saved.answers && typeof saved.answers === `object`) {
+        for (let i = 1; i <= 6; i++) {
+          if (typeof saved.answers[i] === `string`) {
+            appState.answers[i] = saved.answers[i];
+          }
+        }
+      }
+      appState.checked = Boolean(saved.checked);
+      appState.showSolutions = Boolean(saved.showSolutions);
+      appState.zoomed = Boolean(saved.zoomed);
+      appState.activeClue = typeof saved.activeClue === `number` ? saved.activeClue : null;
+
+      const nameEl = document.getElementById(`student-name`);
+      const groupEl = document.getElementById(`student-group`);
+      if (nameEl) nameEl.value = appState.studentName;
+      if (groupEl) groupEl.value = appState.studentGroup;
+
+      for (let i = 1; i <= 6; i++) {
+        const input = document.getElementById(`input-q${i}`);
+        if (input) input.value = appState.answers[i];
+      }
+
+      applyZoomVisuals();
+      applyClueVisuals();
+      applySolutionsVisuals();
+      updateProgressSummary();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          } else {
+            updateProgressSummary();
+          }
+        } else {
+          updateProgressSummary();
+        }
+      } catch (err) {
+        updateProgressSummary();
+      } finally {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
