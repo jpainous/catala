@@ -14,22 +14,14 @@
   <style>
     :root {
       color-scheme: light;
-
-      /* Page and surfaces (Riso) */
       --background: #f7f3ea;
       --surface-container-low: #ffffff;
       --surface-container: #efe8d8;
       --surface-container-high: #fff8b3;
-
-      /* Ink */
       --on-surface: #1d2a5a;
       --on-surface-variant: #3d4775;
-
-      /* Rules */
       --outline: #1d2a5a;
       --outline-variant: #c3c6d9;
-
-      /* Accents */
       --primary: #006aa8;
       --on-primary: #ffffff;
       --primary-container: #ffe800;
@@ -38,33 +30,18 @@
       --tertiary: #d00074;
       --error: #c0262d;
       --on-error: #ffffff;
-
-      /* Semantic */
       --positive: #0c7c59;
       --on-positive: #ffffff;
       --positive-bg: #dff5ec;
       --warning: #a35700;
       --warning-bg: #fff1cc;
       --focus: #006aa8;
-
-      /* Data series */
-      --data-1: #0078bf;
-      --data-2: #d00074;
-      --data-3: #1d2a5a;
-      --data-4: #d9531e;
-      --data-context: #b4b8cc;
-
-      /* Fonts */
       --font-headline: 'Archivo', sans-serif;
       --font-body: 'Work Sans', sans-serif;
       --font-label: 'Space Mono', monospace;
-
-      /* Shape */
       --rounded: 0.25rem;
       --rounded-lg: 0.5rem;
       --rounded-full: 9999px;
-
-      /* Style effects */
       --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
       --ink-border: 2px solid var(--outline);
       --ink-border-thin: 1px solid var(--outline-variant);
@@ -76,34 +53,26 @@
       --focus-ring: 0 0 0 3px var(--focus);
       --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
       --halftone-size: 6px 6px;
-
-      /* Type scale (tool) */
       --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
       --headline-size: clamp(1.3rem, 1.08rem + 0.7vw, 1.75rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
       --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
-
-      /* Spacing scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
-
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
       --dur-short: 220ms;
       --dur-long: 420ms;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html, body { overflow-x: clip; margin: 0; padding: 0; }
     header { position: static !important; }
-
     body {
       background-color: var(--background);
       background-image: var(--halftone);
@@ -114,19 +83,16 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-
     .page-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-xl);
+      gap: var(--space-lg);
       padding: var(--space-lg);
       max-width: 1240px;
       margin: 0 auto;
       overflow: hidden;
     }
     .page-grid * { min-width: 0; }
-
-    /* Typography */
     .misregister {
       font-family: var(--font-headline);
       font-weight: 900;
@@ -137,15 +103,8 @@
       text-shadow: var(--misregister);
       margin: 0;
     }
-
-    h1.misregister {
-      font-size: var(--display-size);
-    }
-
-    h2.misregister {
-      font-size: var(--headline-size);
-    }
-
+    h1.misregister { font-size: var(--display-size); }
+    h2.misregister { font-size: var(--headline-size); }
     h3 {
       font-family: var(--font-headline);
       font-weight: 800;
@@ -155,7 +114,6 @@
       color: var(--on-surface);
       margin: 0;
     }
-
     .stamp {
       display: inline-flex;
       align-items: center;
@@ -171,28 +129,10 @@
       padding: var(--space-xs) var(--space-sm);
       line-height: 1.2;
     }
-
-    .stamp-yellow {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border: var(--ink-border);
-    }
-
-    .stamp-done {
-      background: var(--positive);
-      color: var(--on-positive);
-    }
-
-    .stamp-draft {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .stamp-empty {
-      background: var(--surface-container);
-      color: var(--on-surface-variant);
-    }
-
+    .stamp-yellow { background: var(--primary-container); color: var(--on-primary-container); border: var(--ink-border); }
+    .stamp-done { background: var(--positive); color: var(--on-positive); }
+    .stamp-draft { background: var(--primary-container); color: var(--on-primary-container); }
+    .stamp-empty { background: var(--surface-container); color: var(--on-surface-variant); }
     .kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
@@ -201,15 +141,12 @@
       letter-spacing: 0.07em;
       color: var(--tertiary);
     }
-
     .highlight-ink {
       background: var(--primary-container);
       color: var(--on-primary-container);
       padding: 0 var(--space-xs);
       font-weight: 600;
     }
-
-    /* Ink blocks */
     .ink-block {
       background: var(--surface-container-low);
       border: var(--ink-border);
@@ -217,7 +154,6 @@
       box-shadow: var(--offset-pink);
       padding: var(--space-lg);
     }
-
     .ink-block-blue {
       background: var(--surface-container-low);
       border: var(--ink-border);
@@ -225,7 +161,6 @@
       box-shadow: var(--offset-blue);
       padding: var(--space-lg);
     }
-
     .ink-block-yellow {
       background: var(--surface-container-high);
       border: var(--ink-border);
@@ -233,7 +168,6 @@
       box-shadow: var(--offset-blue);
       padding: var(--space-lg);
     }
-
     .ink-block-sm {
       background: var(--surface-container-low);
       border: var(--ink-border);
@@ -241,15 +175,12 @@
       box-shadow: var(--offset-sm);
       padding: var(--space-md);
     }
-
-    /* Masthead */
     .masthead {
       display: grid;
       gap: var(--space-md);
       border-bottom: var(--ink-border);
       padding-bottom: var(--space-lg);
     }
-
     .masthead-top {
       display: flex;
       flex-wrap: wrap;
@@ -257,18 +188,78 @@
       justify-content: space-between;
       gap: var(--space-sm);
     }
+    .masthead-lede { max-width: 68ch; color: var(--on-surface-variant); margin: 0; }
 
-    .masthead-lede {
-      max-width: 68ch;
-      color: var(--on-surface-variant);
-      margin: 0;
+    /* ===== ROLLUP / DESPLEGABLES ===== */
+    .rollup-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: center;
     }
-
-    /* Buttons & Inputs */
-    button, input, select, textarea {
-      font-family: inherit;
+    .rollup {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      overflow: hidden;
     }
+    .rollup-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      background: var(--surface-container);
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .rollup-head:hover { background: var(--surface-container-high); }
+    .rollup-head:focus-visible { outline: var(--focus-ring); outline-offset: -3px; }
+    .rollup.is-open > .rollup-head { border-bottom-color: var(--ink-border); background: var(--surface-container-high); }
+    .rollup-chevron {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .rollup.is-open > .rollup-head .rollup-chevron { transform: rotate(90deg); }
+    .rollup-title { flex: 1 1 auto; }
+    .rollup-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin-left: var(--space-sm);
+      white-space: nowrap;
+    }
+    .rollup-body {
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .rollup.is-closed > .rollup-body { display: none; }
 
+    button, input, select, textarea { font-family: inherit; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -287,85 +278,24 @@
       text-decoration: none;
       transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
     }
-
-    .btn-sm {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-sm);
-    }
-
-    .btn-primary {
-      background: var(--secondary);
-      color: var(--on-surface);
-      box-shadow: var(--offset-sm);
-    }
-    .btn-primary:hover {
-      transform: translate(1px, 1px);
-      box-shadow: var(--offset-pressed);
-    }
-    .btn-primary:active {
-      transform: translate(2px, 2px);
-      box-shadow: none;
-    }
-
-    .btn-yellow {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      box-shadow: var(--offset-sm);
-    }
-    .btn-yellow:hover {
-      transform: translate(1px, 1px);
-      box-shadow: var(--offset-pressed);
-    }
-
-    .btn-blue {
-      background: var(--primary);
-      color: var(--on-primary);
-      box-shadow: var(--offset-sm-pink);
-    }
-    .btn-blue:hover {
-      transform: translate(1px, 1px);
-      box-shadow: var(--offset-pressed);
-    }
-
-    .btn-outline {
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-    }
-    .btn-outline:hover {
-      background: var(--surface-container);
-    }
-
-    .btn-positive {
-      background: var(--positive);
-      color: var(--on-positive);
-      box-shadow: var(--offset-sm);
-    }
-
-    .btn-danger-armed {
-      background: var(--error);
-      color: var(--on-error);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
+    .btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-sm); }
+    .btn-primary { background: var(--secondary); color: var(--on-surface); box-shadow: var(--offset-sm); }
+    .btn-primary:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+    .btn-primary:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn-yellow { background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--offset-sm); }
+    .btn-yellow:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+    .btn-blue { background: var(--primary); color: var(--on-primary); box-shadow: var(--offset-sm-pink); }
+    .btn-blue:hover { transform: translate(1px, 1px); box-shadow: var(--offset-pressed); }
+    .btn-outline { background: var(--surface-container-low); color: var(--on-surface); }
+    .btn-outline:hover { background: var(--surface-container); }
+    .btn-positive { background: var(--positive); color: var(--on-positive); box-shadow: var(--offset-sm); }
+    .btn-danger-armed { background: var(--error); color: var(--on-error); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: var(--focus-ring);
       outline-offset: 2px;
     }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
+    .field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
     .field-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
@@ -374,10 +304,7 @@
       letter-spacing: 0.05em;
       color: var(--on-surface);
     }
-
-    .input-control,
-    .select-control,
-    .textarea-control {
+    .input-control, .select-control, .textarea-control {
       width: 100%;
       background: var(--surface-container-low);
       color: var(--on-surface);
@@ -388,55 +315,24 @@
       padding: var(--space-sm) var(--space-md);
       transition: box-shadow var(--dur-micro) var(--ease-out);
     }
-
-    .input-control,
-    .select-control {
-      min-height: 44px;
-    }
-
-    .select-control {
-      padding-right: var(--space-xl);
-      cursor: pointer;
-    }
-
-    .textarea-control {
-      min-height: 118px;
-      resize: vertical;
-      line-height: 1.55;
-    }
-
-    .input-control:focus,
-    .select-control:focus,
-    .textarea-control:focus {
-      box-shadow: var(--offset-sm);
-    }
-
-    /* Student workspace & persistence bar */
-    .workspace-bar {
-      display: grid;
-      gap: var(--space-lg);
-    }
-
+    .input-control, .select-control { min-height: 44px; }
+    .select-control { padding-right: var(--space-xl); cursor: pointer; }
+    .textarea-control { min-height: 118px; resize: vertical; line-height: 1.55; }
+    .input-control:focus, .select-control:focus, .textarea-control:focus { box-shadow: var(--offset-sm); }
+    .workspace-bar { display: grid; gap: var(--space-lg); }
     .workspace-top-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       gap: var(--space-lg);
       align-items: end;
     }
-
     .student-fields {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
       gap: var(--space-md);
       align-items: end;
     }
-
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-sm);
-    }
-
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
     .kpi-tile {
       background: var(--surface-container);
       border: var(--ink-border);
@@ -447,11 +343,7 @@
       justify-content: space-between;
       gap: var(--space-xs);
     }
-
-    .kpi-tile.is-highlight {
-      background: var(--surface-container-high);
-    }
-
+    .kpi-tile.is-highlight { background: var(--surface-container-high); }
     .kpi-value {
       font-family: var(--font-headline);
       font-weight: 900;
@@ -460,7 +352,6 @@
       color: var(--on-surface);
       font-variant-numeric: tabular-nums;
     }
-
     .kpi-label {
       font-family: var(--font-label);
       font-size: 0.6875rem;
@@ -469,14 +360,7 @@
       letter-spacing: 0.05em;
       color: var(--on-surface-variant);
     }
-
-    .kpi-note {
-      font-family: var(--font-label);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      color: var(--tertiary);
-    }
-
+    .kpi-note { font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700; color: var(--tertiary); }
     .progress-track {
       height: 10px;
       background: var(--surface-container);
@@ -484,14 +368,7 @@
       border-radius: var(--rounded-full);
       overflow: hidden;
     }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width var(--dur-short) var(--ease-out);
-    }
-
+    .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width var(--dur-short) var(--ease-out); }
     .session-actions {
       display: flex;
       flex-wrap: wrap;
@@ -501,14 +378,7 @@
       padding-top: var(--space-md);
       border-top: var(--ink-border-thin);
     }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-
+    .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -522,49 +392,22 @@
       background: var(--surface-container);
       color: var(--on-surface);
     }
-
-    .status-pill.is-ok {
-      background: var(--positive-bg);
-      color: var(--on-surface);
-    }
-
-    .status-pill.is-warn {
-      background: var(--warning-bg);
-      color: var(--on-surface);
-    }
-
+    .status-pill.is-ok { background: var(--positive-bg); color: var(--on-surface); }
+    .status-pill.is-warn { background: var(--warning-bg); color: var(--on-surface); }
     .sr-only-file {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
-
-    /* Typology Directory Grid */
-    .directory-section {
-      display: grid;
-      gap: var(--space-md);
-    }
-
+    .directory-section { display: grid; gap: var(--space-md); }
     .directory-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-md);
+      display: flex; flex-wrap: wrap; align-items: flex-end;
+      justify-content: space-between; gap: var(--space-md);
     }
-
     .typology-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
       gap: var(--space-md);
     }
-
     .typology-card {
       text-align: left;
       background: var(--surface-container-low);
@@ -578,424 +421,157 @@
       transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
       min-height: 44px;
     }
-
     .typology-card:hover {
       background: var(--surface-container-high);
       box-shadow: var(--offset-sm);
       transform: translate(-1px, -1px);
     }
-
-    .typology-card.is-active {
-      background: var(--primary-container);
-      box-shadow: var(--offset-pink);
-    }
-
-    .typology-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-xs);
-    }
-
-    .typology-num {
-      font-family: var(--font-label);
-      font-weight: 700;
-      font-size: var(--label-size);
-      color: var(--tertiary);
-    }
-
-    .typology-card-title {
-      font-family: var(--font-headline);
-      font-weight: 800;
-      font-size: 1rem;
-      line-height: 1.2;
-      color: var(--on-surface);
-    }
-
+    .typology-card.is-active { background: var(--primary-container); box-shadow: var(--offset-pink); }
+    .typology-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+    .typology-num { font-family: var(--font-label); font-weight: 700; font-size: var(--label-size); color: var(--tertiary); }
+    .typology-card-title { font-family: var(--font-headline); font-weight: 800; font-size: 1rem; line-height: 1.2; color: var(--on-surface); }
     .typology-card-meta {
-      font-family: var(--font-label);
-      font-size: 0.6875rem;
-      color: var(--on-surface-variant);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      align-items: center;
-      margin-top: auto;
+      font-family: var(--font-label); font-size: 0.6875rem; color: var(--on-surface-variant);
+      display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; margin-top: auto;
     }
-
-    /* Transversal Idea Bar */
     .transversal-banner {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: center;
+      display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg); align-items: center;
     }
-
-    .transversal-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-top: var(--space-sm);
-    }
-
+    .transversal-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
     .transversal-chip {
-      font-family: var(--font-label);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      border: var(--ink-border);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      cursor: pointer;
+      font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700;
+      padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded-full);
+      border: var(--ink-border); background: var(--surface-container-low);
+      color: var(--on-surface); cursor: pointer;
     }
-    .transversal-chip:hover {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    /* Section Headings */
+    .transversal-chip:hover { background: var(--primary); color: var(--on-primary); }
     .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding-bottom: var(--space-sm);
-      border-bottom: var(--ink-border);
+      display: flex; flex-wrap: wrap; align-items: flex-end;
+      justify-content: space-between; gap: var(--space-md);
+      padding-bottom: var(--space-sm); border-bottom: var(--ink-border);
     }
-
-    /* Apartat 1: Guide & Schema */
-    .apartat-1 {
-      display: grid;
-      gap: var(--space-lg);
-    }
-
+    .apartat-1 { display: grid; gap: var(--space-lg); }
     .guide-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-      gap: var(--space-lg);
-      align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg); align-items: start;
     }
-
-    .guide-panel {
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    .feature-list {
-      margin: 0;
-      padding-left: var(--space-lg);
-      display: grid;
-      gap: var(--space-xs);
-    }
-
-    .subformat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
+    .guide-panel { display: grid; gap: var(--space-md); }
+    .feature-list { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); }
+    .subformat-pills { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
     .subformat-btn {
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: var(--ink-border);
-      background: var(--surface-container);
-      color: var(--on-surface);
-      cursor: pointer;
-      min-height: 36px;
-      text-align: left;
+      font-family: var(--font-body); font-size: 0.875rem; font-weight: 600;
+      padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded);
+      border: var(--ink-border); background: var(--surface-container);
+      color: var(--on-surface); cursor: pointer; min-height: 36px; text-align: left;
       transition: background-color var(--dur-micro) var(--ease-out);
     }
-
-    .subformat-btn:hover {
-      background: var(--surface-container-high);
-    }
-
-    .subformat-btn.is-selected {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    /* Visual Schema Flow */
-    .schema-flow {
-      display: grid;
-      gap: var(--space-md);
-      position: relative;
-    }
-
+    .subformat-btn:hover { background: var(--surface-container-high); }
+    .subformat-btn.is-selected { background: var(--primary); color: var(--on-primary); }
+    .schema-flow { display: grid; gap: var(--space-md); position: relative; }
     .schema-step {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: var(--space-md);
-      align-items: start;
-      background: var(--surface-container-low);
-      border: var(--ink-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      box-shadow: var(--offset-sm);
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md); align-items: start;
+      background: var(--surface-container-low); border: var(--ink-border);
+      border-radius: var(--rounded-lg); padding: var(--space-md); box-shadow: var(--offset-sm);
     }
-
-    .schema-step:nth-child(even) {
-      background: var(--surface-container-high);
-      box-shadow: var(--offset-sm-pink);
-    }
-
+    .schema-step:nth-child(even) { background: var(--surface-container-high); box-shadow: var(--offset-sm-pink); }
     .schema-num {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--rounded);
-      background: var(--primary);
-      color: var(--on-primary);
-      font-family: var(--font-label);
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: var(--ink-border);
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: var(--rounded);
+      background: var(--primary); color: var(--on-primary);
+      font-family: var(--font-label); font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: var(--ink-border); flex-shrink: 0;
     }
-
-    .schema-step-body {
-      display: grid;
-      gap: var(--space-xs);
-    }
-
+    .schema-step-body { display: grid; gap: var(--space-xs); }
     .schema-step-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: var(--space-sm);
     }
-
-    .schema-explain {
-      margin: 0;
-      color: var(--on-surface-variant);
-      font-size: 0.95rem;
-    }
-
+    .schema-explain { margin: 0; color: var(--on-surface-variant); font-size: 0.95rem; }
     .example-box {
-      margin-top: var(--space-xs);
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--rounded);
-      font-size: 0.9rem;
-      color: var(--on-surface);
+      margin-top: var(--space-xs); padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container); border-left: 4px solid var(--primary);
+      border-radius: var(--rounded); font-size: 0.9rem; color: var(--on-surface);
       white-space: pre-line;
     }
-
-    .example-box[hidden] {
-      display: none;
-    }
-
-    /* Apartat 2: Interactive Writing Practice */
-    .apartat-2 {
-      display: grid;
-      gap: var(--space-lg);
-    }
-
+    .example-box[hidden] { display: none; }
+    .apartat-2 { display: grid; gap: var(--space-lg); }
     .practice-controls {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-      gap: var(--space-md);
-      align-items: end;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-md); align-items: end;
     }
-
-    .topic-row {
-      display: flex;
-      gap: var(--space-sm);
-      align-items: end;
-    }
-
-    .topic-row .field-group {
-      flex: 1 1 auto;
-    }
-
+    .topic-row { display: flex; gap: var(--space-sm); align-items: end; }
+    .topic-row .field-group { flex: 1 1 auto; }
     .practice-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      padding-top: var(--space-md);
-      border-top: var(--ink-border-thin);
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: var(--space-sm);
+      padding-top: var(--space-md); border-top: var(--ink-border-thin);
     }
-
     .practice-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg); align-items: start;
     }
-
-    .editor-list {
-      display: grid;
-      gap: var(--space-md);
-    }
-
+    .editor-list { display: grid; gap: var(--space-md); }
     .editor-card {
-      background: var(--surface-container-low);
-      border: var(--ink-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md);
-      box-shadow: var(--offset-sm);
-      display: grid;
-      gap: var(--space-sm);
+      background: var(--surface-container-low); border: var(--ink-border);
+      border-radius: var(--rounded-lg); padding: var(--space-md);
+      box-shadow: var(--offset-sm); display: grid; gap: var(--space-sm);
     }
-
     .editor-card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: var(--space-sm);
     }
-
-    .editor-hint {
-      margin: 0;
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-    }
-
+    .editor-hint { margin: 0; font-size: 0.875rem; color: var(--on-surface-variant); }
     .editor-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-sm); font-family: var(--font-label);
+      font-size: var(--label-size); color: var(--on-surface-variant);
     }
-
-    /* Live Preview Panel */
     .preview-panel {
-      display: grid;
-      gap: var(--space-md);
-      position: sticky;
-      top: var(--space-md);
-      max-height: calc(100vh - 2rem);
-      overflow-y: auto;
+      display: grid; gap: var(--space-md); position: sticky;
+      top: var(--space-md); max-height: calc(100vh - 2rem); overflow-y: auto;
     }
-
     .preview-sheet {
-      background: var(--surface-container-low);
-      border: var(--ink-border);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-      min-height: 260px;
-      display: grid;
-      gap: var(--space-md);
+      background: var(--surface-container-low); border: var(--ink-border);
+      border-radius: var(--rounded); padding: var(--space-lg);
+      min-height: 260px; display: grid; gap: var(--space-md);
     }
-
-    .preview-meta {
-      border-bottom: var(--ink-border);
-      padding-bottom: var(--space-sm);
-      display: grid;
-      gap: var(--space-xs);
-    }
-
-    .preview-part {
-      display: grid;
-      gap: var(--space-xs);
-    }
-
+    .preview-meta { border-bottom: var(--ink-border); padding-bottom: var(--space-sm); display: grid; gap: var(--space-xs); }
+    .preview-part { display: grid; gap: var(--space-xs); }
     .preview-part-label {
-      font-family: var(--font-label);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--tertiary);
+      font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700;
+      text-transform: uppercase; color: var(--tertiary);
     }
-
-    .preview-part-text {
-      margin: 0;
-      white-space: pre-wrap;
-      line-height: 1.65;
-    }
-
-    .preview-empty {
-      color: var(--on-surface-variant);
-      font-style: italic;
-      margin: 0;
-    }
-
-    /* Motivation / Badges row */
-    .badges-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      align-items: center;
-    }
-
+    .preview-part-text { margin: 0; white-space: pre-wrap; line-height: 1.65; }
+    .preview-empty { color: var(--on-surface-variant); font-style: italic; margin: 0; }
+    .badges-strip { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
     .badge-chip {
-      font-family: var(--font-label);
-      font-size: 0.6875rem;
-      font-weight: 700;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded-full);
-      border: var(--ink-border);
-      background: var(--surface-container);
+      font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700;
+      padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded-full);
+      border: var(--ink-border); background: var(--surface-container);
       color: var(--on-surface-variant);
     }
-
-    .badge-chip.is-unlocked {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
+    .badge-chip.is-unlocked { background: var(--primary-container); color: var(--on-primary-container); }
     .footer-note {
-      border-top: var(--ink-border);
-      padding-top: var(--space-md);
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-sm);
+      border-top: var(--ink-border); padding-top: var(--space-md);
+      font-size: 0.875rem; color: var(--on-surface-variant);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);
     }
-
-    /* Print area (hidden on screen) */
-    #print-area {
-      display: none;
-    }
-
-    /* Responsive adjustments */
+    #print-area { display: none; }
     @media (max-width: 960px) {
-      .workspace-top-grid,
-      .guide-layout,
-      .practice-split,
-      .transversal-banner {
+      .workspace-top-grid, .guide-layout, .practice-split, .transversal-banner {
         grid-template-columns: minmax(0, 1fr);
       }
-      .preview-panel {
-        position: static;
-        max-height: none;
-        overflow-y: visible;
-      }
+      .preview-panel { position: static; max-height: none; overflow-y: visible; }
     }
-
     @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-md);
-        gap: var(--space-lg);
-      }
-      .student-fields,
-      .practice-controls,
-      .kpi-strip {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .topic-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .student-fields, .practice-controls, .kpi-strip { grid-template-columns: minmax(0, 1fr); }
+      .topic-row { flex-direction: column; align-items: stretch; }
+      .rollup-head { padding: var(--space-sm) var(--space-md); font-size: 1rem; }
+      .rollup-body { padding: var(--space-md); }
     }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1003,76 +579,27 @@
         scroll-behavior: auto !important;
       }
     }
-
-    /* Print styles */
     @media print {
       body > .page-grid > *:not(#print-area),
-      .masthead,
-      .workspace-bar,
-      .directory-section,
-      .apartat-1,
-      .apartat-2,
-      .footer-note,
-      api-shim {
+      .masthead, .workspace-bar, .directory-section,
+      .apartat-1, .apartat-2, .footer-note, api-shim {
         display: none !important;
       }
-
-      body {
-        background: #fff !important;
-        background-image: none !important;
-        color: #000 !important;
-        font-size: 11pt;
-      }
-
-      #print-area {
-        display: block !important;
-        max-width: 100%;
-        padding: 0;
-        margin: 0;
-      }
-
-      .print-header {
-        border-bottom: 2px solid #000;
-        padding-bottom: 8pt;
-        margin-bottom: 12pt;
-      }
-
+      body { background: #fff !important; background-image: none !important; color: #000 !important; font-size: 11pt; }
+      #print-area { display: block !important; max-width: 100%; padding: 0; margin: 0; }
+      .print-header { border-bottom: 2px solid #000; padding-bottom: 8pt; margin-bottom: 12pt; }
       .print-header h1 {
-        font-family: var(--font-headline);
-        font-size: 18pt;
-        margin: 0 0 6pt 0;
-        text-shadow: none !important;
-        color: #000 !important;
+        font-family: var(--font-headline); font-size: 18pt;
+        margin: 0 0 6pt 0; text-shadow: none !important; color: #000 !important;
       }
-
-      .print-header p {
-        margin: 2pt 0;
-        font-size: 10pt;
-      }
-
-      .print-part {
-        page-break-inside: avoid;
-        margin-bottom: 10pt;
-      }
-
+      .print-header p { margin: 2pt 0; font-size: 10pt; }
+      .print-part { page-break-inside: avoid; margin-bottom: 10pt; }
       .print-part h2 {
-        font-family: var(--font-headline);
-        font-size: 12pt;
-        margin: 0 0 4pt 0;
-        color: #000;
-        border-bottom: 1px solid #999;
-        padding-bottom: 2pt;
+        font-family: var(--font-headline); font-size: 12pt;
+        margin: 0 0 4pt 0; color: #000; border-bottom: 1px solid #999; padding-bottom: 2pt;
       }
-
-      .print-part p {
-        margin: 0;
-        line-height: 1.5;
-        white-space: pre-wrap;
-      }
-
-      @page {
-        margin: 2cm;
-      }
+      .print-part p { margin: 0; line-height: 1.5; white-space: pre-wrap; }
+      @page { margin: 2cm; }
     }
   </style>
 </head>
@@ -1089,251 +616,265 @@
       <p class="masthead-lede">
         Aprèn <span class="highlight-ink">com funciona i com s'estructura</span> cadascuna de les dotze tipologies textuals i passa directament a redactar el teu propi text amb exemples reals, propostes de temes i seguiment del teu progrés.
       </p>
+      <div class="rollup-toolbar">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openAllRollups()">Obrir-ho tot</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeAllRollups()">Tancar-ho tot</button>
+      </div>
     </header>
 
     <!-- QUADERN PERSONAL I GESTIÓ D'ESTAT -->
-    <section class="ink-block workspace-bar" aria-label="Dades de l'alumne i seguiment">
-      <div class="workspace-top-grid">
-        <div class="student-fields">
-          <div class="field-group">
-            <label class="field-label" for="student-name">Nom i cognoms de l'alumne</label>
-            <input class="input-control" type="text" id="student-name" placeholder="Ex.: Laia Puigdomènech" oninput="handleStudentInfoChange()">
+    <section class="rollup" id="rollup-workspace" data-rollup="workspace">
+      <button type="button" class="rollup-head" onclick="toggleRollup('workspace')" aria-expanded="true">
+        <span class="rollup-chevron">▸</span>
+        <span class="rollup-title">Dades de l'alumne i seguiment</span>
+        <span class="rollup-subtitle" id="rollup-workspace-summary">0 / 12 completades</span>
+      </button>
+      <div class="rollup-body">
+        <div class="workspace-bar">
+          <div class="workspace-top-grid">
+            <div class="student-fields">
+              <div class="field-group">
+                <label class="field-label" for="student-name">Nom i cognoms de l'alumne</label>
+                <input class="input-control" type="text" id="student-name" placeholder="Ex.: Laia Puigdomènech" oninput="handleStudentInfoChange()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="student-course">Curs / Grup</label>
+                <input class="input-control" type="text" id="student-course" placeholder="Ex.: 3r d'ESO B" oninput="handleStudentInfoChange()">
+              </div>
+            </div>
+            <div class="kpi-strip">
+              <div class="kpi-tile is-highlight">
+                <span class="kpi-label">Completades</span>
+                <span class="kpi-value" id="kpi-completed">0 / 12</span>
+                <span class="kpi-note" id="kpi-level">Nivell: Iniciant</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">En esborrany</span>
+                <span class="kpi-value" id="kpi-drafts">0</span>
+                <span class="kpi-note">Tipologies actives</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Paraules</span>
+                <span class="kpi-value" id="kpi-words">0</span>
+                <span class="kpi-note">Total escrit</span>
+              </div>
+            </div>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="student-course">Curs / Grup</label>
-            <input class="input-control" type="text" id="student-course" placeholder="Ex.: 3r d'ESO B" oninput="handleStudentInfoChange()">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <div class="badges-strip" id="badges-strip" aria-label="Fites assolides"></div>
+          <div class="session-actions">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="saveManualCheckpoint()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Guardar estat
+              </button>
+              <button type="button" class="btn btn-yellow" onclick="recoverSavedState()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                Recuperar estat
+              </button>
+              <button type="button" class="btn btn-outline" onclick="exportSessionJson()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Exportar sessió
+              </button>
+              <button type="button" class="btn btn-outline" onclick="triggerImportSession()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Importar sessió
+              </button>
+              <button type="button" class="btn btn-outline" onclick="printCurrentTypology()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Imprimir / PDF
+              </button>
+              <input type="file" id="import-file-input" class="sr-only-file" accept=".json,.txt,application/json,text/plain" onchange="handleImportFile(event)">
+            </div>
+            <span class="status-pill" id="session-status" aria-live="polite">Sessió preparada</span>
           </div>
         </div>
-
-        <div class="kpi-strip">
-          <div class="kpi-tile is-highlight">
-            <span class="kpi-label">Completades</span>
-            <span class="kpi-value" id="kpi-completed">0 / 12</span>
-            <span class="kpi-note" id="kpi-level">Nivell: Iniciant</span>
-          </div>
-          <div class="kpi-tile">
-            <span class="kpi-label">En esborrany</span>
-            <span class="kpi-value" id="kpi-drafts">0</span>
-            <span class="kpi-note">Tipologies actives</span>
-          </div>
-          <div class="kpi-tile">
-            <span class="kpi-label">Paraules</span>
-            <span class="kpi-value" id="kpi-words">0</span>
-            <span class="kpi-note">Total escrit</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="progress-track" aria-hidden="true">
-        <div class="progress-fill" id="overall-progress-fill"></div>
-      </div>
-
-      <div class="badges-strip" id="badges-strip" aria-label="Fites assolides"></div>
-
-      <div class="session-actions">
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" onclick="saveManualCheckpoint()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            Guardar estat
-          </button>
-          <button type="button" class="btn btn-yellow" onclick="recoverSavedState()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            Recuperar estat
-          </button>
-          <button type="button" class="btn btn-outline" onclick="exportSessionJson()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Exportar sessió
-          </button>
-          <button type="button" class="btn btn-outline" onclick="triggerImportSession()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            Importar sessió
-          </button>
-          <button type="button" class="btn btn-outline" onclick="printCurrentTypology()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            Imprimir / PDF
-          </button>
-          <input type="file" id="import-file-input" class="sr-only-file" accept=".json,.txt,application/json,text/plain" onchange="handleImportFile(event)">
-        </div>
-
-        <span class="status-pill" id="session-status" aria-live="polite">Sessió preparada</span>
       </div>
     </section>
 
     <!-- LLISTAT INTERACTIU DE TIPOLOGIES -->
-    <section class="directory-section" aria-label="Llistat de les 12 tipologies textuals">
-      <div class="directory-header">
-        <div>
-          <span class="kicker">Navegador de gèneres</span>
-          <h3>Tria una tipologia textual per estudiar-la i practicar-la</h3>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="exportAllTextsTxt()">
-          Descarregar totes les redaccions (.txt)
-        </button>
-      </div>
-
-      <div class="typology-grid" id="typology-grid"></div>
-
-      <!-- IDEA PRÀCTICA TRANSVERSAL (de la font) -->
-      <div class="ink-block-yellow transversal-banner">
-        <div>
-          <span class="stamp">Idea pràctica transversal</span>
-          <h3 style="margin-top: var(--space-sm);">Un mateix tema en diferents tipologies textuals</h3>
-          <p style="margin: var(--space-xs) 0 0 0;">
-            Vols posar a prova la teva versatilitat? Treballa un mateix tema —per exemple, <strong>«El canvi climàtic»</strong>— adaptant-ne el to, l'estructura i el format segons cada gènere. Clica qualsevol proposta per saltar-hi i carregar el tema automàticament:
-          </p>
-          <div class="transversal-chips">
-            <button type="button" class="transversal-chip" onclick="launchTransversal('periodistics', 0, 'El canvi climàtic')">Notícia (periodístic)</button>
-            <button type="button" class="transversal-chip" onclick="launchTransversal('poetics', 0, 'El canvi climàtic')">Poema (literari)</button>
-            <button type="button" class="transversal-chip" onclick="launchTransversal('persuasius', 0, 'El canvi climàtic')">Cartell publicitari (persuasiu)</button>
-            <button type="button" class="transversal-chip" onclick="launchTransversal('expositius', 4, 'El canvi climàtic')">Informe científic (expositiu)</button>
-            <button type="button" class="transversal-chip" onclick="launchTransversal('argumentatius', 4, 'El canvi climàtic')">Debat (argumentatiu)</button>
-            <button type="button" class="transversal-chip" onclick="launchTransversal('instructius', 3, 'El canvi climàtic')">Tutorial per actuar (instructiu)</button>
-            <button type="button" class="transversal-chip" onclick="launchTransversal('digitals', 1, 'El canvi climàtic')">Meme (digital)</button>
+    <section class="rollup" id="rollup-directory" data-rollup="directory">
+      <button type="button" class="rollup-head" onclick="toggleRollup('directory')" aria-expanded="true">
+        <span class="rollup-chevron">▸</span>
+        <span class="rollup-title">Navegador de les 12 tipologies textuals</span>
+        <span class="rollup-subtitle">Tria i practica</span>
+      </button>
+      <div class="rollup-body">
+        <div class="directory-section">
+          <div class="directory-header">
+            <div>
+              <span class="kicker">Navegador de gèneres</span>
+              <h3>Tria una tipologia textual per estudiar-la i practicar-la</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportAllTextsTxt()">
+              Descarregar totes les redaccions (.txt)
+            </button>
           </div>
-        </div>
-        <div class="ink-block-sm">
-          <span class="kicker">Repte ràpid</span>
-          <p style="margin: var(--space-xs) 0 var(--space-sm) 0; font-size: 0.92rem;">
-            Tria el tema transversal que prefereixis i aplica'l directament a la tipologia que tens oberta:
-          </p>
-          <div class="btn-row">
-            <button type="button" class="btn btn-blue btn-sm" onclick="applyTransversalTopic('El canvi climàtic')">El canvi climàtic</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="applyTransversalTopic('La intel·ligència artificial a les aules')">IA a les aules</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="applyTransversalTopic('La sequera i l\'estalvi d\'aigua')">L'aigua i la sequera</button>
+          <div class="typology-grid" id="typology-grid"></div>
+          <div class="ink-block-yellow transversal-banner">
+            <div>
+              <span class="stamp">Idea pràctica transversal</span>
+              <h3 style="margin-top: var(--space-sm);">Un mateix tema en diferents tipologies textuals</h3>
+              <p style="margin: var(--space-xs) 0 0 0;">
+                Vols posar a prova la teva versatilitat? Treballa un mateix tema —per exemple, <strong>«El canvi climàtic»</strong>— adaptant-ne el to, l'estructura i el format segons cada gènere. Clica qualsevol proposta per saltar-hi i carregar el tema automàticament:
+              </p>
+              <div class="transversal-chips">
+                <button type="button" class="transversal-chip" onclick="launchTransversal('periodistics', 0, 'El canvi climàtic')">Notícia (periodístic)</button>
+                <button type="button" class="transversal-chip" onclick="launchTransversal('poetics', 0, 'El canvi climàtic')">Poema (literari)</button>
+                <button type="button" class="transversal-chip" onclick="launchTransversal('persuasius', 0, 'El canvi climàtic')">Cartell publicitari (persuasiu)</button>
+                <button type="button" class="transversal-chip" onclick="launchTransversal('expositius', 4, 'El canvi climàtic')">Informe científic (expositiu)</button>
+                <button type="button" class="transversal-chip" onclick="launchTransversal('argumentatius', 4, 'El canvi climàtic')">Debat (argumentatiu)</button>
+                <button type="button" class="transversal-chip" onclick="launchTransversal('instructius', 3, 'El canvi climàtic')">Tutorial per actuar (instructiu)</button>
+                <button type="button" class="transversal-chip" onclick="launchTransversal('digitals', 1, 'El canvi climàtic')">Meme (digital)</button>
+              </div>
+            </div>
+            <div class="ink-block-sm">
+              <span class="kicker">Repte ràpid</span>
+              <p style="margin: var(--space-xs) 0 var(--space-sm) 0; font-size: 0.92rem;">
+                Tria el tema transversal que prefereixis i aplica'l directament a la tipologia que tens oberta:
+              </p>
+              <div class="btn-row">
+                <button type="button" class="btn btn-blue btn-sm" onclick="applyTransversalTopic('El canvi climàtic')">El canvi climàtic</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="applyTransversalTopic('La intel·ligència artificial a les aules')">IA a les aules</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="applyTransversalTopic('La sequera i l\'estalvi d\'aigua')">L'aigua i la sequera</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- APARTAT 1: EXPLICACIÓ I ESQUEMA DE L'ESTRUCTURA -->
-    <section class="apartat-1" id="apartat-1" aria-label="Apartat 1: Com treballar la tipologia i esquema">
-      <div class="section-head">
-        <div>
-          <span class="kicker" id="guide-num-kicker">Apartat 1 · Guia i estructura</span>
-          <h2 class="misregister" id="guide-title">01. Textos narratius</h2>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="scrollToPractice()">
-          Practicar aquesta tipologia ↓
-        </button>
-      </div>
-
-      <div class="guide-layout">
-        <!-- Columna esquerra: com treballar-la i subformats -->
-        <div class="ink-block-blue guide-panel">
-          <div>
-            <span class="stamp" id="guide-purpose-badge">Finalitat comunicativa</span>
-            <p id="guide-purpose" style="margin: var(--space-sm) 0 0 0; font-weight: 600;"></p>
-          </div>
-
-          <div>
-            <h3>Com s'ha de treballar</h3>
-            <p id="guide-how-to-work" style="margin: var(--space-xs) 0 0 0;"></p>
-          </div>
-
-          <div>
-            <h3>Claus lingüístiques</h3>
-            <ul class="feature-list" id="guide-features"></ul>
-          </div>
-
-          <div>
-            <h3>Formats que pots triar</h3>
-            <p style="margin: var(--space-xs) 0 var(--space-sm) 0; font-size: 0.875rem; color: var(--on-surface-variant);">
-              Clica el subformat que vulguis redactar; s'enllaçarà directament amb l'Apartat 2:
-            </p>
-            <div class="subformat-pills" id="guide-subformats"></div>
-          </div>
-        </div>
-
-        <!-- Columna dreta: esquema visual de l'estructura -->
-        <div class="guide-panel">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+    <section class="rollup" id="rollup-guide" data-rollup="guide">
+      <button type="button" class="rollup-head" onclick="toggleRollup('guide')" aria-expanded="true">
+        <span class="rollup-chevron">▸</span>
+        <span class="rollup-title">Apartat 1 · Guia i estructura</span>
+        <span class="rollup-subtitle" id="rollup-guide-summary">01. Textos narratius</span>
+      </button>
+      <div class="rollup-body">
+        <div class="apartat-1" id="apartat-1" aria-label="Apartat 1: Com treballar la tipologia i esquema">
+          <div class="section-head">
             <div>
-              <span class="kicker">Esquema pas a pas</span>
-              <h3>Estructura que ha de tenir aquest text</h3>
+              <span class="kicker" id="guide-num-kicker">Apartat 1 · Guia i estructura</span>
+              <h2 class="misregister" id="guide-title">01. Textos narratius</h2>
             </div>
-            <button type="button" class="btn btn-yellow btn-sm" id="toggle-all-examples-btn" onclick="toggleAllSchemaExamples()">
-              Mostrar tots els exemples
+            <button type="button" class="btn btn-primary" onclick="scrollToPractice()">
+              Practicar aquesta tipologia ↓
             </button>
           </div>
-
-          <div class="schema-flow" id="schema-flow"></div>
+          <div class="guide-layout">
+            <div class="ink-block-blue guide-panel">
+              <div>
+                <span class="stamp" id="guide-purpose-badge">Finalitat comunicativa</span>
+                <p id="guide-purpose" style="margin: var(--space-sm) 0 0 0; font-weight: 600;"></p>
+              </div>
+              <div>
+                <h3>Com s'ha de treballar</h3>
+                <p id="guide-how-to-work" style="margin: var(--space-xs) 0 0 0;"></p>
+              </div>
+              <div>
+                <h3>Claus lingüístiques</h3>
+                <ul class="feature-list" id="guide-features"></ul>
+              </div>
+              <div>
+                <h3>Formats que pots triar</h3>
+                <p style="margin: var(--space-xs) 0 var(--space-sm) 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+                  Clica el subformat que vulguis redactar; s'enllaçarà directament amb l'Apartat 2:
+                </p>
+                <div class="subformat-pills" id="guide-subformats"></div>
+              </div>
+            </div>
+            <div class="guide-panel">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <div>
+                  <span class="kicker">Esquema pas a pas</span>
+                  <h3>Estructura que ha de tenir aquest text</h3>
+                </div>
+                <button type="button" class="btn btn-yellow btn-sm" id="toggle-all-examples-btn" onclick="toggleAllSchemaExamples()">
+                  Mostrar tots els exemples
+                </button>
+              </div>
+              <div class="schema-flow" id="schema-flow"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- APARTAT 2: PRÀCTICA ESCRITA ENLLAÇADA -->
-    <section class="apartat-2" id="apartat-2" aria-label="Apartat 2: Pràctica escrita guiada">
-      <div class="section-head">
-        <div>
-          <span class="kicker" id="practice-kicker">Apartat 2 · Pràctica escrita enllaçada</span>
-          <h2 class="misregister" id="practice-title">Redacció: Textos narratius</h2>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="scrollToGuide()">
-          ↑ Tornar a l'esquema
-        </button>
-      </div>
-
-      <!-- Barra de configuració de la pràctica -->
-      <div class="ink-block">
-        <div class="practice-controls">
-          <div class="field-group">
-            <label class="field-label" for="practice-subformat">Subformat escollit</label>
-            <select class="select-control" id="practice-subformat" onchange="handleSubformatSelect(this.value)"></select>
-          </div>
-
-          <div class="topic-row">
-            <div class="field-group">
-              <label class="field-label" for="practice-topic">Tema del teu text</label>
-              <input class="input-control" type="text" id="practice-topic" placeholder="Escriu un tema o demana una proposta..." oninput="handleTopicInput(this.value)">
-            </div>
-            <button type="button" class="btn btn-yellow" onclick="suggestTopic()">
-              Proposa'm un tema
-            </button>
-          </div>
-        </div>
-
-        <div class="practice-toolbar">
-          <div class="btn-row">
-            <button type="button" class="btn btn-outline btn-sm" onclick="fillFullExample()">
-              Carregar exemple complet
-            </button>
-            <button type="button" class="btn btn-outline btn-sm" id="clear-typology-btn" onclick="clearCurrentTypology(this)">
-              Buidar aquesta tipologia
-            </button>
-          </div>
-
-          <div class="btn-row">
-            <button type="button" class="btn btn-positive btn-sm" id="toggle-complete-btn" onclick="toggleTypologyCompleted()">
-              Marcar com a completada
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Espai d'escriptura + Vista prèvia en viu -->
-      <div class="practice-split">
-        <div class="editor-list" id="editor-list"></div>
-
-        <aside class="ink-block-yellow preview-panel" aria-label="Vista prèvia del text complet">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+    <section class="rollup" id="rollup-practice" data-rollup="practice">
+      <button type="button" class="rollup-head" onclick="toggleRollup('practice')" aria-expanded="true">
+        <span class="rollup-chevron">▸</span>
+        <span class="rollup-title">Apartat 2 · Pràctica escrita enllaçada</span>
+        <span class="rollup-subtitle" id="rollup-practice-summary">Redacció: Textos narratius</span>
+      </button>
+      <div class="rollup-body">
+        <div class="apartat-2" id="apartat-2" aria-label="Apartat 2: Pràctica escrita guiada">
+          <div class="section-head">
             <div>
-              <span class="kicker">Resultat en temps real</span>
-              <h3>Vista prèvia del text</h3>
+              <span class="kicker" id="practice-kicker">Apartat 2 · Pràctica escrita enllaçada</span>
+              <h2 class="misregister" id="practice-title">Redacció: Textos narratius</h2>
             </div>
-            <span class="stamp" id="preview-word-count">0 paraules</span>
-          </div>
-
-          <div class="preview-sheet" id="preview-sheet" aria-live="polite" aria-atomic="false"></div>
-
-          <div class="btn-row">
-            <button type="button" class="btn btn-blue btn-sm" id="copy-preview-btn" onclick="copyPreviewText(this)">
-              Copiar text complet
-            </button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="downloadCurrentTypologyTxt()">
-              Descarregar (.txt)
+            <button type="button" class="btn btn-outline btn-sm" onclick="scrollToGuide()">
+              ↑ Tornar a l'esquema
             </button>
           </div>
-        </aside>
+          <div class="ink-block">
+            <div class="practice-controls">
+              <div class="field-group">
+                <label class="field-label" for="practice-subformat">Subformat escollit</label>
+                <select class="select-control" id="practice-subformat" onchange="handleSubformatSelect(this.value)"></select>
+              </div>
+              <div class="topic-row">
+                <div class="field-group">
+                  <label class="field-label" for="practice-topic">Tema del teu text</label>
+                  <input class="input-control" type="text" id="practice-topic" placeholder="Escriu un tema o demana una proposta..." oninput="handleTopicInput(this.value)">
+                </div>
+                <button type="button" class="btn btn-yellow" onclick="suggestTopic()">
+                  Proposa'm un tema
+                </button>
+              </div>
+            </div>
+            <div class="practice-toolbar">
+              <div class="btn-row">
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillFullExample()">
+                  Carregar exemple complet
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="clear-typology-btn" onclick="clearCurrentTypology(this)">
+                  Buidar aquesta tipologia
+                </button>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-positive btn-sm" id="toggle-complete-btn" onclick="toggleTypologyCompleted()">
+                  Marcar com a completada
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="practice-split">
+            <div class="editor-list" id="editor-list"></div>
+            <aside class="ink-block-yellow preview-panel" aria-label="Vista prèvia del text complet">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+                <div>
+                  <span class="kicker">Resultat en temps real</span>
+                  <h3>Vista prèvia del text</h3>
+                </div>
+                <span class="stamp" id="preview-word-count">0 paraules</span>
+              </div>
+              <div class="preview-sheet" id="preview-sheet" aria-live="polite" aria-atomic="false"></div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-blue btn-sm" id="copy-preview-btn" onclick="copyPreviewText(this)">
+                  Copiar text complet
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="downloadCurrentTypologyTxt()">
+                  Descarregar (.txt)
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1348,10 +889,7 @@
   <script>
     const TYPOLOGIES = [
       {
-        id: `narratius`,
-        num: `01`,
-        title: `Textos narratius`,
-        shortTitle: `Narratius`,
+        id: `narratius`, num: `01`, title: `Textos narratius`, shortTitle: `Narratius`,
         purpose: `Relatar uns fets reals o inventats que succeeixen a uns personatges en un temps i un espai concrets.`,
         howToWork: `Decideix abans de començar qui explica la història (1a persona protagonista o 3a persona observadora) i mantén el mateix temps verbal base (habitualment el passat: pretèrit perfet perifràstic o simple, i imperfet per descriure). Vigila que hi hagi un conflicte clar que faci avançar l'acció.`,
         features: [
@@ -1377,53 +915,30 @@
           `Un microrelat de misteri que passi dins d'un ascensor`
         ],
         parts: [
-          {
-            id: `titol`,
-            name: `Títol i veu narrativa`,
-            role: `Identitat`,
+          { id: `titol`, name: `Títol i veu narrativa`, role: `Identitat`,
             explanation: `Inventa un títol curt que desperti curiositat sense revelar el final. Indica breument si narres en 1a o 3a persona.`,
             example: `L'últim missatge de l'estació (Narrador en 1a persona)`,
-            placeholder: `Escriu el títol del relat i el tipus de narrador...`
-          },
-          {
-            id: `plantejament`,
-            name: `Plantejament (marc inicial)`,
-            role: `Inici`,
+            placeholder: `Escriu el títol del relat i el tipus de narrador...` },
+          { id: `plantejament`, name: `Plantejament (marc inicial)`, role: `Inici`,
             explanation: `Presenta qui és el protagonista, on es troba i en quin moment passa l'acció. Dibuixa la situació normal abans que tot canviï.`,
             example: `Cada divendres a la tarda, la Clara esperava el tren de les sis a l'andana deserta de Vallbona. Feia fred i la boira cobria les vies com un llençol gris.`,
-            placeholder: `Situa els personatges, el lloc i el moment inicial...`
-          },
-          {
-            id: `nus`,
-            name: `Nus o conflicte`,
-            role: `Acció`,
+            placeholder: `Situa els personatges, el lloc i el moment inicial...` },
+          { id: `nus`, name: `Nus o conflicte`, role: `Acció`,
             explanation: `Introdueix el fet inesperat que trenca la normalitat. Explica els obstacles que ha de superar el personatge i les decisions que pren.`,
             example: `De sobte, la megafonia va emetre una veu que la cridava pel seu nom i un sobre groc va aparèixer sota el banc. Dins hi havia una clau rovellada i un mapa dibuixat a mà.`,
-            placeholder: `Explica el problema o aventura principal i què fa el protagonista...`
-          },
-          {
-            id: `climax`,
-            name: `Clímax`,
-            role: `Tensió màxima`,
+            placeholder: `Explica el problema o aventura principal i què fa el protagonista...` },
+          { id: `climax`, name: `Clímax`, role: `Tensió màxima`,
             explanation: `És el moment culminant on el conflicte arriba al punt més intens i s'ha de resoldre d'una manera o altra.`,
             example: `Amb el cor accelerat, va introduir la clau al pany de l'antiga sala de màquines just quan se sentien passes rere la porta.`,
-            placeholder: `Descriu l'instant de màxima emoció o perill...`
-          },
-          {
-            id: `desenllac`,
-            name: `Desenllaç`,
-            role: `Final`,
+            placeholder: `Descriu l'instant de màxima emoció o perill...` },
+          { id: `desenllac`, name: `Desenllaç`, role: `Final`,
             explanation: `Explica com acaba el conflicte i com queda el personatge després de l'experiència. Pots triar un final tancat o sorprenent.`,
             example: `La porta es va obrir i no hi havia cap perill: era el seu avi, que havia preparat aquell joc perquè no oblidés mai la història del vell poble.`,
-            placeholder: `Tanca la història explicant la resolució final...`
-          }
+            placeholder: `Tanca la història explicant la resolució final...` }
         ]
       },
       {
-        id: `descriptius`,
-        num: `02`,
-        title: `Textos descriptius`,
-        shortTitle: `Descriptius`,
+        id: `descriptius`, num: `02`, title: `Textos descriptius`, shortTitle: `Descriptius`,
         purpose: `Representar amb paraules com és una persona, un lloc, un objecte, una pel·lícula o un plat perquè qui llegeix se'l pugui imaginar amb nitidesa.`,
         howToWork: `No facis una llista desordenada de detalls: tria un ordre clar (de dalt a baix, de fora a dins, de la impressió general al detall). Combina adjectius precisos amb els cinc sentits (vista, oïda, tacte, olfacte, gust) i evita repetir massa el verb «ser» o «tenir».`,
         features: [
@@ -1447,45 +962,26 @@
           `Descripció d'un objecte antic trobat en unes golfes`
         ],
         parts: [
-          {
-            id: `impressio`,
-            name: `Presentació i impressió general`,
-            role: `Enfocament`,
+          { id: `impressio`, name: `Presentació i impressió general`, role: `Enfocament`,
             explanation: `Digues què descrius i resumeix la primera sensació que provoca (calma, misteri, energia, elegància…).`,
             example: `El mirador del Far Vell és un balcó silenciós damunt dels penya-segats de la costa, un indret que transmet una pau immensa fins i tot els dies de vent.`,
-            placeholder: `Presenta el lloc, persona o objecte i la impressió inicial...`
-          },
-          {
-            id: `trets`,
-            name: `Trets visibles ordenats`,
-            role: `Forma i espai`,
+            placeholder: `Presenta el lloc, persona o objecte i la impressió inicial...` },
+          { id: `trets`, name: `Trets visibles ordenats`, role: `Forma i espai`,
             explanation: `Descriu les parts principals seguint un ordre espacial clar (de primer pla al fons, o del cap als peus).`,
             example: `A primer terme, una barana de ferro verdós voreja la pedra gastada. Més avall, les ones blaves trenquen contra les roques negres, mentre a l'horitzó s'estén una línia clara.`,
-            placeholder: `Detalla formes, colors, materials i disposició en l'espai...`
-          },
-          {
-            id: `sensorial`,
-            name: `Detalls sensorials i caràcter`,
-            role: `Sensacions`,
+            placeholder: `Detalla formes, colors, materials i disposició en l'espai...` },
+          { id: `sensorial`, name: `Detalls sensorials i caràcter`, role: `Sensacions`,
             explanation: `Afegeix sons, olors, textures o, si és una persona, trets psicològics i manera de fer que donin vida al retrat.`,
             example: `S'hi respira una olor intensa de salabror i romaní salvatge. El xiscle dels gavians es barreja amb el brunzit constant de la brisa marina.`,
-            placeholder: `Incorpora sons, olors, textures o trets psicològics...`
-          },
-          {
-            id: `valoracio`,
-            name: `Valoració o funció final`,
-            role: `Tancament`,
+            placeholder: `Incorpora sons, olors, textures o trets psicològics...` },
+          { id: `valoracio`, name: `Valoració o funció final`, role: `Tancament`,
             explanation: `Acaba explicant per a què serveix, per què és especial o quina emoció et deixa recordar-lo.`,
             example: `És el lloc perfecte per aturar el rellotge una estona i mirar com el cel es tenyeix de taronja abans de fer-se fosc.`,
-            placeholder: `Tanca amb una valoració personal o utilitat...`
-          }
+            placeholder: `Tanca amb una valoració personal o utilitat...` }
         ]
       },
       {
-        id: `dialogals`,
-        num: `03`,
-        title: `Textos dialogals`,
-        shortTitle: `Dialogals`,
+        id: `dialogals`, num: `03`, title: `Textos dialogals`, shortTitle: `Dialogals`,
         purpose: `Reproduir una conversa real o fictícia entre dos o més interlocutors que intercanvien torns de paraula.`,
         howToWork: `Ajusta el llenguatge a qui parla: no s'expressa igual un personatge en un xat amb amics que un científic en una entrevista de ràdio. Marca clarament qui intervé en cada torn (amb guió llarg o amb el nom en majúscules) i afegeix acotacions breus per indicar gestos o to de veu.`,
         features: [
@@ -1509,45 +1005,26 @@
           `Diàleg de còmic entre un gat i un robot domèstic`
         ],
         parts: [
-          {
-            id: `context`,
-            name: `Context i interlocutors`,
-            role: `Escenari`,
+          { id: `context`, name: `Context i interlocutors`, role: `Escenari`,
             explanation: `Presenta breument els personatges, el lloc o canal (teatre, podcast, xat) i el motiu pel qual conversen.`,
             example: `ESCENA: Estudi de ràdio escolar. La NÚRIA (presentadora, 15 anys) entrevista en MARC (creador d'una app per compartir apunts).`,
-            placeholder: `Indica qui conversa, on són i el registre de la situació...`
-          },
-          {
-            id: `obertura`,
-            name: `Obertura i salutació`,
-            role: `Inici`,
+            placeholder: `Indica qui conversa, on són i el registre de la situació...` },
+          { id: `obertura`, name: `Obertura i salutació`, role: `Inici`,
             explanation: `Escriu les primeres intervencions que obren el diàleg i introdueixen el tema de conversa.`,
             example: `NÚRIA: (Somrient al micròfon) Benvinguts a Onda Jove! Avui ens acompanya en Marc. Com va començar la idea d'aquesta aplicació?\nMARC: Gràcies, Núria! Doncs tot va néixer el dia que vaig perdre la llibreta abans d'un examen.`,
-            placeholder: `Escriu la salutació i el primer intercanvi...`
-          },
-          {
-            id: `torns`,
-            name: `Desenvolupament (torns i acotacions)`,
-            role: `Intercanvi`,
+            placeholder: `Escriu la salutació i el primer intercanvi...` },
+          { id: `torns`, name: `Desenvolupament (torns i acotacions)`, role: `Intercanvi`,
             explanation: `Alterna preguntes, respostes, rèpliques i acotacions entre parèntesis perquè el ritme sigui àgil i creïble.`,
             example: `NÚRIA: (Sorpresa) I en quant temps la vas programar?\nMARC: Tres caps de setmana intensos! Al principi només la fèiem servir quatre amics, però ara ja hi ha tres-cents alumnes.`,
-            placeholder: `Desenvolupa el cos de la conversa amb torns àgils...`
-          },
-          {
-            id: `tancament`,
-            name: `Tancament i comiat`,
-            role: `Final`,
+            placeholder: `Desenvolupa el cos de la conversa amb torns àgils...` },
+          { id: `tancament`, name: `Tancament i comiat`, role: `Final`,
             explanation: `Resol el diàleg amb una conclusió, un acord o un comiat adequat al canal escollit.`,
             example: `NÚRIA: Moltíssima sort amb la nova versió, Marc! Fins al proper programa!\nMARC: Gràcies a vosaltres, fins aviat!`,
-            placeholder: `Acaba la conversa amb una fórmula de tancament...`
-          }
+            placeholder: `Acaba la conversa amb una fórmula de tancament...` }
         ]
       },
       {
-        id: `expositius`,
-        num: `04`,
-        title: `Textos expositius / informatius`,
-        shortTitle: `Expositius`,
+        id: `expositius`, num: `04`, title: `Textos expositius / informatius`, shortTitle: `Expositius`,
         purpose: `Explicar i transmetre coneixements sobre un tema de manera clara, ordenada i objectiva per fer-lo entenedor.`,
         howToWork: `Mantén sempre un to neutral i rigorós (en 3a persona o impersonal, sense opinions personals). Ordena les idees de més generals a més concretes, defineix els termes difícils quan apareguin i ajuda't d'exemples reals o comparacions.`,
         features: [
@@ -1571,45 +1048,26 @@
           `El canvi climàtic: causes principals i dades essencials`
         ],
         parts: [
-          {
-            id: `definicio`,
-            name: `Títol i definició inicial`,
-            role: `Concepte`,
+          { id: `definicio`, name: `Títol i definició inicial`, role: `Concepte`,
             explanation: `Redacta un títol directe i una primera frase que defineixi exactament què és el fenomen o objecte d'estudi.`,
             example: `La posidònia oceànica: el bosc submarí del Mediterrani. La posidònia és una planta marina —no una alga— que forma extenses praderies sota l'aigua.`,
-            placeholder: `Escriu un títol informatiu i defineix el concepte clau...`
-          },
-          {
-            id: `intro`,
-            name: `Introducció i context`,
-            role: `Marc`,
+            placeholder: `Escriu un títol informatiu i defineix el concepte clau...` },
+          { id: `intro`, name: `Introducció i context`, role: `Marc`,
             explanation: `Explica per què és rellevant el tema i quin enfocament o aspectes concrets abordaràs tot seguit.`,
             example: `Tot i que sovint passa desapercebuda per als banyistes, aquesta planta compleix funcions essencials per a la salut de les costes mediterrànies.`,
-            placeholder: `Contextualitza el tema i avança què s'explicarà...`
-          },
-          {
-            id: `desenvolupament`,
-            name: `Desenvolupament (dades i exemples)`,
-            role: `Cos informatiu`,
+            placeholder: `Contextualitza el tema i avança què s'explicarà...` },
+          { id: `desenvolupament`, name: `Desenvolupament (dades i exemples)`, role: `Cos informatiu`,
             explanation: `Organitza la informació en idees clares, aporta xifres comprovades, classificacions o exemples que facilitin la comprensió.`,
             example: `En primer lloc, produeix grans quantitats d'oxigen i serveix de refugi a més de 400 espècies de peixos i crustacis. A més, les seves arrels retenen la sorra i eviten l'erosió de les platges durant els temporals.`,
-            placeholder: `Explica les dades, parts o funcionament de manera ordenada...`
-          },
-          {
-            id: `sintesi`,
-            name: `Síntesi o conclusió`,
-            role: `Resum`,
+            placeholder: `Explica les dades, parts o funcionament de manera ordenada...` },
+          { id: `sintesi`, name: `Síntesi o conclusió`, role: `Resum`,
             explanation: `Condensa la idea principal del text en un paràgraf breu sense afegir-hi valoracions emocionals.`,
             example: `En definitiva, conservar les praderies de posidònia garanteix aigües més netes, més biodiversitat marina i costes més protegides.`,
-            placeholder: `Resumeix les idees clau de manera objectiva...`
-          }
+            placeholder: `Resumeix les idees clau de manera objectiva...` }
         ]
       },
       {
-        id: `instructius`,
-        num: `05`,
-        title: `Textos instructius`,
-        shortTitle: `Instructius`,
+        id: `instructius`, num: `05`, title: `Textos instructius`, shortTitle: `Instructius`,
         purpose: `Guiar pas a pas el lector perquè pugui realitzar una activitat, muntar un objecte, cuinar un plat o actuar en una emergència.`,
         howToWork: `Posa't al lloc de qui no ho ha fet mai: no donis res per sabut. Enumera primer tot el material necessari i després escriu cada pas per ordre cronològic estricte. Fes servir frases curtes amb verbs en imperatiu («talla», «prem») o en infinitiu («tallar», «prémer»).`,
         features: [
@@ -1633,45 +1091,26 @@
           `Guia pas a pas per reduir el consum energètic a casa`
         ],
         parts: [
-          {
-            id: `objectiu`,
-            name: `Títol i objectiu final`,
-            role: `Meta`,
+          { id: `objectiu`, name: `Títol i objectiu final`, role: `Meta`,
             explanation: `Indica clarament què s'aconseguirà fer, quant temps es tarda aproximadament i quin nivell de dificultat té.`,
             example: `Com fer un carregador solar casolà en miniatura (Temps: 15 min · Dificultat: fàcil).`,
-            placeholder: `Escriu el títol de la guia, temps estimat i objectiu...`
-          },
-          {
-            id: `materials`,
-            name: `Materials o requisits`,
-            role: `Preparació`,
+            placeholder: `Escriu el títol de la guia, temps estimat i objectiu...` },
+          { id: `materials`, name: `Materials o requisits`, role: `Preparació`,
             explanation: `Fes una llista clara amb quantitats exactes de tots els ingredients, eines o requisits previs.`,
             example: `- 1 pot de vidre reciclat\n- 1 placa solar petita de 5V\n- Cinta aïllant i tisores\n- 1 cable USB reutilitzat`,
-            placeholder: `Enumera tot el que cal abans de començar...`
-          },
-          {
-            id: `passos`,
-            name: `Passos ordenats (seqüència lògica)`,
-            role: `Procediment`,
+            placeholder: `Enumera tot el que cal abans de començar...` },
+          { id: `passos`, name: `Passos ordenats (seqüència lògica)`, role: `Procediment`,
             explanation: `Escriu una acció per cada número. Fes servir frases breus, clares i sense ambigüitats.`,
             example: `1. Neteja i eixuga bé el pot de vidre.\n2. Connecta els pols del cable USB als contactes de la placa solar.\n3. Fixa la placa a la tapa del pot amb cinta aïllant.\n4. Col·loca el conjunt a ple sol durant dues hores.`,
-            placeholder: `Redacta els passos numerats en ordre exacte...`
-          },
-          {
-            id: `consells`,
-            name: `Consells i advertències`,
-            role: `Seguretat`,
+            placeholder: `Redacta els passos numerats en ordre exacte...` },
+          { id: `consells`, name: `Consells i advertències`, role: `Seguretat`,
             explanation: `Afegeix precaucions importants, un truc per millorar el resultat o com comprovar que funciona correctament.`,
             example: `Atenció: no mulles les connexions elèctriques. Comprova que la llum indicadora s'encén abans de connectar-hi cap dispositiu.`,
-            placeholder: `Indica precaucions, trucs o comprovació final...`
-          }
+            placeholder: `Indica precaucions, trucs o comprovació final...` }
         ]
       },
       {
-        id: `argumentatius`,
-        num: `06`,
-        title: `Textos argumentatius`,
-        shortTitle: `Argumentatius`,
+        id: `argumentatius`, num: `06`, title: `Textos argumentatius`, shortTitle: `Argumentatius`,
         purpose: `Defensar una opinió o tesi sobre un tema controvertit mitjançant raons sòlides per convèncer el lector.`,
         howToWork: `No n'hi ha prou amb dir «m'agrada» o «no estic d'acord»: has de justificar el perquè. Estructura el text amb una tesi nítida, arguments contrastats (dades, exemples, opinions d'experts) i un contraargument que demostri que has pensat en el punt de vista contrari abans de rebatre'l.`,
         features: [
@@ -1696,45 +1135,26 @@
           `Per què cal actuar ja contra el canvi climàtic des del consum juvenil`
         ],
         parts: [
-          {
-            id: `tesi`,
-            name: `Presentació del tema i tesi`,
-            role: `Postura`,
+          { id: `tesi`, name: `Presentació del tema i tesi`, role: `Postura`,
             explanation: `Explica breument quin debat abordes i formula en una frase directa quina és la teva tesi (allò que defenses).`,
             example: `Cada vegada més centres debaten si s'han de prohibir els mòbils al pati. Tot i que són eines útils, cal reservar el temps d'esbarjo per a la conversa presencial sense pantalles.`,
-            placeholder: `Introdueix el tema polèmic i expressa clarament la teva tesi...`
-          },
-          {
-            id: `arguments`,
-            name: `Arguments a favor (raons i dades)`,
-            role: `Defensa`,
+            placeholder: `Introdueix el tema polèmic i expressa clarament la teva tesi...` },
+          { id: `arguments`, name: `Arguments a favor (raons i dades)`, role: `Defensa`,
             explanation: `Aporta 2 o 3 raons diferents que sostinguin la tesi. Dona-hi força amb exemples concrets o dades reals.`,
             example: `En primer lloc, estudis recents indiquen que descansar 30 minuts de les notificacions millora l'atenció a la classe següent. A més, fomenta el joc compartit i evita situacions d'aïllament o fotos no consentides.`,
-            placeholder: `Desenvolupa els teus arguments principals amb exemples o dades...`
-          },
-          {
-            id: `contraargument`,
-            name: `Contraargument i refutació`,
-            role: `Contrast`,
+            placeholder: `Desenvolupa els teus arguments principals amb exemples o dades...` },
+          { id: `contraargument`, name: `Contraargument i refutació`, role: `Contrast`,
             explanation: `Anticipa què diria algú que pensa diferent («Alguns argumenten que...») i respon-hi amb un raonament millor («Tanmateix...»).`,
             example: `Algunes veus defensen que el mòbil és necessari per avisar les famílies; tanmateix, en cas d'urgència real el centre ja disposa de telèfon directe amb secretaria.`,
-            placeholder: `Recull una objecció contrària i explica per què no invalida la teva tesi...`
-          },
-          {
-            id: `conclusio`,
-            name: `Conclusió persuasiva`,
-            role: `Sanció`,
+            placeholder: `Recull una objecció contrària i explica per què no invalida la teva tesi...` },
+          { id: `conclusio`, name: `Conclusió persuasiva`, role: `Sanció`,
             explanation: `Reafirma la tesi sense copiar exactament les mateixes paraules del principi i tanca amb una proposta o reflexió final.`,
             example: `En conclusió, desconnectar la pantalla durant mitja hora no és perdre llibertat, sinó guanyar temps real amb les persones que tenim al costat.`,
-            placeholder: `Reafirma la teva postura i tanca amb força...`
-          }
+            placeholder: `Reafirma la teva postura i tanca amb força...` }
         ]
       },
       {
-        id: `persuasius`,
-        num: `07`,
-        title: `Textos persuasius i publicitaris`,
-        shortTitle: `Persuasius`,
+        id: `persuasius`, num: `07`, title: `Textos persuasius i publicitaris`, shortTitle: `Persuasius`,
         purpose: `Atrair l'atenció del públic, despertar-li una emoció o necessitat i moure'l a fer una acció concreta (comprar, participar, canviar d'hàbit).`,
         howToWork: `Menys és més: cada paraula ha de tenir força. Combina un ganxo emocional amb beneficis pràctics clars i tanca amb una crida a l'acció directa (en imperatiu). Juga amb recursos expressius com l'al·literació, la rima, les preguntes retòriques o el doble sentit.`,
         features: [
@@ -1757,45 +1177,26 @@
           `Cartell persuasiu per estalviar energia i frenar el canvi climàtic`
         ],
         parts: [
-          {
-            id: `reclam`,
-            name: `Titular o reclam d'impacte`,
-            role: `Ganxo`,
+          { id: `reclam`, name: `Titular o reclam d'impacte`, role: `Ganxo`,
             explanation: `Escriu una frase breu o pregunta provocadora capaç de captar l'atenció immediata del públic objectiu.`,
             example: `I si el teu camí cap a classe ajudés a netejar el cel de la ciutat?`,
-            placeholder: `Crea un titular o pregunta que atrapi en 3 segons...`
-          },
-          {
-            id: `necessitat`,
-            name: `Problema i solució`,
-            role: `Connexió`,
+            placeholder: `Crea un titular o pregunta que atrapi en 3 segons...` },
+          { id: `necessitat`, name: `Problema i solució`, role: `Connexió`,
             explanation: `Mostra una situació quotidiana amb què el públic s'identifiqui i presenta la teva proposta com la solució atractiva.`,
             example: `Cada matí perdem minuts atrapats en el trànsit i respirem fum innecessari. El nou repte «A classe sobre rodes» converteix el trajecte en energia i salut.`,
-            placeholder: `Connecta amb un desig o problema i presenta la proposta...`
-          },
-          {
-            id: `beneficis`,
-            name: `Beneficis clau i credibilitat`,
-            role: `Valor`,
+            placeholder: `Connecta amb un desig o problema i presenta la proposta...` },
+          { id: `beneficis`, name: `Beneficis clau i credibilitat`, role: `Valor`,
             explanation: `Enumera dos o tres beneficis concrets i directes que obtindrà la persona si s'hi suma.`,
             example: `✓ Arribes despert i sense cues\n✓ Redueixes fins a 2 kg de CO₂ per setmana\n✓ Guanyes punts bescanviables a la cantina`,
-            placeholder: `Enumera els avantatges principals de forma visual i breu...`
-          },
-          {
-            id: `cta`,
-            name: `Eslògan i crida a l'acció`,
-            role: `Acció`,
+            placeholder: `Enumera els avantatges principals de forma visual i breu...` },
+          { id: `cta`, name: `Eslògan i crida a l'acció`, role: `Acció`,
             explanation: `Inventa un lema curt fàcil de recordar i acaba amb una ordre clara que indiqui què cal fer ara mateix.`,
             example: `«Pedala avui, respira demà.» Inscriu-te a consergeria abans de divendres!`,
-            placeholder: `Escriu l'eslògan final i la crida a l'acció...`
-          }
+            placeholder: `Escriu l'eslògan final i la crida a l'acció...` }
         ]
       },
       {
-        id: `poetics`,
-        num: `08`,
-        title: `Textos poètics i literaris`,
-        shortTitle: `Poètics`,
+        id: `poetics`, num: `08`, title: `Textos poètics i literaris`, shortTitle: `Poètics`,
         purpose: `Expressar emocions, idees o bellesa a través del ritme, la sonoritat de les paraules i el llenguatge figurat.`,
         howToWork: `No busquis només explicar una cosa de forma directa: suggereix-la amb imatges. Juga amb les síl·labes, les pauses dels versos, la rima (assonant o consonant) o el vers lliure amb ritme intern. Escolta el poema en veu alta per comprovar si sona fluid.`,
         features: [
@@ -1819,45 +1220,26 @@
           `Un text breu de slam poetry sobre fer-se gran`
         ],
         parts: [
-          {
-            id: `forma`,
-            name: `Títol i tria mètrica / rítmica`,
-            role: `Estructura`,
+          { id: `forma`, name: `Títol i tria mètrica / rítmica`, role: `Estructura`,
             explanation: `Escull un títol suggeridor i decideix l'estructura (haiku 5-7-5, estrofes rimades, tornada de cançó o vers lliure).`,
             example: `Memòria de pluja (Vers lliure en tres estrofes breus)`,
-            placeholder: `Indica el títol i el format mètric o musical...`
-          },
-          {
-            id: `imatge`,
-            name: `Obertura i imatge inicial`,
-            role: `Atmosfera`,
+            placeholder: `Indica el títol i el format mètric o musical...` },
+          { id: `imatge`, name: `Obertura i imatge inicial`, role: `Atmosfera`,
             explanation: `Obre el poema situant una imatge visual o sensorial potent que marqui el to emocional del text.`,
             example: `Quan el cel es trenca en fils d'argent,\nl'asfalt recorda el bosc que un dia va ser.`,
-            placeholder: `Escriu els primers versos creant una imatge poètica...`
-          },
-          {
-            id: `desenvolupament`,
-            name: `Desenvolupament figurat i sonor`,
-            role: `Musicalitat`,
+            placeholder: `Escriu els primers versos creant una imatge poètica...` },
+          { id: `desenvolupament`, name: `Desenvolupament figurat i sonor`, role: `Musicalitat`,
             explanation: `Desplega el tema combinant metàfores, repeticions rítmiques o rima per intensificar el missatge.`,
             example: `Cada gota escriu sobre el vidre\ncartes sense segell que el vent s'emporta,\ni les fulles aplaudeixen en silenci\nel retorn de la set apagada.`,
-            placeholder: `Escriu l'estrofa central amb recursos literaris...`
-          },
-          {
-            id: `tancament`,
-            name: `Vers final (gir o ressò)`,
-            role: `Ressò`,
+            placeholder: `Escriu l'estrofa central amb recursos literaris...` },
+          { id: `tancament`, name: `Vers final (gir o ressò)`, role: `Ressò`,
             explanation: `Tanca amb un o dos versos memorables que condensin l'emoció o sorprenguin el lector.`,
             example: `Fins que la terra, humida i viva,\ntorna a respirar al nostre compàs.`,
-            placeholder: `Remata el text amb un vers final potent...`
-          }
+            placeholder: `Remata el text amb un vers final potent...` }
         ]
       },
       {
-        id: `periodistics`,
-        num: `09`,
-        title: `Textos periodístics`,
-        shortTitle: `Periodístics`,
+        id: `periodistics`, num: `09`, title: `Textos periodístics`, shortTitle: `Periodístics`,
         purpose: `Informar la ciutadania sobre fets reals i d'actualitat (o analitzar-los en profunditat) amb veracitat, claredat i interès públic.`,
         howToWork: `En una notícia aplica la tècnica de la piràmide invertida: posa allò més important al començament i deixa els detalls secundaris per al final. Respon les 6 W (Qui, Què, Quan, On, Per què, Com) ja al primer paràgraf, cita les fonts entre cometes i separa sempre els fets de l'opinió (tret que facis una columna o editorial).`,
         features: [
@@ -1881,45 +1263,26 @@
           `Crònica cultural d'un concert o obra de teatre local`
         ],
         parts: [
-          {
-            id: `titular`,
-            name: `Avantítol, titular i subtítol`,
-            role: `Impacte`,
+          { id: `titular`, name: `Avantítol, titular i subtítol`, role: `Impacte`,
             explanation: `L'avantítol situa el tema; el titular resumeix la notícia amb precisió i sense punt final; el subtítol aporta una dada clau addicional.`,
             example: `MEDI AMBIENT · INICIATIVA JOVE\nAlumnes de secundària dissenyen un sensor per reduir el malbaratament d'aigua\nEl prototip ja ha permès estalviar un 30% del consum als lavabos del centre durant el primer mes`,
-            placeholder: `Escriu avantítol, titular (sense punt final) i subtítol...`
-          },
-          {
-            id: `entradeta`,
-            name: `Entradeta (les 6 W)`,
-            role: `Nucli`,
+            placeholder: `Escriu avantítol, titular (sense punt final) i subtítol...` },
+          { id: `entradeta`, name: `Entradeta (les 6 W)`, role: `Nucli`,
             explanation: `Redacta un primer paràgraf curt i autònom que respongui Qui, Què, Quan, On, Per què i Com.`,
             example: `Un equip de quatre estudiants de 3r d'ESO de l'Institut Vallès Nord va presentar ahir un sistema intel·ligent de detecció d'aixetes obertes, desenvolupat al taller de tecnologia per combatre els efectes de la sequera.`,
-            placeholder: `Resumeix els fets essencials responent les 6 W...`
-          },
-          {
-            id: `cos`,
-            name: `Cos (piràmide invertida i cites)`,
-            role: `Desenvolupament`,
+            placeholder: `Resumeix els fets essencials responent les 6 W...` },
+          { id: `cos`, name: `Cos (piràmide invertida i cites)`, role: `Desenvolupament`,
             explanation: `Amplia les dades per ordre d'importància decreixent i inclou alguna declaració real o versemblant entre cometes.`,
             example: `El dispositiu envia una alerta acústica suau quan el flux supera els trenta segons. «Volíem una solució barata que qualsevol escola pogués replicar», va explicar la portaveu del grup, Mireia Soler. La direcció del centre preveu instal·lar-lo a tot l'edifici abans de l'estiu.`,
-            placeholder: `Aporta detalls en ordre decreixent i cites entre cometes...`
-          },
-          {
-            id: `tancament`,
-            name: `Tancament i context`,
-            role: `Antecedents`,
+            placeholder: `Aporta detalls en ordre decreixent i cites entre cometes...` },
+          { id: `tancament`, name: `Tancament i context`, role: `Antecedents`,
             explanation: `Afegeix antecedents del projecte o perspectives de futur (dada complementària que pot tallar-se si falta espai).`,
             example: `El projecte participarà el mes vinent a la fira regional de ciència jove, on competirà amb trenta propostes més d'arreu del país.`,
-            placeholder: `Afegeix antecedents o informació de futur...`
-          }
+            placeholder: `Afegeix antecedents o informació de futur...` }
         ]
       },
       {
-        id: `digitals`,
-        num: `10`,
-        title: `Textos digitals i multimodals`,
-        shortTitle: `Digitals`,
+        id: `digitals`, num: `10`, title: `Textos digitals i multimodals`, shortTitle: `Digitals`,
         purpose: `Comunicar ràpidament en entorns digitals combinant text breu, elements visuals (imatge, vídeo, mems, gràfics) i interacció amb la comunitat.`,
         howToWork: `Adapta el format a la lectura ràpida en pantalla: paràgrafs de 1–2 línies, llistes visuals i un ganxo molt clar a la primera frase. Especifica sempre quin element gràfic o audiovisual acompanya el text, ja que en la comunicació multimodal imatge i paraula treballen juntes.`,
         features: [
@@ -1943,45 +1306,26 @@
           `Estructura d'una infografia sobre l'estalvi de plàstics`
         ],
         parts: [
-          {
-            id: `ganxo`,
-            name: `Ganxo inicial (hook)`,
-            role: `Atenció`,
+          { id: `ganxo`, name: `Ganxo inicial (hook)`, role: `Atenció`,
             explanation: `Primera frase o titular breu pensat perquè l'usuari s'aturi i llegeixi o miri el contingut.`,
             example: `3 errors que cometem tots quan reciclem a casa (i com corregir-los en 10 segons) 👇`,
-            placeholder: `Escriu la primera frase ganxo per captar atenció...`
-          },
-          {
-            id: `visual`,
-            name: `Component visual / multimodal`,
-            role: `Imatge o vídeo`,
+            placeholder: `Escriu la primera frase ganxo per captar atenció...` },
+          { id: `visual`, name: `Component visual / multimodal`, role: `Imatge o vídeo`,
             explanation: `Descriu la imatge, mem (text superior/inferior), diapositives del carrusel o plans del vídeo curt que acompanyen el text.`,
             example: `[IMATGE MEM: Plantilla de dues vinyetes. Vinyeta 1: «Compro bossa reutilitzable per cuidar el planeta». Vinyeta 2: «Me la deixo a casa i en compro una altra de plàstic per cinquè cop».]`,
-            placeholder: `Descriu la imatge, plantilla de mem, clip o infografia...`
-          },
-          {
-            id: `cos`,
-            name: `Cos breu i escanejable`,
-            role: `Missatge`,
+            placeholder: `Descriu la imatge, plantilla de mem, clip o infografia...` },
+          { id: `cos`, name: `Cos breu i escanejable`, role: `Missatge`,
             explanation: `Desenvolupa el contingut en blocs curts, punts numerats o missatges de fil fàcils de llegir al mòbil.`,
             example: `1/ El bric de llet va al contenidor groc, no al blau.\n2/ Els gots de vidre trencats no van al verd (van al rebuig o deixalleria).\n3/ Les càpsules de cafè d'alumini tenen punts de recollida propis.`,
-            placeholder: `Redacta el text principal breu i ben segmentat...`
-          },
-          {
-            id: `interaccio`,
-            name: `Crida a la interacció i etiquetes`,
-            role: `Comunitat`,
+            placeholder: `Redacta el text principal breu i ben segmentat...` },
+          { id: `interaccio`, name: `Crida a la interacció i etiquetes`, role: `Comunitat`,
             explanation: `Tanca amb una pregunta oberta per generar debat als comentaris i afegeix 3–4 hashtags rellevants.`,
             example: `Quin d'aquests tres dubtes havies tingut alguna vegada? Explica'ns-ho als comentaris! #Sostenibilitat #ReciclatgeReal #CanviClimàtic`,
-            placeholder: `Afegeix una pregunta per al públic i hashtags...`
-          }
+            placeholder: `Afegeix una pregunta per al públic i hashtags...` }
         ]
       },
       {
-        id: `formals`,
-        num: `11`,
-        title: `Textos formals i administratius`,
-        shortTitle: `Formals`,
+        id: `formals`, num: `11`, title: `Textos formals i administratius`, shortTitle: `Formals`,
         purpose: `Comunicar-se amb institucions, empreses o responsables oficials per fer una sol·licitud, reclamació, correu formal, acta o currículum.`,
         howToWork: `Respecta escrupolosament l'estructura convencional i el tractament de cortesia («vostè» o «vosaltres», mai «tu»). Evita expressions col·loquials, emoticones o abreviatures informals. Sigues clar, concís i educat fins i tot en una reclamació.`,
         features: [
@@ -2005,45 +1349,26 @@
           `Currículum senzill per sol·licitar una plaça de voluntariat d'estiu`
         ],
         parts: [
-          {
-            id: `capcalera`,
-            name: `Capçalera i dades identificatives`,
-            role: `Registre`,
+          { id: `capcalera`, name: `Capçalera i dades identificatives`, role: `Registre`,
             explanation: `Inclou el lloc i la data, les dades de qui envia el document, les del destinatari i un assumpte concís.`,
             example: `Sabadell, 15 de novembre de 2026\nDe: Pol Riera (Delegat de 4t ESO A)\nA: Direcció de l'Institut Vallès Nord\nAssumpte: Sol·licitud d'ús de la sala d'actes`,
-            placeholder: `Escriu lloc, data, emissor, destinatari i assumpte...`
-          },
-          {
-            id: `exposicio`,
-            name: `Salutació i exposició dels fets`,
-            role: `Motiu`,
+            placeholder: `Escriu lloc, data, emissor, destinatari i assumpte...` },
+          { id: `exposicio`, name: `Salutació i exposició dels fets`, role: `Motiu`,
             explanation: `Comença amb una fórmula respectuosa i explica els fets o motius de manera ordenada i sense exageracions.`,
             example: `Benvolguda directora,\nEls alumnes de 4t d'ESO estem organitzant una xerrada divulgativa sobre hàbits digitals saludables per al proper dia 28 de novembre i ja comptem amb la confirmació d'una ponent experta.`,
-            placeholder: `Saluda formalment i exposa la situació amb claredat...`
-          },
-          {
-            id: `peticio`,
-            name: `Petició o acord concret`,
-            role: `Resolució`,
+            placeholder: `Saluda formalment i exposa la situació amb claredat...` },
+          { id: `peticio`, name: `Petició o acord concret`, role: `Resolució`,
             explanation: `Formula exactament què demanes, reclames o quin acord s'ha pres (dates, horaris o mesures concretes).`,
             example: `Per aquest motiu, SOL·LICITEM autorització per utilitzar la sala d'actes de 10.30 h a 12.00 h el dia 28 de novembre, així com el projector i dos micròfons.`,
-            placeholder: `Detalla la sol·licitud, reclamació o acord concret...`
-          },
-          {
-            id: `comiat`,
-            name: `Comiat formal i signatura`,
-            role: `Validació`,
+            placeholder: `Detalla la sol·licitud, reclamació o acord concret...` },
+          { id: `comiat`, name: `Comiat formal i signatura`, role: `Validació`,
             explanation: `Agraeix l'atenció amb una fórmula estàndard i tanca amb el nom complet, càrrec i contacte.`,
             example: `Tot agraint per endavant la vostra atenció, rebeu una salutació cordial.\n\nAtentament,\nPol Riera Solà — Delegat de 4t ESO A`,
-            placeholder: `Escriu el comiat formal i la teva signatura...`
-          }
+            placeholder: `Escriu el comiat formal i la teva signatura...` }
         ]
       },
       {
-        id: `academics`,
-        num: `12`,
-        title: `Textos acadèmics`,
-        shortTitle: `Acadèmics`,
+        id: `academics`, num: `12`, title: `Textos acadèmics`, shortTitle: `Acadèmics`,
         purpose: `Sintetitzar, analitzar o comunicar coneixements dins l'àmbit escolar o universitari amb rigor conceptual i fonts citades.`,
         howToWork: `Fes servir un estil impersonal («s'observa que», «l'estudi mostra») i evita judicis personals gratuïts. No copiïs frases literals d'una font sense cometes: parafraseja amb les teves paraules i indica sempre d'on has tret la informació al final.`,
         features: [
@@ -2067,38 +1392,22 @@
           `Guia de citació i síntesi sobre fonts d'energia renovables`
         ],
         parts: [
-          {
-            id: `titol`,
-            name: `Títol acadèmic i paraules clau`,
-            role: `Delimitació`,
+          { id: `titol`, name: `Títol acadèmic i paraules clau`, role: `Delimitació`,
             explanation: `Redacta un títol precís que delimiti el tema i afegeix 3–5 paraules clau que resumeixin els conceptes centrals.`,
             example: `Impacte de la creació d'ombres verdes als patis escolars sobre el confort tèrmic\nParaules clau: microclima urbà, confort tèrmic, vegetació, sostenibilitat escolar`,
-            placeholder: `Escriu un títol rigorós i 3–5 paraules clau...`
-          },
-          {
-            id: `objectiu`,
-            name: `Objectiu o pregunta de recerca`,
-            role: `Enfocament`,
+            placeholder: `Escriu un títol rigorós i 3–5 paraules clau...` },
+          { id: `objectiu`, name: `Objectiu o pregunta de recerca`, role: `Enfocament`,
             explanation: `Explica què vol analitzar, resumir o demostrar el text i sobre quina base o mètode treballa.`,
             example: `Aquest treball té com a objectiu avaluar la diferència de temperatura entre zones pavimentades i zones arbrades del pati durant els mesos de maig i juny.`,
-            placeholder: `Defineix l'objectiu o pregunta principal...`
-          },
-          {
-            id: `analisi`,
-            name: `Síntesi conceptual i anàlisi`,
-            role: `Contingut`,
+            placeholder: `Defineix l'objectiu o pregunta principal...` },
+          { id: `analisi`, name: `Síntesi conceptual i anàlisi`, role: `Contingut`,
             explanation: `Exposa les idees principals de manera jeràrquica, sense col·loquialismes i connectant causes i conseqüències.`,
             example: `A partir de vint-i-quatre registres tèrmics presos al migdia, s'observa que la superfície asfaltada arriba als 39 °C, mentre que sota la coberta arbòria es manté en una mitjana de 27 °C. Aquesta diferència de 12 °C redueix l'estrès tèrmic de l'alumnat.`,
-            placeholder: `Desenvolupa l'anàlisi o resum amb estil impersonal...`
-          },
-          {
-            id: `bibliografia`,
-            name: `Conclusions i referències`,
-            role: `Rigor`,
+            placeholder: `Desenvolupa l'anàlisi o resum amb estil impersonal...` },
+          { id: `bibliografia`, name: `Conclusions i referències`, role: `Rigor`,
             explanation: `Condensa la conclusió principal i cita com a mínim una font consultada indicant autor, any i títol.`,
             example: `En conclusió, la plantació d'arbrat caducifoli constitueix una mesura eficaç d'adaptació climàtica escolar.\nReferència: Puig, M. (2024). Espais educatius resilients. Editorial Acadèmica.`,
-            placeholder: `Redacta la conclusió final i cita les fonts...`
-          }
+            placeholder: `Redacta la conclusió final i cita les fonts...` }
         ]
       }
     ];
@@ -2111,6 +1420,7 @@
       completed: {},
       schemaExamplesOpen: {},
       practiceExamplesOpen: {},
+      rollupsOpen: { workspace: true, directory: true, guide: true, practice: true },
       checkpoint: null,
       lastSavedAt: null
     };
@@ -2124,18 +1434,10 @@
     function ensureDraft(typologyId) {
       const t = getTypologyById(typologyId);
       if (!appState.drafts[t.id]) {
-        appState.drafts[t.id] = {
-          subformat: t.subformats[0],
-          topic: ``,
-          parts: {}
-        };
+        appState.drafts[t.id] = { subformat: t.subformats[0], topic: ``, parts: {} };
       }
-      if (!appState.drafts[t.id].subformat) {
-        appState.drafts[t.id].subformat = t.subformats[0];
-      }
-      if (!appState.drafts[t.id].parts) {
-        appState.drafts[t.id].parts = {};
-      }
+      if (!appState.drafts[t.id].subformat) appState.drafts[t.id].subformat = t.subformats[0];
+      if (!appState.drafts[t.id].parts) appState.drafts[t.id].parts = {};
       return appState.drafts[t.id];
     }
 
@@ -2151,9 +1453,7 @@
       if (!draft || !draft.parts) return 0;
       let total = 0;
       const keys = Object.keys(draft.parts);
-      for (let i = 0; i < keys.length; i++) {
-        total += countWordsInText(draft.parts[keys[i]]);
-      }
+      for (let i = 0; i < keys.length; i++) total += countWordsInText(draft.parts[keys[i]]);
       return total;
     }
 
@@ -2184,9 +1484,7 @@
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
         try {
           await window.notebookAppApi.setAppState(appState);
-          if (!silent) {
-            setStatusMessage(`Estat desat · ` + formatNowTime(), `ok`);
-          }
+          if (!silent) setStatusMessage(`Estat desat · ` + formatNowTime(), `ok`);
         } catch (err) {
           setStatusMessage(`No s'ha pogut desar al servidor`, `warn`);
         }
@@ -2197,11 +1495,56 @@
 
     function scheduleAutoSave() {
       if (autoSaveTimer) clearTimeout(autoSaveTimer);
-      autoSaveTimer = setTimeout(function () {
-        persistState(true);
-      }, 450);
+      autoSaveTimer = setTimeout(function () { persistState(true); }, 450);
     }
 
+    /* ===== ROLLUPS ===== */
+    function applyRollupState() {
+      document.querySelectorAll(`.rollup`).forEach(function (el) {
+        const key = el.getAttribute(`data-rollup`);
+        const isOpen = appState.rollupsOpen[key] !== false;
+        el.classList.toggle(`is-open`, isOpen);
+        el.classList.toggle(`is-closed`, !isOpen);
+        const head = el.querySelector(`.rollup-head`);
+        if (head) head.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      });
+    }
+
+    function toggleRollup(key) {
+      appState.rollupsOpen[key] = appState.rollupsOpen[key] === false ? true : false;
+      applyRollupState();
+      scheduleAutoSave();
+    }
+
+    function openAllRollups() {
+      Object.keys(appState.rollupsOpen).forEach(function (k) { appState.rollupsOpen[k] = true; });
+      applyRollupState();
+      scheduleAutoSave();
+      setStatusMessage(`Tots els apartats oberts`, `ok`);
+    }
+
+    function closeAllRollups() {
+      Object.keys(appState.rollupsOpen).forEach(function (k) { appState.rollupsOpen[k] = false; });
+      applyRollupState();
+      scheduleAutoSave();
+      setStatusMessage(`Tots els apartats plegats`, `ok`);
+    }
+
+    function updateRollupSummaries() {
+      let completedCount = 0;
+      for (let i = 0; i < TYPOLOGIES.length; i++) {
+        if (getTypologyStatus(TYPOLOGIES[i].id) === `completed`) completedCount++;
+      }
+      const w = document.getElementById(`rollup-workspace-summary`);
+      if (w) w.textContent = completedCount + ` / 12 completades`;
+      const t = getTypologyById(appState.activeTypologyId);
+      const g = document.getElementById(`rollup-guide-summary`);
+      if (g) g.textContent = t.num + `. ` + t.shortTitle;
+      const p = document.getElementById(`rollup-practice-summary`);
+      if (p) p.textContent = `Redacció: ` + t.shortTitle;
+    }
+
+    /* ===== RESTA DE FUNCIONS ===== */
     function handleStudentInfoChange() {
       const nameEl = document.getElementById(`student-name`);
       const courseEl = document.getElementById(`student-course`);
@@ -2216,7 +1559,6 @@
       const courseEl = document.getElementById(`student-course`);
       if (nameEl) appState.studentName = nameEl.value;
       if (courseEl) appState.studentCourse = courseEl.value;
-
       appState.lastSavedAt = formatNowTime();
       appState.checkpoint = JSON.parse(JSON.stringify({
         studentName: appState.studentName,
@@ -2226,7 +1568,6 @@
         completed: appState.completed,
         savedAt: appState.lastSavedAt
       }));
-
       await persistState(false);
       setStatusMessage(`Estat desat correctament (${appState.lastSavedAt})`, `ok`);
     }
@@ -2234,28 +1575,19 @@
     async function recoverSavedState() {
       let loaded = null;
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          loaded = await window.notebookAppApi.getAppState();
-        } catch (err) {
-          loaded = null;
-        }
+        try { loaded = await window.notebookAppApi.getAppState(); } catch (err) { loaded = null; }
       }
-
       const source = loaded && loaded.checkpoint ? loaded.checkpoint : (appState.checkpoint || loaded);
       if (!source) {
         setStatusMessage(`Encara no hi ha cap estat desat per recuperar`, `warn`);
         return;
       }
-
       appState.studentName = source.studentName || ``;
       appState.studentCourse = source.studentCourse || ``;
       appState.activeTypologyId = source.activeTypologyId || `narratius`;
       appState.drafts = source.drafts ? JSON.parse(JSON.stringify(source.drafts)) : {};
       appState.completed = source.completed ? JSON.parse(JSON.stringify(source.completed)) : {};
-      if (loaded && loaded.checkpoint) {
-        appState.checkpoint = loaded.checkpoint;
-      }
-
+      if (loaded && loaded.checkpoint) appState.checkpoint = loaded.checkpoint;
       syncStudentInputs();
       renderAll();
       const label = source.savedAt ? ` (${source.savedAt})` : ``;
@@ -2263,62 +1595,42 @@
     }
 
     function downloadFile(content, filename, contentType) {
-      // 1r intent: API del notebook
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
         window.notebookAppApi.triggerFileDownload({
-          content: content,
-          contentType: contentType || `text/plain`,
-          encoding: `UTF-8`,
-          filename: filename
+          content: content, contentType: contentType || `text/plain`,
+          encoding: `UTF-8`, filename: filename
         });
         return true;
       }
-      // 2n intent: Blob + URL
       try {
         const blob = new Blob([content], { type: (contentType || `text/plain`) + `;charset=utf-8` });
         const url = URL.createObjectURL(blob);
         const a = document.createElement(`a`);
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         return true;
-      } catch (err) {
-        return false;
-      }
+      } catch (err) { return false; }
     }
 
     function exportSessionJson() {
       const payload = {
-        app: `espai-tipologies-textuals`,
-        version: 1,
+        app: `espai-tipologies-textuals`, version: 1,
         exportedAt: new Date().toISOString(),
-        studentName: appState.studentName,
-        studentCourse: appState.studentCourse,
+        studentName: appState.studentName, studentCourse: appState.studentCourse,
         activeTypologyId: appState.activeTypologyId,
-        drafts: appState.drafts,
-        completed: appState.completed
+        drafts: appState.drafts, completed: appState.completed
       };
       const jsonStr = JSON.stringify(payload, null, 2);
       const safeName = (appState.studentName || `alumne`).toLowerCase().replace(/[^a-z0-9]+/g, `-`).replace(/^-|-$/g, ``);
       const filename = `sessio-tipologies-` + (safeName || `alumne`) + `.json`;
-
       const ok = downloadFile(jsonStr, filename, `application/json`);
-      if (ok) {
-        setStatusMessage(`Sessió exportada: ` + filename, `ok`);
-      } else {
-        setStatusMessage(`No s'ha pogut exportar la sessió`, `warn`);
-      }
+      setStatusMessage(ok ? `Sessió exportada: ` + filename : `No s'ha pogut exportar la sessió`, ok ? `ok` : `warn`);
     }
 
     function triggerImportSession() {
       const input = document.getElementById(`import-file-input`);
-      if (input) {
-        input.value = ``;
-        input.click();
-      }
+      if (input) { input.value = ``; input.click(); }
     }
 
     function handleImportFile(event) {
@@ -2329,18 +1641,12 @@
         try {
           const text = e.target && e.target.result ? String(e.target.result) : ``;
           const data = JSON.parse(text);
-
-          // Validació estructural
           if (!data || typeof data !== `object` || Array.isArray(data)) {
-            setStatusMessage(`El fitxer no té un format de sessió vàlid`, `warn`);
-            return;
+            setStatusMessage(`El fitxer no té un format de sessió vàlid`, `warn`); return;
           }
           if (!data.drafts || typeof data.drafts !== `object` || Array.isArray(data.drafts)) {
-            setStatusMessage(`El fitxer no conté cap quadern de redaccions`, `warn`);
-            return;
+            setStatusMessage(`El fitxer no conté cap quadern de redaccions`, `warn`); return;
           }
-
-          // Neteja: només conservem tipologies conegudes
           const validIds = new Set(TYPOLOGIES.map(function (t) { return t.id; }));
           const cleanDrafts = {};
           Object.keys(data.drafts).forEach(function (id) {
@@ -2350,9 +1656,7 @@
             const t = getTypologyById(id);
             const parts = {};
             t.parts.forEach(function (p) {
-              if (d.parts && typeof d.parts[p.id] === `string`) {
-                parts[p.id] = d.parts[p.id];
-              }
+              if (d.parts && typeof d.parts[p.id] === `string`) parts[p.id] = d.parts[p.id];
             });
             cleanDrafts[id] = {
               subformat: (typeof d.subformat === `string` && t.subformats.indexOf(d.subformat) !== -1)
@@ -2361,20 +1665,17 @@
               parts: parts
             };
           });
-
           const cleanCompleted = {};
           if (data.completed && typeof data.completed === `object`) {
             Object.keys(data.completed).forEach(function (id) {
               if (validIds.has(id) && data.completed[id]) cleanCompleted[id] = true;
             });
           }
-
           appState.studentName = typeof data.studentName === `string` ? data.studentName.slice(0, 120) : ``;
           appState.studentCourse = typeof data.studentCourse === `string` ? data.studentCourse.slice(0, 80) : ``;
           appState.activeTypologyId = validIds.has(data.activeTypologyId) ? data.activeTypologyId : `narratius`;
           appState.drafts = cleanDrafts;
           appState.completed = cleanCompleted;
-
           syncStudentInputs();
           renderAll();
           await persistState(true);
@@ -2396,15 +1697,11 @@
     function selectSubformat(subformat) {
       const draft = ensureDraft(appState.activeTypologyId);
       draft.subformat = subformat;
-      renderGuide();
-      renderPracticeHeader();
-      renderPreview();
+      renderGuide(); renderPracticeHeader(); renderPreview();
       scheduleAutoSave();
     }
 
-    function handleSubformatSelect(val) {
-      selectSubformat(val);
-    }
+    function handleSubformatSelect(val) { selectSubformat(val); }
 
     function handleTopicInput(val) {
       const draft = ensureDraft(appState.activeTypologyId);
@@ -2461,10 +1758,7 @@
       let anyClosed = false;
       for (let i = 0; i < t.parts.length; i++) {
         const key = t.id + `:` + t.parts[i].id;
-        if (!appState.schemaExamplesOpen[key]) {
-          anyClosed = true;
-          break;
-        }
+        if (!appState.schemaExamplesOpen[key]) { anyClosed = true; break; }
       }
       for (let i = 0; i < t.parts.length; i++) {
         const key = t.id + `:` + t.parts[i].id;
@@ -2482,29 +1776,22 @@
     function handlePartInput(partId, value) {
       const draft = ensureDraft(appState.activeTypologyId);
       draft.parts[partId] = value;
-
       const countEl = document.getElementById(`part-words-` + partId);
       if (countEl) {
         const wc = countWordsInText(value);
         countEl.textContent = wc + (wc === 1 ? ` paraula` : ` paraules`);
       }
-
       renderProgress();
       renderDirectory();
-
-      // Debounce només la vista prèvia
       if (window._previewTimer) clearTimeout(window._previewTimer);
       window._previewTimer = setTimeout(renderPreview, 120);
-
       scheduleAutoSave();
     }
 
     function fillFullExample() {
       const t = getTypologyById(appState.activeTypologyId);
       const draft = ensureDraft(t.id);
-      if (!draft.topic) {
-        draft.topic = t.topics[0];
-      }
+      if (!draft.topic) draft.topic = t.topics[0];
       for (let i = 0; i < t.parts.length; i++) {
         const p = t.parts[i];
         draft.parts[p.id] = p.example;
@@ -2535,13 +1822,8 @@
       btn.classList.remove(`btn-danger-armed`);
       btn.textContent = `Buidar aquesta tipologia`;
       btn.removeAttribute(`aria-label`);
-
       const t = getTypologyById(appState.activeTypologyId);
-      appState.drafts[t.id] = {
-        subformat: t.subformats[0],
-        topic: ``,
-        parts: {}
-      };
+      appState.drafts[t.id] = { subformat: t.subformats[0], topic: ``, parts: {} };
       appState.completed[t.id] = false;
       renderAll();
       scheduleAutoSave();
@@ -2551,7 +1833,6 @@
     function toggleTypologyCompleted() {
       const id = appState.activeTypologyId;
       const wasCompleted = !!appState.completed[id];
-
       if (!wasCompleted) {
         const t = getTypologyById(id);
         const draft = ensureDraft(id);
@@ -2567,7 +1848,6 @@
           return;
         }
       }
-
       appState.completed[id] = !wasCompleted;
       renderAll();
       scheduleAutoSave();
@@ -2614,17 +1894,13 @@
     function copyPreviewText(btn) {
       const t = getTypologyById(appState.activeTypologyId);
       const txt = buildPlainTextForTypology(t);
-
       function onCopied() {
         if (btn) {
           const orig = `Copiar text complet`;
           btn.textContent = `Text copiat!`;
-          setTimeout(function () {
-            btn.textContent = orig;
-          }, 1800);
+          setTimeout(function () { btn.textContent = orig; }, 1800);
         }
       }
-
       if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
         navigator.clipboard.writeText(txt).then(onCopied).catch(function () { fallbackCopy(txt, onCopied); });
       } else {
@@ -2636,11 +1912,7 @@
       const t = getTypologyById(appState.activeTypologyId);
       const txt = buildPlainTextForTypology(t);
       const ok = downloadFile(txt, t.id + `-redaccio.txt`, `text/plain`);
-      if (ok) {
-        setStatusMessage(`Text descarregat en format .txt`, `ok`);
-      } else {
-        setStatusMessage(`No s'ha pogut descarregar el text`, `warn`);
-      }
+      setStatusMessage(ok ? `Text descarregat en format .txt` : `No s'ha pogut descarregar el text`, ok ? `ok` : `warn`);
     }
 
     function exportAllTextsTxt() {
@@ -2650,7 +1922,6 @@
       if (appState.studentCourse) chunks.push(`Curs: ` + appState.studentCourse);
       chunks.push(`Exportat el: ` + new Date().toLocaleDateString(`ca-ES`));
       chunks.push(`--------------------------------------------------\n`);
-
       let count = 0;
       for (let i = 0; i < TYPOLOGIES.length; i++) {
         const t = TYPOLOGIES[i];
@@ -2660,32 +1931,23 @@
           count++;
         }
       }
-
       if (count === 0) {
         setStatusMessage(`Escriu primer algun text abans de descarregar el quadern`, `warn`);
         return;
       }
-
       const ok = downloadFile(chunks.join(`\n`), `quadern-tipologies-textuals.txt`, `text/plain`);
-      if (ok) {
-        setStatusMessage(`Quadern complet descarregat (` + count + ` tipologies)`, `ok`);
-      } else {
-        setStatusMessage(`No s'ha pogut descarregar el quadern`, `warn`);
-      }
+      setStatusMessage(ok ? `Quadern complet descarregat (` + count + ` tipologies)` : `No s'ha pogut descarregar el quadern`, ok ? `ok` : `warn`);
     }
 
     function printCurrentTypology() {
       const t = getTypologyById(appState.activeTypologyId);
       const draft = ensureDraft(t.id);
-
       if (getTypologyWordCount(t.id) === 0) {
         setStatusMessage(`Escriu algun text abans d'imprimir`, `warn`);
         return;
       }
-
       const printArea = document.createElement(`div`);
       printArea.id = `print-area`;
-
       const header = document.createElement(`header`);
       header.className = `print-header`;
       header.innerHTML = `
@@ -2696,7 +1958,6 @@
         <p><strong>Data:</strong> ${new Date().toLocaleDateString(`ca-ES`)}</p>
       `;
       printArea.appendChild(header);
-
       for (let i = 0; i < t.parts.length; i++) {
         const p = t.parts[i];
         const val = (draft.parts[p.id] || ``).trim();
@@ -2706,7 +1967,6 @@
         block.innerHTML = `<h2>${p.name}</h2><p>${val.replace(/\n/g, `<br>`)}</p>`;
         printArea.appendChild(block);
       }
-
       document.body.appendChild(printArea);
       window.print();
       setTimeout(function () { printArea.remove(); }, 500);
@@ -2730,10 +1990,7 @@
     }
 
     function renderProgress() {
-      let completedCount = 0;
-      let draftCount = 0;
-      let totalWords = 0;
-
+      let completedCount = 0, draftCount = 0, totalWords = 0;
       for (let i = 0; i < TYPOLOGIES.length; i++) {
         const t = TYPOLOGIES[i];
         const status = getTypologyStatus(t.id);
@@ -2741,28 +1998,20 @@
         else if (status === `draft`) draftCount++;
         totalWords += getTypologyWordCount(t.id);
       }
-
       const compEl = document.getElementById(`kpi-completed`);
       const draftEl = document.getElementById(`kpi-drafts`);
       const wordsEl = document.getElementById(`kpi-words`);
       const levelEl = document.getElementById(`kpi-level`);
       const fillEl = document.getElementById(`overall-progress-fill`);
-
       if (compEl) compEl.textContent = completedCount + ` / 12`;
       if (draftEl) draftEl.textContent = String(draftCount);
       if (wordsEl) wordsEl.textContent = String(totalWords);
-
       let level = `Nivell: Iniciant`;
       if (completedCount >= 12) level = `Nivell: Mestre de gèneres`;
       else if (completedCount >= 6) level = `Nivell: Escriptor/a versàtil`;
       else if (completedCount >= 2 || totalWords >= 80) level = `Nivell: Cronista en marxa`;
       if (levelEl) levelEl.textContent = level;
-
-      if (fillEl) {
-        const pct = Math.round((completedCount / 12) * 100);
-        fillEl.style.width = pct + `%`;
-      }
-
+      if (fillEl) fillEl.style.width = Math.round((completedCount / 12) * 100) + `%`;
       const badgesEl = document.getElementById(`badges-strip`);
       if (badgesEl) {
         const badges = [
@@ -2780,51 +2029,32 @@
           badgesEl.appendChild(span);
         }
       }
+      updateRollupSummaries();
     }
 
     function renderDirectory() {
       const grid = document.getElementById(`typology-grid`);
       if (!grid) return;
       grid.innerHTML = ``;
-
       for (let i = 0; i < TYPOLOGIES.length; i++) {
         const t = TYPOLOGIES[i];
         const status = getTypologyStatus(t.id);
         const wc = getTypologyWordCount(t.id);
-
         const btn = document.createElement(`button`);
         btn.type = `button`;
         btn.className = `typology-card` + (t.id === appState.activeTypologyId ? ` is-active` : ``);
         btn.setAttribute(`aria-pressed`, t.id === appState.activeTypologyId ? `true` : `false`);
-        btn.onclick = (function (tid) {
-          return function () { selectTypology(tid); };
-        })(t.id);
-
-        const top = document.createElement(`div`);
-        top.className = `typology-card-top`;
-
-        const num = document.createElement(`span`);
-        num.className = `typology-num`;
-        num.textContent = t.num;
-
+        btn.onclick = (function (tid) { return function () { selectTypology(tid); }; })(t.id);
+        const top = document.createElement(`div`); top.className = `typology-card-top`;
+        const num = document.createElement(`span`); num.className = `typology-num`; num.textContent = t.num;
         const badge = document.createElement(`span`);
         badge.className = `stamp ` + (status === `completed` ? `stamp-done` : (status === `draft` ? `stamp-draft` : `stamp-empty`));
         badge.textContent = status === `completed` ? `Completada` : (status === `draft` ? `En procés` : `Pendent`);
-
-        top.appendChild(num);
-        top.appendChild(badge);
-
-        const title = document.createElement(`div`);
-        title.className = `typology-card-title`;
-        title.textContent = t.title;
-
-        const meta = document.createElement(`div`);
-        meta.className = `typology-card-meta`;
+        top.appendChild(num); top.appendChild(badge);
+        const title = document.createElement(`div`); title.className = `typology-card-title`; title.textContent = t.title;
+        const meta = document.createElement(`div`); meta.className = `typology-card-meta`;
         meta.textContent = t.subformats.length + ` subformats · ` + wc + ` par.`;
-
-        btn.appendChild(top);
-        btn.appendChild(title);
-        btn.appendChild(meta);
+        btn.appendChild(top); btn.appendChild(title); btn.appendChild(meta);
         grid.appendChild(btn);
       }
     }
@@ -2832,28 +2062,22 @@
     function renderGuide() {
       const t = getTypologyById(appState.activeTypologyId);
       const draft = ensureDraft(t.id);
-
       const kickerEl = document.getElementById(`guide-num-kicker`);
       const titleEl = document.getElementById(`guide-title`);
       const purposeEl = document.getElementById(`guide-purpose`);
       const howEl = document.getElementById(`guide-how-to-work`);
       const featEl = document.getElementById(`guide-features`);
       const subEl = document.getElementById(`guide-subformats`);
-
       if (kickerEl) kickerEl.textContent = `Apartat 1 · Guia i estructura (` + t.num + ` / 12)`;
       if (titleEl) titleEl.textContent = t.num + `. ` + t.title;
       if (purposeEl) purposeEl.textContent = t.purpose;
       if (howEl) howEl.textContent = t.howToWork;
-
       if (featEl) {
         featEl.innerHTML = ``;
         for (let i = 0; i < t.features.length; i++) {
-          const li = document.createElement(`li`);
-          li.textContent = t.features[i];
-          featEl.appendChild(li);
+          const li = document.createElement(`li`); li.textContent = t.features[i]; featEl.appendChild(li);
         }
       }
-
       if (subEl) {
         subEl.innerHTML = ``;
         for (let i = 0; i < t.subformats.length; i++) {
@@ -2862,14 +2086,12 @@
           b.type = `button`;
           b.className = `subformat-btn` + (draft.subformat === sf ? ` is-selected` : ``);
           b.textContent = sf;
-          b.onclick = (function (val) {
-            return function () { selectSubformat(val); };
-          })(sf);
+          b.onclick = (function (val) { return function () { selectSubformat(val); }; })(sf);
           subEl.appendChild(b);
         }
       }
-
       renderSchema();
+      updateRollupSummaries();
     }
 
     function renderSchema() {
@@ -2877,109 +2099,63 @@
       const flow = document.getElementById(`schema-flow`);
       const toggleAllBtn = document.getElementById(`toggle-all-examples-btn`);
       if (!flow) return;
-
       flow.innerHTML = ``;
       let allOpen = true;
-
       for (let i = 0; i < t.parts.length; i++) {
         const p = t.parts[i];
         const key = t.id + `:` + p.id;
         const isOpen = !!appState.schemaExamplesOpen[key];
         if (!isOpen) allOpen = false;
-
-        const step = document.createElement(`div`);
-        step.className = `schema-step`;
-
-        const num = document.createElement(`div`);
-        num.className = `schema-num`;
-        num.textContent = `0` + (i + 1);
-
-        const body = document.createElement(`div`);
-        body.className = `schema-step-body`;
-
-        const head = document.createElement(`div`);
-        head.className = `schema-step-head`;
-
-        const h3 = document.createElement(`h3`);
-        h3.textContent = p.name;
-
-        const right = document.createElement(`div`);
-        right.className = `btn-row`;
-
-        const role = document.createElement(`span`);
-        role.className = `stamp stamp-yellow`;
-        role.textContent = p.role;
-
+        const step = document.createElement(`div`); step.className = `schema-step`;
+        const num = document.createElement(`div`); num.className = `schema-num`; num.textContent = `0` + (i + 1);
+        const body = document.createElement(`div`); body.className = `schema-step-body`;
+        const head = document.createElement(`div`); head.className = `schema-step-head`;
+        const h3 = document.createElement(`h3`); h3.textContent = p.name;
+        const right = document.createElement(`div`); right.className = `btn-row`;
+        const role = document.createElement(`span`); role.className = `stamp stamp-yellow`; role.textContent = p.role;
         const exBtn = document.createElement(`button`);
-        exBtn.type = `button`;
-        exBtn.className = `btn btn-outline btn-sm`;
+        exBtn.type = `button`; exBtn.className = `btn btn-outline btn-sm`;
         exBtn.textContent = isOpen ? `Amagar exemple` : `Veure exemple`;
         exBtn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
         exBtn.setAttribute(`aria-controls`, `schema-example-` + p.id);
-        exBtn.onclick = (function (pid) {
-          return function () { toggleSchemaExample(pid); };
-        })(p.id);
-
-        right.appendChild(role);
-        right.appendChild(exBtn);
-        head.appendChild(h3);
-        head.appendChild(right);
-
-        const explain = document.createElement(`p`);
-        explain.className = `schema-explain`;
-        explain.textContent = p.explanation;
-
-        const exBox = document.createElement(`div`);
-        exBox.className = `example-box`;
-        exBox.id = `schema-example-` + p.id;
+        exBtn.onclick = (function (pid) { return function () { toggleSchemaExample(pid); }; })(p.id);
+        right.appendChild(role); right.appendChild(exBtn);
+        head.appendChild(h3); head.appendChild(right);
+        const explain = document.createElement(`p`); explain.className = `schema-explain`; explain.textContent = p.explanation;
+        const exBox = document.createElement(`div`); exBox.className = `example-box`; exBox.id = `schema-example-` + p.id;
         if (!isOpen) exBox.hidden = true;
         exBox.textContent = `Exemple: ` + p.example;
-
-        body.appendChild(head);
-        body.appendChild(explain);
-        body.appendChild(exBox);
-
-        step.appendChild(num);
-        step.appendChild(body);
+        body.appendChild(head); body.appendChild(explain); body.appendChild(exBox);
+        step.appendChild(num); step.appendChild(body);
         flow.appendChild(step);
       }
-
-      if (toggleAllBtn) {
-        toggleAllBtn.textContent = allOpen ? `Amagar tots els exemples` : `Mostrar tots els exemples`;
-      }
+      if (toggleAllBtn) toggleAllBtn.textContent = allOpen ? `Amagar tots els exemples` : `Mostrar tots els exemples`;
     }
 
     function renderPracticeHeader() {
       const t = getTypologyById(appState.activeTypologyId);
       const draft = ensureDraft(t.id);
-
       const titleEl = document.getElementById(`practice-title`);
       const selEl = document.getElementById(`practice-subformat`);
       const topicEl = document.getElementById(`practice-topic`);
       const compBtn = document.getElementById(`toggle-complete-btn`);
-
       if (titleEl) titleEl.textContent = `Redacció: ` + t.title;
-
       if (selEl) {
         selEl.innerHTML = ``;
         for (let i = 0; i < t.subformats.length; i++) {
           const opt = document.createElement(`option`);
-          opt.value = t.subformats[i];
-          opt.textContent = t.subformats[i];
+          opt.value = t.subformats[i]; opt.textContent = t.subformats[i];
           if (draft.subformat === t.subformats[i]) opt.selected = true;
           selEl.appendChild(opt);
         }
       }
-
-      if (topicEl) {
-        topicEl.value = draft.topic || ``;
-      }
-
+      if (topicEl) topicEl.value = draft.topic || ``;
       if (compBtn) {
         const isDone = !!(appState.completed && appState.completed[t.id]);
         compBtn.textContent = isDone ? `✓ Tipologia completada` : `Marcar com a completada`;
         compBtn.className = `btn btn-sm ` + (isDone ? `btn-yellow` : `btn-positive`);
       }
+      updateRollupSummaries();
     }
 
     function renderEditorList() {
@@ -2987,79 +2163,44 @@
       const draft = ensureDraft(t.id);
       const list = document.getElementById(`editor-list`);
       if (!list) return;
-
       list.innerHTML = ``;
-
       for (let i = 0; i < t.parts.length; i++) {
         const p = t.parts[i];
         const key = t.id + `:` + p.id;
         const exOpen = !!appState.practiceExamplesOpen[key];
         const val = draft.parts[p.id] || ``;
         const wc = countWordsInText(val);
-
-        const card = document.createElement(`div`);
-        card.className = `editor-card`;
-
-        const head = document.createElement(`div`);
-        head.className = `editor-card-head`;
-
+        const card = document.createElement(`div`); card.className = `editor-card`;
+        const head = document.createElement(`div`); head.className = `editor-card-head`;
         const label = document.createElement(`label`);
         label.className = `field-label`;
         label.setAttribute(`for`, `editor-input-` + p.id);
         label.textContent = `Part ` + (i + 1) + ` · ` + p.name;
-
         const exBtn = document.createElement(`button`);
-        exBtn.type = `button`;
-        exBtn.className = `btn btn-outline btn-sm`;
+        exBtn.type = `button`; exBtn.className = `btn btn-outline btn-sm`;
         exBtn.textContent = exOpen ? `Amagar exemple` : `Veure exemple`;
         exBtn.setAttribute(`aria-expanded`, exOpen ? `true` : `false`);
         exBtn.setAttribute(`aria-controls`, `editor-example-` + p.id);
-        exBtn.onclick = (function (pid) {
-          return function () { togglePracticeExample(pid); };
-        })(p.id);
-
-        head.appendChild(label);
-        head.appendChild(exBtn);
-
+        exBtn.onclick = (function (pid) { return function () { togglePracticeExample(pid); }; })(p.id);
+        head.appendChild(label); head.appendChild(exBtn);
         const hint = document.createElement(`p`);
-        hint.className = `editor-hint`;
-        hint.id = `editor-hint-` + p.id;
-        hint.textContent = p.explanation;
-
+        hint.className = `editor-hint`; hint.id = `editor-hint-` + p.id; hint.textContent = p.explanation;
         const exBox = document.createElement(`div`);
-        exBox.className = `example-box`;
-        exBox.id = `editor-example-` + p.id;
+        exBox.className = `example-box`; exBox.id = `editor-example-` + p.id;
         if (!exOpen) exBox.hidden = true;
         exBox.textContent = `Model orientatiu:\n` + p.example;
-
         const textarea = document.createElement(`textarea`);
-        textarea.className = `textarea-control`;
-        textarea.id = `editor-input-` + p.id;
-        textarea.placeholder = p.placeholder;
-        textarea.value = val;
+        textarea.className = `textarea-control`; textarea.id = `editor-input-` + p.id;
+        textarea.placeholder = p.placeholder; textarea.value = val;
         textarea.setAttribute(`aria-describedby`, `editor-hint-` + p.id);
-        textarea.oninput = (function (pid) {
-          return function () { handlePartInput(pid, this.value); };
-        })(p.id);
-
-        const foot = document.createElement(`div`);
-        foot.className = `editor-foot`;
-
-        const roleSpan = document.createElement(`span`);
-        roleSpan.textContent = `Funció: ` + p.role;
-
-        const wcSpan = document.createElement(`span`);
-        wcSpan.id = `part-words-` + p.id;
+        textarea.oninput = (function (pid) { return function () { handlePartInput(pid, this.value); }; })(p.id);
+        const foot = document.createElement(`div`); foot.className = `editor-foot`;
+        const roleSpan = document.createElement(`span`); roleSpan.textContent = `Funció: ` + p.role;
+        const wcSpan = document.createElement(`span`); wcSpan.id = `part-words-` + p.id;
         wcSpan.textContent = wc + (wc === 1 ? ` paraula` : ` paraules`);
-
-        foot.appendChild(roleSpan);
-        foot.appendChild(wcSpan);
-
-        card.appendChild(head);
-        card.appendChild(hint);
-        card.appendChild(exBox);
-        card.appendChild(textarea);
-        card.appendChild(foot);
+        foot.appendChild(roleSpan); foot.appendChild(wcSpan);
+        card.appendChild(head); card.appendChild(hint); card.appendChild(exBox);
+        card.appendChild(textarea); card.appendChild(foot);
         list.appendChild(card);
       }
     }
@@ -3070,62 +2211,34 @@
       const sheet = document.getElementById(`preview-sheet`);
       const wcBadge = document.getElementById(`preview-word-count`);
       if (!sheet) return;
-
       const totalWords = getTypologyWordCount(t.id);
-      if (wcBadge) {
-        wcBadge.textContent = totalWords + (totalWords === 1 ? ` paraula` : ` paraules`);
-      }
-
+      if (wcBadge) wcBadge.textContent = totalWords + (totalWords === 1 ? ` paraula` : ` paraules`);
       sheet.innerHTML = ``;
-
-      const meta = document.createElement(`div`);
-      meta.className = `preview-meta`;
-
-      const metaSub = document.createElement(`span`);
-      metaSub.className = `kicker`;
-      metaSub.textContent = draft.subformat || t.subformats[0];
-
-      const metaTopic = document.createElement(`h3`);
-      metaTopic.textContent = draft.topic ? draft.topic : `(Tema pendent de definir)`;
-
+      const meta = document.createElement(`div`); meta.className = `preview-meta`;
+      const metaSub = document.createElement(`span`); metaSub.className = `kicker`; metaSub.textContent = draft.subformat || t.subformats[0];
+      const metaTopic = document.createElement(`h3`); metaTopic.textContent = draft.topic ? draft.topic : `(Tema pendent de definir)`;
       const metaAuthor = document.createElement(`span`);
-      metaAuthor.style.fontSize = `0.85rem`;
-      metaAuthor.style.color = `var(--on-surface-variant)`;
+      metaAuthor.style.fontSize = `0.85rem`; metaAuthor.style.color = `var(--on-surface-variant)`;
       const authorName = appState.studentName ? appState.studentName : `Alumne sense nom`;
       const authorCourse = appState.studentCourse ? ` · ` + appState.studentCourse : ``;
       metaAuthor.textContent = `Autoria: ` + authorName + authorCourse;
-
-      meta.appendChild(metaSub);
-      meta.appendChild(metaTopic);
-      meta.appendChild(metaAuthor);
+      meta.appendChild(metaSub); meta.appendChild(metaTopic); meta.appendChild(metaAuthor);
       sheet.appendChild(meta);
-
       let hasAnyContent = false;
       for (let i = 0; i < t.parts.length; i++) {
         const p = t.parts[i];
         const content = (draft.parts[p.id] || ``).trim();
         if (content) {
           hasAnyContent = true;
-          const partBlock = document.createElement(`div`);
-          partBlock.className = `preview-part`;
-
-          const lbl = document.createElement(`span`);
-          lbl.className = `preview-part-label`;
-          lbl.textContent = p.name;
-
-          const txt = document.createElement(`p`);
-          txt.className = `preview-part-text`;
-          txt.textContent = content;
-
-          partBlock.appendChild(lbl);
-          partBlock.appendChild(txt);
+          const partBlock = document.createElement(`div`); partBlock.className = `preview-part`;
+          const lbl = document.createElement(`span`); lbl.className = `preview-part-label`; lbl.textContent = p.name;
+          const txt = document.createElement(`p`); txt.className = `preview-part-text`; txt.textContent = content;
+          partBlock.appendChild(lbl); partBlock.appendChild(txt);
           sheet.appendChild(partBlock);
         }
       }
-
       if (!hasAnyContent) {
-        const empty = document.createElement(`p`);
-        empty.className = `preview-empty`;
+        const empty = document.createElement(`p`); empty.className = `preview-empty`;
         empty.textContent = `Comença a omplir qualsevol bloc de l'esquerra per veure aquí com pren forma el teu text complet.`;
         sheet.appendChild(empty);
       }
@@ -3138,6 +2251,7 @@
       renderPracticeHeader();
       renderEditorList();
       renderPreview();
+      applyRollupState();
     }
 
     async function initApp() {
@@ -3152,6 +2266,7 @@
             appState.completed = saved.completed || {};
             appState.schemaExamplesOpen = saved.schemaExamplesOpen || {};
             appState.practiceExamplesOpen = saved.practiceExamplesOpen || {};
+            appState.rollupsOpen = saved.rollupsOpen || appState.rollupsOpen;
             appState.checkpoint = saved.checkpoint || null;
             appState.lastSavedAt = saved.lastSavedAt || null;
             setStatusMessage(`Sessió anterior carregada automàticament`, `ok`);
@@ -3160,11 +2275,9 @@
           setStatusMessage(`Sessió nova iniciada`, ``);
         }
       }
-
       ensureDraft(appState.activeTypologyId);
       syncStudentInputs();
       renderAll();
-
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
