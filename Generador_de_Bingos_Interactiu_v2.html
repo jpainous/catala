@@ -1,0 +1,3058 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Generador de Bingos en Català — BINGO.ABC i Bingo de Lletres</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ebe0f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #dff5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --warning: #d96a00;
+      --warning-container: #fef3c7;
+      --star-bg: #fff5cc;
+      --star-ink: #8a4b00;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.34);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 6px 20px rgb(21 128 61 / 0.26);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-3px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.05rem, 0.98rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shells */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Full-screen playing state hides config & header completely */
+    body.is-playing #site-header,
+    body.is-playing #config-view {
+      display: none !important;
+    }
+    body:not(.is-playing) #game-arena {
+      display: none !important;
+    }
+
+    body.is-playing {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #game-arena {
+      width: 100%;
+      max-width: 1440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2, .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-grape {
+      box-shadow: var(--shadow-grape);
+    }
+    .card-sky {
+      box-shadow: var(--shadow-sky);
+    }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg) var(--space-xl);
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .header-copy {
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      box-shadow: var(--shadow-grape);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      min-height: 36px;
+    }
+    .stat-pill strong {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-lg {
+      padding: 0.85rem var(--space-xl);
+      font-size: 1.0625rem;
+      min-height: 52px;
+    }
+
+    /* Call buttons special ready state */
+    .btn-call-linia.is-ready,
+    .btn-call-bingo.is-ready {
+      animation: readyPulse 1.35s var(--ease-in-out) infinite;
+    }
+    .btn-call-linia.is-ready {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .btn-call-bingo.is-ready {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .btn-call-claimed {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+      opacity: 1 !important;
+    }
+
+    @keyframes readyPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* Badges & tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: 0.2rem 0.7rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Configuration layout */
+    .config-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .config-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .modality-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .modality-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .modality-btn:hover {
+      transform: var(--lift);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .modality-btn.is-selected {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .modality-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-xs);
+    }
+    .modality-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .modality-btn.is-selected .modality-title {
+      color: var(--primary);
+    }
+    .modality-desc {
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      color: var(--on-surface-variant);
+    }
+
+    /* Form controls */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-pill,
+    .select-pill {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.5rem 1rem;
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-pill {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+    .input-pill:focus,
+    .select-pill:focus,
+    .textarea-box:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .textarea-box {
+      width: 100%;
+      min-height: 92px;
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      resize: vertical;
+    }
+
+    /* Segmented toggle pills */
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-toggle:hover {
+      transform: var(--pop-scale);
+    }
+    .chip-toggle.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Preview Panel */
+    .preview-card {
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .preview-info-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .preview-grid {
+      display: grid;
+      gap: 0.45rem;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .preview-cell {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      min-height: 54px;
+      padding: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      line-height: 1.15;
+      box-shadow: var(--shadow-sky);
+      word-break: break-word;
+    }
+    .preview-cell.is-star {
+      background: var(--star-bg);
+      color: var(--star-ink);
+    }
+    .preview-emoji {
+      font-size: 1.15rem;
+      line-height: 1;
+      margin-bottom: 0.15rem;
+    }
+
+    .source-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* ================= GAME ARENA (FULL SCREEN) ================= */
+    .arena-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      box-shadow: var(--shadow-grape);
+    }
+    .arena-topbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .arena-mode-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--on-surface);
+      padding-left: var(--space-xs);
+    }
+    .duel-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-player { color: var(--primary); }
+    .score-cpu { color: var(--secondary); }
+
+    /* Bombo (Caller) Strip */
+    .bombo-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .ball-display {
+      min-width: 112px;
+      min-height: 112px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .ball-display.is-idle {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      box-shadow: none;
+    }
+    .ball-display.is-popping {
+      animation: ballPop 360ms var(--ease-bounce);
+    }
+    @keyframes ballPop {
+      0% { transform: scale(0.84); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .ball-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+    }
+    .ball-main {
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+    .ball-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+      opacity: 0.95;
+    }
+
+    .bombo-middle {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bombo-prompt-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .bombo-prompt-text {
+      font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.3rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .history-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .history-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .history-chip:first-child {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .bombo-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-xs);
+      min-width: 195px;
+    }
+    .auto-progress-track {
+      height: 8px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .auto-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width 150ms linear;
+    }
+
+    /* Duel Arena Grid */
+    .duel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      flex: 1;
+      align-items: start;
+    }
+
+    .board-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .board-card-player {
+      box-shadow: var(--shadow-pink);
+    }
+    .board-card-cpu {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .board-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .board-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .board-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-banner {
+      min-height: 40px;
+      border-radius: var(--rounded-full);
+      padding: 0.4rem 1rem;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-banner.is-success {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .feedback-banner.is-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .feedback-banner.is-ready {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Bingo Grid Cells */
+    .bingo-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .bingo-cell {
+      position: relative;
+      min-height: 84px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.2rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      user-select: none;
+    }
+    .bingo-cell:hover:not(:disabled):not(.is-marked) {
+      transform: var(--lift);
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .bingo-cell:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .bingo-cell.is-marked {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .bingo-cell.is-star {
+      background: var(--star-bg);
+      border-color: var(--warning);
+      color: var(--star-ink);
+      box-shadow: var(--shadow-sky);
+    }
+    .bingo-cell.is-line-winner {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .bingo-cell.is-hint-match:not(.is-marked) {
+      border-color: var(--tertiary);
+      background: var(--tertiary-container);
+    }
+    .bingo-cell.is-shake {
+      animation: cellShake 320ms var(--ease-out);
+    }
+    @keyframes cellShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .cell-emoji {
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+    .cell-label {
+      font-weight: 800;
+      font-size: clamp(0.85rem, 0.78rem + 0.45vw, 1.15rem);
+      line-height: 1.15;
+      word-break: break-word;
+    }
+    .cell-label.is-letter {
+      font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem);
+      font-weight: 900;
+    }
+    .cell-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+    .cell-mark-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+    .bingo-cell.is-star .cell-mark-dot {
+      background: var(--warning);
+      color: var(--on-primary);
+    }
+    .bingo-cell.is-line-winner .cell-mark-dot {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    /* Computer cells (read-only, slightly denser) */
+    .cpu-cell {
+      cursor: default;
+      min-height: 68px;
+      padding: var(--space-xs);
+    }
+    .cpu-cell.is-marked {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-grape);
+    }
+    .cpu-cell.is-marked .cell-mark-dot {
+      background: var(--secondary);
+    }
+    .cpu-cell .cell-emoji {
+      font-size: 1.25rem;
+    }
+    .cpu-cell .cell-label {
+      font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.92rem);
+    }
+    .cpu-cell .cell-label.is-letter {
+      font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem);
+    }
+
+    /* Victory / End-of-game panel (Bingo Lletres worksheet) */
+    .victory-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border: 3px solid var(--primary);
+    }
+    .victory-panel.is-cpu-win {
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .victory-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .worksheet-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .worksheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .worksheet-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .draw-canvas {
+      width: 100%;
+      height: 120px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 2px dashed var(--outline);
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+    .draw-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .swatch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--surface-container-low);
+      cursor: pointer;
+      box-shadow: var(--shadow-grape);
+    }
+    .swatch-btn.is-active {
+      outline: 2px solid var(--on-surface);
+      outline-offset: 2px;
+    }
+
+    /* Responsive adaptations */
+    @container (max-width: 460px) {
+      .bingo-cell { min-height: 70px; padding: var(--space-xs); }
+      .cell-emoji { font-size: 1.25rem; }
+    }
+
+    @media (max-width: 960px) {
+      .config-grid,
+      .duel-grid {
+        grid-template-columns: 1fr;
+      }
+      .preview-card { position: static; }
+      .bombo-panel {
+        grid-template-columns: 1fr;
+        justify-items: stretch;
+      }
+      .ball-display {
+        min-height: 92px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid,
+      #game-arena {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+      }
+      .hero-panel,
+      .card,
+      .board-card {
+        padding: var(--space-md);
+      }
+      .bingo-cell {
+        min-height: 62px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="main-shell">
+    <!-- HEADER (hidden during active gameplay) -->
+    <header id="site-header" class="site-header">
+      <div class="header-copy">
+        <span class="badge badge-grape">Models BINGO.ABC i Bingo de Lletres</span>
+        <h1 class="display">Generador de bingos en <em>català</em></h1>
+        <p class="subtitle">
+          Tria la modalitat didàctica, personalitza els cartons amb caselles estrella (★) i juga 1 contra 1 davant l'ordinador.
+        </p>
+      </div>
+      <div class="stats-bar" aria-label="Estadístiques acumulades">
+        <span class="stat-pill">Partides: <strong id="stat-games">0</strong></span>
+        <span class="stat-pill">Línies: <strong id="stat-lines">0</strong></span>
+        <span class="stat-pill">Bingos: <strong id="stat-bingos">0</strong></span>
+        <button type="button" class="btn btn-ghost" id="btn-reset-stats" onclick="handleResetStats(this)">
+          Reiniciar marcador
+        </button>
+      </div>
+    </header>
+
+    <!-- CONFIGURATION VIEW (auto-hides on game start) -->
+    <main id="config-view" class="config-grid">
+      <section class="config-section" aria-label="Configuració de la partida">
+        <!-- 1. Modalitat -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <h2>1. Tria la modalitat educativa</h2>
+            <span class="badge">8 variants</span>
+          </div>
+          <div class="modality-grid" id="modality-grid" role="radiogroup" aria-label="Modalitat educativa"></div>
+        </div>
+
+        <!-- 2. Cartrons i dificultat -->
+        <div class="card card-grape">
+          <h2 style="margin-bottom:var(--space-md);">2. Estructura del cartró i ritme</h2>
+          <div class="controls-grid">
+            <div class="field">
+              <label for="select-grid-size">Mida del cartró</label>
+              <select id="select-grid-size" class="select-pill" onchange="onConfigChange()">
+                <option value="3x3">3 × 3 (9 caselles · Ràpid)</option>
+                <option value="3x4" selected>3 × 4 (12 caselles · Model ABC)</option>
+                <option value="3x5">3 × 5 (15 caselles · Clàssic)</option>
+                <option value="4x4">4 × 4 (16 caselles · Repte)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="select-stars">Caselles estrella (★ lliures)</label>
+              <select id="select-stars" class="select-pill" onchange="onConfigChange()">
+                <option value="0">0 estrelles (sense lliures)</option>
+                <option value="1">1 estrella ★ per cartró</option>
+                <option value="2" selected>2 estrelles ★ (estil BINGO.ABC)</option>
+                <option value="3">3 estrelles ★ per cartró</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="select-cpu-level">Nivell de l'ordinador</label>
+              <select id="select-cpu-level" class="select-pill" onchange="onConfigChange()">
+                <option value="facil">Fàcil (reacció tranquil·la)</option>
+                <option value="normal" selected>Normal (ritme d'aula)</option>
+                <option value="rapid">Ràpid (repte àgil)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="select-draw-mode">Extracció de boles</label>
+              <select id="select-draw-mode" class="select-pill" onchange="onConfigChange()">
+                <option value="manual" selected>Manual (botó «Treure bola»)</option>
+                <option value="auto-5">Automàtica (cada 5 segons)</option>
+                <option value="auto-8">Automàtica (cada 8 segons)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="controls-grid" style="margin-top:var(--space-md);">
+            <div class="field">
+              <label for="select-vocab">Banc de paraules / lletres</label>
+              <select id="select-vocab" class="select-pill" onchange="onConfigChange()">
+                <option value="bingo_lletres" selected>Bingo de Lletres (30 animals i transports)</option>
+                <option value="ampliat">Vocabulari escolar ampliat (54 paraules)</option>
+                <option value="personalitzat">Llista personalitzada</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="select-letter-case">Tipografia de les caselles</label>
+              <select id="select-letter-case" class="select-pill" onchange="onConfigChange()">
+                <option value="upper" selected>MAJÚSCULES (lletra de pal)</option>
+                <option value="lower">minúscules (lletra d'impremta)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="custom-words-wrap" class="field" style="margin-top:var(--space-md); display:none;">
+            <label for="input-custom-words">Paraules o elements personalitzats (separats per comes, mínim 8)</label>
+            <textarea id="input-custom-words" class="textarea-box" oninput="onConfigChange()" placeholder="ABELLA, ARANYA, BALENA, CAVALL, COTXE, TREN, GIRAFA, CONILL, SOL, LLUNA, ESTRELLA, ARBRE"></textarea>
+          </div>
+
+          <div class="field" style="margin-top:var(--space-md);">
+            <label>Opcions didàctiques i suport</label>
+            <div class="toggle-row">
+              <button type="button" class="chip-toggle is-active" id="toggle-icons" onclick="toggleConfigFlag('showIcons')">
+                <i data-lucide="image" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Dibuixos orientatius
+              </button>
+              <button type="button" class="chip-toggle" id="toggle-hints" onclick="toggleConfigFlag('visualHints')">
+                <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Ajuda visual al cartró
+              </button>
+              <button type="button" class="chip-toggle is-active" id="toggle-sound" onclick="toggleConfigFlag('soundEnabled')">
+                <i data-lucide="volume-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Efectes sonors
+              </button>
+              <button type="button" class="chip-toggle is-active" id="toggle-voice" onclick="toggleConfigFlag('voiceEnabled')">
+                <i data-lucide="mic" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Veu en català
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live preview + Start button -->
+      <aside class="card card-sky preview-card" aria-label="Previsualització del cartró">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <h2>Vista prèvia del cartró</h2>
+          <button type="button" class="btn btn-ghost" onclick="refreshPreview()" aria-label="Generar exemple nou">
+            <i data-lucide="shuffle" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Barrejar
+          </button>
+        </div>
+
+        <div class="preview-info-box">
+          <span class="label-text" id="preview-mode-kicker">Modalitat seleccionada</span>
+          <strong id="preview-mode-name">Lletres (BINGO.ABC)</strong>
+          <span id="preview-mode-tip" style="font-size:0.875rem; color:var(--on-surface-variant);"></span>
+        </div>
+
+        <div id="preview-grid" class="preview-grid" aria-live="polite"></div>
+
+        <button type="button" class="btn btn-primary btn-lg" onclick="startGame()">
+          <i data-lucide="play" aria-hidden="true" style="width:20px;height:20px;"></i>
+          Començar partida!
+        </button>
+
+        <p class="source-note">
+          Fonts didàctiques de referència: cartons amb caselles estrella (★) inspirats en BINGO.ABC i vocabulari d'animals, transports i fitxa «Escric la paraula / Faig el dibuix» de Bingo de Lletres.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <!-- FULL-SCREEN GAME ARENA (shown only when playing) -->
+  <section id="game-arena" aria-label="Zona de joc del Bingo">
+    <!-- Top Arena Bar -->
+    <div class="arena-topbar">
+      <div class="arena-topbar-group">
+        <button type="button" class="btn btn-ghost" onclick="returnToConfig()">
+          <i data-lucide="sliders-horizontal" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Configuració
+        </button>
+        <span class="arena-mode-title" id="arena-mode-title">Lletres</span>
+        <span class="badge badge-sky" id="arena-grid-badge">3×4 · 2 ★</span>
+      </div>
+
+      <div class="arena-topbar-group">
+        <div class="duel-score-pill" aria-label="Progrés del duel">
+          <span class="score-player">Tu: <span id="score-player-count">0/12</span></span>
+          <span>·</span>
+          <span class="score-cpu">Ordinador: <span id="score-cpu-count">0/12</span></span>
+        </div>
+
+        <button type="button" class="btn btn-ghost" id="btn-arena-sound" onclick="toggleArenaSound()" aria-label="Commutar efectes sonors">
+          <i data-lucide="volume-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+          So
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-arena-voice" onclick="toggleArenaVoice()" aria-label="Commutar veu en català">
+          <i data-lucide="mic" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Veu
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="startGame()">
+          <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+          Nova partida
+        </button>
+      </div>
+    </div>
+
+    <!-- Bombo / Current Ball Strip -->
+    <div class="bombo-panel" aria-live="polite">
+      <div id="ball-display" class="ball-display is-idle">
+        <span class="ball-kicker" id="ball-kicker">Bombo preparat</span>
+        <span class="ball-main" id="ball-main">?</span>
+        <span class="ball-sub" id="ball-sub">Prem «Treure bola»</span>
+      </div>
+
+      <div class="bombo-middle">
+        <div class="bombo-prompt-row">
+          <span class="badge badge-grape" id="bombo-counter">Boles: 0 / 0</span>
+          <p class="bombo-prompt-text" id="bombo-prompt-text">
+            Prem «Treure bola» per començar el sorteig!
+          </p>
+        </div>
+        <div class="history-strip" id="history-strip" aria-label="Historial de boles cantades">
+          <span class="label-text" style="margin-right:0.25rem;">Historial:</span>
+        </div>
+      </div>
+
+      <div class="bombo-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-draw-ball" onclick="drawNextBall()">
+          <i data-lucide="sparkles" aria-hidden="true" style="width:18px;height:18px;"></i>
+          Treure bola
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-auto-toggle" onclick="toggleAutoPause()" style="display:none;">
+          Pausar automàtic
+        </button>
+        <div class="auto-progress-track" id="auto-progress-track" style="display:none;">
+          <div class="auto-progress-fill" id="auto-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Banner + Bingo Lletres Interactive Worksheet (hidden until Bingo) -->
+    <div id="victory-panel" class="victory-panel" style="display:none;" aria-live="assertive">
+      <div class="victory-header">
+        <div>
+          <span class="badge badge-positive" id="victory-badge">BINGO VALIDAT</span>
+          <h2 id="victory-title" style="margin-top:0.35rem;">Has fet Bingo!</h2>
+          <p id="victory-subtitle" style="margin:0.25rem 0 0; color:var(--on-surface-variant);"></p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="startGame()">
+            <i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Tornar a jugar
+          </button>
+          <button type="button" class="btn btn-outline" onclick="returnToConfig()">
+            Canviar modalitat
+          </button>
+        </div>
+      </div>
+
+      <div class="worksheet-box">
+        <div>
+          <span class="label-text">Activitat de Bingo de Lletres</span>
+          <h3>He fet bingo amb les paraules… — Escric la paraula i faig el dibuix</h3>
+        </div>
+        <div id="worksheet-grid" class="worksheet-grid"></div>
+      </div>
+    </div>
+
+    <!-- Duel Boards: Player vs Computer -->
+    <div class="duel-grid">
+      <!-- PLAYER BOARD -->
+      <section class="board-card board-card-player" aria-label="El teu cartró">
+        <div class="board-header">
+          <div class="board-title-wrap">
+            <h2>El teu cartró</h2>
+            <span class="badge" id="player-progress-badge">0 / 12</span>
+          </div>
+          <div class="board-actions">
+            <button
+              type="button"
+              id="btn-cantar-linia"
+              class="btn btn-outline btn-call-linia"
+              disabled
+              onclick="claimPlayerLine()"
+            >
+              <i data-lucide="rows-3" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Cantar Línia
+            </button>
+            <button
+              type="button"
+              id="btn-cantar-bingo"
+              class="btn btn-outline btn-call-bingo"
+              disabled
+              onclick="claimPlayerBingo()"
+            >
+              <i data-lucide="trophy" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Cantar Bingo
+            </button>
+          </div>
+        </div>
+
+        <div id="player-feedback" class="feedback-banner" aria-live="polite">
+          Marca les caselles que coincideixin amb la bola cantada. Les caselles ★ ja compten com a marcades!
+        </div>
+
+        <div id="player-grid" class="bingo-grid"></div>
+      </section>
+
+      <!-- COMPUTER BOARD -->
+      <section class="board-card board-card-cpu" aria-label="Cartró de l'ordinador">
+        <div class="board-header">
+          <div class="board-title-wrap">
+            <h2>Cartró de l'ordinador</h2>
+            <span class="badge badge-grape" id="cpu-level-badge">Normal</span>
+          </div>
+          <span class="badge badge-sky" id="cpu-progress-badge">0 / 12</span>
+        </div>
+
+        <div id="cpu-feedback" class="feedback-banner" aria-live="polite">
+          L'ordinador observarà cada bola i marcarà el seu cartró.
+        </div>
+
+        <div id="cpu-grid" class="bingo-grid"></div>
+      </section>
+    </div>
+  </section>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA: Grounded in BINGO.ABC.pdf & bingo lletres.pdf (Catalan Literacy)
+       ========================================================================= */
+    const BINGO_LLETRES_WORDS = [
+      { word: `ABELLA`, emoji: `🐝`, cat: `animal`, syllables: [`A`, `BE`, `LLA`], sounds: [`ll`, `b`], digrafs: [`LL`], clue: `Insecte que fa mel i viu en un rusc` },
+      { word: `ARANYA`, emoji: `🕷️`, cat: `animal`, syllables: [`A`, `RA`, `NYA`], sounds: [`ny`, `r_suau`], digrafs: [`NY`], clue: `Animal petit de vuit potes que teixeix teranyines` },
+      { word: `BALENA`, emoji: `🐋`, cat: `animal`, syllables: [`BA`, `LE`, `NA`], sounds: [`b`], digrafs: [], clue: `Mamífer gegant que viu al mar` },
+      { word: `MUSSOL`, emoji: `🦉`, cat: `animal`, syllables: [`MUS`, `SOL`], sounds: [`s_sorda`], digrafs: [`SS`], clue: `Ocell nocturn d'ulls grossos que canta de nit` },
+      { word: `CAVALL`, emoji: `🐴`, cat: `animal`, syllables: [`CA`, `VALL`], sounds: [`k`, `ll`, `b`], digrafs: [`LL`], clue: `Animal que galopa i té crinera` },
+      { word: `CAMALEÓ`, emoji: `🦎`, cat: `animal`, syllables: [`CA`, `MA`, `LE`, `Ó`], sounds: [`k`], digrafs: [], clue: `Rèptil que canvia de color per camuflar-se` },
+      { word: `MARIETA`, emoji: `🐞`, cat: `animal`, syllables: [`MA`, `RI`, `E`, `TA`], sounds: [`r_suau`], digrafs: [], clue: `Insecte vermell amb puntets negres` },
+      { word: `COCODRIL`, emoji: `🐊`, cat: `animal`, syllables: [`CO`, `CO`, `DRIL`], sounds: [`k`, `grups`], digrafs: [], clue: `Rèptil verd de riu amb boca llarga i moltes dents` },
+      { word: `CONILL`, emoji: `🐰`, cat: `animal`, syllables: [`CO`, `NILL`], sounds: [`k`, `ll`], digrafs: [`LL`], clue: `Animal d'orelles llargues que fa salts` },
+      { word: `GIRAFA`, emoji: `🦒`, cat: `animal`, syllables: [`GI`, `RA`, `FA`], sounds: [`j_g`, `r_suau`], digrafs: [], clue: `Animal d'Àfrica amb el coll molt llarg` },
+      { word: `GRANOTA`, emoji: `🐸`, cat: `animal`, syllables: [`GRA`, `NO`, `TA`], sounds: [`g`, `grups`], digrafs: [], clue: `Amfibi verd que salta prop dels estanys` },
+      { word: `PINGÜÍ`, emoji: `🐧`, cat: `animal`, syllables: [`PIN`, `GÜÍ`], sounds: [`g`], digrafs: [`GÜ`], clue: `Ocell blanc i negre que viu al fred i neda molt bé` },
+      { word: `TAURÓ`, emoji: `🦈`, cat: `animal`, syllables: [`TAU`, `RÓ`], sounds: [`r_suau`], digrafs: [], clue: `Peix gran de mar amb aleta triangular` },
+      { word: `RATOLÍ`, emoji: `🐭`, cat: `animal`, syllables: [`RA`, `TO`, `LÍ`], sounds: [`r_forta`], digrafs: [], clue: `Rosegador petit de cua llarga` },
+      { word: `TORTUGA`, emoji: `🐢`, cat: `animal`, syllables: [`TOR`, `TU`, `GA`], sounds: [`g`], digrafs: [], clue: `Animal que porta una closca dura a l'esquena` },
+      { word: `GUINEU`, emoji: `🦊`, cat: `animal`, syllables: [`GUI`, `NEU`], sounds: [`g`], digrafs: [`GU`], clue: `Animal astut de cua peluda i rogenca` },
+      { word: `CAMELL`, emoji: `🐪`, cat: `animal`, syllables: [`CA`, `MELL`], sounds: [`k`, `ll`], digrafs: [`LL`], clue: `Animal del desert que té geps a l'esquena` },
+      { word: `CARGOL`, emoji: `🐌`, cat: `animal`, syllables: [`CAR`, `GOL`], sounds: [`k`, `g`], digrafs: [], clue: `Animal lent amb banyes i closca en espiral` },
+      { word: `COTXE`, emoji: `🚗`, cat: `transport`, syllables: [`COT`, `XE`], sounds: [`k`, `tx`], digrafs: [`TX`], clue: `Vehicle de quatre rodes que va per la carretera` },
+      { word: `AVIÓ`, emoji: `✈️`, cat: `transport`, syllables: [`A`, `VI`, `Ó`], sounds: [`b`], digrafs: [], clue: `Transport amb ales que vola pel cel` },
+      { word: `VAIXELL`, emoji: `⛵`, cat: `transport`, syllables: [`VAI`, `XELL`], sounds: [`b`, `ix`, `ll`], digrafs: [`IX`, `LL`], clue: `Transport que navega pel mar` },
+      { word: `CAMIÓ`, emoji: `🚚`, cat: `transport`, syllables: [`CA`, `MI`, `Ó`], sounds: [`k`], digrafs: [], clue: `Vehicle molt gran per portar mercaderies` },
+      { word: `COET`, emoji: `🚀`, cat: `transport`, syllables: [`CO`, `ET`], sounds: [`k`], digrafs: [], clue: `Nau que viatja cap a l'espai` },
+      { word: `SUBMARÍ`, emoji: `🚤`, cat: `transport`, syllables: [`SUB`, `MA`, `RÍ`], sounds: [`s_sorda`, `b`, `r_suau`], digrafs: [], clue: `Nau que navega per sota l'aigua` },
+      { word: `TREN`, emoji: `🚂`, cat: `transport`, syllables: [`TREN`], sounds: [`grups`], digrafs: [], clue: `Transport llarg que circula sobre vies` },
+      { word: `GLOBUS`, emoji: `🎈`, cat: `transport`, syllables: [`GLO`, `BUS`], sounds: [`g`, `b`, `s_sorda`, `grups`], digrafs: [], clue: `Vehicle ple d'aire calent que puja pel cel` },
+      { word: `TAXI`, emoji: `🚕`, cat: `transport`, syllables: [`TA`, `XI`], sounds: [`ks`], digrafs: [], clue: `Vehicle amb conductor que porta passatgers per la ciutat` },
+      { word: `AUTOBÚS`, emoji: `🚌`, cat: `transport`, syllables: [`AU`, `TO`, `BÚS`], sounds: [`b`, `s_sorda`], digrafs: [], clue: `Vehicle gran de transport públic amb molts seients` },
+      { word: `MOTO`, emoji: `🏍️`, cat: `transport`, syllables: [`MO`, `TO`], sounds: [], digrafs: [], clue: `Vehicle de dues rodes amb motor` },
+      { word: `BICICLETA`, emoji: `🚲`, cat: `transport`, syllables: [`BI`, `CI`, `CLE`, `TA`], sounds: [`b`, `s_sorda`, `grups`], digrafs: [], clue: `Vehicle de dues rodes que es mou amb pedals` }
+    ];
+
+    const EXTRA_SCHOOL_WORDS = [
+      { word: `LLUNA`, emoji: `🌙`, cat: `natura`, syllables: [`LLU`, `NA`], sounds: [`ll`], digrafs: [`LL`], clue: `Satèl·lit que brilla de nit al cel` },
+      { word: `ESTRELLA`, emoji: `⭐`, cat: `natura`, syllables: [`ES`, `TRE`, `LLA`], sounds: [`ll`, `grups`], digrafs: [`LL`], clue: `Punt de llum que brilla al cel nocturn` },
+      { word: `SOL`, emoji: `☀️`, cat: `natura`, syllables: [`SOL`], sounds: [`s_sorda`], digrafs: [], clue: `Estel que ens dona llum i escalfor de dia` },
+      { word: `NÚVOL`, emoji: `☁️`, cat: `natura`, syllables: [`NÚ`, `VOL`], sounds: [`b`], digrafs: [], clue: `Massa blanca al cel que porta pluja` },
+      { word: `MUNTANYA`, emoji: `⛰️`, cat: `natura`, syllables: [`MUN`, `TA`, `NYA`], sounds: [`ny`], digrafs: [`NY`], clue: `Elevació molt alta de terreny` },
+      { word: `ARBRE`, emoji: `🌳`, cat: `natura`, syllables: [`AR`, `BRE`], sounds: [`b`, `grups`], digrafs: [], clue: `Planta alta amb tronc de fusta i fulles` },
+      { word: `FLOR`, emoji: `🌸`, cat: `natura`, syllables: [`FLOR`], sounds: [`grups`], digrafs: [], clue: `Part acolorida de les plantes` },
+      { word: `RIU`, emoji: `🏞️`, cat: `natura`, syllables: [`RIU`], sounds: [`r_forta`], digrafs: [], clue: `Corrent d'aigua dolça que baixa cap al mar` },
+      { word: `CASTELL`, emoji: `🏰`, cat: `escola`, syllables: [`CAS`, `TELL`], sounds: [`k`, `ll`], digrafs: [`LL`], clue: `Edifici antic fortificat amb torres` },
+      { word: `PINYA`, emoji: `🍍`, cat: `menjar`, syllables: [`PI`, `NYA`], sounds: [`ny`], digrafs: [`NY`], clue: `Fruita tropical dolça de pell rugosa` },
+      { word: `TARONJA`, emoji: `🍊`, cat: `menjar`, syllables: [`TA`, `RON`, `JA`], sounds: [`j_g`], digrafs: [], clue: `Fruita cítrica rodona de color ataronjat` },
+      { word: `FORMATGE`, emoji: `🧀`, cat: `menjar`, syllables: [`FOR`, `MAT`, `GE`], sounds: [`j_g`], digrafs: [], clue: `Aliment groc fet amb llet` },
+      { word: `POMA`, emoji: `🍎`, cat: `menjar`, syllables: [`PO`, `MA`], sounds: [], digrafs: [], clue: `Fruita dolça vermella o verda` },
+      { word: `PERA`, emoji: `🍐`, cat: `menjar`, syllables: [`PE`, `RA`], sounds: [`r_suau`], digrafs: [], clue: `Fruita dolça amb forma de campana` },
+      { word: `XOCOLATA`, emoji: `🍫`, cat: `menjar`, syllables: [`XO`, `CO`, `LA`, `TA`], sounds: [`ix`, `k`], digrafs: [], clue: `Dolç fet de cacau` },
+      { word: `TAÇA`, emoji: `☕`, cat: `casa`, syllables: [`TA`, `ÇA`], sounds: [`s_sorda`], digrafs: [], clue: `Recipient amb nansa per beure llet o cafè` },
+      { word: `LLAPIS`, emoji: `✏️`, cat: `escola`, syllables: [`LLA`, `PIS`], sounds: [`ll`, `s_sorda`], digrafs: [`LL`], clue: `Eina de fusta per escriure i dibuixar` },
+      { word: `MOTXILLA`, emoji: `🎒`, cat: `escola`, syllables: [`MOT`, `XI`, `LLA`], sounds: [`tx`, `ll`], digrafs: [`TX`, `LL`], clue: `Bossa que portem a l'esquena per anar a escola` },
+      { word: `LLIBRE`, emoji: `📘`, cat: `escola`, syllables: [`LLI`, `BRE`], sounds: [`ll`, `b`], digrafs: [`LL`], clue: `Conjunt de pàgines per llegir històries` },
+      { word: `CADIRA`, emoji: `🪑`, cat: `casa`, syllables: [`CA`, `DI`, `RA`], sounds: [`k`, `r_suau`], digrafs: [], clue: `Moble amb respatller per seure-hi` },
+      { word: `CARRO`, emoji: `🛒`, cat: `casa`, syllables: [`CAR`, `RO`], sounds: [`k`, `r_forta`], digrafs: [`RR`], clue: `Vehicle amb rodes per portar la compra` },
+      { word: `PAPALLONA`, emoji: `🦋`, cat: `animal`, syllables: [`PA`, `PA`, `LLO`, `NA`], sounds: [`ll`], digrafs: [`LL`], clue: `Insecte d'ales grans i vistoses` },
+      { word: `FORMAT`, emoji: `📐`, cat: `escola`, syllables: [`FOR`, `MAT`], sounds: [], digrafs: [], clue: `Esquadra o regle per dibuixar línies` },
+      { word: `ULLERES`, emoji: `👓`, cat: `casa`, syllables: [`U`, `LLE`, `RES`], sounds: [`ll`, `r_suau`, `s_sorda`], digrafs: [`LL`], clue: `Vidres que ens posem davant dels ulls per veure-hi millor` }
+    ];
+
+    const CATALAN_LETTERS = [
+      `A`, `B`, `C`, `Ç`, `D`, `E`, `F`, `G`, `H`, `I`, `J`, `K`, `L`, `LL`,
+      `M`, `N`, `NY`, `O`, `P`, `Q`, `R`, `S`, `T`, `U`, `V`, `W`, `X`, `Y`, `Z`
+    ];
+
+    const LETTER_EXAMPLES = {
+      A: `ABELLA`, B: `BALENA`, C: `CAVALL`, Ç: `TAÇA`, D: `DAU`,
+      E: `ESTRELLA`, F: `FLOR`, G: `GRANOTA`, H: `HORA`, I: `ILLA`,
+      J: `JOGUINA`, K: `KOALA`, L: `LLUNA`, LL: `ABELLA`, M: `MUSSOL`,
+      N: `NÚVOL`, NY: `ARANYA`, O: `ÓS`, P: `PINGÜÍ`, Q: `FORMATGE`,
+      R: `RATOLÍ`, S: `SUBMARÍ`, T: `TORTUGA`, U: `ULLERES`, V: `VAIXELL`,
+      W: `WEB`, X: `XOCOLATA`, Y: `IOGURT`, Z: `ZEBRA`
+    };
+
+    const SOUND_DEFINITIONS = [
+      { id: `ll`, label: `So /ʎ/ (LL)`, hint: `Com ABELLA o CAVALL` },
+      { id: `ny`, label: `So /ɲ/ (NY)`, hint: `Com ARANYA o MUNTANYA` },
+      { id: `k`, label: `So /k/ (C / QU)`, hint: `Com COTXE o CONILL` },
+      { id: `g`, label: `So /g/ (G / GU / GÜ)`, hint: `Com GRANOTA o GUINEU` },
+      { id: `j_g`, label: `So /ʒ/ (G / J)`, hint: `Com GIRAFA o TARONJA` },
+      { id: `s_sorda`, label: `So /s/ sorda (S / SS / C / Ç)`, hint: `Com MUSSOL o SUBMARÍ` },
+      { id: `ix`, label: `So /ʃ/ (X / IX)`, hint: `Com VAIXELL o XOCOLATA` },
+      { id: `tx`, label: `So /tʃ/ (TX)`, hint: `Com COTXE o MOTXILLA` },
+      { id: `r_forta`, label: `So /r/ forta (R / RR)`, hint: `Com RATOLÍ o CARRO` },
+      { id: `r_suau`, label: `So /ɾ/ suau (R)`, hint: `Com ARANYA o GIRAFA` },
+      { id: `b`, label: `So /b/ (B / V)`, hint: `Com BALENA o VAIXELL` },
+      { id: `grups`, label: `Grups (GR, TR, DR, CL, GL)`, hint: `Com GRANOTA o TREN` }
+    ];
+
+    const DIGRAF_DEFINITIONS = [
+      { id: `LL`, label: `Dígraf LL`, hint: `ABELLA, CAVALL, CONILL…` },
+      { id: `NY`, label: `Dígraf NY`, hint: `ARANYA, PINYA, MUNTANYA…` },
+      { id: `SS`, label: `Dígraf SS`, hint: `MUSSOL…` },
+      { id: `RR`, label: `Dígraf RR`, hint: `CARRO…` },
+      { id: `TX`, label: `Dígraf TX`, hint: `COTXE, MOTXILLA…` },
+      { id: `IX`, label: `Dígraf IX`, hint: `VAIXELL…` },
+      { id: `GU`, label: `Dígraf GU`, hint: `GUINEU…` },
+      { id: `GÜ`, label: `Grup GÜ`, hint: `PINGÜÍ…` }
+    ];
+
+    const MODALITIES = [
+      {
+        id: `lletres`,
+        title: `Lletres (BINGO.ABC)`,
+        badge: `Model ABC`,
+        desc: `Lletres de l'abecedari català (amb Ç, LL, NY) i caselles estrella ★.`,
+        tip: `El bombo canta una lletra i un exemple guia. Marca la lletra al teu cartró.`
+      },
+      {
+        id: `paraules`,
+        title: `Paraules (Bingo de Lletres)`,
+        badge: `Vocabulari`,
+        desc: `Lectura directa d'animals, transports i objectes amb suport visual.`,
+        tip: `El bombo canta una paraula. Troba-la escrita al teu cartró i marca-la.`
+      },
+      {
+        id: `sillabes`,
+        title: `Síl·labes`,
+        badge: `Sil·labació`,
+        desc: `Paraules al cartró; el bombo canta una síl·laba que hi és continguda.`,
+        tip: `Quan surti una síl·laba (ex. «CA» o «TA»), marca les paraules que la porten.`
+      },
+      {
+        id: `comencen`,
+        title: `Comencen per…`,
+        badge: `Inicial`,
+        desc: `Relaciona la lletra inicial cantada amb les paraules del teu cartró.`,
+        tip: `Si el bombo canta «Comença per C», pots marcar CAVALL, COTXE o CARGOL!`
+      },
+      {
+        id: `acaben`,
+        title: `Acaben en…`,
+        badge: `Rima / Final`,
+        desc: `Identifica la lletra o terminació final de cada paraula.`,
+        tip: `Treballa la consciència fonològica final: -A, -Ó, -LL, -Í, -L, -T…`
+      },
+      {
+        id: `so`,
+        title: `Paraules amb el so…`,
+        badge: `Fonologia`,
+        desc: `Associa sons catalans (/ʎ/, /ɲ/, /k/, /ʒ/, /ʃ/, /tʃ/, R forta/suau).`,
+        tip: `Escolta el so cantat i busca quina paraula del cartró el conté.`
+      },
+      {
+        id: `digrafs`,
+        title: `Dígrafs catalans`,
+        badge: `Ortografia`,
+        desc: `Troba paraules amb LL, NY, SS, RR, TX, IX, GU o GÜ.`,
+        tip: `Ideal per consolidar l'ortografia dels dígrafs de forma lúdica.`
+      },
+      {
+        id: `endevinalles`,
+        title: `Endevinalles visuals`,
+        badge: `Comprensió`,
+        desc: `El bombo llegeix una definició curta i tu marques la resposta.`,
+        tip: `Llegeix la pista del bombo i descobreix de quin animal o vehicle parla.`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    const DEFAULT_CONFIG = {
+      mode: `lletres`,
+      gridSize: `3x4`,
+      stars: 2,
+      cpuLevel: `normal`,
+      drawMode: `manual`,
+      vocab: `bingo_lletres`,
+      letterCase: `upper`,
+      customWordsText: `ABELLA, ARANYA, BALENA, CAVALL, COTXE, TREN, GIRAFA, CONILL, SOL, LLUNA, ESTRELLA, ARBRE`,
+      showIcons: true,
+      visualHints: false,
+      soundEnabled: true,
+      voiceEnabled: true
+    };
+
+    const appState = {
+      config: Object.assign({}, DEFAULT_CONFIG),
+      stats: {
+        gamesPlayed: 0,
+        linesWon: 0,
+        bingosWon: 0
+      },
+      isPlaying: false,
+      playerCard: null,
+      cpuCard: null,
+      bomboPool: [],
+      calledPrompts: [],
+      currentPrompt: null,
+      playerLineClaimed: false,
+      playerClaimedRows: [],
+      playerBingoClaimed: false,
+      cpuLineClaimed: false,
+      cpuClaimedRows: [],
+      cpuBingoClaimed: false,
+      gameOver: false,
+      winner: null,
+      autoPaused: false,
+      autoTimerId: null,
+      autoProgressId: null,
+      autoElapsedMs: 0,
+      cpuTimers: []
+    };
+
+    let audioCtx = null;
+
+    /* =========================================================================
+       UTILITY FUNCTIONS
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function parseGridSize(sizeStr) {
+      const parts = sizeStr.split(`x`);
+      return {
+        rows: Math.max(2, parseInt(parts[0], 10) || 3),
+        cols: Math.max(2, parseInt(parts[1], 10) || 4)
+      };
+    }
+
+    function formatLabel(text) {
+      if (!text) return ``;
+      return appState.config.letterCase === `lower` ? text.toLowerCase() : text.toUpperCase();
+    }
+
+    function normalizeEndingChar(word) {
+      const upper = word.toUpperCase();
+      if (upper.endsWith(`LL`)) return `LL`;
+      if (upper.endsWith(`NY`)) return `NY`;
+      return upper.charAt(upper.length - 1);
+    }
+
+    function inferWordEntry(rawWord) {
+      const clean = rawWord.trim().toUpperCase().replace(/[^A-ZÀÈÉÍÏÒÓÚÜÇ]/g, ``);
+      if (!clean) return null;
+      const allKnown = BINGO_LLETRES_WORDS.concat(EXTRA_SCHOOL_WORDS);
+      for (let i = 0; i < allKnown.length; i++) {
+        if (allKnown[i].word === clean) {
+          return Object.assign({}, allKnown[i]);
+        }
+      }
+      // Heuristic syllabification & sound tagging for custom words
+      const syllables = clean.match(/[^AEIOUÀÈÉÍÏÒÓÚÜ]*[AEIOUÀÈÉÍÏÒÓÚÜ]+[^AEIOUÀÈÉÍÏÒÓÚÜ]?(?![AEIOUÀÈÉÍÏÒÓÚÜ])/gi) || [clean];
+      const digrafs = [];
+      [`LL`, `NY`, `SS`, `RR`, `TX`, `IX`, `GU`, `GÜ`].forEach(function (dg) {
+        if (clean.indexOf(dg) !== -1) digrafs.push(dg);
+      });
+      const sounds = [];
+      if (clean.indexOf(`LL`) !== -1) sounds.push(`ll`);
+      if (clean.indexOf(`NY`) !== -1) sounds.push(`ny`);
+      if (clean.indexOf(`C`) !== -1 || clean.indexOf(`QU`) !== -1) sounds.push(`k`);
+      if (clean.indexOf(`G`) !== -1) sounds.push(`g`);
+      if (clean.indexOf(`S`) !== -1 || clean.indexOf(`Ç`) !== -1) sounds.push(`s_sorda`);
+      if (clean.indexOf(`B`) !== -1 || clean.indexOf(`V`) !== -1) sounds.push(`b`);
+      if (clean.indexOf(`TX`) !== -1) sounds.push(`tx`);
+      if (clean.indexOf(`X`) !== -1) sounds.push(`ix`);
+      if (clean.indexOf(`R`) === 0 || clean.indexOf(`RR`) !== -1) sounds.push(`r_forta`);
+      return {
+        word: clean,
+        emoji: `📝`,
+        cat: `personalitzada`,
+        syllables: syllables,
+        sounds: sounds,
+        digrafs: digrafs,
+        clue: `Paraula de la teva llista (${clean.length} lletres)`
+      };
+    }
+
+    function getActiveWordPool() {
+      const vocabChoice = appState.config.vocab;
+      if (vocabChoice === `bingo_lletres`) {
+        return BINGO_LLETRES_WORDS.slice();
+      }
+      if (vocabChoice === `ampliat`) {
+        return BINGO_LLETRES_WORDS.concat(EXTRA_SCHOOL_WORDS);
+      }
+      const rawTokens = appState.config.customWordsText.split(/[,;\n]+/);
+      const parsed = [];
+      const seen = {};
+      for (let i = 0; i < rawTokens.length; i++) {
+        const entry = inferWordEntry(rawTokens[i]);
+        if (entry && !seen[entry.word]) {
+          seen[entry.word] = true;
+          parsed.push(entry);
+        }
+      }
+      if (parsed.length >= 8) return parsed;
+      return BINGO_LLETRES_WORDS.slice();
+    }
+
+    function getFilteredWordsForMode(mode) {
+      const base = getActiveWordPool();
+      if (mode === `digrafs`) {
+        const filtered = base.filter(function (w) { return w.digrafs && w.digrafs.length > 0; });
+        if (filtered.length >= 8) return filtered;
+        return BINGO_LLETRES_WORDS.concat(EXTRA_SCHOOL_WORDS).filter(function (w) {
+          return w.digrafs && w.digrafs.length > 0;
+        });
+      }
+      if (mode === `so`) {
+        const filtered = base.filter(function (w) { return w.sounds && w.sounds.length > 0; });
+        return filtered.length >= 8 ? filtered : BINGO_LLETRES_WORDS.slice();
+      }
+      return base;
+    }
+
+    /* =========================================================================
+       SOUND & CATALAN VOICE SYNTHESIS
+       ========================================================================= */
+    function playTone(freq, durationMs, type, delaySec) {
+      if (!appState.config.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const now = audioCtx.currentTime + (delaySec || 0);
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || `sine`;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + durationMs / 1000);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + durationMs / 1000 + 0.02);
+      } catch (e) {
+        // Ignore audio errors in restricted environments
+      }
+    }
+
+    function playSoundEffect(kind) {
+      if (kind === `draw`) {
+        playTone(523.25, 110, `triangle`, 0);
+        playTone(659.25, 140, `triangle`, 0.08);
+      } else if (kind === `mark`) {
+        playTone(587.33, 90, `sine`, 0);
+        playTone(880, 120, `sine`, 0.05);
+      } else if (kind === `error`) {
+        playTone(220, 160, `sawtooth`, 0);
+      } else if (kind === `line`) {
+        playTone(523.25, 120, `triangle`, 0);
+        playTone(659.25, 120, `triangle`, 0.1);
+        playTone(783.99, 240, `triangle`, 0.2);
+      } else if (kind === `bingo`) {
+        playTone(523.25, 130, `triangle`, 0);
+        playTone(659.25, 130, `triangle`, 0.1);
+        playTone(783.99, 130, `triangle`, 0.2);
+        playTone(1046.5, 360, `triangle`, 0.3);
+      }
+    }
+
+    function speakCatalan(text) {
+      if (!appState.config.voiceEnabled || !text) return;
+      try {
+        if (!(`speechSynthesis` in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const catVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(`ca`) === 0; });
+        if (catVoice) utter.voice = catVoice;
+        utter.lang = `ca-ES`;
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Speech synthesis optional
+      }
+    }
+
+    /* =========================================================================
+       CARD GENERATION & PROMPT MATCHING LOGIC
+       ========================================================================= */
+    function buildCard(rows, cols, starCount, mode) {
+      const total = rows * cols;
+      const safeStars = Math.min(starCount, Math.max(0, total - 4));
+
+      // Place stars distributed across rows when possible (like BINGO.ABC.pdf)
+      const starPositions = {};
+      if (safeStars > 0) {
+        const rowOrder = shuffleArray(Array.from({ length: rows }, function (_, i) { return i; }));
+        let placed = 0;
+        let idx = 0;
+        while (placed < safeStars && idx < total * 2) {
+          const r = rowOrder[idx % rows];
+          const c = Math.floor(Math.random() * cols);
+          const pos = r * cols + c;
+          if (!starPositions[pos]) {
+            starPositions[pos] = true;
+            placed++;
+          }
+          idx++;
+        }
+      }
+
+      const itemsNeeded = total - safeStars;
+      let pool = [];
+      if (mode === `lletres`) {
+        pool = shuffleArray(CATALAN_LETTERS).slice(0, itemsNeeded).map(function (ch) {
+          return {
+            kind: `letter`,
+            label: ch,
+            emoji: ``,
+            wordObj: null
+          };
+        });
+      } else {
+        const words = shuffleArray(getFilteredWordsForMode(mode));
+        while (pool.length < itemsNeeded) {
+          for (let i = 0; i < words.length && pool.length < itemsNeeded; i++) {
+            pool.push({
+              kind: `word`,
+              label: words[i].word,
+              emoji: words[i].emoji,
+              wordObj: words[i]
+            });
+          }
+        }
+      }
+
+      const grid = [];
+      let itemIdx = 0;
+      for (let r = 0; r < rows; r++) {
+        const rowArr = [];
+        for (let c = 0; c < cols; c++) {
+          const flatIdx = r * cols + c;
+          if (starPositions[flatIdx]) {
+            rowArr.push({
+              id: `cell-${r}-${c}`,
+              row: r,
+              col: c,
+              isStar: true,
+              marked: true,
+              kind: `star`,
+              label: `★`,
+              emoji: ``,
+              wordObj: null
+            });
+          } else {
+            const item = pool[itemIdx++];
+            rowArr.push({
+              id: `cell-${r}-${c}`,
+              row: r,
+              col: c,
+              isStar: false,
+              marked: false,
+              kind: item.kind,
+              label: item.label,
+              emoji: item.emoji,
+              wordObj: item.wordObj
+            });
+          }
+        }
+        grid.push(rowArr);
+      }
+
+      return { rows: rows, cols: cols, grid: grid };
+    }
+
+    function getPromptsForCell(cell, mode) {
+      if (!cell || cell.isStar) return [];
+      if (mode === `lletres`) {
+        const ch = cell.label;
+        const ex = LETTER_EXAMPLES[ch] ? `de ${LETTER_EXAMPLES[ch]}` : `Lletra catalana`;
+        return [{
+          id: `letter:${ch}`,
+          kicker: `Lletra`,
+          main: ch,
+          sub: ex,
+          chip: ch,
+          spoken: `Lletra ${ch}. ${ex}`,
+          promptText: `Busca la lletra «${ch}» (${ex}).`
+        }];
+      }
+      const w = cell.wordObj;
+      if (!w) return [];
+
+      if (mode === `paraules`) {
+        return [{
+          id: `word:${w.word}`,
+          kicker: `Paraula`,
+          main: formatLabel(w.word),
+          sub: `${w.emoji} ${w.cat}`,
+          chip: formatLabel(w.word),
+          spoken: w.word.toLowerCase(),
+          promptText: `Troba la paraula «${formatLabel(w.word)}».`
+        }];
+      }
+
+      if (mode === `sillabes`) {
+        return w.syllables.map(function (syl) {
+          return {
+            id: `syl:${syl}`,
+            kicker: `Síl·laba`,
+            main: formatLabel(syl),
+            sub: `Paraula que la conté`,
+            chip: formatLabel(syl),
+            spoken: `Síl·laba ${syl.toLowerCase()}`,
+            promptText: `Marca les paraules que contenen la síl·laba «${formatLabel(syl)}».`
+          };
+        });
+      }
+
+      if (mode === `comencen`) {
+        const first = w.word.charAt(0).toUpperCase();
+        return [{
+          id: `start:${first}`,
+          kicker: `Comença per`,
+          main: first,
+          sub: `Lletra inicial`,
+          chip: `${first}…`,
+          spoken: `Paraules que comencen per ${first}`,
+          promptText: `Marca les paraules que comencen per «${first}».`
+        }];
+      }
+
+      if (mode === `acaben`) {
+        const ending = normalizeEndingChar(w.word);
+        return [{
+          id: `end:${ending}`,
+          kicker: `Acaba en`,
+          main: `-${ending}`,
+          sub: `Terminació`,
+          chip: `-${ending}`,
+          spoken: `Paraules que acaben en ${ending.toLowerCase()}`,
+          promptText: `Marca les paraules que acaben en «-${ending}».`
+        }];
+      }
+
+      if (mode === `so`) {
+        const out = [];
+        for (let i = 0; i < w.sounds.length; i++) {
+          const sid = w.sounds[i];
+          const def = SOUND_DEFINITIONS.find(function (d) { return d.id === sid; });
+          if (def) {
+            out.push({
+              id: `sound:${def.id}`,
+              kicker: `Amb el so`,
+              main: def.label.replace(`So `, ``),
+              sub: def.hint,
+              chip: def.label.replace(`So `, ``),
+              spoken: def.label,
+              promptText: `Marca les paraules amb el ${def.label} (${def.hint}).`
+            });
+          }
+        }
+        return out;
+      }
+
+      if (mode === `digrafs`) {
+        const out = [];
+        for (let i = 0; i < w.digrafs.length; i++) {
+          const did = w.digrafs[i];
+          const def = DIGRAF_DEFINITIONS.find(function (d) { return d.id === did; });
+          if (def) {
+            out.push({
+              id: `digraf:${def.id}`,
+              kicker: `Dígraf`,
+              main: def.id,
+              sub: def.label,
+              chip: def.id,
+              spoken: `${def.label}`,
+              promptText: `Marca les paraules que contenen el ${def.label}.`
+            });
+          }
+        }
+        return out;
+      }
+
+      if (mode === `endevinalles`) {
+        return [{
+          id: `clue:${w.word}`,
+          kicker: `Endevinalla`,
+          main: `?`,
+          sub: w.cat,
+          chip: formatLabel(w.word),
+          spoken: w.clue,
+          promptText: `Pista: ${w.clue}.`
+        }];
+      }
+
+      return [];
+    }
+
+    function doesCellMatchPrompt(cell, prompt, mode) {
+      if (!cell || cell.isStar || !prompt) return false;
+      const cellPrompts = getPromptsForCell(cell, mode);
+      for (let i = 0; i < cellPrompts.length; i++) {
+        if (cellPrompts[i].id === prompt.id) return true;
+      }
+      return false;
+    }
+
+    function isCellCallable(cell, calledPrompts, mode) {
+      for (let i = 0; i < calledPrompts.length; i++) {
+        if (doesCellMatchPrompt(cell, calledPrompts[i], mode)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function buildBomboPool(playerCard, cpuCard, mode) {
+      const promptMap = {};
+      const allCards = [playerCard, cpuCard];
+      for (let k = 0; k < allCards.length; k++) {
+        const card = allCards[k];
+        for (let r = 0; r < card.rows; r++) {
+          for (let c = 0; c < card.cols; c++) {
+            const cell = card.grid[r][c];
+            const prompts = getPromptsForCell(cell, mode);
+            for (let p = 0; p < prompts.length; p++) {
+              promptMap[prompts[p].id] = prompts[p];
+            }
+          }
+        }
+      }
+      // For letters or paraules, add a few extra unpicked items so game isn't 100% deterministic
+      if (mode === `lletres`) {
+        CATALAN_LETTERS.forEach(function (ch) {
+          const id = `letter:${ch}`;
+          if (!promptMap[id]) {
+            const ex = LETTER_EXAMPLES[ch] ? `de ${LETTER_EXAMPLES[ch]}` : `Lletra catalana`;
+            promptMap[id] = {
+              id: id,
+              kicker: `Lletra`,
+              main: ch,
+              sub: ex,
+              chip: ch,
+              spoken: `Lletra ${ch}. ${ex}`,
+              promptText: `Busca la lletra «${ch}» (${ex}).`
+            };
+          }
+        });
+      }
+      const list = Object.keys(promptMap).map(function (key) { return promptMap[key]; });
+      return shuffleArray(list);
+    }
+
+    /* =========================================================================
+       LINE & BINGO VALIDATION (INCLUDING ★ FREE/STAR CELLS)
+       ========================================================================= */
+    function getCompletedHorizontalRows(card) {
+      const rowsCompleted = [];
+      if (!card || !card.grid) return rowsCompleted;
+      for (let r = 0; r < card.rows; r++) {
+        let rowOk = true;
+        for (let c = 0; c < card.cols; c++) {
+          const cell = card.grid[r][c];
+          if (!cell.isStar && !cell.marked) {
+            rowOk = false;
+            break;
+          }
+        }
+        if (rowOk) rowsCompleted.push(r);
+      }
+      return rowsCompleted;
+    }
+
+    function isFullCardComplete(card) {
+      if (!card || !card.grid) return false;
+      for (let r = 0; r < card.rows; r++) {
+        for (let c = 0; c < card.cols; c++) {
+          const cell = card.grid[r][c];
+          if (!cell.isStar && !cell.marked) return false;
+        }
+      }
+      return true;
+    }
+
+    function countMarkedCells(card) {
+      if (!card || !card.grid) return { marked: 0, total: 0 };
+      let marked = 0;
+      const total = card.rows * card.cols;
+      for (let r = 0; r < card.rows; r++) {
+        for (let c = 0; c < card.cols; c++) {
+          if (card.grid[r][c].isStar || card.grid[r][c].marked) marked++;
+        }
+      }
+      return { marked: marked, total: total };
+    }
+
+    function validateRowCells(card, rowIdx) {
+      if (!card || !card.grid[rowIdx]) return false;
+      for (let c = 0; c < card.cols; c++) {
+        const cell = card.grid[rowIdx][c];
+        if (cell.isStar) continue;
+        if (!cell.marked) return false;
+        if (!isCellCallable(cell, appState.calledPrompts, appState.config.mode)) return false;
+      }
+      return true;
+    }
+
+    function validateFullCardCells(card) {
+      if (!card || !card.grid) return false;
+      for (let r = 0; r < card.rows; r++) {
+        if (!validateRowCells(card, r)) return false;
+      }
+      return true;
+    }
+
+    /* =========================================================================
+       CONFIGURATION RENDERING & INTERACTIONS
+       ========================================================================= */
+    function renderModalityGrid() {
+      const container = document.getElementById(`modality-grid`);
+      if (!container) return;
+      container.innerHTML = ``;
+      MODALITIES.forEach(function (mod) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `modality-btn` + (appState.config.mode === mod.id ? ` is-selected` : ``);
+        btn.setAttribute(`role`, `radio`);
+        btn.setAttribute(`aria-checked`, String(appState.config.mode === mod.id));
+        btn.onclick = function () { selectModality(mod.id); };
+
+        btn.innerHTML = `
+          <div class="modality-btn-top">
+            <span class="modality-title">${mod.title}</span>
+            <span class="badge ${appState.config.mode === mod.id ? `` : `badge-grape`}">${mod.badge}</span>
+          </div>
+          <span class="modality-desc">${mod.desc}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function selectModality(modeId) {
+      appState.config.mode = modeId;
+      renderModalityGrid();
+      refreshPreview();
+      savePersistedState();
+    }
+
+    function toggleConfigFlag(flagKey) {
+      appState.config[flagKey] = !appState.config[flagKey];
+      syncConfigControls();
+      refreshPreview();
+      savePersistedState();
+    }
+
+    function onConfigChange() {
+      const gridEl = document.getElementById(`select-grid-size`);
+      const starsEl = document.getElementById(`select-stars`);
+      const cpuEl = document.getElementById(`select-cpu-level`);
+      const drawEl = document.getElementById(`select-draw-mode`);
+      const vocabEl = document.getElementById(`select-vocab`);
+      const caseEl = document.getElementById(`select-letter-case`);
+      const customEl = document.getElementById(`input-custom-words`);
+
+      if (gridEl) appState.config.gridSize = gridEl.value;
+      if (starsEl) appState.config.stars = parseInt(starsEl.value, 10) || 0;
+      if (cpuEl) appState.config.cpuLevel = cpuEl.value;
+      if (drawEl) appState.config.drawMode = drawEl.value;
+      if (vocabEl) appState.config.vocab = vocabEl.value;
+      if (caseEl) appState.config.letterCase = caseEl.value;
+      if (customEl) appState.config.customWordsText = customEl.value;
+
+      syncConfigControls();
+      refreshPreview();
+      savePersistedState();
+    }
+
+    function syncConfigControls() {
+      const setVal = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = String(val);
+      };
+      setVal(`select-grid-size`, appState.config.gridSize);
+      setVal(`select-stars`, appState.config.stars);
+      setVal(`select-cpu-level`, appState.config.cpuLevel);
+      setVal(`select-draw-mode`, appState.config.drawMode);
+      setVal(`select-vocab`, appState.config.vocab);
+      setVal(`select-letter-case`, appState.config.letterCase);
+      setVal(`input-custom-words`, appState.config.customWordsText);
+
+      const customWrap = document.getElementById(`custom-words-wrap`);
+      if (customWrap) {
+        customWrap.style.display = appState.config.vocab === `personalitzat` ? `flex` : `none`;
+      }
+
+      const setToggle = function (id, active) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.toggle(`is-active`, Boolean(active));
+          el.setAttribute(`aria-pressed`, String(Boolean(active)));
+        }
+      };
+      setToggle(`toggle-icons`, appState.config.showIcons);
+      setToggle(`toggle-hints`, appState.config.visualHints);
+      setToggle(`toggle-sound`, appState.config.soundEnabled);
+      setToggle(`toggle-voice`, appState.config.voiceEnabled);
+    }
+
+    function refreshPreview() {
+      const mod = MODALITIES.find(function (m) { return m.id === appState.config.mode; }) || MODALITIES[0];
+      const kickerEl = document.getElementById(`preview-mode-kicker`);
+      const nameEl = document.getElementById(`preview-mode-name`);
+      const tipEl = document.getElementById(`preview-mode-tip`);
+      const gridEl = document.getElementById(`preview-grid`);
+      if (!gridEl) return;
+
+      if (kickerEl) kickerEl.textContent = `Modalitat · ${mod.badge}`;
+      if (nameEl) nameEl.textContent = mod.title;
+      if (tipEl) tipEl.textContent = mod.tip;
+
+      const dims = parseGridSize(appState.config.gridSize);
+      const sampleCard = buildCard(dims.rows, dims.cols, appState.config.stars, appState.config.mode);
+
+      gridEl.style.gridTemplateColumns = `repeat(${dims.cols}, minmax(0, 1fr))`;
+      gridEl.innerHTML = ``;
+
+      for (let r = 0; r < sampleCard.rows; r++) {
+        for (let c = 0; c < sampleCard.cols; c++) {
+          const cell = sampleCard.grid[r][c];
+          const div = document.createElement(`div`);
+          div.className = `preview-cell` + (cell.isStar ? ` is-star` : ``);
+          if (cell.isStar) {
+            div.innerHTML = `<span>★</span><span style="font-size:0.65rem;">LLIURE</span>`;
+          } else {
+            const showEmoji = appState.config.showIcons && cell.emoji;
+            div.innerHTML =
+              (showEmoji ? `<span class="preview-emoji">${cell.emoji}</span>` : ``) +
+              `<span>${formatLabel(cell.label)}</span>`;
+          }
+          gridEl.appendChild(div);
+        }
+      }
+    }
+
+    function updateStatsUI() {
+      const g = document.getElementById(`stat-games`);
+      const l = document.getElementById(`stat-lines`);
+      const b = document.getElementById(`stat-bingos`);
+      if (g) g.textContent = String(appState.stats.gamesPlayed);
+      if (l) l.textContent = String(appState.stats.linesWon);
+      if (b) b.textContent = String(appState.stats.bingosWon);
+    }
+
+    function handleResetStats(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem altra vegada per confirmar`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar marcador`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar marcador`;
+      appState.stats = { gamesPlayed: 0, linesWon: 0, bingosWon: 0 };
+      updateStatsUI();
+      savePersistedState();
+    }
+
+    /* =========================================================================
+       GAME LIFECYCLE & FULL-SCREEN ARENA
+       ========================================================================= */
+    function clearAllTimers() {
+      if (appState.autoTimerId) {
+        clearInterval(appState.autoTimerId);
+        appState.autoTimerId = null;
+      }
+      if (appState.autoProgressId) {
+        clearInterval(appState.autoProgressId);
+        appState.autoProgressId = null;
+      }
+      for (let i = 0; i < appState.cpuTimers.length; i++) {
+        clearTimeout(appState.cpuTimers[i]);
+      }
+      appState.cpuTimers = [];
+    }
+
+    function startGame() {
+      clearAllTimers();
+      const dims = parseGridSize(appState.config.gridSize);
+      appState.playerCard = buildCard(dims.rows, dims.cols, appState.config.stars, appState.config.mode);
+      appState.cpuCard = buildCard(dims.rows, dims.cols, appState.config.stars, appState.config.mode);
+      appState.bomboPool = buildBomboPool(appState.playerCard, appState.cpuCard, appState.config.mode);
+      appState.calledPrompts = [];
+      appState.currentPrompt = null;
+      appState.playerLineClaimed = false;
+      appState.playerClaimedRows = [];
+      appState.playerBingoClaimed = false;
+      appState.cpuLineClaimed = false;
+      appState.cpuClaimedRows = [];
+      appState.cpuBingoClaimed = false;
+      appState.gameOver = false;
+      appState.winner = null;
+      appState.autoPaused = false;
+      appState.autoElapsedMs = 0;
+      appState.isPlaying = true;
+
+      document.body.classList.add(`is-playing`);
+
+      const victoryPanel = document.getElementById(`victory-panel`);
+      if (victoryPanel) victoryPanel.style.display = `none`;
+
+      const mod = MODALITIES.find(function (m) { return m.id === appState.config.mode; }) || MODALITIES[0];
+      const titleEl = document.getElementById(`arena-mode-title`);
+      const badgeEl = document.getElementById(`arena-grid-badge`);
+      const cpuBadgeEl = document.getElementById(`cpu-level-badge`);
+      if (titleEl) titleEl.textContent = mod.title;
+      if (badgeEl) badgeEl.textContent = `${dims.rows}×${dims.cols} · ${appState.config.stars} ★`;
+      if (cpuBadgeEl) {
+        const mapLvl = { facil: `Fàcil`, normal: `Normal`, rapid: `Ràpid` };
+        cpuBadgeEl.textContent = mapLvl[appState.config.cpuLevel] || `Normal`;
+      }
+
+      syncArenaAudioButtons();
+      resetBomboUI();
+      setPlayerFeedback(`Prem «Treure bola» per començar. Les caselles ★ compten com a marcades!`, ``);
+      setCpuFeedback(`L'ordinador està preparat per jugar contra tu.`, ``);
+
+      renderBoards();
+      updateActionButtons();
+      setupAutoDrawIfEnabled();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function returnToConfig() {
+      clearAllTimers();
+      appState.isPlaying = false;
+      document.body.classList.remove(`is-playing`);
+      refreshPreview();
+      updateStatsUI();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function syncArenaAudioButtons() {
+      const btnSound = document.getElementById(`btn-arena-sound`);
+      const btnVoice = document.getElementById(`btn-arena-voice`);
+      if (btnSound) {
+        btnSound.innerHTML = appState.config.soundEnabled
+          ? `<i data-lucide="volume-2" aria-hidden="true" style="width:16px;height:16px;"></i> So: activat`
+          : `<i data-lucide="volume-x" aria-hidden="true" style="width:16px;height:16px;"></i> So: silenciat`;
+      }
+      if (btnVoice) {
+        btnVoice.innerHTML = appState.config.voiceEnabled
+          ? `<i data-lucide="mic" aria-hidden="true" style="width:16px;height:16px;"></i> Veu: activada`
+          : `<i data-lucide="mic-off" aria-hidden="true" style="width:16px;height:16px;"></i> Veu: apagada`;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleArenaSound() {
+      appState.config.soundEnabled = !appState.config.soundEnabled;
+      syncConfigControls();
+      syncArenaAudioButtons();
+      savePersistedState();
+    }
+
+    function toggleArenaVoice() {
+      appState.config.voiceEnabled = !appState.config.voiceEnabled;
+      syncConfigControls();
+      syncArenaAudioButtons();
+      savePersistedState();
+    }
+
+    function resetBomboUI() {
+      const ball = document.getElementById(`ball-display`);
+      const kicker = document.getElementById(`ball-kicker`);
+      const main = document.getElementById(`ball-main`);
+      const sub = document.getElementById(`ball-sub`);
+      const counter = document.getElementById(`bombo-counter`);
+      const promptEl = document.getElementById(`bombo-prompt-text`);
+      const histEl = document.getElementById(`history-strip`);
+      const btnDraw = document.getElementById(`btn-draw-ball`);
+
+      if (ball) ball.className = `ball-display is-idle`;
+      if (kicker) kicker.textContent = `Bombo preparat`;
+      if (main) main.textContent = `?`;
+      if (sub) sub.textContent = `Prem «Treure bola»`;
+      if (counter) counter.textContent = `Boles: 0 / ${appState.bomboPool.length}`;
+      if (promptEl) promptEl.textContent = `Prem «Treure bola» per començar el sorteig!`;
+      if (histEl) histEl.innerHTML = `<span class="label-text" style="margin-right:0.25rem;">Historial:</span>`;
+      if (btnDraw) btnDraw.disabled = false;
+    }
+
+    function setupAutoDrawIfEnabled() {
+      const btnAuto = document.getElementById(`btn-auto-toggle`);
+      const track = document.getElementById(`auto-progress-track`);
+      const fill = document.getElementById(`auto-progress-fill`);
+      const mode = appState.config.drawMode;
+
+      if (mode === `manual`) {
+        if (btnAuto) btnAuto.style.display = `none`;
+        if (track) track.style.display = `none`;
+        return;
+      }
+
+      const intervalMs = mode === `auto-5` ? 5000 : 8000;
+      if (btnAuto) {
+        btnAuto.style.display = `inline-flex`;
+        btnAuto.textContent = `Pausar automàtic`;
+      }
+      if (track) track.style.display = `block`;
+      if (fill) fill.style.width = `0%`;
+
+      appState.autoElapsedMs = 0;
+      appState.autoProgressId = setInterval(function () {
+        if (appState.gameOver || appState.autoPaused || appState.bomboPool.length === 0) return;
+        appState.autoElapsedMs += 150;
+        const pct = Math.min(100, Math.round((appState.autoElapsedMs / intervalMs) * 100));
+        if (fill) fill.style.width = `${pct}%`;
+        if (appState.autoElapsedMs >= intervalMs) {
+          appState.autoElapsedMs = 0;
+          if (fill) fill.style.width = `0%`;
+          drawNextBall();
+        }
+      }, 150);
+    }
+
+    function toggleAutoPause() {
+      appState.autoPaused = !appState.autoPaused;
+      const btnAuto = document.getElementById(`btn-auto-toggle`);
+      if (btnAuto) {
+        btnAuto.textContent = appState.autoPaused ? `Reprendre automàtic` : `Pausar automàtic`;
+      }
+    }
+
+    /* =========================================================================
+       BALL DRAWING & COMPUTER OPPONENT AI
+       ========================================================================= */
+    function drawNextBall() {
+      if (appState.gameOver) return;
+      if (appState.bomboPool.length === 0) {
+        const promptEl = document.getElementById(`bombo-prompt-text`);
+        if (promptEl) promptEl.textContent = `Ja han sortit totes les boles del bombo! Revisa el teu cartró.`;
+        const btnDraw = document.getElementById(`btn-draw-ball`);
+        if (btnDraw) btnDraw.disabled = true;
+        return;
+      }
+
+      const nextPrompt = appState.bomboPool.shift();
+      appState.currentPrompt = nextPrompt;
+      appState.calledPrompts.unshift(nextPrompt);
+      appState.autoElapsedMs = 0;
+
+      const ball = document.getElementById(`ball-display`);
+      const kicker = document.getElementById(`ball-kicker`);
+      const main = document.getElementById(`ball-main`);
+      const sub = document.getElementById(`ball-sub`);
+      const counter = document.getElementById(`bombo-counter`);
+      const promptEl = document.getElementById(`bombo-prompt-text`);
+      const histEl = document.getElementById(`history-strip`);
+      const totalBalls = appState.calledPrompts.length + appState.bomboPool.length;
+
+      if (ball) {
+        ball.className = `ball-display`;
+        void ball.offsetWidth;
+        ball.classList.add(`is-popping`);
+      }
+      if (kicker) kicker.textContent = nextPrompt.kicker;
+      if (main) main.textContent = nextPrompt.main;
+      if (sub) sub.textContent = nextPrompt.sub;
+      if (counter) counter.textContent = `Boles: ${appState.calledPrompts.length} / ${totalBalls}`;
+      if (promptEl) promptEl.textContent = nextPrompt.promptText;
+
+      if (histEl) {
+        let html = `<span class="label-text" style="margin-right:0.25rem;">Historial:</span>`;
+        const maxShow = Math.min(10, appState.calledPrompts.length);
+        for (let i = 0; i < maxShow; i++) {
+          html += `<span class="history-chip">${appState.calledPrompts[i].chip}</span>`;
+        }
+        if (appState.calledPrompts.length > maxShow) {
+          html += `<span class="history-chip">+${appState.calledPrompts.length - maxShow}</span>`;
+        }
+        histEl.innerHTML = html;
+      }
+
+      playSoundEffect(`draw`);
+      speakCatalan(nextPrompt.spoken);
+
+      // Re-render player board if visualHints is enabled
+      if (appState.config.visualHints) {
+        renderPlayerBoard();
+      }
+
+      // Schedule Computer reaction to this ball
+      scheduleComputerReaction(nextPrompt);
+    }
+
+    function scheduleComputerReaction(prompt) {
+      if (!appState.cpuCard || appState.gameOver) return;
+      const lvl = appState.config.cpuLevel;
+      const baseDelay = lvl === `rapid` ? 650 : (lvl === `normal` ? 1150 : 1850);
+      const missChance = lvl === `facil` ? 0.25 : 0;
+
+      const tid = setTimeout(function () {
+        if (appState.gameOver || !appState.isPlaying) return;
+        let newlyMarked = 0;
+        for (let r = 0; r < appState.cpuCard.rows; r++) {
+          for (let c = 0; c < appState.cpuCard.cols; c++) {
+            const cell = appState.cpuCard.grid[r][c];
+            if (!cell.isStar && !cell.marked && doesCellMatchPrompt(cell, prompt, appState.config.mode)) {
+              if (Math.random() >= missChance) {
+                cell.marked = true;
+                newlyMarked++;
+              }
+            }
+          }
+        }
+
+        if (newlyMarked > 0) {
+          renderCpuBoard();
+          updateScoreCounters();
+
+          // Check CPU Bingo first, then CPU Line
+          if (!appState.cpuBingoClaimed && isFullCardComplete(appState.cpuCard)) {
+            appState.cpuBingoClaimed = true;
+            appState.gameOver = true;
+            appState.winner = `cpu`;
+            clearAllTimers();
+            appState.stats.gamesPlayed++;
+            savePersistedState();
+            updateStatsUI();
+            setCpuFeedback(`🏆 L'ordinador ha cantat BINGO!`, `is-ready`);
+            updateActionButtons();
+            showVictoryPanel(`cpu`);
+            return;
+          }
+
+          const cpuRows = getCompletedHorizontalRows(appState.cpuCard);
+          if (!appState.cpuLineClaimed && cpuRows.length > 0) {
+            appState.cpuLineClaimed = true;
+            appState.cpuClaimedRows = cpuRows;
+            renderCpuBoard();
+            setCpuFeedback(`📣 L'ordinador ha completat i cantat LÍNIA (fila ${cpuRows[0] + 1})! Tu encara pots cantar la teva línia o fer Bingo.`, `is-ready`);
+          } else {
+            setCpuFeedback(`L'ordinador ha marcat ${newlyMarked} ${newlyMarked === 1 ? `casella` : `caselles`}.`, ``);
+          }
+        } else {
+          setCpuFeedback(`Cap coincidència al cartró de l'ordinador.`, ``);
+        }
+      }, baseDelay);
+
+      appState.cpuTimers.push(tid);
+    }
+
+    /* =========================================================================
+       PLAYER CELL MARKING & BUTTON VALIDATION
+       ========================================================================= */
+    function handlePlayerCellClick(r, c) {
+      if (appState.gameOver || !appState.playerCard) return;
+      const cell = appState.playerCard.grid[r][c];
+      if (!cell) return;
+
+      if (cell.isStar) {
+        setPlayerFeedback(`La casella estrella ★ ja és lliure i compta marcada per a Línia i Bingo!`, `is-ready`);
+        return;
+      }
+
+      if (cell.marked) {
+        setPlayerFeedback(`Aquesta casella («${formatLabel(cell.label)}») ja està marcada.`, ``);
+        return;
+      }
+
+      if (appState.calledPrompts.length === 0) {
+        triggerCellShake(r, c);
+        playSoundEffect(`error`);
+        setPlayerFeedback(`Encara no ha sortit cap bola! Prem «Treure bola» primer.`, `is-error`);
+        return;
+      }
+
+      if (isCellCallable(cell, appState.calledPrompts, appState.config.mode)) {
+        cell.marked = true;
+        playSoundEffect(`mark`);
+        renderPlayerBoard();
+        updateScoreCounters();
+        updateActionButtons();
+
+        // Check immediate messaging
+        const completedRows = getCompletedHorizontalRows(appState.playerCard);
+        const hasBingo = isFullCardComplete(appState.playerCard);
+
+        if (hasBingo && !appState.playerBingoClaimed) {
+          setPlayerFeedback(`🏆 Cartró complet! Prem «Cantar Bingo» ara mateix!`, `is-success`);
+        } else if (completedRows.length > 0 && !appState.playerLineClaimed) {
+          setPlayerFeedback(`✨ Has completat la fila ${completedRows[0] + 1}! Prem «Cantar Línia» ara mateix!`, `is-ready`);
+        } else {
+          setPlayerFeedback(`Molt bé! Has marcat «${formatLabel(cell.label)}».`, `is-success`);
+        }
+      } else {
+        triggerCellShake(r, c);
+        playSoundEffect(`error`);
+        setPlayerFeedback(`«${formatLabel(cell.label)}» encara no coincideix amb cap bola cantada.`, `is-error`);
+      }
+    }
+
+    function triggerCellShake(r, c) {
+      const el = document.getElementById(`player-cell-${r}-${c}`);
+      if (!el) return;
+      el.classList.remove(`is-shake`);
+      void el.offsetWidth;
+      el.classList.add(`is-shake`);
+    }
+
+    function updateActionButtons() {
+      const btnLinia = document.getElementById(`btn-cantar-linia`);
+      const btnBingo = document.getElementById(`btn-cantar-bingo`);
+      if (!btnLinia || !btnBingo || !appState.playerCard) return;
+
+      const completedRows = getCompletedHorizontalRows(appState.playerCard);
+      const hasLine = completedRows.length > 0;
+      const hasBingo = isFullCardComplete(appState.playerCard);
+
+      const canClaimLine = hasLine && !appState.playerLineClaimed && !appState.gameOver;
+      const canClaimBingo = hasBingo && !appState.playerBingoClaimed && !appState.gameOver;
+
+      if (appState.playerLineClaimed) {
+        btnLinia.disabled = true;
+        btnLinia.className = `btn btn-call-claimed`;
+        btnLinia.innerHTML = `<i data-lucide="check" aria-hidden="true" style="width:18px;height:18px;"></i> Línia cantada ✓`;
+      } else {
+        btnLinia.disabled = !canClaimLine;
+        btnLinia.className = `btn btn-outline btn-call-linia` + (canClaimLine ? ` is-ready` : ``);
+        btnLinia.innerHTML = `<i data-lucide="rows-3" aria-hidden="true" style="width:18px;height:18px;"></i> Cantar Línia`;
+      }
+      btnLinia.setAttribute(`aria-disabled`, String(btnLinia.disabled));
+
+      if (appState.playerBingoClaimed) {
+        btnBingo.disabled = true;
+        btnBingo.className = `btn btn-call-claimed`;
+        btnBingo.innerHTML = `<i data-lucide="trophy" aria-hidden="true" style="width:18px;height:18px;"></i> Bingo cantat ✓`;
+      } else {
+        btnBingo.disabled = !canClaimBingo;
+        btnBingo.className = `btn btn-outline btn-call-bingo` + (canClaimBingo ? ` is-ready` : ``);
+        btnBingo.innerHTML = `<i data-lucide="trophy" aria-hidden="true" style="width:18px;height:18px;"></i> Cantar Bingo`;
+      }
+      btnBingo.setAttribute(`aria-disabled`, String(btnBingo.disabled));
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function claimPlayerLine() {
+      if (!appState.playerCard || appState.playerLineClaimed || appState.gameOver) return;
+      const completedRows = getCompletedHorizontalRows(appState.playerCard);
+      if (completedRows.length === 0) {
+        setPlayerFeedback(`Encara no tens cap línia horitzontal completa.`, `is-error`);
+        updateActionButtons();
+        return;
+      }
+
+      // Validate all rows that are complete
+      const validRows = completedRows.filter(function (rowIdx) {
+        return validateRowCells(appState.playerCard, rowIdx);
+      });
+
+      if (validRows.length === 0) {
+        setPlayerFeedback(`Hi ha alguna casella marcada que no correspon a les boles cantades.`, `is-error`);
+        return;
+      }
+
+      appState.playerLineClaimed = true;
+      appState.playerClaimedRows = validRows;
+      appState.stats.linesWon++;
+      savePersistedState();
+      updateStatsUI();
+
+      playSoundEffect(`line`);
+      speakCatalan(`Línia vàlida! Enhorabona!`);
+
+      const firstRowLabels = appState.playerCard.grid[validRows[0]].map(function (c) {
+        return c.isStar ? `★` : formatLabel(c.label);
+      }).join(` · `);
+
+      const extraMsg = appState.cpuLineClaimed
+        ? ` (tot i que l'ordinador havia completat abans, la teva línia és 100% vàlida!)`
+        : ``;
+
+      setPlayerFeedback(`🎉 LÍNIA VALIDADA a la fila ${validRows[0] + 1}: ${firstRowLabels}${extraMsg}`, `is-success`);
+      renderPlayerBoard();
+      updateActionButtons();
+    }
+
+    function claimPlayerBingo() {
+      if (!appState.playerCard || appState.playerBingoClaimed || appState.gameOver) return;
+      if (!isFullCardComplete(appState.playerCard) || !validateFullCardCells(appState.playerCard)) {
+        setPlayerFeedback(`Encara falten caselles per completar tot el cartró.`, `is-error`);
+        updateActionButtons();
+        return;
+      }
+
+      appState.playerBingoClaimed = true;
+      if (!appState.playerLineClaimed) {
+        appState.playerLineClaimed = true;
+        appState.playerClaimedRows = Array.from({ length: appState.playerCard.rows }, function (_, i) { return i; });
+      }
+      appState.gameOver = true;
+      appState.winner = `player`;
+      clearAllTimers();
+
+      appState.stats.bingosWon++;
+      appState.stats.gamesPlayed++;
+      savePersistedState();
+      updateStatsUI();
+
+      playSoundEffect(`bingo`);
+      speakCatalan(`Bingo! Has guanyat la partida!`);
+
+      setPlayerFeedback(`🏆 BINGO VALIDAT! Has completat tot el cartró!`, `is-success`);
+      renderPlayerBoard();
+      updateActionButtons();
+      showVictoryPanel(`player`);
+    }
+
+    /* =========================================================================
+       BOARD & VICTORY WORKSHEET RENDERING
+       ========================================================================= */
+    function renderBoards() {
+      renderPlayerBoard();
+      renderCpuBoard();
+      updateScoreCounters();
+    }
+
+    function renderPlayerBoard() {
+      const gridEl = document.getElementById(`player-grid`);
+      if (!gridEl || !appState.playerCard) return;
+      const card = appState.playerCard;
+      gridEl.style.gridTemplateColumns = `repeat(${card.cols}, minmax(0, 1fr))`;
+      gridEl.innerHTML = ``;
+
+      for (let r = 0; r < card.rows; r++) {
+        const isWinnerRow = appState.playerClaimedRows.indexOf(r) !== -1;
+        for (let c = 0; c < card.cols; c++) {
+          const cell = card.grid[r][c];
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.id = `player-cell-${r}-${c}`;
+          const isHint = appState.config.visualHints && !cell.marked && !cell.isStar &&
+            appState.calledPrompts.length > 0 && isCellCallable(cell, appState.calledPrompts, appState.config.mode);
+
+          let cls = `bingo-cell`;
+          if (cell.isStar) cls += ` is-star is-marked`;
+          else if (cell.marked) cls += ` is-marked`;
+          if (isWinnerRow) cls += ` is-line-winner`;
+          if (isHint) cls += ` is-hint-match`;
+          btn.className = cls;
+
+          btn.onclick = function () { handlePlayerCellClick(r, c); };
+
+          if (cell.isStar) {
+            btn.setAttribute(`aria-label`, `Casella estrella lliure, marcada`);
+            btn.innerHTML = `
+              <span class="cell-mark-dot" aria-hidden="true">★</span>
+              <span class="cell-label is-letter">★</span>
+              <span class="cell-sub">Lliure</span>
+            `;
+          } else {
+            const showEmoji = appState.config.showIcons && cell.emoji;
+            const labelCls = cell.kind === `letter` ? `cell-label is-letter` : `cell-label`;
+            btn.setAttribute(`aria-label`, `${formatLabel(cell.label)}${cell.marked ? `, marcada` : ``}`);
+            btn.innerHTML =
+              (cell.marked ? `<span class="cell-mark-dot" aria-hidden="true">✓</span>` : ``) +
+              (showEmoji ? `<span class="cell-emoji" aria-hidden="true">${cell.emoji}</span>` : ``) +
+              `<span class="${labelCls}">${formatLabel(cell.label)}</span>`;
+          }
+          gridEl.appendChild(btn);
+        }
+      }
+    }
+
+    function renderCpuBoard() {
+      const gridEl = document.getElementById(`cpu-grid`);
+      if (!gridEl || !appState.cpuCard) return;
+      const card = appState.cpuCard;
+      gridEl.style.gridTemplateColumns = `repeat(${card.cols}, minmax(0, 1fr))`;
+      gridEl.innerHTML = ``;
+
+      for (let r = 0; r < card.rows; r++) {
+        const isWinnerRow = appState.cpuClaimedRows.indexOf(r) !== -1;
+        for (let c = 0; c < card.cols; c++) {
+          const cell = card.grid[r][c];
+          const div = document.createElement(`div`);
+          let cls = `bingo-cell cpu-cell`;
+          if (cell.isStar) cls += ` is-star is-marked`;
+          else if (cell.marked) cls += ` is-marked`;
+          if (isWinnerRow) cls += ` is-line-winner`;
+          div.className = cls;
+
+          if (cell.isStar) {
+            div.innerHTML = `
+              <span class="cell-mark-dot" aria-hidden="true">★</span>
+              <span class="cell-label is-letter">★</span>
+              <span class="cell-sub">Lliure</span>
+            `;
+          } else {
+            const showEmoji = appState.config.showIcons && cell.emoji;
+            const labelCls = cell.kind === `letter` ? `cell-label is-letter` : `cell-label`;
+            div.innerHTML =
+              (cell.marked ? `<span class="cell-mark-dot" aria-hidden="true">✓</span>` : ``) +
+              (showEmoji ? `<span class="cell-emoji" aria-hidden="true">${cell.emoji}</span>` : ``) +
+              `<span class="${labelCls}">${formatLabel(cell.label)}</span>`;
+          }
+          gridEl.appendChild(div);
+        }
+      }
+    }
+
+    function updateScoreCounters() {
+      const pStats = countMarkedCells(appState.playerCard);
+      const cStats = countMarkedCells(appState.cpuCard);
+
+      const pBadge = document.getElementById(`player-progress-badge`);
+      const cBadge = document.getElementById(`cpu-progress-badge`);
+      const sp = document.getElementById(`score-player-count`);
+      const sc = document.getElementById(`score-cpu-count`);
+
+      if (pBadge) pBadge.textContent = `${pStats.marked} / ${pStats.total}`;
+      if (cBadge) cBadge.textContent = `${cStats.marked} / ${cStats.total}`;
+      if (sp) sp.textContent = `${pStats.marked}/${pStats.total}`;
+      if (sc) sc.textContent = `${cStats.marked}/${cStats.total}`;
+    }
+
+    function setPlayerFeedback(msg, tone) {
+      const el = document.getElementById(`player-feedback`);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `feedback-banner` + (tone ? ` ${tone}` : ``);
+    }
+
+    function setCpuFeedback(msg, tone) {
+      const el = document.getElementById(`cpu-feedback`);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `feedback-banner` + (tone ? ` ${tone}` : ``);
+    }
+
+    function showVictoryPanel(winner) {
+      const panel = document.getElementById(`victory-panel`);
+      const badge = document.getElementById(`victory-badge`);
+      const title = document.getElementById(`victory-title`);
+      const sub = document.getElementById(`victory-subtitle`);
+      const wsGrid = document.getElementById(`worksheet-grid`);
+      const btnDraw = document.getElementById(`btn-draw-ball`);
+
+      if (btnDraw) btnDraw.disabled = true;
+      if (!panel) return;
+
+      panel.style.display = `flex`;
+      panel.classList.toggle(`is-cpu-win`, winner === `cpu`);
+
+      if (winner === `player`) {
+        if (badge) badge.textContent = `BINGO DEL JUGADOR`;
+        if (title) title.textContent = `🎉 Enhorabona! Has guanyat el Bingo!`;
+        if (sub) sub.textContent = `Has completat el cartró en ${appState.calledPrompts.length} boles cantades.`;
+      } else {
+        if (badge) badge.textContent = `BINGO DE L'ORDINADOR`;
+        if (title) title.textContent = `🤖 L'ordinador ha completat el cartró!`;
+        if (sub) sub.textContent = `Ha fet Bingo en ${appState.calledPrompts.length} boles. Pots practicar escrivint i dibuixant aquestes paraules!`;
+      }
+
+      // Build up to 3 items for the "ESCRIC LA PARAULA / FAIG EL DIBUIX" worksheet from bingo lletres.pdf
+      if (wsGrid && appState.playerCard) {
+        wsGrid.innerHTML = ``;
+        const candidates = [];
+        for (let r = 0; r < appState.playerCard.rows; r++) {
+          for (let c = 0; c < appState.playerCard.cols; c++) {
+            const cell = appState.playerCard.grid[r][c];
+            if (!cell.isStar) {
+              const displayWord = cell.kind === `letter` && LETTER_EXAMPLES[cell.label]
+                ? LETTER_EXAMPLES[cell.label]
+                : cell.label;
+              candidates.push({
+                label: displayWord,
+                emoji: cell.emoji || ``
+              });
+            }
+          }
+        }
+        const picked = shuffleArray(candidates).slice(0, 3);
+        picked.forEach(function (item, idx) {
+          const card = document.createElement(`div`);
+          card.className = `worksheet-item`;
+          const inputId = `ws-word-${idx}`;
+          const canvasId = `ws-canvas-${idx}`;
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${item.emoji ? item.emoji + ` ` : ``}${formatLabel(item.label)}</strong>
+              <span class="badge badge-grape">Model</span>
+            </div>
+            <div class="field">
+              <label for="${inputId}">Escric la paraula</label>
+              <input id="${inputId}" type="text" class="input-pill" placeholder="Escriu «${formatLabel(item.label)}»">
+            </div>
+            <div class="field">
+              <label for="${canvasId}">Faig el dibuix</label>
+              <canvas id="${canvasId}" class="draw-canvas" width="280" height="120"></canvas>
+            </div>
+            <div class="draw-tools">
+              <div style="display:flex; gap:0.35rem; align-items:center;">
+                <button type="button" class="swatch-btn is-active" style="background:var(--primary);" onclick="setCanvasColor('${canvasId}', '--primary', this)" aria-label="Color rosa"></button>
+                <button type="button" class="swatch-btn" style="background:var(--secondary);" onclick="setCanvasColor('${canvasId}', '--secondary', this)" aria-label="Color lila"></button>
+                <button type="button" class="swatch-btn" style="background:var(--tertiary);" onclick="setCanvasColor('${canvasId}', '--tertiary', this)" aria-label="Color blau"></button>
+              </div>
+              <button type="button" class="btn btn-ghost" style="min-height:34px; padding:0.2rem 0.7rem;" onclick="clearDrawCanvas('${canvasId}')">Esborrar</button>
+            </div>
+          `;
+          wsGrid.appendChild(card);
+          initDrawCanvas(canvasId);
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+      panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    /* =========================================================================
+       MINI DRAWING CANVAS ("FAIG EL DIBUIX")
+       ========================================================================= */
+    const canvasColors = {};
+
+    function getCssToken(tokenName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim() || `currentColor`;
+    }
+
+    function initDrawCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvasColors[canvasId] = getCssToken(`--primary`);
+      let drawing = false;
+
+      const getPos = function (evt) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      };
+
+      const startDraw = function (evt) {
+        evt.preventDefault();
+        drawing = true;
+        const pos = getPos(evt);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+
+      const moveDraw = function (evt) {
+        if (!drawing) return;
+        evt.preventDefault();
+        const pos = getPos(evt);
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = `round`;
+        ctx.lineJoin = `round`;
+        ctx.strokeStyle = canvasColors[canvasId] || getCssToken(`--primary`);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      };
+
+      const endDraw = function () {
+        drawing = false;
+      };
+
+      canvas.addEventListener(`mousedown`, startDraw);
+      canvas.addEventListener(`mousemove`, moveDraw);
+      window.addEventListener(`mouseup`, endDraw);
+      canvas.addEventListener(`touchstart`, startDraw, { passive: false });
+      canvas.addEventListener(`touchmove`, moveDraw, { passive: false });
+      canvas.addEventListener(`touchend`, endDraw);
+    }
+
+    function setCanvasColor(canvasId, tokenName, btn) {
+      canvasColors[canvasId] = getCssToken(tokenName);
+      if (btn && btn.parentElement) {
+        const siblings = btn.parentElement.querySelectorAll(`.swatch-btn`);
+        siblings.forEach(function (s) { s.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+    }
+
+    function clearDrawCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext(`2d`);
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    /* =========================================================================
+       NOTEBOOK APP SHIM PERSISTENCE & INITIALIZATION
+       ========================================================================= */
+    async function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            config: appState.config,
+            stats: appState.stats
+          });
+        }
+      } catch (e) {
+        // Ignore persistence failures
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.config) {
+              appState.config = Object.assign({}, DEFAULT_CONFIG, saved.config);
+            }
+            if (saved.stats) {
+              appState.stats = Object.assign({ gamesPlayed: 0, linesWon: 0, bingosWon: 0 }, saved.stats);
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults
+      }
+
+      renderModalityGrid();
+      syncConfigControls();
+      refreshPreview();
+      updateStatsUI();
+
+      if (window.lucide) window.lucide.createIcons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
