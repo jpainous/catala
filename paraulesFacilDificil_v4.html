@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="sticker">
+<title>100 Paraules — Taller interactiu de lectura i escriptura</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --secondary-container: #ebe0f7;
+  --tertiary: #0096cc;
+  --tertiary-container: #dcf4fc;
+  --error: #c53030;
+  --error-container: #fde8e8;
+  --on-error: #ffffff;
+  --positive: #15803d;
+  --positive-container: #dcfce7;
+  --warning: #b45309;
+  --warning-container: #fef3c7;
+  --focus: #c2207f;
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+  --font-headline: 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-label: 'DM Sans', sans-serif;
+  --rounded: 1rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+  --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+  --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.65rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --label-size: 0.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hidden { display: none !important; }
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1220px;
+  margin: 0 auto;
+}
+.page-grid * { min-width: 0; }
+
+.hero-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.display {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+.display em { font-style: normal; color: var(--primary); }
+
+h2, h3 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--on-surface);
+}
+h2 { font-size: var(--headline-size); }
+h3 { font-size: var(--subhead-size); }
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.stat-tile {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  text-align: left;
+}
+.stat-val {
+  font-weight: 900;
+  font-size: var(--headline-size);
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  line-height: 1.1;
+}
+.stat-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.config-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+}
+.card.sky-shadow { box-shadow: var(--shadow-sky); }
+.card.grape-shadow { box-shadow: var(--shadow-grape); }
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+.pill-select, .pill-input {
+  width: 100%;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  border: 2px solid var(--outline);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-lg);
+  min-height: 44px;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.pill-select { padding-right: var(--space-xl); }
+.pill-select:focus, .pill-input:focus {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-pink);
+  outline: none;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.chip, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  border-radius: var(--rounded-full);
+  border: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  font-weight: 700;
+  font-size: var(--body-size);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.chip {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.875rem;
+}
+.chip:hover, .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+.chip:active, .btn:active:not(:disabled) { transform: scale(0.97); }
+.chip.active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: var(--shadow-pink);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-grape);
+}
+.btn-quiet {
+  background: var(--surface-container);
+  color: var(--primary);
+}
+.btn-danger {
+  background: var(--error-container);
+  color: var(--error);
+}
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.block-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 2px solid transparent;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.block-btn:hover { transform: var(--lift); }
+.block-btn.active {
+  background: var(--primary-container);
+  box-shadow: var(--shadow-pink);
+  border-color: var(--primary);
+}
+.block-btn .b-title { font-weight: 800; font-size: 0.95rem; }
+.block-btn .b-meta { font-size: var(--label-size); color: var(--on-surface-variant); }
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.act-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-pink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.act-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+.act-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+.act-card:hover { transform: var(--lift); }
+.act-card.selected {
+  border-color: var(--primary);
+  background: var(--surface-container);
+}
+.act-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.act-card:nth-child(3n+2) .act-icon { background: var(--tertiary-container); color: var(--on-surface); }
+.act-card:nth-child(3n+3) .act-icon { background: var(--secondary-container); color: var(--secondary); }
+.act-num {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.act-name { font-weight: 800; font-size: 1.05rem; color: var(--on-surface); }
+.act-desc { font-size: 0.875rem; color: var(--on-surface-variant); line-height: 1.45; }
+
+/* FULLSCREEN WORKSPACE */
+.workspace-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: var(--space-md);
+}
+.workspace-bar {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-full);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.ws-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.badge.grape {
+  background: var(--secondary-container);
+  color: var(--secondary);
+}
+.badge.sky {
+  background: var(--tertiary-container);
+  color: var(--on-surface);
+}
+.badge.good {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+
+.workspace-stage {
+  flex: 1;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--tertiary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Visual Picture Frame */
+.pic-frame {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  min-width: 148px;
+  min-height: 148px;
+  box-shadow: var(--shadow-sky);
+  position: relative;
+}
+.pic-emoji {
+  font-size: 4.5rem;
+  line-height: 1;
+  user-select: none;
+}
+.pic-frame.sm {
+  min-width: 90px;
+  min-height: 90px;
+  padding: var(--space-sm);
+  border-radius: var(--rounded);
+}
+.pic-frame.sm .pic-emoji { font-size: 2.5rem; }
+
+.feedback-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.feedback-banner.ok { background: var(--positive-container); color: var(--positive); }
+.feedback-banner.err { background: var(--error-container); color: var(--error); }
+.feedback-banner.info { background: var(--surface-container); color: var(--on-surface); }
+
+/* Activity-specific layouts */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.choice-card {
+  background: var(--surface-container);
+  border: 3px solid transparent;
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 88px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--on-surface);
+  transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro);
+}
+.choice-card:hover:not(:disabled) { transform: var(--pop-scale); }
+.choice-card.selected { border-color: var(--primary); background: var(--primary-container); }
+.choice-card.matched { border-color: var(--positive); background: var(--positive-container); color: var(--positive); }
+.choice-card.wrong { border-color: var(--error); background: var(--error-container); color: var(--error); }
+
+.tile-bank, .slot-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+  min-height: 64px;
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+}
+.letter-tile {
+  min-width: 48px;
+  min-height: 48px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 900;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-grape);
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.letter-tile:hover:not(:disabled) { transform: var(--pop-scale); }
+.letter-tile.used { opacity: 0.35; cursor: default; }
+.letter-tile.in-slot { background: var(--primary-container); border-color: var(--primary); }
+
+/* Memory Grid */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.mem-card {
+  min-height: 112px;
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline-variant);
+  background: var(--secondary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+  box-shadow: var(--shadow-grape);
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro);
+}
+.mem-card.revealed {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--primary);
+}
+.mem-card.done {
+  background: var(--positive-container);
+  color: var(--positive);
+  border-color: var(--positive);
+}
+
+/* Vocabulary Deck */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.vocab-card {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  box-shadow: var(--shadow-sky);
+}
+.vocab-word { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.02em; }
+.vocab-syl { font-size: 0.9rem; font-weight: 700; color: var(--secondary); }
+
+/* Classifier Drag/Drop Columns */
+.drop-zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.drop-zone {
+  background: var(--surface-container);
+  border: 3px dashed var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro), border-color var(--dur-micro);
+}
+.drop-zone.over {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+.drag-token {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--surface-container-low);
+  border: 2px solid var(--primary);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 800;
+  cursor: grab;
+  box-shadow: var(--shadow-pink);
+}
+
+/* Syllable Divider */
+.syl-builder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+.syl-char {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  font-size: 1.65rem;
+  font-weight: 900;
+}
+.cut-btn {
+  width: 34px;
+  height: 48px;
+  border-radius: var(--rounded-full);
+  border: 2px dashed var(--outline);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-weight: 900;
+  cursor: pointer;
+}
+.cut-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-style: solid;
+  border-color: var(--primary);
+}
+
+/* Word Search */
+.ws-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.ws-grid {
+  display: grid;
+  gap: 4px;
+  justify-content: center;
+}
+.ws-cell {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.55rem;
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.ws-cell.picked { background: var(--primary-container); border-color: var(--primary); }
+.ws-cell.found { background: var(--positive-container); border-color: var(--positive); color: var(--positive); }
+
+/* Keyboard for Penjat / Escriptura */
+.kbd-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  max-width: 720px;
+  margin: 0 auto;
+}
+.kbd-key {
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 800;
+  cursor: pointer;
+}
+.kbd-key:hover:not(:disabled) { border-color: var(--primary); transform: var(--pop-scale); }
+.kbd-key.hit { background: var(--positive-container); border-color: var(--positive); color: var(--positive); }
+.kbd-key.miss { background: var(--error-container); border-color: var(--error); color: var(--error); opacity: 0.55; }
+
+/* Adventure Map */
+.adv-path {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.adv-node {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  background: var(--surface-container);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border: 2px solid transparent;
+}
+.adv-node.unlocked { background: var(--surface-container-low); box-shadow: var(--shadow-pink); border-color: var(--primary); }
+.adv-node.completed { background: var(--positive-container); border-color: var(--positive); }
+
+@media (max-width: 820px) {
+  .hero-panel, .config-layout, .drop-zones, .ws-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .page-grid, .workspace-shell { padding: var(--space-sm); }
+  .workspace-stage { padding: var(--space-md); }
+  .stats-strip { grid-template-columns: 1fr; }
+  .ws-cell { width: 32px; height: 32px; font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main id="config-view" class="page-grid" aria-label="Configuració de les activitats">
+  <section class="hero-panel">
+    <div>
+      <span class="kicker">Lectoescriptura en català · 100paraules</span>
+      <h1 class="display">Taller de les <em>100 paraules</em></h1>
+      <p style="margin:0 0 var(--space-md) 0; max-width:58ch; color:var(--on-surface-variant);">
+        Aprèn i practica les paraules dels sis blocs progressius (Fàcil 1–3 i Difícil 1–3), classificades per síl·labes directes, inverses i travades. Tria el bloc o un filtre i obre qualsevol de les 12 activitats a pantalla completa.
+      </p>
+      <div class="chip-row">
+        <button type="button" class="btn btn-primary" onclick="launchSelectedActivity()">
+          <i data-lucide="play"></i> Començar activitat
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="startActivity('aventura')">
+          <i data-lucide="compass"></i> Mode aventura
+        </button>
+        <button type="button" class="btn btn-quiet" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw"></i> Reiniciar progrés
+        </button>
+      </div>
+    </div>
+    <div class="stats-strip" aria-label="Resum del progrés">
+      <div class="stat-tile">
+        <span class="kicker">Paraules</span>
+        <div class="stat-val" id="stat-words">103</div>
+        <div class="stat-sub">als 6 blocs del dossier</div>
+      </div>
+      <div class="stat-tile">
+        <span class="kicker">Encerts</span>
+        <div class="stat-val" id="stat-score">0</div>
+        <div class="stat-sub">acumulats en sessió</div>
+      </div>
+      <div class="stat-tile">
+        <span class="kicker">Aventura</span>
+        <div class="stat-val" id="stat-unlocked">1/6</div>
+        <div class="stat-sub">blocs desbloquejats</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="config-layout">
+    <aside class="card sky-shadow" aria-label="Opcions de nivell i bloc">
+      <span class="kicker">Pas 1 · Tria el contingut</span>
+      <h2 style="margin-bottom: var(--space-md);">Bloc, síl·labes i veu</h2>
+
+      <div class="field-group">
+        <label class="field-label" for="syllable-filter">Filtre per tipus de síl·laba</label>
+        <select id="syllable-filter" class="pill-select" onchange="setSyllableFilter(this.value)">
+          <option value="totes">Totes les síl·labes del bloc</option>
+          <option value="directa">Només síl·labes directes (CV)</option>
+          <option value="inversa">Només síl·labes inverses / mixtes</option>
+          <option value="travada">Només síl·labes travades (CCV)</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Blocs del document</span>
+        <div class="blocks-grid" id="blocks-container"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="session-count">Nombre d'ítems per sessió</label>
+        <select id="session-count" class="pill-select" onchange="setSessionCount(this.value)">
+          <option value="6">6 paraules (ràpida)</option>
+          <option value="8" selected>8 paraules (estàndard)</option>
+          <option value="12">12 paraules (completa)</option>
+          <option value="999">Tot el bloc seleccionat</option>
+        </select>
+      </div>
+
+      <div class="field-group" style="margin-bottom:0;">
+        <span class="field-label">Síntesi de veu en català</span>
+        <div class="chip-row">
+          <button type="button" class="chip active" id="tts-toggle-btn" onclick="toggleTTS()">Veu activada</button>
+          <button type="button" class="chip" onclick="speakWord('BON DIA!')">Provar àudio</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="card grape-shadow" aria-label="Selector d'activitats">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+        <div>
+          <span class="kicker">Pas 2 · Tria una activitat</span>
+          <h2>12 activitats educatives</h2>
+        </div>
+        <span class="badge sky" id="pool-count-badge">16 paraules disponibles</span>
+      </div>
+      <div class="activities-grid" id="activities-container"></div>
+    </section>
+  </section>
+
+  <footer style="text-align:left; font-size:0.85rem; color:var(--on-surface-variant); padding: var(--space-sm) 0;">
+    Contingut organitzat a partir del repertori educatiu <em>100paraules.pdf</em> (Fàcil 1–3 i Difícil 1–3: síl·labes directes, inverses i travades).
+  </footer>
+</main>
+
+<section id="work-view" class="workspace-shell hidden" aria-label="Zona de treball">
+  <header class="workspace-bar">
+    <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+      <button type="button" class="btn btn-quiet" onclick="returnToConfig()">
+        <i data-lucide="arrow-left"></i> Tornar a la configuració
+      </button>
+      <div class="ws-badges">
+        <span class="badge" id="ws-act-badge">Activitat</span>
+        <span class="badge grape" id="ws-block-badge">Bloc</span>
+        <span class="badge good" id="ws-score-badge">0 punts</span>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:var(--space-sm);">
+      <button type="button" class="btn btn-quiet" id="ws-speak-btn" onclick="speakCurrentPrompt()" title="Escoltar en veu alta">
+        <i data-lucide="volume-2"></i> Escoltar
+      </button>
+      <button type="button" class="btn btn-primary" onclick="restartCurrentActivity()">
+        <i data-lucide="refresh-cw"></i> Nova ronda
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-label="Progrés de l'activitat">
+    <div class="progress-fill" id="ws-progress-fill" style="width: 0%;"></div>
+  </div>
+
+  <div class="workspace-stage" id="workspace-stage"></div>
+</section>
+
+<api-shim></api-shim>
+<script>
+const BLOCKS = [
+  { id: `facil1`, name: `Fàcil 1`, sub: `16 directes`, level: `Fàcil`, defaultType: `directa` },
+  { id: `facil2`, name: `Fàcil 2`, sub: `13 inverses`, level: `Fàcil`, defaultType: `inversa` },
+  { id: `facil3`, name: `Fàcil 3`, sub: `10 travades`, level: `Fàcil`, defaultType: `travada` },
+  { id: `dificil1`, name: `Difícil 1`, sub: `15 directes i grafies`, level: `Difícil`, defaultType: `directa` },
+  { id: `dificil2`, name: `Difícil 2`, sub: `39 travades i accents`, level: `Difícil`, defaultType: `travada` },
+  { id: `dificil3`, name: `Difícil 3`, sub: `10 travades complexes`, level: `Difícil`, defaultType: `travada` }
+];
+
+const WORDS = [
+  // FÀCIL 1 (16 directes)
+  { w: `PA`, b: `facil1`, t: `directa`, s: [`PA`], e: `🍞`, g: [] },
+  { w: `PEU`, b: `facil1`, t: `directa`, s: [`PEU`], e: `🦶`, g: [] },
+  { w: `OU`, b: `facil1`, t: `directa`, s: [`OU`], e: `🥚`, g: [] },
+  { w: `DAU`, b: `facil1`, t: `directa`, s: [`DAU`], e: `🎲`, g: [] },
+  { w: `REI`, b: `facil1`, t: `directa`, s: [`REI`], e: `👑`, g: [] },
+  { w: `RIU`, b: `facil1`, t: `directa`, s: [`RIU`], e: `🏞️`, g: [] },
+  { w: `LUPA`, b: `facil1`, t: `directa`, s: [`LU`, `PA`], e: `🔍`, g: [] },
+  { w: `CASA`, b: `facil1`, t: `directa`, s: [`CA`, `SA`], e: `🏠`, g: [] },
+  { w: `POMA`, b: `facil1`, t: `directa`, s: [`PO`, `MA`], e: `🍎`, g: [] },
+  { w: `NINA`, b: `facil1`, t: `directa`, s: [`NI`, `NA`], e: `🪆`, g: [] },
+  { w: `PERA`, b: `facil1`, t: `directa`, s: [`PE`, `RA`], e: `🍐`, g: [] },
+  { w: `LLUNA`, b: `facil1`, t: `directa`, s: [`LLU`, `NA`], e: `🌙`, g: [`LL`] },
+  { w: `PILOTA`, b: `facil1`, t: `directa`, s: [`PI`, `LO`, `TA`], e: `⚽`, g: [] },
+  { w: `GIRAFA`, b: `facil1`, t: `directa`, s: [`GI`, `RA`, `FA`], e: `🦒`, g: [] },
+  { w: `PAPALLONA`, b: `facil1`, t: `directa`, s: [`PA`, `PA`, `LLO`, `NA`], e: `🦋`, g: [`LL`] },
+  { w: `PINYA`, b: `facil1`, t: `directa`, s: [`PI`, `NYA`], e: `🍍`, g: [`NY`] },
+
+  // FÀCIL 2 (13 inverses/mixtes)
+  { w: `GAT`, b: `facil2`, t: `inversa`, s: [`GAT`], e: `🐱`, g: [] },
+  { w: `DIT`, b: `facil2`, t: `inversa`, s: [`DIT`], e: `☝️`, g: [] },
+  { w: `GOS`, b: `facil2`, t: `inversa`, s: [`GOS`], e: `🐶`, g: [] },
+  { w: `SOL`, b: `facil2`, t: `inversa`, s: [`SOL`], e: `☀️`, g: [] },
+  { w: `LLOP`, b: `facil2`, t: `inversa`, s: [`LLOP`], e: `🐺`, g: [`LL`] },
+  { w: `POP`, b: `facil2`, t: `inversa`, s: [`POP`], e: `🐙`, g: [] },
+  { w: `CARGOL`, b: `facil2`, t: `inversa`, s: [`CAR`, `GOL`], e: `🐌`, g: [] },
+  { w: `BARCA`, b: `facil2`, t: `inversa`, s: [`BAR`, `CA`], e: `⛵`, g: [] },
+  { w: `BONY`, b: `facil2`, t: `inversa`, s: [`BONY`], e: `🤕`, g: [`NY`] },
+  { w: `SERP`, b: `facil2`, t: `inversa`, s: [`SERP`], e: `🐍`, g: [] },
+  { w: `BANC`, b: `facil2`, t: `inversa`, s: [`BANC`], e: `🪑`, g: [] },
+  { w: `PATINET`, b: `facil2`, t: `inversa`, s: [`PA`, `TI`, `NET`], e: `🛴`, g: [] },
+  { w: `ULLS`, b: `facil2`, t: `inversa`, s: [`ULLS`], e: `👀`, g: [`LL`] },
+
+  // FÀCIL 3 (10 travades)
+  { w: `GRUA`, b: `facil3`, t: `travada`, s: [`GRU`, `A`], e: `🏗️`, g: [] },
+  { w: `CLAU`, b: `facil3`, t: `travada`, s: [`CLAU`], e: `🔑`, g: [] },
+  { w: `BLAU`, b: `facil3`, t: `travada`, s: [`BLAU`], e: `🔵`, g: [] },
+  { w: `TREN`, b: `facil3`, t: `travada`, s: [`TREN`], e: `🚆`, g: [] },
+  { w: `DRAC`, b: `facil3`, t: `travada`, s: [`DRAC`], e: `🐉`, g: [] },
+  { w: `CRANC`, b: `facil3`, t: `travada`, s: [`CRANC`], e: `🦀`, g: [] },
+  { w: `PLUJA`, b: `facil3`, t: `travada`, s: [`PLU`, `JA`], e: `🌧️`, g: [] },
+  { w: `FRUITA`, b: `facil3`, t: `travada`, s: [`FRUI`, `TA`], e: `🍓`, g: [] },
+  { w: `GLOBUS`, b: `facil3`, t: `travada`, s: [`GLO`, `BUS`], e: `🎈`, g: [] },
+  { w: `FINESTRA`, b: `facil3`, t: `travada`, s: [`FI`, `NES`, `TRA`], e: `🪟`, g: [] },
+
+  // DIFÍCIL 1 (15 directes i grafies)
+  { w: `MÀ`, b: `dificil1`, t: `directa`, s: [`MÀ`], e: `✋`, g: [`À`] },
+  { w: `AVI`, b: `dificil1`, t: `directa`, s: [`A`, `VI`], e: `👴`, g: [] },
+  { w: `CÀMERA`, b: `dificil1`, t: `directa`, s: [`CÀ`, `ME`, `RA`], e: `📷`, g: [`À`] },
+  { w: `CARRETÓ`, b: `dificil1`, t: `directa`, s: [`CAR`, `RE`, `TÓ`], e: `🛒`, g: [`RR`, `Ó`] },
+  { w: `CARRETERA`, b: `dificil1`, t: `directa`, s: [`CAR`, `RE`, `TE`, `RA`], e: `🛣️`, g: [`RR`] },
+  { w: `AVIÓ`, b: `dificil1`, t: `directa`, s: [`A`, `VI`, `Ó`], e: `✈️`, g: [`Ó`] },
+  { w: `CASSOLA`, b: `dificil1`, t: `directa`, s: [`CAS`, `SO`, `LA`], e: `🍲`, g: [`SS`] },
+  { w: `KIWI`, b: `dificil1`, t: `directa`, s: [`KI`, `WI`], e: `🥝`, g: [`K`] },
+  { w: `ZERO`, b: `dificil1`, t: `directa`, s: [`ZE`, `RO`], e: `0️⃣`, g: [`Z`] },
+  { w: `XOCOLATA`, b: `dificil1`, t: `directa`, s: [`XO`, `CO`, `LA`, `TA`], e: `🍫`, g: [`X`] },
+  { w: `GUITARRA`, b: `dificil1`, t: `directa`, s: [`GUI`, `TAR`, `RA`], e: `🎸`, g: [`GU`, `RR`] },
+  { w: `KARAOKE`, b: `dificil1`, t: `directa`, s: [`KA`, `RA`, `O`, `KE`], e: `🎤`, g: [`K`] },
+  { w: `PEL·LÍCULA`, b: `dificil1`, t: `directa`, s: [`PEL`, `LÍ`, `CU`, `LA`], e: `🎬`, g: [`L·L`, `Í`] },
+  { w: `COL·LEGI`, b: `dificil1`, t: `directa`, s: [`COL`, `LE`, `GI`], e: `🏫`, g: [`L·L`] },
+  { w: `GORIL·LA`, b: `dificil1`, t: `directa`, s: [`GO`, `RIL`, `LA`], e: `🦍`, g: [`L·L`] },
+
+  // DIFÍCIL 2 (39 travades, grafies, accents, dièresis)
+  { w: `GELAT`, b: `dificil2`, t: `travada`, s: [`GE`, `LAT`], e: `🍦`, g: [] },
+  { w: `CAVALL`, b: `dificil2`, t: `travada`, s: [`CA`, `VALL`], e: `🐴`, g: [`LL`] },
+  { w: `POLLET`, b: `dificil2`, t: `travada`, s: [`PO`, `LLET`], e: `🐥`, g: [`LL`] },
+  { w: `TORTUGA`, b: `dificil2`, t: `travada`, s: [`TOR`, `TU`, `GA`], e: `🐢`, g: [] },
+  { w: `ULLERES`, b: `dificil2`, t: `travada`, s: [`U`, `LLE`, `RES`], e: `👓`, g: [`LL`] },
+  { w: `TARONJA`, b: `dificil2`, t: `travada`, s: [`TA`, `RON`, `JA`], e: `🍊`, g: [] },
+  { w: `BITLLES`, b: `dificil2`, t: `travada`, s: [`BIT`, `LLES`], e: `🎳`, g: [`LL`] },
+  { w: `ORDINADOR`, b: `dificil2`, t: `travada`, s: [`OR`, `DI`, `NA`, `DOR`], e: `💻`, g: [] },
+  { w: `ELEFANT`, b: `dificil2`, t: `travada`, s: [`E`, `LE`, `FANT`], e: `🐘`, g: [] },
+  { w: `DENTS`, b: `dificil2`, t: `travada`, s: [`DENTS`], e: `🦷`, g: [] },
+  { w: `JARDINER`, b: `dificil2`, t: `travada`, s: [`JAR`, `DI`, `NER`], e: `🧑‍🌾`, g: [] },
+  { w: `QUIOSC`, b: `dificil2`, t: `travada`, s: [`QUI`, `OSC`], e: `🗞️`, g: [`QU`] },
+  { w: `QUARESMA`, b: `dificil2`, t: `travada`, s: [`QUA`, `RES`, `MA`], e: `🗓️`, g: [`QU`] },
+  { w: `KARATEQUES`, b: `dificil2`, t: `travada`, s: [`KA`, `RA`, `TE`, `QUES`], e: `🥋`, g: [`K`, `QU`] },
+  { w: `PEIX`, b: `dificil2`, t: `travada`, s: [`PEIX`], e: `🐟`, g: [`IX`] },
+  { w: `METGE`, b: `dificil2`, t: `travada`, s: [`MET`, `GE`], e: `🩺`, g: [`TG`] },
+  { w: `ESTOIG`, b: `dificil2`, t: `travada`, s: [`ES`, `TOIG`], e: `✏️`, g: [`IG`] },
+  { w: `COTXE`, b: `dificil2`, t: `travada`, s: [`COT`, `XE`], e: `🚗`, g: [`TX`] },
+  { w: `MITJÓ`, b: `dificil2`, t: `travada`, s: [`MIT`, `JÓ`], e: `🧦`, g: [`TJ`, `Ó`] },
+  { w: `RELLOTGE`, b: `dificil2`, t: `travada`, s: [`RE`, `LLOT`, `GE`], e: `⌚`, g: [`LL`, `TG`] },
+  { w: `TOMÀQUET`, b: `dificil2`, t: `travada`, s: [`TO`, `MÀ`, `QUET`], e: `🍅`, g: [`À`, `QU`] },
+  { w: `CIRERES`, b: `dificil2`, t: `travada`, s: [`CI`, `RE`, `RES`], e: `🍒`, g: [] },
+  { w: `ÓS`, b: `dificil2`, t: `travada`, s: [`ÓS`], e: `🐻`, g: [`Ó`] },
+  { w: `ÍNDIA`, b: `dificil2`, t: `travada`, s: [`ÍN`, `DI`, `A`], e: `🇮🇳`, g: [`Í`] },
+  { w: `VÀTER`, b: `dificil2`, t: `travada`, s: [`VÀ`, `TER`], e: `🚽`, g: [`À`] },
+  { w: `ÀNEC`, b: `dificil2`, t: `travada`, s: [`À`, `NEC`], e: `🦆`, g: [`À`] },
+  { w: `MÒBIL`, b: `dificil2`, t: `travada`, s: [`MÒ`, `BIL`], e: `📱`, g: [`Ò`] },
+  { w: `VOLCÀ`, b: `dificil2`, t: `travada`, s: [`VOL`, `CÀ`], e: `🌋`, g: [`À`] },
+  { w: `SEMÀFOR`, b: `dificil2`, t: `travada`, s: [`SE`, `MÀ`, `FOR`], e: `🚦`, g: [`À`] },
+  { w: `JERSEI`, b: `dificil2`, t: `travada`, s: [`JER`, `SEI`], e: `🧶`, g: [] },
+  { w: `PENJADOR`, b: `dificil2`, t: `travada`, s: [`PEN`, `JA`, `DOR`], e: `🧥`, g: [] },
+  { w: `PINGÜÍ`, b: `dificil2`, t: `travada`, s: [`PIN`, `GÜÍ`], e: `🐧`, g: [`Ü`, `Í`, `GU`] },
+  { w: `PINÇA`, b: `dificil2`, t: `travada`, s: [`PIN`, `ÇA`], e: `📎`, g: [`Ç`] },
+  { w: `PINZELLS`, b: `dificil2`, t: `travada`, s: [`PIN`, `ZELLS`], e: `🖌️`, g: [`Z`, `LL`] },
+  { w: `RAÏM`, b: `dificil2`, t: `travada`, s: [`RA`, `ÏM`], e: `🍇`, g: [`Ï`] },
+  { w: `AMBULÀNCIA`, b: `dificil2`, t: `travada`, s: [`AM`, `BU`, `LÀN`, `CI`, `A`], e: `🚑`, g: [`À`] },
+  { w: `HAMBURGUESA`, b: `dificil2`, t: `travada`, s: [`HAM`, `BUR`, `GUE`, `SA`], e: `🍔`, g: [`H`, `GU`] },
+  { w: `HELICÒPTER`, b: `dificil2`, t: `travada`, s: [`HE`, `LI`, `CÒP`, `TER`], e: `🚁`, g: [`H`, `Ò`] },
+  { w: `HOSPITAL`, b: `dificil2`, t: `travada`, s: [`HOS`, `PI`, `TAL`], e: `🏥`, g: [`H`] },
+
+  // DIFÍCIL 3 (10 travades complexes)
+  { w: `TIGRE`, b: `dificil3`, t: `travada`, s: [`TI`, `GRE`], e: `🐯`, g: [] },
+  { w: `ZEBRA`, b: `dificil3`, t: `travada`, s: [`ZE`, `BRA`], e: `🦓`, g: [`Z`] },
+  { w: `QUATRE`, b: `dificil3`, t: `travada`, s: [`QUA`, `TRE`], e: `4️⃣`, g: [`QU`] },
+  { w: `FLOR`, b: `dificil3`, t: `travada`, s: [`FLOR`], e: `🌸`, g: [] },
+  { w: `PRINCESA`, b: `dificil3`, t: `travada`, s: [`PRIN`, `CE`, `SA`], e: `👸`, g: [] },
+  { w: `BRAÇ`, b: `dificil3`, t: `travada`, s: [`BRAÇ`], e: `💪`, g: [`Ç`] },
+  { w: `BRUIXA`, b: `dificil3`, t: `travada`, s: [`BRUI`, `XA`], e: `🧙‍♀️`, g: [`IX`] },
+  { w: `BICICLETA`, b: `dificil3`, t: `travada`, s: [`BI`, `CI`, `CLE`, `TA`], e: `🚲`, g: [] },
+  { w: `ESTRELLA`, b: `dificil3`, t: `travada`, s: [`ES`, `TRE`, `LLA`], e: `⭐`, g: [`LL`] },
+  { w: `ARBRE`, b: `dificil3`, t: `travada`, s: [`AR`, `BRE`], e: `🌳`, g: [] }
+];
+
+const ACTIVITIES = [
+  { id: `associacio`, num: `01`, name: `Associació`, desc: `Relaciona cada imatge amb la seva paraula.`, icon: `link-2` },
+  { id: `puzle`, num: `02`, name: `Puzle`, desc: `Ordena les fitxes per construir la paraula.`, icon: `puzzle` },
+  { id: `escriptura`, num: `03`, name: `Escriptura`, desc: `Observa la imatge i escriu-ne la paraula.`, icon: `pencil` },
+  { id: `memoria`, num: `04`, name: `Memòria`, desc: `Troba les parelles d'imatge i paraula.`, icon: `brain` },
+  { id: `vocabulari`, num: `05`, name: `Vocabulari`, desc: `Explora les targetes, síl·labes i àudio.`, icon: `book-open` },
+  { id: `classificador`, num: `06`, name: `Classificador`, desc: `Arrossega targetes a directes, inverses o travades.`, icon: `layers` },
+  { id: `ortografia`, num: `07`, name: `Taller d'ortografia`, desc: `Accents, dièresis i dígrafs (L·L, TX, TJ, IG, QU, GU, Ç).`, icon: `sparkles` },
+  { id: `silabes`, num: `08`, name: `Comptador de síl·labes`, desc: `Compta i marca els talls sil·làbics.`, icon: `scissors` },
+  { id: `sopa`, num: `09`, name: `Sopa de lletres`, desc: `Localitza paraules del bloc amb la imatge pista.`, icon: `grid-3x3` },
+  { id: `penjat`, num: `10`, name: `El penjat`, desc: `Descobreix la paraula lletra a lletra.`, icon: `help-circle` },
+  { id: `dictat`, num: `11`, name: `Dictat amb veu`, desc: `Escolta la síntesi de veu i escriu o tria la imatge.`, icon: `mic` },
+  { id: `aventura`, num: `12`, name: `Mode aventura`, desc: `Supera reptes per desbloquejar de Fàcil 1 a Difícil 3.`, icon: `compass` }
+];
+
+const ORTO_ITEMS = [
+  { w: `PEL·LÍCULA`, prompt: `PE_ÍCULA`, options: [`L·L`, `LL`, `L`], ans: `L·L`, tip: `Ela geminada (L·L)`, e: `🎬` },
+  { w: `COL·LEGI`, prompt: `CO_EGI`, options: [`L·L`, `LL`, `L`], ans: `L·L`, tip: `Ela geminada (L·L)`, e: `🏫` },
+  { w: `GORIL·LA`, prompt: `GORI_A`, options: [`L·L`, `LL`, `L`], ans: `L·L`, tip: `Ela geminada (L·L)`, e: `🦍` },
+  { w: `COTXE`, prompt: `CO_E`, options: [`TX`, `TJ`, `IX`], ans: `TX`, tip: `Dígraf TX`, e: `🚗` },
+  { w: `MITJÓ`, prompt: `MI_Ó`, options: [`TJ`, `TX`, `IG`], ans: `TJ`, tip: `Dígraf TJ`, e: `🧦` },
+  { w: `ESTOIG`, prompt: `ESTO_`, options: [`IG`, `TX`, `TJ`], ans: `IG`, tip: `Dígraf final IG`, e: `✏️` },
+  { w: `METGE`, prompt: `ME_E`, options: [`TG`, `TJ`, `TX`], ans: `TG`, tip: `Dígraf TG`, e: `🩺` },
+  { w: `RELLOTGE`, prompt: `RELLO_E`, options: [`TG`, `TJ`, `TX`], ans: `TG`, tip: `Dígraf TG`, e: `⌚` },
+  { w: `QUIOSC`, prompt: `_IOSC`, options: [`QU`, `GU`, `CU`], ans: `QU`, tip: `Dígraf QU`, e: `🗞️` },
+  { w: `TOMÀQUET`, prompt: `TOMÀ_ET`, options: [`QU`, `GU`, `K`], ans: `QU`, tip: `Dígraf QU`, e: `🍅` },
+  { w: `GUITARRA`, prompt: `_ITARRA`, options: [`GU`, `QU`, `G`], ans: `GU`, tip: `Dígraf GU`, e: `🎸` },
+  { w: `HAMBURGUESA`, prompt: `HAMBUR_ESA`, options: [`GU`, `QU`, `G`], ans: `GU`, tip: `Dígraf GU`, e: `🍔` },
+  { w: `PINÇA`, prompt: `PIN_A`, options: [`Ç`, `S`, `Z`], ans: `Ç`, tip: `Ce trencada (Ç)`, e: `📎` },
+  { w: `BRAÇ`, prompt: `BRA_`, options: [`Ç`, `S`, `Z`], ans: `Ç`, tip: `Ce trencada (Ç)`, e: `💪` },
+  { w: `PINGÜÍ`, prompt: `PING_Í`, options: [`Ü`, `U`, `Ú`], ans: `Ü`, tip: `Dièresi sobre la U (GÜI)`, e: `🐧` },
+  { w: `RAÏM`, prompt: `RA_M`, options: [`Ï`, `I`, `Í`], ans: `Ï`, tip: `Dièresi sobre la I`, e: `🍇` },
+  { w: `AVIÓ`, prompt: `AVI_`, options: [`Ó`, `Ò`, `O`], ans: `Ó`, tip: `Accent tancat (Ó)`, e: `✈️` },
+  { w: `MÒBIL`, prompt: `M_BIL`, options: [`Ò`, `Ó`, `O`], ans: `Ò`, tip: `Accent obert (Ò)`, e: `📱` },
+  { w: `ÀNEC`, prompt: `_NEC`, options: [`À`, `A`, `Á`], ans: `À`, tip: `Accent greu (À)`, e: `🦆` },
+  { w: `ÍNDIA`, prompt: `_NDIA`, options: [`Í`, `I`, `Ï`], ans: `Í`, tip: `Accent agut (Í)`, e: `🇮🇳` }
+];
+
+const CAT_KEYS = [`A`,`B`,`C`,`Ç`,`D`,`E`,`F`,`G`,`H`,`I`,`J`,`K`,`L`,`M`,`N`,`O`,`P`,`Q`,`R`,`S`,`T`,`U`,`V`,`W`,`X`,`Y`,`Z`,`À`,`É`,`È`,`Í`,`Ó`,`Ò`,`Ú`,`Ï`,`Ü`,`·`];
+
+let appState = {
+  selectedBlock: `facil1`,
+  syllableFilter: `totes`,
+  selectedActivity: `associacio`,
+  sessionCount: 8,
+  ttsEnabled: true,
+  totalScore: 0,
+  unlockedBlockIndex: 0,
+  completedBlocks: []
+};
+
+let ws = {
+  activity: `associacio`,
+  items: [],
+  idx: 0,
+  score: 0,
+  currentPrompt: ``,
+  data: {}
+};
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function getPool(blockId, sylFilter) {
+  let list = blockId === `tots` ? WORDS.slice() : WORDS.filter(item => item.b === blockId);
+  if (sylFilter && sylFilter !== `totes`) {
+    const filtered = list.filter(item => item.t === sylFilter);
+    if (filtered.length > 0) list = filtered;
+  }
+  return list;
+}
+
+function typeLabel(t) {
+  if (t === `directa`) return `Directa`;
+  if (t === `inversa`) return `Inversa`;
+  return `Travada`;
+}
+
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {}
+  }
+}
+
+function speakWord(text) {
+  if (!appState.ttsEnabled) return;
+  if (!(`speechSynthesis` in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.toLowerCase());
+    u.lang = `ca-ES`;
+    u.rate = 0.88;
+    const voices = window.speechSynthesis.getVoices();
+    const catVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`ca`));
+    if (catVoice) u.voice = catVoice;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function speakCurrentPrompt() {
+  if (ws.currentPrompt) speakWord(ws.currentPrompt);
+}
+
+function renderConfig() {
+  const blocksEl = document.getElementById(`blocks-container`);
+  const actsEl = document.getElementById(`activities-container`);
+  const poolBadge = document.getElementById(`pool-count-badge`);
+  const scoreEl = document.getElementById(`stat-score`);
+  const unlockedEl = document.getElementById(`stat-unlocked`);
+  const ttsBtn = document.getElementById(`tts-toggle-btn`);
+
+  if (scoreEl) scoreEl.textContent = String(appState.totalScore);
+  if (unlockedEl) unlockedEl.textContent = `${Math.min(appState.unlockedBlockIndex + 1, 6)}/6`;
+  if (ttsBtn) {
+    ttsBtn.classList.toggle(`active`, appState.ttsEnabled);
+    ttsBtn.textContent = appState.ttsEnabled ? `Veu activada` : `Veu silenciada`;
+  }
+
+  if (blocksEl) {
+    const allBtn = `<button type="button" class="block-btn ${appState.selectedBlock === `tots` ? `active` : ``}" onclick="selectBlock('tots')"><span class="b-title">Tots els blocs</span><span class="b-meta">103 paraules</span></button>`;
+    const blockBtns = BLOCKS.map(b => `<button type="button" class="block-btn ${appState.selectedBlock === b.id ? `active` : ``}" onclick="selectBlock('${b.id}')"><span class="b-title">${b.name}</span><span class="b-meta">${b.sub}</span></button>`).join(``);
+    blocksEl.innerHTML = allBtn + blockBtns;
+  }
+
+  const pool = getPool(appState.selectedBlock, appState.syllableFilter);
+  if (poolBadge) {
+    poolBadge.textContent = `${pool.length} paraules disponibles`;
+  }
+
+  if (actsEl) {
+    actsEl.innerHTML = ACTIVITIES.map(a => `
+      <button type="button" class="act-card ${appState.selectedActivity === a.id ? `selected` : ``}" onclick="startActivity('${a.id}')">
+        <span class="act-icon"><i data-lucide="${a.icon}"></i></span>
+        <span class="act-num">Activitat ${a.num}</span>
+        <span class="act-name">${a.name}</span>
+        <span class="act-desc">${a.desc}</span>
+      </button>
+    `).join(``);
+  }
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+function selectBlock(id) {
+  appState.selectedBlock = id;
+  saveState();
+  renderConfig();
+}
+
+function setSyllableFilter(val) {
+  appState.syllableFilter = val;
+  saveState();
+  renderConfig();
+}
+
+function setSessionCount(val) {
+  appState.sessionCount = parseInt(val, 10) || 8;
+  saveState();
+}
+
+function toggleTTS() {
+  appState.ttsEnabled = !appState.ttsEnabled;
+  saveState();
+  renderConfig();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Clica de nou per confirmar`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i data-lucide="rotate-ccw"></i> Reiniciar progrés`;
+  appState.totalScore = 0;
+  appState.unlockedBlockIndex = 0;
+  appState.completedBlocks = [];
+  saveState();
+  renderConfig();
+}
+
+function launchSelectedActivity() {
+  startActivity(appState.selectedActivity);
+}
+
+function returnToConfig() {
+  const cfg = document.getElementById(`config-view`);
+  const wrk = document.getElementById(`work-view`);
+  if (cfg) cfg.classList.remove(`hidden`);
+  if (wrk) wrk.classList.add(`hidden`);
+  renderConfig();
+}
+
+function startActivity(actId) {
+  appState.selectedActivity = actId;
+  saveState();
+
+  const cfg = document.getElementById(`config-view`);
+  const wrk = document.getElementById(`work-view`);
+  if (cfg) cfg.classList.add(`hidden`);
+  if (wrk) wrk.classList.remove(`hidden`);
+
+  ws.activity = actId;
+  ws.idx = 0;
+  ws.score = 0;
+  ws.data = {};
+
+  const pool = shuffle(getPool(appState.selectedBlock, appState.syllableFilter));
+  const count = Math.min(pool.length, appState.sessionCount);
+  ws.items = pool.slice(0, count);
+
+  const actMeta = ACTIVITIES.find(a => a.id === actId) || ACTIVITIES[0];
+  const blockMeta = BLOCKS.find(b => b.id === appState.selectedBlock);
+  const b1 = document.getElementById(`ws-act-badge`);
+  const b2 = document.getElementById(`ws-block-badge`);
+  if (b1) b1.textContent = `${actMeta.num} · ${actMeta.name}`;
+  if (b2) b2.textContent = blockMeta ? blockMeta.name : `Tots els blocs`;
+
+  updateScoreUI();
+  renderWorkspace();
+}
+
+function restartCurrentActivity() {
+  startActivity(ws.activity);
+}
+
+function updateScoreUI() {
+  const sb = document.getElementById(`ws-score-badge`);
+  if (sb) sb.textContent = `${ws.score} punts`;
+  const fill = document.getElementById(`ws-progress-fill`);
+  const total = ws.items.length || 1;
+  const pct = Math.min(100, Math.round((ws.idx / total) * 100));
+  if (fill) fill.style.width = `${pct}%`;
+}
+
+function awardPoints(pts) {
+  ws.score += pts;
+  appState.totalScore += pts;
+  saveState();
+  updateScoreUI();
+}
+
+function renderWorkspace() {
+  const stage = document.getElementById(`workspace-stage`);
+  if (!stage) return;
+
+  switch (ws.activity) {
+    case `associacio`: renderAssociacio(stage); break;
+    case `puzle`: renderPuzle(stage); break;
+    case `escriptura`: renderEscriptura(stage); break;
+    case `memoria`: renderMemoria(stage); break;
+    case `vocabulari`: renderVocabulari(stage); break;
+    case `classificador`: renderClassificador(stage); break;
+    case `ortografia`: renderOrtografia(stage); break;
+    case `silabes`: renderSilabes(stage); break;
+    case `sopa`: renderSopa(stage); break;
+    case `penjat`: renderPenjat(stage); break;
+    case `dictat`: renderDictat(stage); break;
+    case `aventura`: renderAventura(stage); break;
+    default: renderAssociacio(stage);
+  }
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+function renderDoneScreen(stage, subtitle) {
+  const fill = document.getElementById(`ws-progress-fill`);
+  if (fill) fill.style.width = `100%`;
+  stage.innerHTML = `
+    <div style="text-align:center; padding: var(--space-xl) var(--space-md);">
+      <div style="font-size:3.5rem; margin-bottom:var(--space-sm);">🎉</div>
+      <h2>Activitat completada!</h2>
+      <p style="color:var(--on-surface-variant); margin:var(--space-sm) auto var(--space-lg) auto; max-width:48ch;">
+        ${subtitle} Has aconseguit <strong>${ws.score} punts</strong> en aquesta ronda.
+      </p>
+      <div class="chip-row" style="justify-content:center;">
+        <button type="button" class="btn btn-primary" onclick="restartCurrentActivity()">Repetir activitat</button>
+        <button type="button" class="btn btn-secondary" onclick="returnToConfig()">Triar una altra activitat</button>
+      </div>
+    </div>
+  `;
+}
+
+/* 1. ASSOCIACIÓ */
+function renderAssociacio(stage) {
+  if (ws.idx >= ws.items.length) {
+    renderDoneScreen(stage, `Has relacionat totes les imatges amb la seva paraula.`);
+    return;
+  }
+  const current = ws.items[ws.idx];
+  ws.currentPrompt = current.w;
+  if (!ws.data.optsFor || ws.data.optIdx !== ws.idx) {
+    const distractors = shuffle(WORDS.filter(x => x.w !== current.w)).slice(0, 3);
+    ws.data.optsFor = shuffle([current, ...distractors]);
+    ws.data.optIdx = ws.idx;
+    ws.data.answered = false;
+    ws.data.fb = null;
+  }
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Repte ${ws.idx + 1} de ${ws.items.length}</span>
+        <h2>Quina paraula correspon a aquesta imatge?</h2>
+      </div>
+      <span class="badge sky">${typeLabel(current.t)}</span>
+    </div>
+    <div style="display:flex; justify-content:center; padding:var(--space-md) 0;">
+      <div class="pic-frame" role="img" aria-label="Imatge pista">
+        <span class="pic-emoji">${current.e}</span>
+      </div>
+    </div>
+    <div class="match-grid">
+      ${ws.data.optsFor.map(opt => {
+        let cls = `choice-card`;
+        if (ws.data.answered && opt.w === current.w) cls += ` matched`;
+        else if (ws.data.wrongPick === opt.w) cls += ` wrong`;
+        return `<button type="button" class="${cls}" ${ws.data.answered ? `disabled` : ``} onclick="pickAssociacio('${opt.w}')">${opt.w}</button>`;
+      }).join(``)}
+    </div>
+    ${ws.data.fb ? `<div class="feedback-banner ${ws.data.fb.ok ? `ok` : `err`}">${ws.data.fb.msg}</div>` : ``}
+    ${ws.data.answered ? `<div style="display:flex; justify-content:flex-end;"><button type="button" class="btn btn-primary" onclick="nextAssociacio()">Següent paraula</button></div>` : ``}
+  `;
+}
+
+function pickAssociacio(w) {
+  const current = ws.items[ws.idx];
+  if (w === current.w) {
+    ws.data.answered = true;
+    ws.data.wrongPick = null;
+    ws.data.fb = { ok: true, msg: `Molt bé! ${current.w} (${current.s.join(` · `)})` };
+    speakWord(current.w);
+    awardPoints(10);
+  } else {
+    ws.data.wrongPick = w;
+    ws.data.fb = { ok: false, msg: `Aquesta és ${w}. Torna-ho a provar!` };
+  }
+  renderWorkspace();
+}
+
+function nextAssociacio() {
+  ws.idx++;
+  ws.data = {};
+  renderWorkspace();
+}
+
+/* 2. PUZLE DE SÍL·LABES O LLETRES */
+function renderPuzle(stage) {
+  if (ws.idx >= ws.items.length) {
+    renderDoneScreen(stage, `Has muntat tots els puzles sil·làbics i alfabètics.`);
+    return;
+  }
+  const current = ws.items[ws.idx];
+  ws.currentPrompt = current.w;
+  if (ws.data.pIdx !== ws.idx) {
+    const pieces = current.s.length >= 2 ? current.s : current.w.split(``);
+    ws.data.modeLabel = current.s.length >= 2 ? `síl·labes` : `lletres`;
+    ws.data.pieces = shuffle(pieces.map((txt, i) => ({ id: i, txt })));
+    ws.data.picked = [];
+    ws.data.pIdx = ws.idx;
+    ws.data.done = false;
+    ws.data.fb = null;
+  }
+  const built = ws.data.picked.map(id => ws.data.pieces.find(p => p.id === id).txt).join(``);
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Puzle ${ws.idx + 1} de ${ws.items.length}</span>
+        <h2>Ordena les ${ws.data.modeLabel} per formar la paraula</h2>
+      </div>
+      <button type="button" class="btn btn-quiet" onclick="speakWord('${current.w}')"><i data-lucide="volume-2"></i> Pista d'àudio</button>
+    </div>
+    <div style="display:flex; justify-content:center;">
+      <div class="pic-frame"><span class="pic-emoji">${current.e}</span></div>
+    </div>
+    <div>
+      <span class="kicker">Paraula construïda</span>
+      <div class="slot-bank" aria-live="polite">
+        ${ws.data.picked.length === 0 ? `<span style="color:var(--on-surface-variant);">Clica les fitxes de sota en ordre…</span>` :
+          ws.data.picked.map(id => {
+            const item = ws.data.pieces.find(p => p.id === id);
+            return `<button type="button" class="letter-tile in-slot" onclick="removePuzleTile(${id})">${item.txt}</button>`;
+          }).join(``)
+        }
+      </div>
+    </div>
+    <div>
+      <span class="kicker">Fitxes disponibles</span>
+      <div class="tile-bank">
+        ${ws.data.pieces.map(p => {
+          const isUsed = ws.data.picked.includes(p.id);
+          return `<button type="button" class="letter-tile ${isUsed ? `used` : ``}" ${isUsed ? `disabled` : ``} onclick="addPuzleTile(${p.id})">${p.txt}</button>`;
+        }).join(``)}
+      </div>
+    </div>
+    ${ws.data.fb ? `<div class="feedback-banner ${ws.data.fb.ok ? `ok` : `err`}">${ws.data.fb.msg}</div>` : ``}
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+      <button type="button" class="btn btn-quiet" onclick="clearPuzle()">Netejar fitxes</button>
+      ${ws.data.done ? `<button type="button" class="btn btn-primary" onclick="nextPuzle()">Següent puzle</button>` :
+        `<button type="button" class="btn btn-primary" onclick="checkPuzle()" ${built.length === 0 ? `disabled` : ``}>Comprovar (${built})</button>`}
+    </div>
+  `;
+}
+
+function addPuzleTile(id) {
+  if (ws.data.done || ws.data.picked.includes(id)) return;
+  ws.data.picked.push(id);
+  ws.data.fb = null;
+  renderWorkspace();
+}
+function removePuzleTile(id) {
+  if (ws.data.done) return;
+  ws.data.picked = ws.data.picked.filter(x => x !== id);
+  ws.data.fb = null;
+  renderWorkspace();
+}
+function clearPuzle() {
+  if (ws.data.done) return;
+  ws.data.picked = [];
+  ws.data.fb = null;
+  renderWorkspace();
+}
+function checkPuzle() {
+  const current = ws.items[ws.idx];
+  const built = ws.data.picked.map(id => ws.data.pieces.find(p => p.id === id).txt).join(``);
+  if (built === current.w) {
+    ws.data.done = true;
+    ws.data.fb = { ok: true, msg: `Exacte! Has format ${current.w}.` };
+    speakWord(current.w);
+    awardPoints(12);
+  } else {
+    ws.data.fb = { ok: false, msg: `Has format "${built}". Torna a provar-ho!` };
+  }
+  renderWorkspace();
+}
+function nextPuzle() {
+  ws.idx++;
+  ws.data = {};
+  renderWorkspace();
+}
+
+/* 3. ESCRIPTURA */
+function renderEscriptura(stage) {
+  if (ws.idx >= ws.items.length) {
+    renderDoneScreen(stage, `Has escrit correctament totes les paraules proposades.`);
+    return;
+  }
+  const current = ws.items[ws.idx];
+  ws.currentPrompt = current.w;
+  if (ws.data.eIdx !== ws.idx) {
+    ws.data.val = ``;
+    ws.data.eIdx = ws.idx;
+    ws.data.done = false;
+    ws.data.fb = null;
+  }
+  const specials = [`À`,`È`,`É`,`Í`,`Ò`,`Ó`,`Ú`,`Ï`,`Ü`,`Ç`,`·`];
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Escriptura ${ws.idx + 1} de ${ws.items.length}</span>
+        <h2>Escriu el nom de la imatge</h2>
+      </div>
+      <span class="badge sky">${current.s.length} ${current.s.length === 1 ? `síl·laba` : `síl·labes`}</span>
+    </div>
+    <div style="display:flex; justify-content:center;">
+      <div class="pic-frame"><span class="pic-emoji">${current.e}</span></div>
+    </div>
+    <div style="max-width:460px; width:100%; margin:0 auto;">
+      <label class="field-label" for="write-answer">Escriu la paraula en majúscules o minúscules</label>
+      <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-xs); align-items:end;">
+        <input id="write-answer" class="pill-input" type="text" value="${ws.data.val}" oninput="updateWriteVal(this.value)" onkeydown="if(event.key==='Enter') checkEscriptura()" ${ws.data.done ? `disabled` : ``} autocomplete="off">
+        ${ws.data.done ? `<button type="button" class="btn btn-primary" onclick="nextEscriptura()">Següent</button>` :
+          `<button type="button" class="btn btn-primary" onclick="checkEscriptura()">Comprovar</button>`}
+      </div>
+      <div class="chip-row" style="margin-top:var(--space-md); justify-content:center;">
+        ${specials.map(ch => `<button type="button" class="chip" onclick="appendSpecialChar('${ch}')">${ch}</button>`).join(``)}
+      </div>
+    </div>
+    ${ws.data.fb ? `<div class="feedback-banner ${ws.data.fb.ok ? `ok` : `err`}">${ws.data.fb.msg}</div>` : ``}
+    <div style="display:flex; justify-content:center;">
+      <button type="button" class="btn btn-quiet" onclick="showEscripturaHint()">Pista inicial</button>
+    </div>
+  `;
+}
+
+function updateWriteVal(v) {
+  ws.data.val = v;
+}
+function appendSpecialChar(ch) {
+  if (ws.data.done) return;
+  ws.data.val = (ws.data.val || ``) + ch;
+  renderWorkspace();
+  const inp = document.getElementById(`write-answer`);
+  if (inp) inp.focus();
+}
+function showEscripturaHint() {
+  const current = ws.items[ws.idx];
+  ws.data.fb = { ok: true, msg: `Pista: comença per "${current.w.slice(0, 2)}..." i té ${current.w.length} caràcters.` };
+  renderWorkspace();
+}
+function checkEscriptura() {
+  const current = ws.items[ws.idx];
+  const clean = (ws.data.val || ``).trim().toUpperCase();
+  if (!clean) return;
+  if (clean === current.w) {
+    ws.data.done = true;
+    ws.data.fb = { ok: true, msg: `Excel·lent! "${current.w}" escrit sense faltes.` };
+    speakWord(current.w);
+    awardPoints(15);
+  } else {
+    ws.data.fb = { ok: false, msg: `Has escrit "${clean}". Revisa accents, dièresis o lletres especials.` };
+  }
+  renderWorkspace();
+}
+function nextEscriptura() {
+  ws.idx++;
+  ws.data = {};
+  renderWorkspace();
+}
+
+/* 4. MEMÒRIA */
+function renderMemoria(stage) {
+  if (!ws.data.cards) {
+    const pick = ws.items.slice(0, Math.min(6, ws.items.length));
+    const pairs = [];
+    pick.forEach((item, i) => {
+      pairs.push({ uid: `img-${i}`, pair: i, kind: `img`, val: item.e, word: item.w });
+      pairs.push({ uid: `w-${i}`, pair: i, kind: `word`, val: item.w, word: item.w });
+    });
+    ws.data.cards = shuffle(pairs);
+    ws.data.flipped = [];
+    ws.data.matchedPairs = [];
+    ws.data.moves = 0;
+    ws.data.locked = false;
+    ws.items = pick;
+  }
+  ws.idx = ws.data.matchedPairs.length;
+  updateScoreUI();
+
+  if (ws.data.matchedPairs.length === ws.items.length) {
+    renderDoneScreen(stage, `Has trobat totes les parelles en ${ws.data.moves} intents.`);
+    return;
+  }
+
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Memòria · ${ws.data.matchedPairs.length} / ${ws.items.length} parelles</span>
+        <h2>Emparella cada imatge amb la seva paraula</h2>
+      </div>
+      <span class="badge sky">Intents: ${ws.data.moves}</span>
+    </div>
+    <div class="memory-grid">
+      ${ws.data.cards.map(c => {
+        const isDone = ws.data.matchedPairs.includes(c.pair);
+        const isOpen = isDone || ws.data.flipped.includes(c.uid);
+        return `
+          <button type="button" class="mem-card ${isOpen ? `revealed` : ``} ${isDone ? `done` : ``}" ${isDone || isOpen ? `disabled` : ``} onclick="flipMemoryCard('${c.uid}')">
+            ${isOpen ? (c.kind === `img` ? `<span style="font-size:2.6rem;">${c.val}</span>` : `<span>${c.val}</span>`) : `?`}
+          </button>
+        `;
+      }).join(``)}
+    </div>
+  `;
+}
+
+function flipMemoryCard(uid) {
+  if (ws.data.locked || ws.data.flipped.includes(uid)) return;
+  ws.data.flipped.push(uid);
+  const card = ws.data.cards.find(c => c.uid === uid);
+  if (card && card.kind === `word`) speakWord(card.val);
+
+  if (ws.data.flipped.length === 2) {
+    ws.data.moves++;
+    const c1 = ws.data.cards.find(c => c.uid === ws.data.flipped[0]);
+    const c2 = ws.data.cards.find(c => c.uid === ws.data.flipped[1]);
+    if (c1 && c2 && c1.pair === c2.pair) {
+      ws.data.matchedPairs.push(c1.pair);
+      ws.data.flipped = [];
+      awardPoints(12);
+      renderWorkspace();
+    } else {
+      ws.data.locked = true;
+      renderWorkspace();
+      setTimeout(() => {
+        ws.data.flipped = [];
+        ws.data.locked = false;
+        renderWorkspace();
+      }, 850);
+      return;
+    }
+  } else {
+    renderWorkspace();
+  }
+}
+
+/* 5. VOCABULARI */
+function renderVocabulari(stage) {
+  const pool = getPool(appState.selectedBlock, appState.syllableFilter);
+  ws.items = pool;
+  ws.idx = pool.length;
+  updateScoreUI();
+  ws.currentPrompt = pool[0] ? pool[0].w : ``;
+
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Banc visual de vocabulari</span>
+        <h2>Explora ${pool.length} paraules i escolta'n la pronunciació</h2>
+      </div>
+      <span class="badge grape">Clica qualsevol targeta per escoltar</span>
+    </div>
+    <div class="vocab-grid">
+      ${pool.map(item => `
+        <button type="button" class="vocab-card" style="border:none; cursor:pointer;" onclick="speakWord('${item.w}')">
+          <div class="pic-frame sm"><span class="pic-emoji">${item.e}</span></div>
+          <div class="vocab-word">${item.w}</div>
+          <div class="vocab-syl">${item.s.join(` · `)}</div>
+          <span class="badge sky">${typeLabel(item.t)}</span>
+        </button>
+      `).join(``)}
+    </div>
+  `;
+}
+
+/* 6. CLASSIFICADOR DE SÍL·LABES I NIVELLS */
+function renderClassificador(stage) {
+  if (!ws.data.queue) {
+    const d = shuffle(WORDS.filter(x => x.t === `directa`)).slice(0, 3);
+    const inv = shuffle(WORDS.filter(x => x.t === `inversa`)).slice(0, 3);
+    const tr = shuffle(WORDS.filter(x => x.t === `travada`)).slice(0, 3);
+    ws.items = shuffle([...d, ...inv, ...tr]);
+    ws.data.queue = ws.items.slice();
+    ws.data.placed = { directa: [], inversa: [], travada: [] };
+    ws.data.selectedWord = ws.data.queue[0] ? ws.data.queue[0].w : null;
+    ws.data.fb = null;
+  }
+  ws.idx = ws.items.length - ws.data.queue.length;
+  updateScoreUI();
+
+  if (ws.data.queue.length === 0) {
+    renderDoneScreen(stage, `Has classificat totes les paraules segons directes, inverses i travades.`);
+    return;
+  }
+
+  const activeWord = ws.data.queue.find(x => x.w === ws.data.selectedWord) || ws.data.queue[0];
+  ws.data.selectedWord = activeWord.w;
+  ws.currentPrompt = activeWord.w;
+
+  stage.innerHTML = `
+    <div>
+      <span class="kicker">Classificador · ${ws.data.queue.length} pendents</span>
+      <h2>Arrossega o assigna cada paraula al seu tipus de síl·laba</h2>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+      ${ws.data.queue.map(item => `
+        <button type="button" draggable="true" ondragstart="onDragWord(event, '${item.w}')" onclick="selectClassifyWord('${item.w}')"
+          class="drag-token" style="${item.w === activeWord.w ? `background:var(--primary-container);` : ``}">
+          <span>${item.e}</span>
+          <span>${item.w}</span>
+        </button>
+      `).join(``)}
+    </div>
+    ${ws.data.fb ? `<div class="feedback-banner ${ws.data.fb.ok ? `ok` : `err`}">${ws.data.fb.msg}</div>` : ``}
+    <div class="drop-zones">
+      ${[`directa`, `inversa`, `travada`].map(zone => `
+        <div class="drop-zone" ondragover="allowDrop(event)" ondrop="dropClassify(event, '${zone}')">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>${typeLabel(zone)}s</h3>
+            <button type="button" class="btn btn-quiet" style="min-height:36px; padding:var(--space-xs) var(--space-sm); font-size:0.85rem;" onclick="assignClassify('${zone}')">Posar "${activeWord.w}"</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--on-surface-variant); margin:0;">
+            ${zone === `directa` ? `Consonant + vocal (ex. PA, CASA)` : zone === `inversa` ? `Vocal + consonant o mixtes (ex. GAT, SOL)` : `Dues consonants + vocal (ex. TREN, FLOR)`}
+          </p>
+          <div class="chip-row">
+            ${ws.data.placed[zone].map(x => `<span class="badge good">${x.e} ${x.w}</span>`).join(``)}
+          </div>
+        </div>
+      `).join(``)}
+    </div>
+  `;
+}
+
+function selectClassifyWord(w) {
+  ws.data.selectedWord = w;
+  speakWord(w);
+  renderWorkspace();
+}
+function onDragWord(ev, w) {
+  ws.data.selectedWord = w;
+  if (ev.dataTransfer) ev.dataTransfer.setData(`text/plain`, w);
+}
+function allowDrop(ev) {
+  ev.preventDefault();
+}
+function dropClassify(ev, zone) {
+  ev.preventDefault();
+  const w = (ev.dataTransfer && ev.dataTransfer.getData(`text/plain`)) || ws.data.selectedWord;
+  classifyWordInto(w, zone);
+}
+function assignClassify(zone) {
+  classifyWordInto(ws.data.selectedWord, zone);
+}
+function classifyWordInto(w, zone) {
+  const item = ws.data.queue.find(x => x.w === w);
+  if (!item) return;
+  if (item.t === zone) {
+    ws.data.placed[zone].push(item);
+    ws.data.queue = ws.data.queue.filter(x => x.w !== w);
+    ws.data.selectedWord = ws.data.queue[0] ? ws.data.queue[0].w : null;
+    ws.data.fb = { ok: true, msg: `Correcte! ${item.w} pertany al grup de síl·labes ${typeLabel(zone).toLowerCase()}s.` };
+    speakWord(item.w);
+    awardPoints(10);
+  } else {
+    ws.data.fb = { ok: false, msg: `${item.w} no és d'aquesta categoria. Fixa't en l'estructura de les seves síl·labes.` };
+  }
+  renderWorkspace();
+}
+
+/* 7. TALLER D'ORTOGRAFIA I GRAFIES ESPECIALS */
+function renderOrtografia(stage) {
+  if (!ws.data.list) {
+    ws.data.list = shuffle(ORTO_ITEMS).slice(0, Math.min(ORTO_ITEMS.length, appState.sessionCount));
+    ws.items = ws.data.list;
+  }
+  if (ws.idx >= ws.items.length) {
+    renderDoneScreen(stage, `Has dominat els accents, les dièresis i els dígrafs especials!`);
+    return;
+  }
+  const current = ws.data.list[ws.idx];
+  ws.currentPrompt = current.w;
+  if (ws.data.oIdx !== ws.idx) {
+    ws.data.oIdx = ws.idx;
+    ws.data.answered = false;
+    ws.data.fb = null;
+  }
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Ortografia ${ws.idx + 1} de ${ws.items.length}</span>
+        <h2>Completa la grafia especial correcta</h2>
+      </div>
+      <span class="badge grape">${current.tip}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-md); padding:var(--space-md) 0;">
+      <div class="pic-frame"><span class="pic-emoji">${current.e}</span></div>
+      <div style="font-size:2.4rem; font-weight:900; letter-spacing:0.06em;">${ws.data.answered ? current.w : current.prompt}</div>
+    </div>
+    <div class="match-grid">
+      ${current.options.map(opt => `
+        <button type="button" class="choice-card ${ws.data.answered && opt === current.ans ? `matched` : ``}" ${ws.data.answered ? `disabled` : ``} onclick="pickOrto('${opt}')">${opt}</button>
+      `).join(``)}
+    </div>
+    ${ws.data.fb ? `<div class="feedback-banner ${ws.data.fb.ok ? `ok` : `err`}">${ws.data.fb.msg}</div>` : ``}
+    ${ws.data.answered ? `<div style="display:flex; justify-content:flex-end;"><button type="button" class="btn btn-primary" onclick="nextOrto()">Següent repte</button></div>` : ``}
+  `;
+}
+
+function pickOrto(opt) {
+  const current = ws.data.list[ws.idx];
+  if (opt === current.ans) {
+    ws.data.answered = true;
+    ws.data.fb = { ok: true, msg: `Brillant! ${current.w} s'escriu amb ${current.ans}.` };
+    speakWord(current.w);
+    awardPoints(12);
+  } else {
+    ws.data.fb = { ok: false, msg: `Amb "${opt}" no és correcte. Torna-ho a intentar!` };
+  }
+  renderWorkspace();
+}
+function nextOrto() {
+  ws.idx++;
+  renderWorkspace();
+}
+
+/* 8. COMPTADOR I DIVISOR DE SÍL·LABES */
+function renderSilabes(stage) {
+  if (ws.idx >= ws.items.length) {
+    renderDoneScreen(stage, `Has comptat i separat totes les síl·labes correctament.`);
+    return;
+  }
+  const current = ws.items[ws.idx];
+  ws.currentPrompt = current.w;
+  const cleanWord = current.w.replace(/·/g, ``);
+  const targetCuts = [];
+  let acc = 0;
+  for (let i = 0; i < current.s.length - 1; i++) {
+    acc += current.s[i].length;
+    targetCuts.push(acc);
+  }
+
+  if (ws.data.sIdx !== ws.idx) {
+    ws.data.sIdx = ws.idx;
+    ws.data.cuts = [];
+    ws.data.countPick = null;
+    ws.data.done = false;
+    ws.data.fb = null;
+    ws.data.targetCuts = targetCuts;
+  }
+
+  const chars = cleanWord.split(``);
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Divisió sil·làbica ${ws.idx + 1} de ${ws.items.length}</span>
+        <h2>Marca els talls entre síl·labes i tria quantes n'hi ha</h2>
+      </div>
+      <button type="button" class="btn btn-quiet" onclick="speakWord('${current.w}')"><i data-lucide="volume-2"></i> Escoltar cops de veu</button>
+    </div>
+    <div style="display:flex; justify-content:center;">
+      <div class="pic-frame sm"><span class="pic-emoji">${current.e}</span></div>
+    </div>
+    <div class="syl-builder">
+      ${chars.map((ch, idx) => `
+        <span class="syl-char">${ch}</span>
+        ${idx < chars.length - 1 ? `<button type="button" class="cut-btn ${ws.data.cuts.includes(idx + 1) ? `active` : ``}" onclick="toggleSylCut(${idx + 1})" aria-label="Separar aquí">|</button>` : ``}
+      `).join(``)}
+    </div>
+    <div style="text-align:center;">
+      <span class="kicker">Quantes síl·labes té?</span>
+      <div class="chip-row" style="justify-content:center;">
+        ${[1, 2, 3, 4, 5].map(n => `<button type="button" class="chip ${ws.data.countPick === n ? `active` : ``}" onclick="pickSylCount(${n})">${n} ${n === 1 ? `síl·laba` : `síl·labes`}</button>`).join(``)}
+      </div>
+    </div>
+    ${ws.data.fb ? `<div class="feedback-banner ${ws.data.fb.ok ? `ok` : `err`}">${ws.data.fb.msg}</div>` : ``}
+    <div style="display:flex; justify-content:flex-end;">
+      ${ws.data.done ? `<button type="button" class="btn btn-primary" onclick="nextSilaba()">Següent paraula</button>` :
+        `<button type="button" class="btn btn-primary" onclick="checkSilaba()">Comprovar divisió</button>`}
+    </div>
+  `;
+}
+
+function toggleSylCut(pos) {
+  if (ws.data.done) return;
+  if (ws.data.cuts.includes(pos)) ws.data.cuts = ws.data.cuts.filter(x => x !== pos);
+  else ws.data.cuts.push(pos);
+  ws.data.cuts.sort((a, b) => a - b);
+  renderWorkspace();
+}
+function pickSylCount(n) {
+  if (ws.data.done) return;
+  ws.data.countPick = n;
+  renderWorkspace();
+}
+function checkSilaba() {
+  const current = ws.items[ws.idx];
+  const expectedCount = current.s.length;
+  const cutsOk = JSON.stringify(ws.data.cuts) === JSON.stringify(ws.data.targetCuts);
+  const countOk = ws.data.countPick === expectedCount;
+  if (cutsOk && countOk) {
+    ws.data.done = true;
+    ws.data.fb = { ok: true, msg: `Perfecte! ${current.s.join(` - `)} (${expectedCount} síl·labes).` };
+    speakWord(current.w);
+    awardPoints(14);
+  } else {
+    ws.data.fb = { ok: false, msg: `Revisa els talls i el comptador (${expectedCount === 1 ? `aquesta paraula no es parteix` : `fixa't en els cops de veu`}).` };
+  }
+  renderWorkspace();
+}
+function nextSilaba() {
+  ws.idx++;
+  ws.data = {};
+  renderWorkspace();
+}
+
+/* 9. SOPA DE LLETRES AMB IMATGES PISTA */
+function buildWordSearch(targets) {
+  const size = 9;
+  const grid = Array.from({ length: size }, () => Array(size).fill(``));
+  const placed = [];
+  const dirs = [[0, 1], [1, 0]];
+
+  targets.forEach(item => {
+    const clean = item.w.replace(/·/g, ``);
+    if (clean.length > size) return;
+    for (let attempt = 0; attempt < 60; attempt++) {
+      const dir = dirs[Math.floor(Math.random() * dirs.length)];
+      const r0 = Math.floor(Math.random() * (dir[0] === 1 ? size - clean.length + 1 : size));
+      const c0 = Math.floor(Math.random() * (dir[1] === 1 ? size - clean.length + 1 : size));
+      let fits = true;
+      const coords = [];
+      for (let k = 0; k < clean.length; k++) {
+        const rr = r0 + dir[0] * k;
+        const cc = c0 + dir[1] * k;
+        if (grid[rr][cc] !== `` && grid[rr][cc] !== clean[k]) {
+          fits = false;
+          break;
+        }
+        coords.push(`${rr}-${cc}`);
+      }
+      if (fits) {
+        for (let k = 0; k < clean.length; k++) {
+          const rr = r0 + dir[0] * k;
+          const cc = c0 + dir[1] * k;
+          grid[rr][cc] = clean[k];
+        }
+        placed.push({ item, clean, coords });
+        break;
+      }
+    }
+  });
+
+  const letters = `ABCÇDEFGHIJKLMNOPQRSTUVWXYZ`;
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (grid[r][c] === ``) grid[r][c] = letters[Math.floor(Math.random() * letters.length)];
+    }
+  }
+  return { size, grid, placed };
+}
+
+function renderSopa(stage) {
+  if (!ws.data.puzzle) {
+    const candidates = ws.items.filter(x => x.w.replace(/·/g, ``).length <= 8).slice(0, 5);
+    ws.data.puzzle = buildWordSearch(candidates.length > 0 ? candidates : WORDS.slice(0, 4));
+    ws.data.picked = [];
+    ws.data.foundWords = [];
+    ws.data.foundCells = [];
+    ws.items = ws.data.puzzle.placed.map(p => p.item);
+  }
+  ws.idx = ws.data.foundWords.length;
+  updateScoreUI();
+
+  if (ws.data.foundWords.length === ws.data.puzzle.placed.length && ws.data.puzzle.placed.length > 0) {
+    renderDoneScreen(stage, `Has localitzat totes les paraules amagades a la sopa de lletres.`);
+    return;
+  }
+
+  const puz = ws.data.puzzle;
+  stage.innerHTML = `
+    <div>
+      <span class="kicker">Sopa de lletres · ${ws.data.foundWords.length} / ${puz.placed.length} trobades</span>
+      <h2>Clica les lletres de cada paraula seguint les imatges pista</h2>
+    </div>
+    <div class="ws-layout">
+      <div class="ws-grid" style="grid-template-columns: repeat(${puz.size}, auto);">
+        ${puz.grid.map((row, r) => row.map((ch, c) => {
+          const key = `${r}-${c}`;
+          const isFound = ws.data.foundCells.includes(key);
+          const isPicked = ws.data.picked.includes(key);
+          return `<button type="button" class="ws-cell ${isFound ? `found` : isPicked ? `picked` : ``}" onclick="toggleSopaCell('${key}')">${ch}</button>`;
+        }).join(``)).join(``)}
+      </div>
+      <div class="card" style="box-shadow:var(--shadow-sky);">
+        <span class="kicker">Imatges pista</span>
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+          ${puz.placed.map(p => {
+            const ok = ws.data.foundWords.includes(p.clean);
+            return `<div style="display:flex; align-items:center; justify-content:space-between; padding:var(--space-xs) var(--space-sm); border-radius:var(--rounded); background:${ok ? `var(--positive-container)` : `var(--surface-container)`};">
+              <span style="font-size:1.75rem;">${p.item.e}</span>
+              <span style="font-weight:800;">${ok ? p.item.w : `${p.clean.length} lletres`}</span>
+            </div>`;
+          }).join(``)}
+        </div>
+        <div style="margin-top:var(--space-md); display:flex; gap:var(--space-sm);">
+          <button type="button" class="btn btn-quiet" onclick="clearSopaPick()">Desmarcar</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleSopaCell(key) {
+  if (ws.data.picked.includes(key)) {
+    ws.data.picked = ws.data.picked.filter(k => k !== key);
+  } else {
+    ws.data.picked.push(key);
+  }
+  const pickedSet = new Set(ws.data.picked);
+  const match = ws.data.puzzle.placed.find(p =>
+    !ws.data.foundWords.includes(p.clean) &&
+    p.coords.length === ws.data.picked.length &&
+    p.coords.every(c => pickedSet.has(c))
+  );
+  if (match) {
+    ws.data.foundWords.push(match.clean);
+    ws.data.foundCells.push(...match.coords);
+    ws.data.picked = [];
+    speakWord(match.item.w);
+    awardPoints(15);
+  }
+  renderWorkspace();
+}
+function clearSopaPick() {
+  ws.data.picked = [];
+  renderWorkspace();
+}
+
+/* 10. EL PENJAT */
+function renderPenjat(stage) {
+  if (ws.idx >= ws.items.length) {
+    renderDoneScreen(stage, `Has resolt totes les paraules del penjat!`);
+    return;
+  }
+  const current = ws.items[ws.idx];
+  ws.currentPrompt = current.w;
+  if (ws.data.hIdx !== ws.idx) {
+    ws.data.hIdx = ws.idx;
+    ws.data.used = [];
+    ws.data.misses = 0;
+    ws.data.maxMiss = 6;
+    ws.data.finished = false;
+    ws.data.won = false;
+  }
+
+  const chars = current.w.split(``);
+  const masked = chars.map(ch => (ws.data.used.includes(ch) || ws.data.finished) ? ch : `_`).join(` `);
+  const hearts = Math.max(0, ws.data.maxMiss - ws.data.misses);
+
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">El penjat ${ws.idx + 1} de ${ws.items.length}</span>
+        <h2>Descobreix la paraula lletra a lletra</h2>
+      </div>
+      <span class="badge ${hearts <= 2 ? `` : `good`}">Vides restants: ${hearts} / ${ws.data.maxMiss}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-md);">
+      <div class="pic-frame"><span class="pic-emoji">${current.e}</span></div>
+      <div style="font-size:2.3rem; font-weight:900; letter-spacing:0.18em; font-variant-numeric:tabular-nums;">${masked}</div>
+    </div>
+    <div class="kbd-grid">
+      ${CAT_KEYS.map(k => {
+        const used = ws.data.used.includes(k);
+        const hit = used && chars.includes(k);
+        const miss = used && !chars.includes(k);
+        return `<button type="button" class="kbd-key ${hit ? `hit` : miss ? `miss` : ``}" ${used || ws.data.finished ? `disabled` : ``} onclick="guessPenjat('${k}')">${k}</button>`;
+      }).join(``)}
+    </div>
+    ${ws.data.finished ? `
+      <div class="feedback-banner ${ws.data.won ? `ok` : `err`}">
+        ${ws.data.won ? `Genial! Has descobert ${current.w}.` : `S'han acabat els intents. La paraula era ${current.w}.`}
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" onclick="nextPenjat()">Següent paraula</button>
+      </div>
+    ` : ``}
+  `;
+}
+
+function guessPenjat(k) {
+  const current = ws.items[ws.idx];
+  if (ws.data.finished || ws.data.used.includes(k)) return;
+  ws.data.used.push(k);
+  const chars = current.w.split(``);
+  if (!chars.includes(k)) ws.data.misses++;
+  const allFound = chars.every(ch => ws.data.used.includes(ch));
+  if (allFound) {
+    ws.data.finished = true;
+    ws.data.won = true;
+    speakWord(current.w);
+    awardPoints(15);
+  } else if (ws.data.misses >= ws.data.maxMiss) {
+    ws.data.finished = true;
+    ws.data.won = false;
+  }
+  renderWorkspace();
+}
+function nextPenjat() {
+  ws.idx++;
+  ws.data = {};
+  renderWorkspace();
+}
+
+/* 11. DICTAT AMB SÍNTESI DE VEU */
+function renderDictat(stage) {
+  if (ws.idx >= ws.items.length) {
+    renderDoneScreen(stage, `Has completat tota la sessió de dictat auditiu.`);
+    return;
+  }
+  const current = ws.items[ws.idx];
+  ws.currentPrompt = current.w;
+  if (ws.data.dIdx !== ws.idx) {
+    ws.data.dIdx = ws.idx;
+    ws.data.mode = ws.idx % 2 === 0 ? `triar` : `escriure`;
+    ws.data.val = ``;
+    ws.data.opts = shuffle([current, ...shuffle(WORDS.filter(x => x.w !== current.w)).slice(0, 3)]);
+    ws.data.done = false;
+    ws.data.fb = null;
+    speakWord(current.w);
+  }
+  stage.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+      <div>
+        <span class="kicker">Dictat ${ws.idx + 1} de ${ws.items.length}</span>
+        <h2>${ws.data.mode === `triar` ? `Escolta la paraula i tria la imatge correcta` : `Escolta la paraula i escriu-la`}</h2>
+      </div>
+      <div class="chip-row">
+        <button type="button" class="chip ${ws.data.mode === `triar` ? `active` : ``}" onclick="setDictatMode('triar')">Mode imatge</button>
+        <button type="button" class="chip ${ws.data.mode === `escriure` ? `active` : ``}" onclick="setDictatMode('escriure')">Mode escriptura</button>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:center; padding:var(--space-md) 0;">
+      <button type="button" class="btn btn-primary" style="padding:var(--space-md) var(--space-xl);" onclick="speakWord('${current.w}')">
+        <i data-lucide="volume-2"></i> Tornar a escoltar la paraula
+      </button>
+    </div>
+    ${ws.data.mode === `triar` ? `
+      <div class="match-grid">
+        ${ws.data.opts.map(o => `
+          <button type="button" class="choice-card ${ws.data.done && o.w === current.w ? `matched` : ``}" ${ws.data.done ? `disabled` : ``} onclick="pickDictatImg('${o.w}')">
+            <span style="font-size:3rem;">${o.e}</span>
+          </button>
+        `).join(``)}
+      </div>
+    ` : `
+      <div style="max-width:440px; width:100%; margin:0 auto;">
+        <label class="field-label" for="dictat-inp">Escriu el que has sentit</label>
+        <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-xs); align-items:end;">
+          <input id="dictat-inp" class="pill-input" type="text" value="${ws.data.val}" oninput="ws.data.val = this.value" onkeydown="if(event.key==='Enter') checkDictatWrite()" ${ws.data.done ? `disabled` : ``}>
+          <button type="button" class="btn btn-primary" onclick="checkDictatWrite()" ${ws.data.done ? `disabled` : ``}>Comprovar</button>
+        </div>
+      </div>
+    `}
+    ${ws.data.fb ? `<div class="feedback-banner ${ws.data.fb.ok ? `ok` : `err`}">${ws.data.fb.msg}</div>` : ``}
+    ${ws.data.done ? `<div style="display:flex; justify-content:flex-end;"><button type="button" class="btn btn-primary" onclick="nextDictat()">Següent dictat</button></div>` : ``}
+  `;
+}
+
+function setDictatMode(m) {
+  ws.data.mode = m;
+  renderWorkspace();
+}
+function pickDictatImg(w) {
+  const current = ws.items[ws.idx];
+  if (w === current.w) {
+    ws.data.done = true;
+    ws.data.fb = { ok: true, msg: `Molt bé! La imatge correspon a ${current.w}.` };
+    awardPoints(12);
+  } else {
+    ws.data.fb = { ok: false, msg: `Aquesta imatge és ${w}. Escolta-ho de nou!` };
+  }
+  renderWorkspace();
+}
+function checkDictatWrite() {
+  const current = ws.items[ws.idx];
+  const clean = (ws.data.val || ``).trim().toUpperCase();
+  if (!clean) return;
+  if (clean === current.w) {
+    ws.data.done = true;
+    ws.data.fb = { ok: true, msg: `Correcte! ${current.w} ${current.e}` };
+    awardPoints(15);
+  } else {
+    ws.data.fb = { ok: false, msg: `Has escrit "${clean}". Torna a escoltar la paraula!` };
+  }
+  renderWorkspace();
+}
+function nextDictat() {
+  ws.idx++;
+  ws.data = {};
+  renderWorkspace();
+}
+
+/* 12. MODE AVENTURA PROGRESSIU */
+function renderAventura(stage) {
+  if (ws.data.playingStage !== undefined && ws.data.playingStage !== null) {
+    const bIdx = ws.data.playingStage;
+    const block = BLOCKS[bIdx];
+    const items = ws.data.stageItems;
+    const step = ws.data.stageStep;
+    ws.items = items;
+    ws.idx = step;
+    updateScoreUI();
+
+    if (step >= items.length) {
+      if (!appState.completedBlocks.includes(block.id)) appState.completedBlocks.push(block.id);
+      if (bIdx === appState.unlockedBlockIndex && appState.unlockedBlockIndex < BLOCKS.length - 1) {
+        appState.unlockedBlockIndex++;
+      }
+      saveState();
+      ws.data.playingStage = null;
+      renderWorkspace();
+      return;
+    }
+
+    const current = items[step];
+    ws.currentPrompt = current.w;
+    if (!ws.data.stageOpts || ws.data.optStep !== step) {
+      ws.data.stageOpts = shuffle([current, ...shuffle(WORDS.filter(x => x.w !== current.w)).slice(0, 3)]);
+      ws.data.optStep = step;
+      ws.data.stageFb = null;
+    }
+
+    stage.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+        <div>
+          <span class="kicker">Aventura · ${block.name} (${step + 1} / ${items.length})</span>
+          <h2>Supera el repte per desbloquejar el següent bloc</h2>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="exitAventuraStage()">Tornar al mapa</button>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:var(--space-sm);">
+        <div class="pic-frame"><span class="pic-emoji">${current.e}</span></div>
+        <button type="button" class="btn btn-quiet" onclick="speakWord('${current.w}')"><i data-lucide="volume-2"></i> Escoltar pista</button>
+      </div>
+      <div class="match-grid">
+        ${ws.data.stageOpts.map(o => `<button type="button" class="choice-card" onclick="pickAventuraAns('${o.w}')">${o.w}</button>`).join(``)}
+      </div>
+      ${ws.data.stageFb ? `<div class="feedback-banner err">${ws.data.stageFb}</div>` : ``}
+    `;
+    return;
+  }
+
+  ws.items = BLOCKS;
+  ws.idx = appState.completedBlocks.length;
+  updateScoreUI();
+
+  stage.innerHTML = `
+    <div>
+      <span class="kicker">Mode aventura · Progrés per etapes</span>
+      <h2>Desbloqueja tots els blocs des de Fàcil 1 fins a Difícil 3</h2>
+      <p style="color:var(--on-surface-variant); margin:var(--space-xs) 0 0 0;">Supera 5 paraules de cada bloc per obrir la següent etapa del recorregut.</p>
+    </div>
+    <div class="adv-path">
+      ${BLOCKS.map((b, i) => {
+        const unlocked = i <= appState.unlockedBlockIndex;
+        const done = appState.completedBlocks.includes(b.id);
+        return `
+          <div class="adv-node ${done ? `completed` : unlocked ? `unlocked` : ``}">
+            <span class="kicker">Etapa ${i + 1}</span>
+            <h3>${b.name}</h3>
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">${b.sub}</span>
+            <div style="margin-top:auto; padding-top:var(--space-sm);">
+              ${unlocked ? `<button type="button" class="btn ${done ? `btn-secondary` : `btn-primary`}" style="width:100%;" onclick="startAventuraStage(${i})">${done ? `Repetir` : `Jugar etapa`}</button>` :
+                `<span class="badge">Bloquejat</span>`}
+            </div>
+          </div>
+        `;
+      }).join(``)}
+    </div>
+  `;
+}
+
+function startAventuraStage(bIdx) {
+  const block = BLOCKS[bIdx];
+  ws.data.playingStage = bIdx;
+  ws.data.stageItems = shuffle(WORDS.filter(x => x.b === block.id)).slice(0, 5);
+  ws.data.stageStep = 0;
+  ws.data.stageFb = null;
+  renderWorkspace();
+}
+function exitAventuraStage() {
+  ws.data.playingStage = null;
+  renderWorkspace();
+}
+function pickAventuraAns(w) {
+  const current = ws.data.stageItems[ws.data.stageStep];
+  if (w === current.w) {
+    speakWord(current.w);
+    awardPoints(15);
+    ws.data.stageStep++;
+    ws.data.stageFb = null;
+  } else {
+    ws.data.stageFb = `No és ${w}. Torna-ho a provar!`;
+  }
+  renderWorkspace();
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign(appState, saved);
+      }
+    } catch (e) {}
+  }
+
+  const selFilter = document.getElementById(`syllable-filter`);
+  if (selFilter) selFilter.value = appState.syllableFilter;
+  const selCount = document.getElementById(`session-count`);
+  if (selCount) selCount.value = String(appState.sessionCount);
+
+  renderConfig();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
