@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="canopy">
+  <title>Cançoner Visual Interactiu — Imatges i Reproductor de So</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Canopy: Page and surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared tokens */
+      --positive: #2f6b45;
+      --warning: #9a5b13;
+      --focus: #366948;
+
+      /* Type scale: Dashboard / Data Explorer */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Header & top metrics */
+    .hero-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.78rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Almanac / Song Index Strip (Canopy signature #2) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .season-cell:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .strip-legend {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: var(--space-xs);
+      vertical-align: middle;
+    }
+    .legend-dot.is-peak { background: var(--primary); }
+    .legend-dot.is-prep { background: var(--tertiary-container); }
+    .legend-dot.is-base { background: var(--surface-container-high); }
+
+    /* Pale-leaf Highlight Card (Canopy signature #1 — ONLY ONE on the page) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .spotlight-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .spotlight-media {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .spotlight-img-wrap {
+      width: 100%;
+      min-height: 240px;
+      max-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: calc(var(--rounded) - 4px);
+      background: var(--background);
+    }
+    .spotlight-img-wrap img {
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .spotlight-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--border-soft);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+    .spotlight-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .spotlight-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .spotlight-header h2 {
+      color: var(--on-primary-container);
+    }
+    .spotlight-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      opacity: 0.85;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-leaf-ghost {
+      background: var(--background);
+      color: var(--on-primary-container);
+    }
+    .btn-leaf-ghost:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+
+    /* Spotlight Player Box */
+    .player-surface {
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border: var(--border-soft);
+    }
+    .transport-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .scrubber-wrap {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+    .time-readout {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .audio-source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .audio-source-badge.is-custom {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Inline Editor inside Spotlight */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group.is-full {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+    .inline-status {
+      font-size: 0.8125rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+    .inline-status.is-error {
+      color: var(--error);
+    }
+
+    /* Filter & Global Studio Toolbar */
+    .toolbar-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .pill-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pill-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .toolbar-actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Song Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .song-card-wrap {
+      container-type: inline-size;
+    }
+    .song-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), outline-color var(--dur-micro) var(--ease-out);
+      height: 100%;
+      outline: 2px solid transparent;
+    }
+    .song-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .song-card.is-active-card {
+      outline: 2px solid var(--primary);
+    }
+    .song-card.is-hidden {
+      display: none;
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .card-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .card-filename {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+    }
+    .card-image-frame {
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .card-image-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .card-image-frame:hover img {
+      transform: scale(1.02);
+    }
+    .card-notes {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      min-height: 1.3em;
+    }
+    .card-player {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: auto;
+    }
+    .card-player-top {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .card-audio-native {
+      width: 100%;
+      height: 36px;
+      margin-top: var(--space-xs);
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .file-upload-label:hover {
+      background: var(--surface-container-high);
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Animated wave indicator */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      width: 16px;
+      color: var(--primary);
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: height var(--dur-micro) var(--ease-out);
+    }
+    .is-playing .eq-bar:nth-child(1) { animation: eqBounce 520ms infinite alternate ease-in-out; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqBounce 420ms 120ms infinite alternate ease-in-out; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqBounce 600ms 60ms infinite alternate ease-in-out; }
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .empty-state.is-visible {
+      display: flex;
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container & Responsive rules */
+    @container (max-width: 300px) {
+      .card-actions { flex-direction: column; align-items: stretch; }
+    }
+
+    @media (max-width: 960px) {
+      .hero-header { grid-template-columns: 1fr; }
+      .spotlight-panel { grid-template-columns: 1fr; }
+      .toolbar-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .kpi-strip { grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); }
+      .toolbar-panel { grid-template-columns: 1fr; }
+      .editor-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="hero-header">
+      <div>
+        <p class="kicker">Cançoner visual interactiu · 14 làmines</p>
+        <h1>Imatges de les cançons i reproductor de so</h1>
+        <p class="lede">Explora totes les imatges del cançoner amb un reproductor d’àudio i arxiu <code>.wav</code> propi per a cada làmina. Pots escoltar les melodies d’acompanyament, descarregar cada pista o carregar els teus propis arxius de so i posar títol a les làmines sense nom.</p>
+      </div>
+      <div class="kpi-strip" aria-label="Resum del cançoner">
+        <div class="kpi-tile">
+          <span class="mono-label">Làmines</span>
+          <span class="kpi-value" id="kpi-total">14</span>
+          <span class="kpi-caption">Imatges originals</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Escoltades</span>
+          <span class="kpi-value" id="kpi-played">0</span>
+          <span class="kpi-caption">Pistes reproduïdes</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="mono-label">Àudio propi</span>
+          <span class="kpi-value" id="kpi-custom">0</span>
+          <span class="kpi-caption">Arxius carregats</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canopy Track Sequence Strip -->
+    <section class="season-strip" aria-label="Índex seqüencial de pistes">
+      <div style="display:flex; align-items:center; gap: var(--space-sm); flex-wrap:wrap;">
+        <span class="mono-label">Seqüència del cançoner</span>
+        <div class="season-cells" id="track-strip"></div>
+      </div>
+      <div class="strip-legend">
+        <span><span class="legend-dot is-peak"></span>Activa</span>
+        <span><span class="legend-dot is-prep"></span>Editada / Àudio propi</span>
+        <span><span class="legend-dot is-base"></span>Per defecte</span>
+      </div>
+    </section>
+
+    <!-- Featured Pale-Leaf Highlight Card: Spotlight Inspector & Master Player -->
+    <section class="card is-leaf-highlight" id="spotlight-section" aria-label="Visor ampliat i reproductor principal">
+      <div class="spotlight-panel">
+        <div class="spotlight-media">
+          <div class="spotlight-img-wrap">
+            <img id="spotlight-img" src="[SOURCE_IMAGE_14]" alt="La castanyera (lacastanyera.jpg)">
+          </div>
+          <div class="spotlight-meta-bar">
+            <span id="spotlight-file">lacastanyera.jpg</span>
+            <span id="spotlight-dims">800 × 568 px</span>
+          </div>
+        </div>
+
+        <div class="spotlight-controls">
+          <div class="spotlight-header">
+            <div>
+              <div class="spotlight-kicker" id="spotlight-kicker">Pista 01 · Títol identificat</div>
+              <h2 id="spotlight-title">La castanyera</h2>
+            </div>
+            <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
+              <button type="button" class="btn btn-leaf-ghost btn-compact" onclick="stepTrack(-1)" aria-label="Cançó anterior">← Anterior</button>
+              <button type="button" class="btn btn-leaf-ghost btn-compact" onclick="stepTrack(1)" aria-label="Cançó següent">Següent →</button>
+            </div>
+          </div>
+
+          <div class="player-surface">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: var(--space-xs);">
+              <span class="audio-source-badge" id="spotlight-source-badge">Síntesi musical · Arxiu .wav llest</span>
+              <label style="display:inline-flex; align-items:center; gap: var(--space-xs); font-size:0.8125rem; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="auto-advance-toggle" onchange="toggleAutoAdvance(this.checked)">
+                Reproduir tot seguit
+              </label>
+            </div>
+
+            <div class="transport-row">
+              <button type="button" class="btn btn-primary btn-icon" id="spotlight-play-btn" onclick="togglePlayCurrent()" aria-label="Reproduir o pausar cançó seleccionada">
+                <svg id="spotlight-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="spotlight-scrubber">Progrés de reproducció</label>
+                <input type="range" id="spotlight-scrubber" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekActiveSong(this.value)">
+                <div class="time-readout">
+                  <span id="spotlight-time-current">0:00</span>
+                  <span id="spotlight-time-total">0:16</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadActiveWav()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Descarregar .wav
+              </button>
+            </div>
+          </div>
+
+          <div class="editor-grid">
+            <div class="field-group">
+              <label class="field-label" for="edit-title-input">Nom de la cançó</label>
+              <input type="text" id="edit-title-input" class="text-input" placeholder="Escriu el títol de la cançó…" oninput="updateActiveMetadata()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="edit-pattern-select">Melodia d’acompanyament</label>
+              <select id="edit-pattern-select" class="select-input" onchange="changeActivePattern(this.value)">
+                <option value="0">Motiu 01 · Tardor càlida (3/4)</option>
+                <option value="1">Motiu 02 · Marxa saltironada (2/4)</option>
+                <option value="2">Motiu 03 · Pentatònica alegre (4/4)</option>
+                <option value="3">Motiu 04 · Dansa juganera (4/4)</option>
+                <option value="4">Motiu 05 · Bressol suau (3/4)</option>
+                <option value="5">Motiu 06 · Jocs de mans (2/4)</option>
+                <option value="6">Motiu 07 · Ronda de sol (4/4)</option>
+                <option value="7">Motiu 08 · Pas lleuger (2/4)</option>
+                <option value="8">Motiu 09 · Balada popular (3/4)</option>
+                <option value="9">Motiu 10 · Eco escolar (4/4)</option>
+                <option value="10">Motiu 11 · Passeig de tarda (4/4)</option>
+                <option value="11">Motiu 12 · Arpegi clar (3/4)</option>
+                <option value="12">Motiu 13 · Salt d’estiu (2/4)</option>
+                <option value="13">Motiu 14 · Cor final (4/4)</option>
+              </select>
+            </div>
+            <div class="field-group is-full">
+              <label class="field-label" for="edit-notes-input">Lletra o notes de la làmina</label>
+              <input type="text" id="edit-notes-input" class="text-input" placeholder="Afegeix l’inici de la lletra o indicacions per a l’aula…" oninput="updateActiveMetadata()">
+            </div>
+            <div class="field-group is-full" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: var(--space-sm);">
+              <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap; align-items:center;">
+                <label class="file-upload-label" for="spotlight-file-upload">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  Carregar arxiu de so propi
+                </label>
+                <input type="file" id="spotlight-file-upload" class="visually-hidden" accept="audio/*" onchange="handleSpotlightAudioUpload(this)">
+                <button type="button" class="btn btn-secondary btn-compact" id="spotlight-revert-audio-btn" onclick="revertActiveAudio()" style="display:none;">Tornar a la síntesi</button>
+              </div>
+              <span class="inline-status" id="save-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Global Synthesis Studio Toolbar -->
+    <section class="toolbar-panel" aria-label="Filtres i configuració de so">
+      <div class="field-group">
+        <label class="field-label" for="search-input">Cercar cançó o arxiu</label>
+        <input type="search" id="search-input" class="text-input" placeholder="Ex: castanyera, Capture_4, verd…" oninput="applyFilters()">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="instrument-select">Timbre dels reproductors</label>
+        <select id="instrument-select" class="select-input" onchange="changeGlobalInstrument(this.value)">
+          <option value="xylophone">Xilòfon de fusta</option>
+          <option value="piano">Piano suau</option>
+          <option value="flute">Flauta dolça</option>
+          <option value="bells">Campanetes</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="tempo-select">Velocitat (Tempo)</label>
+        <select id="tempo-select" class="select-input" onchange="changeGlobalTempo(this.value)">
+          <option value="84">Lent · 84 BPM</option>
+          <option value="108" selected>Normal · 108 BPM</option>
+          <option value="132">Alegre · 132 BPM</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-secondary" id="reset-edits-btn" onclick="handleResetEdits(this)">Restablir canvis</button>
+    </section>
+
+    <div class="toolbar-actions-row">
+      <div class="filter-pills" role="group" aria-label="Filtrar per estat de la làmina">
+        <button type="button" class="pill-btn is-active" id="filter-all" onclick="setFilter('all')">Totes (14)</button>
+        <button type="button" class="pill-btn" id="filter-named" onclick="setFilter('named')">Amb títol identificat (3)</button>
+        <button type="button" class="pill-btn" id="filter-capture" onclick="setFilter('capture')">Làmines Capture (11)</button>
+        <button type="button" class="pill-btn" id="filter-custom" onclick="setFilter('custom')">Àudio propi (<span id="filter-custom-count">0</span>)</button>
+      </div>
+      <span class="mono-label" id="visible-count-label">Mostrant 14 de 14 cançons</span>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state">
+      <h3>Cap cançó coincideix amb el filtre</h3>
+      <p class="lede">Prova d’esborrar el text de cerca o selecciona «Totes (14)» per tornar a veure totes les làmines i els seus reproductors.</p>
+      <button type="button" class="btn btn-primary" onclick="clearAllFilters()">Mostrar totes les cançons</button>
+    </div>
+
+    <!-- Adaptive Grid of All 14 Songs (each with literal [SOURCE_IMAGE_N] and dedicated <audio>) -->
+    <main class="card-grid" id="songs-grid" aria-label="Llista completa de cançons i reproductors">
+
+      <!-- 1. lacastanyera.jpg [SOURCE_IMAGE_14] -->
+      <div class="song-card-wrap" data-song-id="1">
+        <article class="song-card is-active-card" id="card-1">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 01 · Tradicional</span>
+              <h3 id="card-title-1">La castanyera</h3>
+              <span class="card-filename">lacastanyera.jpg · 800 × 568 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(1, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(1, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar La castanyera" onkeydown="handleCardKey(event, 1)">
+            <img id="song-img-1" src="[SOURCE_IMAGE_14]" alt="Làmina de la cançó La castanyera (lacastanyera.jpg)">
+          </div>
+          <p class="card-notes" id="card-notes-1">Cançó popular de tardor · Melodia d’acompanyament inclosa</p>
+          <div class="card-player" id="card-player-1">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-1" onclick="togglePlaySong(1)" aria-label="Reproduir o pausar La castanyera">
+                <svg id="play-icon-1" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-1">Progrés La castanyera</label>
+                <input type="range" id="seek-1" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(1, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-1">0:00</span>
+                  <span id="time-tot-1">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-1" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-1" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(1)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-1">Carregar so</label>
+              <input type="file" id="upload-1" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(1, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2. escarbatbumbum.jpg [SOURCE_IMAGE_13] -->
+      <div class="song-card-wrap" data-song-id="2">
+        <article class="song-card" id="card-2">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 02 · Tradicional</span>
+              <h3 id="card-title-2">L’escarbat bum-bum</h3>
+              <span class="card-filename">escarbatbumbum.jpg · 800 × 563 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(2, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(2, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar L'escarbat bum-bum" onkeydown="handleCardKey(event, 2)">
+            <img id="song-img-2" src="[SOURCE_IMAGE_13]" alt="Làmina de la cançó L'escarbat bum-bum (escarbatbumbum.jpg)">
+          </div>
+          <p class="card-notes" id="card-notes-2">Cançó popular rítmica · Melodia d’acompanyament inclosa</p>
+          <div class="card-player" id="card-player-2">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-2" onclick="togglePlaySong(2)" aria-label="Reproduir o pausar L'escarbat bum-bum">
+                <svg id="play-icon-2" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-2">Progrés L'escarbat bum-bum</label>
+                <input type="range" id="seek-2" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(2, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-2">0:00</span>
+                  <span id="time-tot-2">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-2" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-2" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(2)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-2">Carregar so</label>
+              <input type="file" id="upload-2" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(2, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. colorverd.jpg [SOURCE_IMAGE_12] -->
+      <div class="song-card-wrap" data-song-id="3">
+        <article class="song-card" id="card-3">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 03 · Identificada</span>
+              <h3 id="card-title-3">El color verd</h3>
+              <span class="card-filename">colorverd.jpg · 800 × 562 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(3, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(3, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar El color verd" onkeydown="handleCardKey(event, 3)">
+            <img id="song-img-3" src="[SOURCE_IMAGE_12]" alt="Làmina de la cançó El color verd (colorverd.jpg)">
+          </div>
+          <p class="card-notes" id="card-notes-3">Làmina «El color verd» · Melodia infantil sintetitzada</p>
+          <div class="card-player" id="card-player-3">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-3" onclick="togglePlaySong(3)" aria-label="Reproduir o pausar El color verd">
+                <svg id="play-icon-3" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-3">Progrés El color verd</label>
+                <input type="range" id="seek-3" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(3, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-3">0:00</span>
+                  <span id="time-tot-3">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-3" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-3" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(3)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-3">Carregar so</label>
+              <input type="file" id="upload-3" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(3, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 4. Capture.jpg [SOURCE_IMAGE_1] -->
+      <div class="song-card-wrap" data-song-id="4">
+        <article class="song-card" id="card-4">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 04 · Capture</span>
+              <h3 id="card-title-4">Cançó 04 (Capture.jpg)</h3>
+              <span class="card-filename">Capture.jpg · 620 × 437 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(4, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(4, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture.jpg" onkeydown="handleCardKey(event, 4)">
+            <img id="song-img-4" src="[SOURCE_IMAGE_1]" alt="Làmina de cançó Capture.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-4">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-4">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-4" onclick="togglePlaySong(4)" aria-label="Reproduir o pausar Cançó 04">
+                <svg id="play-icon-4" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-4">Progrés Cançó 04</label>
+                <input type="range" id="seek-4" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(4, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-4">0:00</span>
+                  <span id="time-tot-4">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-4" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-4" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(4)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-4">Carregar so</label>
+              <input type="file" id="upload-4" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(4, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 5. Capture_2.jpg [SOURCE_IMAGE_4] -->
+      <div class="song-card-wrap" data-song-id="5">
+        <article class="song-card" id="card-5">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 05 · Capture</span>
+              <h3 id="card-title-5">Cançó 05 (Capture_2.jpg)</h3>
+              <span class="card-filename">Capture_2.jpg · 720 × 500 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(5, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(5, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_2.jpg" onkeydown="handleCardKey(event, 5)">
+            <img id="song-img-5" src="[SOURCE_IMAGE_4]" alt="Làmina de cançó Capture_2.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-5">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-5">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-5" onclick="togglePlaySong(5)" aria-label="Reproduir o pausar Cançó 05">
+                <svg id="play-icon-5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-5">Progrés Cançó 05</label>
+                <input type="range" id="seek-5" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(5, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-5">0:00</span>
+                  <span id="time-tot-5">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-5" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-5" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(5)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-5">Carregar so</label>
+              <input type="file" id="upload-5" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(5, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 6. Capture_3.jpg [SOURCE_IMAGE_5] -->
+      <div class="song-card-wrap" data-song-id="6">
+        <article class="song-card" id="card-6">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 06 · Capture</span>
+              <h3 id="card-title-6">Cançó 06 (Capture_3.jpg)</h3>
+              <span class="card-filename">Capture_3.jpg · 800 × 535 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(6, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(6, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_3.jpg" onkeydown="handleCardKey(event, 6)">
+            <img id="song-img-6" src="[SOURCE_IMAGE_5]" alt="Làmina de cançó Capture_3.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-6">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-6">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-6" onclick="togglePlaySong(6)" aria-label="Reproduir o pausar Cançó 06">
+                <svg id="play-icon-6" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-6">Progrés Cançó 06</label>
+                <input type="range" id="seek-6" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(6, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-6">0:00</span>
+                  <span id="time-tot-6">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-6" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-6" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(6)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-6">Carregar so</label>
+              <input type="file" id="upload-6" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(6, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 7. Capture_4.jpg [SOURCE_IMAGE_6] -->
+      <div class="song-card-wrap" data-song-id="7">
+        <article class="song-card" id="card-7">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 07 · Capture</span>
+              <h3 id="card-title-7">Cançó 07 (Capture_4.jpg)</h3>
+              <span class="card-filename">Capture_4.jpg · 800 × 561 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(7, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(7, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_4.jpg" onkeydown="handleCardKey(event, 7)">
+            <img id="song-img-7" src="[SOURCE_IMAGE_6]" alt="Làmina de cançó Capture_4.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-7">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-7">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-7" onclick="togglePlaySong(7)" aria-label="Reproduir o pausar Cançó 07">
+                <svg id="play-icon-7" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-7">Progrés Cançó 07</label>
+                <input type="range" id="seek-7" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(7, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-7">0:00</span>
+                  <span id="time-tot-7">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-7" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-7" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(7)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-7">Carregar so</label>
+              <input type="file" id="upload-7" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(7, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 8. Capture_5.jpg [SOURCE_IMAGE_7] -->
+      <div class="song-card-wrap" data-song-id="8">
+        <article class="song-card" id="card-8">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 08 · Capture</span>
+              <h3 id="card-title-8">Cançó 08 (Capture_5.jpg)</h3>
+              <span class="card-filename">Capture_5.jpg · 800 × 524 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(8, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(8, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_5.jpg" onkeydown="handleCardKey(event, 8)">
+            <img id="song-img-8" src="[SOURCE_IMAGE_7]" alt="Làmina de cançó Capture_5.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-8">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-8">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-8" onclick="togglePlaySong(8)" aria-label="Reproduir o pausar Cançó 08">
+                <svg id="play-icon-8" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-8">Progrés Cançó 08</label>
+                <input type="range" id="seek-8" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(8, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-8">0:00</span>
+                  <span id="time-tot-8">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-8" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-8" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(8)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-8">Carregar so</label>
+              <input type="file" id="upload-8" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(8, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 9. Capture_6.jpg [SOURCE_IMAGE_8] -->
+      <div class="song-card-wrap" data-song-id="9">
+        <article class="song-card" id="card-9">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 09 · Capture</span>
+              <h3 id="card-title-9">Cançó 09 (Capture_6.jpg)</h3>
+              <span class="card-filename">Capture_6.jpg · 800 × 566 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(9, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(9, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_6.jpg" onkeydown="handleCardKey(event, 9)">
+            <img id="song-img-9" src="[SOURCE_IMAGE_8]" alt="Làmina de cançó Capture_6.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-9">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-9">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-9" onclick="togglePlaySong(9)" aria-label="Reproduir o pausar Cançó 09">
+                <svg id="play-icon-9" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-9">Progrés Cançó 09</label>
+                <input type="range" id="seek-9" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(9, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-9">0:00</span>
+                  <span id="time-tot-9">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-9" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-9" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(9)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-9">Carregar so</label>
+              <input type="file" id="upload-9" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(9, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 10. Capture_7.jpg [SOURCE_IMAGE_9] -->
+      <div class="song-card-wrap" data-song-id="10">
+        <article class="song-card" id="card-10">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 10 · Capture</span>
+              <h3 id="card-title-10">Cançó 10 (Capture_7.jpg)</h3>
+              <span class="card-filename">Capture_7.jpg · 797 × 560 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(10, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(10, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_7.jpg" onkeydown="handleCardKey(event, 10)">
+            <img id="song-img-10" src="[SOURCE_IMAGE_9]" alt="Làmina de cançó Capture_7.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-10">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-10">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-10" onclick="togglePlaySong(10)" aria-label="Reproduir o pausar Cançó 10">
+                <svg id="play-icon-10" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-10">Progrés Cançó 10</label>
+                <input type="range" id="seek-10" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(10, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-10">0:00</span>
+                  <span id="time-tot-10">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-10" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-10" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(10)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-10">Carregar so</label>
+              <input type="file" id="upload-10" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(10, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 11. Capture_8.jpg [SOURCE_IMAGE_11] -->
+      <div class="song-card-wrap" data-song-id="11">
+        <article class="song-card" id="card-11">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 11 · Capture</span>
+              <h3 id="card-title-11">Cançó 11 (Capture_8.jpg)</h3>
+              <span class="card-filename">Capture_8.jpg · 645 × 600 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(11, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(11, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_8.jpg" onkeydown="handleCardKey(event, 11)">
+            <img id="song-img-11" src="[SOURCE_IMAGE_11]" alt="Làmina de cançó Capture_8.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-11">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-11">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-11" onclick="togglePlaySong(11)" aria-label="Reproduir o pausar Cançó 11">
+                <svg id="play-icon-11" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-11">Progrés Cançó 11</label>
+                <input type="range" id="seek-11" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(11, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-11">0:00</span>
+                  <span id="time-tot-11">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-11" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-11" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(11)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-11">Carregar so</label>
+              <input type="file" id="upload-11" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(11, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 12. Capture_8(1).jpg [SOURCE_IMAGE_10] -->
+      <div class="song-card-wrap" data-song-id="12">
+        <article class="song-card" id="card-12">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 12 · Capture</span>
+              <h3 id="card-title-12">Cançó 12 (Capture_8(1).jpg)</h3>
+              <span class="card-filename">Capture_8(1).jpg · 800 × 475 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(12, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(12, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_8(1).jpg" onkeydown="handleCardKey(event, 12)">
+            <img id="song-img-12" src="[SOURCE_IMAGE_10]" alt="Làmina de cançó Capture_8(1).jpg">
+          </div>
+          <p class="card-notes" id="card-notes-12">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-12">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-12" onclick="togglePlaySong(12)" aria-label="Reproduir o pausar Cançó 12">
+                <svg id="play-icon-12" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-12">Progrés Cançó 12</label>
+                <input type="range" id="seek-12" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(12, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-12">0:00</span>
+                  <span id="time-tot-12">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-12" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-12" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(12)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-12">Carregar so</label>
+              <input type="file" id="upload-12" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(12, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 13. Capture_10.jpg [SOURCE_IMAGE_2] -->
+      <div class="song-card-wrap" data-song-id="13">
+        <article class="song-card" id="card-13">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 13 · Capture</span>
+              <h3 id="card-title-13">Cançó 13 (Capture_10.jpg)</h3>
+              <span class="card-filename">Capture_10.jpg · 700 × 439 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(13, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(13, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_10.jpg" onkeydown="handleCardKey(event, 13)">
+            <img id="song-img-13" src="[SOURCE_IMAGE_2]" alt="Làmina de cançó Capture_10.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-13">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-13">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-13" onclick="togglePlaySong(13)" aria-label="Reproduir o pausar Cançó 13">
+                <svg id="play-icon-13" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-13">Progrés Cançó 13</label>
+                <input type="range" id="seek-13" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(13, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-13">0:00</span>
+                  <span id="time-tot-13">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-13" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-13" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(13)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-13">Carregar so</label>
+              <input type="file" id="upload-13" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(13, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 14. Capture_18.jpg [SOURCE_IMAGE_3] -->
+      <div class="song-card-wrap" data-song-id="14">
+        <article class="song-card" id="card-14">
+          <div class="card-head">
+            <div class="card-title-block">
+              <span class="track-badge">Pista 14 · Capture</span>
+              <h3 id="card-title-14">Cançó 14 (Capture_18.jpg)</h3>
+              <span class="card-filename">Capture_18.jpg · 516 × 459 px</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" onclick="selectSong(14, true)">Ampliar</button>
+          </div>
+          <div class="card-image-frame" onclick="selectSong(14, true)" role="button" tabindex="0" aria-label="Seleccionar i ampliar Capture_18.jpg" onkeydown="handleCardKey(event, 14)">
+            <img id="song-img-14" src="[SOURCE_IMAGE_3]" alt="Làmina de cançó Capture_18.jpg">
+          </div>
+          <p class="card-notes" id="card-notes-14">Pots editar el títol segons la imatge o carregar-hi el seu àudio</p>
+          <div class="card-player" id="card-player-14">
+            <div class="card-player-top">
+              <button type="button" class="btn btn-primary btn-icon" id="play-btn-14" onclick="togglePlaySong(14)" aria-label="Reproduir o pausar Cançó 14">
+                <svg id="play-icon-14" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+              <div class="scrubber-wrap">
+                <label class="visually-hidden" for="seek-14">Progrés Cançó 14</label>
+                <input type="range" id="seek-14" class="range-slider" min="0" max="100" step="0.1" value="0" oninput="seekSong(14, this.value)">
+                <div class="time-readout">
+                  <span id="time-cur-14">0:00</span>
+                  <span id="time-tot-14">0:16</span>
+                </div>
+              </div>
+              <div class="eq-bars" id="eq-14" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            </div>
+            <audio id="audio-14" class="visually-hidden" preload="metadata"></audio>
+            <div class="card-actions">
+              <button type="button" class="btn btn-ochre btn-compact" onclick="downloadSongWav(14)">Descarregar .wav</button>
+              <label class="file-upload-label" for="upload-14">Carregar so</label>
+              <input type="file" id="upload-14" class="visually-hidden" accept="audio/*" onchange="handleCardAudioUpload(14, this)">
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </main>
+
+    <footer class="page-footer">
+      <span>Fonts visuals: 14 làmines originals del quadern (lacastanyera.jpg, escarbatbumbum.jpg, colorverd.jpg i Capture*.jpg).</span>
+      <span>Àudio generat al navegador en format PCM .wav (sense dependències externes) amb suport per a arxius propis.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Song catalog grounded directly in the 14 provided source files
+    const DEFAULT_SONGS = [
+      {
+        id: 1,
+        defaultTitle: `La castanyera`,
+        defaultNotes: `Cançó popular de tardor · Melodia d’acompanyament inclosa`,
+        filename: `lacastanyera.jpg`,
+        dims: `800 × 568 px`,
+        category: `named`,
+        patternIndex: 0
+      },
+      {
+        id: 2,
+        defaultTitle: `L’escarbat bum-bum`,
+        defaultNotes: `Cançó popular rítmica · Melodia d’acompanyament inclosa`,
+        filename: `escarbatbumbum.jpg`,
+        dims: `800 × 563 px`,
+        category: `named`,
+        patternIndex: 1
+      },
+      {
+        id: 3,
+        defaultTitle: `El color verd`,
+        defaultNotes: `Làmina «El color verd» · Melodia infantil sintetitzada`,
+        filename: `colorverd.jpg`,
+        dims: `800 × 562 px`,
+        category: `named`,
+        patternIndex: 2
+      },
+      {
+        id: 4,
+        defaultTitle: `Cançó 04 (Capture.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture.jpg`,
+        dims: `620 × 437 px`,
+        category: `capture`,
+        patternIndex: 3
+      },
+      {
+        id: 5,
+        defaultTitle: `Cançó 05 (Capture_2.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_2.jpg`,
+        dims: `720 × 500 px`,
+        category: `capture`,
+        patternIndex: 4
+      },
+      {
+        id: 6,
+        defaultTitle: `Cançó 06 (Capture_3.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_3.jpg`,
+        dims: `800 × 535 px`,
+        category: `capture`,
+        patternIndex: 5
+      },
+      {
+        id: 7,
+        defaultTitle: `Cançó 07 (Capture_4.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_4.jpg`,
+        dims: `800 × 561 px`,
+        category: `capture`,
+        patternIndex: 6
+      },
+      {
+        id: 8,
+        defaultTitle: `Cançó 08 (Capture_5.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_5.jpg`,
+        dims: `800 × 524 px`,
+        category: `capture`,
+        patternIndex: 7
+      },
+      {
+        id: 9,
+        defaultTitle: `Cançó 09 (Capture_6.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_6.jpg`,
+        dims: `800 × 566 px`,
+        category: `capture`,
+        patternIndex: 8
+      },
+      {
+        id: 10,
+        defaultTitle: `Cançó 10 (Capture_7.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_7.jpg`,
+        dims: `797 × 560 px`,
+        category: `capture`,
+        patternIndex: 9
+      },
+      {
+        id: 11,
+        defaultTitle: `Cançó 11 (Capture_8.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_8.jpg`,
+        dims: `645 × 600 px`,
+        category: `capture`,
+        patternIndex: 10
+      },
+      {
+        id: 12,
+        defaultTitle: `Cançó 12 (Capture_8(1).jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_8(1).jpg`,
+        dims: `800 × 475 px`,
+        category: `capture`,
+        patternIndex: 11
+      },
+      {
+        id: 13,
+        defaultTitle: `Cançó 13 (Capture_10.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_10.jpg`,
+        dims: `700 × 439 px`,
+        category: `capture`,
+        patternIndex: 12
+      },
+      {
+        id: 14,
+        defaultTitle: `Cançó 14 (Capture_18.jpg)`,
+        defaultNotes: `Pots editar el títol segons la imatge o carregar-hi el seu àudio`,
+        filename: `Capture_18.jpg`,
+        dims: `516 × 459 px`,
+        category: `capture`,
+        patternIndex: 13
+      }
+    ];
+
+    // 14 distinct warm musical patterns: [midiNote, beats, bassMidiNote]
+    // 0 in midiNote means musical rest
+    const MELODY_PATTERNS = [
+      // 0: Warm autumn 3/4 folk motif (F major)
+      [
+        [65, 1, 53], [69, 1, 0], [72, 1, 53], [70, 1.5, 55], [69, 0.5, 0], [67, 1, 55],
+        [65, 1, 53], [67, 1, 0], [69, 1, 53], [67, 2, 48], [65, 1, 0],
+        [65, 1, 53], [69, 1, 0], [72, 1, 53], [74, 1.5, 58], [72, 0.5, 0], [70, 1, 55],
+        [69, 1, 53], [67, 1, 48], [65, 3, 53]
+      ],
+      // 1: Bouncy 2/4 beetle march (G major)
+      [
+        [67, 0.5, 43], [67, 0.5, 0], [71, 0.5, 43], [74, 0.5, 0], [76, 1, 48], [74, 1, 43],
+        [72, 0.5, 48], [71, 0.5, 0], [69, 0.5, 50], [67, 0.5, 0], [69, 2, 50],
+        [67, 0.5, 43], [67, 0.5, 0], [71, 0.5, 43], [74, 0.5, 0], [76, 1, 48], [74, 1, 43],
+        [72, 0.5, 50], [69, 0.5, 0], [67, 2, 43]
+      ],
+      // 2: Bright pentatonic nursery tune (C major)
+      [
+        [60, 1, 48], [64, 1, 0], [67, 1, 48], [69, 1, 53], [67, 2, 48], [64, 1, 0], [62, 1, 55],
+        [60, 1, 48], [62, 1, 0], [64, 1, 48], [67, 1, 55], [64, 2, 48], [60, 2, 48],
+        [67, 1, 48], [69, 1, 53], [72, 1, 48], [69, 1, 53], [67, 2, 48], [64, 2, 48]
+      ],
+      // 3: Playful skipping song (D major)
+      [
+        [62, 1, 50], [66, 0.5, 0], [69, 0.5, 50], [74, 1, 50], [71, 1, 55], [69, 2, 50],
+        [67, 1, 55], [66, 1, 50], [64, 1, 45], [62, 1, 50], [64, 2, 45],
+        [62, 1, 50], [66, 1, 0], [69, 1, 50], [74, 1, 50], [73, 1, 45], [74, 3, 50]
+      ],
+      // 4: Gentle 3/4 lullaby waltz (F major)
+      [
+        [69, 2, 53], [67, 1, 0], [65, 2, 53], [67, 1, 55], [69, 2, 53], [72, 1, 48], [70, 3, 55],
+        [69, 2, 53], [65, 1, 0], [67, 2, 48], [64, 1, 0], [65, 3, 53]
+      ],
+      // 5: Clapping game 2/4 (G major)
+      [
+        [71, 0.5, 43], [71, 0.5, 0], [74, 1, 43], [72, 0.5, 48], [71, 0.5, 0], [69, 1, 50],
+        [67, 0.5, 43], [69, 0.5, 0], [71, 1, 43], [69, 2, 50],
+        [71, 0.5, 43], [74, 0.5, 0], [76, 1, 48], [74, 1, 43], [72, 1, 50], [67, 2, 43]
+      ],
+      // 6: Sunny round (C major)
+      [
+        [60, 1, 48], [62, 1, 0], [64, 1, 48], [60, 1, 0], [64, 1, 48], [65, 1, 53], [67, 2, 48],
+        [67, 0.5, 48], [69, 0.5, 53], [67, 0.5, 48], [65, 0.5, 53], [64, 1, 48], [60, 1, 0],
+        [60, 1, 48], [55, 1, 43], [60, 2, 48]
+      ],
+      // 7: Light hop (A minor / C major)
+      [
+        [69, 0.5, 45], [72, 0.5, 0], [76, 1, 45], [74, 0.5, 50], [72, 0.5, 0], [71, 1, 52],
+        [69, 1, 45], [67, 1, 48], [64, 2, 52],
+        [69, 0.5, 45], [71, 0.5, 0], [72, 1, 48], [74, 1, 50], [76, 1, 52], [69, 2, 45]
+      ],
+      // 8: Pastoral 3/4 dance (D major)
+      [
+        [69, 1, 50], [71, 1, 0], [74, 1, 50], [73, 1.5, 45], [71, 0.5, 0], [69, 1, 50],
+        [67, 1, 55], [66, 1, 50], [64, 1, 45], [66, 2, 50], [62, 1, 0],
+        [66, 1, 50], [67, 1, 55], [69, 1, 50], [71, 1, 55], [69, 1, 45], [62, 3, 50]
+      ],
+      // 9: Classroom call-and-response (G major)
+      [
+        [67, 1, 43], [69, 1, 0], [71, 1, 43], [74, 1, 50], [72, 2, 48], [71, 2, 43],
+        [69, 1, 50], [71, 1, 0], [72, 1, 48], [69, 1, 50], [67, 4, 43],
+        [74, 1, 43], [72, 1, 48], [71, 1, 43], [69, 1, 50], [67, 4, 43]
+      ],
+      // 10: Afternoon march (F major)
+      [
+        [65, 1, 53], [65, 1, 0], [69, 1, 53], [72, 1, 48], [70, 1, 55], [69, 1, 53], [67, 2, 48],
+        [65, 1, 53], [67, 1, 55], [69, 1, 53], [70, 1, 55], [72, 2, 48], [65, 2, 53]
+      ],
+      // 11: Clear arpeggio 3/4 (C major)
+      [
+        [60, 1, 48], [64, 1, 0], [67, 1, 48], [72, 2, 48], [71, 1, 55],
+        [69, 1, 53], [67, 1, 48], [65, 1, 53], [64, 2, 48], [62, 1, 55],
+        [60, 1, 48], [64, 1, 0], [67, 1, 48], [64, 1, 0], [62, 1, 55], [60, 3, 48]
+      ],
+      // 12: Summer jump (D major)
+      [
+        [74, 0.5, 50], [74, 0.5, 0], [71, 1, 55], [69, 0.5, 50], [69, 0.5, 0], [66, 1, 50],
+        [67, 0.5, 55], [69, 0.5, 0], [71, 1, 55], [69, 2, 50],
+        [66, 1, 50], [67, 1, 55], [69, 1, 45], [62, 3, 50]
+      ],
+      // 13: Closing chorus (G major)
+      [
+        [71, 1, 43], [74, 1, 43], [76, 1, 48], [74, 1, 43], [72, 1, 48], [71, 1, 43], [69, 2, 50],
+        [67, 1, 43], [69, 1, 50], [71, 1, 43], [74, 1, 50], [71, 1, 43], [69, 1, 50], [67, 2, 43]
+      ]
+    ];
+
+    // Runtime state
+    const appState = {
+      activeId: 1,
+      currentlyPlayingId: null,
+      instrument: `xylophone`,
+      bpm: 108,
+      autoAdvance: false,
+      filter: `all`,
+      searchQuery: ``,
+      edits: {},
+      playedIds: [],
+      wavUrls: {},
+      wavBlobs: {},
+      customUrls: {},
+      customNames: {}
+    };
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return `0:00`;
+      const s = Math.floor(sec);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return mins + `:` + (rem < 10 ? `0` + rem : String(rem));
+    }
+
+    // Synthesize a warm, non-harsh 16-bit PCM WAV Blob for a given pattern, instrument, and BPM
+    function synthesizeWavBlob(patternIndex, instrument, bpm) {
+      const sampleRate = 22050;
+      const pattern = MELODY_PATTERNS[patternIndex % MELODY_PATTERNS.length];
+      const secPerBeat = 60 / bpm;
+
+      let totalBeats = 0;
+      for (let i = 0; i < pattern.length; i++) {
+        totalBeats += pattern[i][1];
+      }
+      const tailSec = 0.6;
+      const totalSec = totalBeats * secPerBeat + tailSec;
+      const numSamples = Math.floor(totalSec * sampleRate);
+      const mix = new Float32Array(numSamples);
+
+      let cursorBeat = 0;
+      for (let i = 0; i < pattern.length; i++) {
+        const note = pattern[i][0];
+        const beats = pattern[i][1];
+        const bass = pattern[i][2];
+        const startSample = Math.floor(cursorBeat * secPerBeat * sampleRate);
+        const durSec = beats * secPerBeat;
+
+        if (note > 0) {
+          addTone(mix, startSample, durSec, midiToFreq(note), instrument, 0.34, sampleRate);
+        }
+        if (bass > 0) {
+          addTone(mix, startSample, durSec * 1.4, midiToFreq(bass), `piano`, 0.16, sampleRate);
+        }
+        cursorBeat += beats;
+      }
+
+      // Soft normalize & encode to 16-bit WAV
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      writeString(view, 0, `RIFF`);
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeString(view, 8, `WAVE`);
+      writeString(view, 12, `fmt `);
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeString(view, 36, `data`);
+      view.setUint32(40, numSamples * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++) {
+        let s = mix[i];
+        if (s > 0.95) s = 0.95;
+        if (s < -0.95) s = -0.95;
+        view.setInt16(offset, Math.round(s * 32767), true);
+        offset += 2;
+      }
+
+      return new Blob([buffer], { type: `audio/wav` });
+    }
+
+    function writeString(view, offset, str) {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(offset + i, str.charCodeAt(i));
+      }
+    }
+
+    function addTone(mix, startSample, durSec, freq, instrument, gain, sampleRate) {
+      const envDecay = instrument === `flute` ? durSec * 1.05 : Math.max(0.32, durSec * 1.35);
+      const totalSamples = Math.min(mix.length - startSample, Math.floor((envDecay + 0.15) * sampleRate));
+      const attackSamples = Math.max(1, Math.floor((instrument === `flute` ? 0.045 : 0.008) * sampleRate));
+      const twoPi = Math.PI * 2;
+
+      for (let n = 0; n < totalSamples; n++) {
+        const t = n / sampleRate;
+        let env = 1;
+        if (n < attackSamples) {
+          env = n / attackSamples;
+        } else if (instrument === `flute`) {
+          const releaseStart = Math.max(attackSamples, Math.floor(durSec * 0.85 * sampleRate));
+          if (n > releaseStart) {
+            const relProgress = (n - releaseStart) / Math.max(1, totalSamples - releaseStart);
+            env = Math.max(0, 1 - relProgress);
+          }
+        } else {
+          const decayRate = instrument === `bells` ? 3.2 : (instrument === `xylophone` ? 5.2 : 3.8);
+          env = Math.exp(-decayRate * (t - attackSamples / sampleRate));
+        }
+
+        let wave = 0;
+        if (instrument === `xylophone`) {
+          wave = 0.78 * Math.sin(twoPi * freq * t) + 0.22 * Math.sin(twoPi * freq * 3.0 * t) * Math.exp(-10 * t);
+        } else if (instrument === `piano`) {
+          wave = 0.72 * Math.sin(twoPi * freq * t) + 0.20 * Math.sin(twoPi * freq * 2.0 * t) + 0.08 * Math.sin(twoPi * freq * 3.0 * t);
+        } else if (instrument === `flute`) {
+          const vib = 1 + 0.0035 * Math.sin(twoPi * 5.2 * t);
+          wave = 0.86 * Math.sin(twoPi * freq * vib * t) + 0.14 * Math.sin(twoPi * freq * 2.0 * vib * t);
+        } else {
+          // bells
+          wave = 0.65 * Math.sin(twoPi * freq * t) + 0.25 * Math.sin(twoPi * freq * 2.0 * t) + 0.10 * Math.sin(twoPi * freq * 4.0 * t);
+        }
+
+        mix[startSample + n] += wave * env * gain;
+      }
+    }
+
+    function getSongData(id) {
+      return DEFAULT_SONGS.find(function(s) { return s.id === id; }) || DEFAULT_SONGS[0];
+    }
+
+    function getSongTitle(id) {
+      const song = getSongData(id);
+      const edit = appState.edits[String(id)];
+      if (edit && typeof edit.title === `string` && edit.title.trim().length > 0) {
+        return edit.title.trim();
+      }
+      return song.defaultTitle;
+    }
+
+    function getSongNotes(id) {
+      const song = getSongData(id);
+      const edit = appState.edits[String(id)];
+      if (edit && typeof edit.notes === `string` && edit.notes.trim().length > 0) {
+        return edit.notes.trim();
+      }
+      return song.defaultNotes;
+    }
+
+    function getSongPattern(id) {
+      const song = getSongData(id);
+      const edit = appState.edits[String(id)];
+      if (edit && typeof edit.patternIndex === `number`) {
+        return edit.patternIndex;
+      }
+      return song.patternIndex;
+    }
+
+    function hasSongEditOrCustom(id) {
+      const edit = appState.edits[String(id)];
+      const hasCustom = Boolean(appState.customUrls[id]);
+      const hasTextEdit = Boolean(edit && ((edit.title && edit.title.trim()) || (edit.notes && edit.notes.trim())));
+      return hasCustom || hasTextEdit;
+    }
+
+    // Build / refresh WAV audio for one song or all synthesized songs
+    function buildAudioForSong(id) {
+      const audioEl = document.getElementById(`audio-` + id);
+      if (!audioEl) return;
+
+      if (appState.customUrls[id]) {
+        audioEl.src = appState.customUrls[id];
+        return;
+      }
+
+      if (appState.wavUrls[id]) {
+        URL.revokeObjectURL(appState.wavUrls[id]);
+      }
+      const patternIdx = getSongPattern(id);
+      const blob = synthesizeWavBlob(patternIdx, appState.instrument, appState.bpm);
+      const url = URL.createObjectURL(blob);
+      appState.wavBlobs[id] = blob;
+      appState.wavUrls[id] = url;
+      audioEl.src = url;
+    }
+
+    function wireAudioEvents() {
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        (function(songId) {
+          const audioEl = document.getElementById(`audio-` + songId);
+          if (!audioEl) return;
+
+          audioEl.addEventListener(`loadedmetadata`, function() {
+            const totEl = document.getElementById(`time-tot-` + songId);
+            if (totEl) totEl.textContent = formatTime(audioEl.duration);
+            if (appState.activeId === songId) {
+              const spotTot = document.getElementById(`spotlight-time-total`);
+              if (spotTot) spotTot.textContent = formatTime(audioEl.duration);
+            }
+          });
+
+          audioEl.addEventListener(`timeupdate`, function() {
+            const cur = audioEl.currentTime || 0;
+            const dur = audioEl.duration || 0;
+            const pct = dur > 0 ? (cur / dur) * 100 : 0;
+
+            const curEl = document.getElementById(`time-cur-` + songId);
+            if (curEl) curEl.textContent = formatTime(cur);
+            const seekEl = document.getElementById(`seek-` + songId);
+            if (seekEl) seekEl.value = String(pct);
+
+            if (appState.activeId === songId) {
+              const sCur = document.getElementById(`spotlight-time-current`);
+              const sTot = document.getElementById(`spotlight-time-total`);
+              const sSeek = document.getElementById(`spotlight-scrubber`);
+              if (sCur) sCur.textContent = formatTime(cur);
+              if (sTot && dur > 0) sTot.textContent = formatTime(dur);
+              if (sSeek) sSeek.value = String(pct);
+            }
+          });
+
+          audioEl.addEventListener(`play`, function() {
+            pauseAllExcept(songId);
+            appState.currentlyPlayingId = songId;
+            if (appState.playedIds.indexOf(songId) === -1) {
+              appState.playedIds.push(songId);
+              persistState();
+            }
+            selectSong(songId, false);
+            updatePlaybackIcons();
+            updateKPIs();
+          });
+
+          audioEl.addEventListener(`pause`, function() {
+            if (appState.currentlyPlayingId === songId) {
+              appState.currentlyPlayingId = null;
+            }
+            updatePlaybackIcons();
+          });
+
+          audioEl.addEventListener(`ended`, function() {
+            if (appState.currentlyPlayingId === songId) {
+              appState.currentlyPlayingId = null;
+            }
+            updatePlaybackIcons();
+            if (appState.autoAdvance) {
+              const nextId = songId < DEFAULT_SONGS.length ? songId + 1 : 1;
+              selectSong(nextId, false);
+              const nextAudio = document.getElementById(`audio-` + nextId);
+              if (nextAudio) {
+                nextAudio.currentTime = 0;
+                nextAudio.play().catch(function() {});
+              }
+            }
+          });
+        })(DEFAULT_SONGS[i].id);
+      }
+    }
+
+    function pauseAllExcept(keepId) {
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const id = DEFAULT_SONGS[i].id;
+        if (id !== keepId) {
+          const el = document.getElementById(`audio-` + id);
+          if (el && !el.paused) {
+            el.pause();
+          }
+        }
+      }
+    }
+
+    function setPlayIconSvg(svgEl, isPlaying) {
+      if (!svgEl) return;
+      if (isPlaying) {
+        svgEl.innerHTML = `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+      } else {
+        svgEl.innerHTML = `<polygon points="6 4 20 12 6 20 6 4"></polygon>`;
+      }
+    }
+
+    function updatePlaybackIcons() {
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const id = DEFAULT_SONGS[i].id;
+        const audioEl = document.getElementById(`audio-` + id);
+        const isPlaying = Boolean(audioEl && !audioEl.paused);
+        const iconEl = document.getElementById(`play-icon-` + id);
+        setPlayIconSvg(iconEl, isPlaying);
+
+        const eqEl = document.getElementById(`eq-` + id);
+        if (eqEl) {
+          if (isPlaying) eqEl.classList.add(`is-playing`);
+          else eqEl.classList.remove(`is-playing`);
+        }
+      }
+
+      const activeAudio = document.getElementById(`audio-` + appState.activeId);
+      const activePlaying = Boolean(activeAudio && !activeAudio.paused);
+      const spotIcon = document.getElementById(`spotlight-play-icon`);
+      setPlayIconSvg(spotIcon, activePlaying);
+    }
+
+    function togglePlaySong(id) {
+      const audioEl = document.getElementById(`audio-` + id);
+      if (!audioEl) return;
+      if (audioEl.paused) {
+        audioEl.play().catch(function() {});
+      } else {
+        audioEl.pause();
+      }
+    }
+
+    function togglePlayCurrent() {
+      togglePlaySong(appState.activeId);
+    }
+
+    function seekSong(id, pctValue) {
+      const audioEl = document.getElementById(`audio-` + id);
+      if (!audioEl || !isFinite(audioEl.duration) || audioEl.duration <= 0) return;
+      const pct = Math.max(0, Math.min(100, Number(pctValue)));
+      audioEl.currentTime = (pct / 100) * audioEl.duration;
+    }
+
+    function seekActiveSong(pctValue) {
+      seekSong(appState.activeId, pctValue);
+    }
+
+    function selectSong(id, scrollToSpotlight) {
+      appState.activeId = id;
+      const song = getSongData(id);
+      const cardImg = document.getElementById(`song-img-` + id);
+      const spotImg = document.getElementById(`spotlight-img`);
+      if (cardImg && spotImg) {
+        spotImg.src = cardImg.src;
+        spotImg.alt = getSongTitle(id) + ` (` + song.filename + `)`;
+      }
+
+      const spotTitle = document.getElementById(`spotlight-title`);
+      const spotFile = document.getElementById(`spotlight-file`);
+      const spotDims = document.getElementById(`spotlight-dims`);
+      const spotKicker = document.getElementById(`spotlight-kicker`);
+      const titleInput = document.getElementById(`edit-title-input`);
+      const notesInput = document.getElementById(`edit-notes-input`);
+      const patternSelect = document.getElementById(`edit-pattern-select`);
+      const badge = document.getElementById(`spotlight-source-badge`);
+      const revertBtn = document.getElementById(`spotlight-revert-audio-btn`);
+
+      if (spotTitle) spotTitle.textContent = getSongTitle(id);
+      if (spotFile) spotFile.textContent = song.filename;
+      if (spotDims) spotDims.textContent = song.dims;
+
+      const numStr = id < 10 ? `0` + id : String(id);
+      const typeLabel = song.category === `named` ? `Títol identificat` : `Làmina Capture`;
+      if (spotKicker) spotKicker.textContent = `Pista ` + numStr + ` · ` + typeLabel;
+
+      const edit = appState.edits[String(id)];
+      if (titleInput) titleInput.value = edit && edit.title !== undefined ? edit.title : song.defaultTitle;
+      if (notesInput) notesInput.value = edit && edit.notes !== undefined ? edit.notes : song.defaultNotes;
+      if (patternSelect) patternSelect.value = String(getSongPattern(id));
+
+      const isCustom = Boolean(appState.customUrls[id]);
+      if (badge) {
+        if (isCustom) {
+          badge.textContent = `Àudio propi · ` + (appState.customNames[id] || `arxiu carregat`);
+          badge.classList.add(`is-custom`);
+        } else {
+          badge.textContent = `Síntesi musical · Arxiu .wav llest`;
+          badge.classList.remove(`is-custom`);
+        }
+      }
+      if (revertBtn) {
+        revertBtn.style.display = isCustom ? `inline-flex` : `none`;
+      }
+
+      const audioEl = document.getElementById(`audio-` + id);
+      const sCur = document.getElementById(`spotlight-time-current`);
+      const sTot = document.getElementById(`spotlight-time-total`);
+      const sSeek = document.getElementById(`spotlight-scrubber`);
+      if (audioEl) {
+        const cur = audioEl.currentTime || 0;
+        const dur = audioEl.duration || 0;
+        if (sCur) sCur.textContent = formatTime(cur);
+        if (sTot) sTot.textContent = formatTime(dur > 0 ? dur : 16);
+        if (sSeek) sSeek.value = dur > 0 ? String((cur / dur) * 100) : `0`;
+      }
+
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const cid = DEFAULT_SONGS[i].id;
+        const cardEl = document.getElementById(`card-` + cid);
+        if (cardEl) {
+          if (cid === id) cardEl.classList.add(`is-active-card`);
+          else cardEl.classList.remove(`is-active-card`);
+        }
+      }
+
+      renderTrackStrip();
+      updatePlaybackIcons();
+      persistState();
+
+      if (scrollToSpotlight) {
+        const spotEl = document.getElementById(`spotlight-section`);
+        if (spotEl) spotEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function handleCardKey(ev, id) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        selectSong(id, true);
+      }
+    }
+
+    function stepTrack(delta) {
+      let next = appState.activeId + delta;
+      if (next < 1) next = DEFAULT_SONGS.length;
+      if (next > DEFAULT_SONGS.length) next = 1;
+      selectSong(next, false);
+    }
+
+    function renderTrackStrip() {
+      const strip = document.getElementById(`track-strip`);
+      if (!strip) return;
+      let html = ``;
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const id = DEFAULT_SONGS[i].id;
+        const label = id < 10 ? `0` + id : String(id);
+        let cls = `season-cell`;
+        if (id === appState.activeId) {
+          cls += ` is-peak`;
+        } else if (hasSongEditOrCustom(id)) {
+          cls += ` is-prep`;
+        }
+        html += `<button type="button" class="` + cls + `" onclick="selectSong(` + id + `, true)" title="` + escapeHtml(getSongTitle(id)) + `">` + label + `</button>`;
+      }
+      strip.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function updateActiveMetadata() {
+      const id = appState.activeId;
+      const titleInput = document.getElementById(`edit-title-input`);
+      const notesInput = document.getElementById(`edit-notes-input`);
+      if (!titleInput || !notesInput) return;
+
+      if (!appState.edits[String(id)]) {
+        appState.edits[String(id)] = {};
+      }
+      appState.edits[String(id)].title = titleInput.value;
+      appState.edits[String(id)].notes = notesInput.value;
+
+      refreshCardText(id);
+      const spotTitle = document.getElementById(`spotlight-title`);
+      if (spotTitle) spotTitle.textContent = getSongTitle(id);
+
+      renderTrackStrip();
+      applyFilters();
+      showSaveStatus(`Canvis desats automàticament`);
+      persistState();
+    }
+
+    function refreshCardText(id) {
+      const titleEl = document.getElementById(`card-title-` + id);
+      const notesEl = document.getElementById(`card-notes-` + id);
+      if (titleEl) titleEl.textContent = getSongTitle(id);
+      if (notesEl) notesEl.textContent = getSongNotes(id);
+    }
+
+    function changeActivePattern(patternVal) {
+      const id = appState.activeId;
+      const idx = Number(patternVal);
+      if (!appState.edits[String(id)]) {
+        appState.edits[String(id)] = {};
+      }
+      appState.edits[String(id)].patternIndex = idx;
+      if (!appState.customUrls[id]) {
+        buildAudioForSong(id);
+      }
+      showSaveStatus(`Melodia actualitzada`);
+      persistState();
+    }
+
+    function changeGlobalInstrument(inst) {
+      appState.instrument = inst;
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const id = DEFAULT_SONGS[i].id;
+        if (!appState.customUrls[id]) {
+          buildAudioForSong(id);
+        }
+      }
+      showSaveStatus(`Timbre canviat a ` + instLabel(inst));
+      persistState();
+    }
+
+    function instLabel(inst) {
+      if (inst === `piano`) return `piano suau`;
+      if (inst === `flute`) return `flauta dolça`;
+      if (inst === `bells`) return `campanetes`;
+      return `xilòfon`;
+    }
+
+    function changeGlobalTempo(bpmVal) {
+      appState.bpm = Number(bpmVal) || 108;
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const id = DEFAULT_SONGS[i].id;
+        if (!appState.customUrls[id]) {
+          buildAudioForSong(id);
+        }
+      }
+      showSaveStatus(`Velocitat ajustada a ` + appState.bpm + ` BPM`);
+      persistState();
+    }
+
+    function toggleAutoAdvance(checked) {
+      appState.autoAdvance = Boolean(checked);
+      persistState();
+    }
+
+    function handleCardAudioUpload(id, inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+      const file = inputEl.files[0];
+      if (appState.customUrls[id]) {
+        URL.revokeObjectURL(appState.customUrls[id]);
+      }
+      const url = URL.createObjectURL(file);
+      appState.customUrls[id] = url;
+      appState.customNames[id] = file.name;
+
+      const audioEl = document.getElementById(`audio-` + id);
+      if (audioEl) {
+        audioEl.src = url;
+        audioEl.load();
+      }
+      updateKPIs();
+      renderTrackStrip();
+      if (appState.activeId === id) {
+        selectSong(id, false);
+      }
+      applyFilters();
+      showSaveStatus(`Àudio carregat: ` + file.name);
+    }
+
+    function handleSpotlightAudioUpload(inputEl) {
+      handleCardAudioUpload(appState.activeId, inputEl);
+    }
+
+    function revertActiveAudio() {
+      const id = appState.activeId;
+      if (appState.customUrls[id]) {
+        URL.revokeObjectURL(appState.customUrls[id]);
+        delete appState.customUrls[id];
+        delete appState.customNames[id];
+      }
+      buildAudioForSong(id);
+      updateKPIs();
+      renderTrackStrip();
+      selectSong(id, false);
+      applyFilters();
+      showSaveStatus(`S’ha restablert la síntesi .wav`);
+    }
+
+    function downloadSongWav(id) {
+      const song = getSongData(id);
+      const safeName = getSongTitle(id)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, `-`)
+        .replace(/^-|-$/g, ``) || (`canco-` + id);
+
+      let url = appState.customUrls[id] || appState.wavUrls[id];
+      let ext = `.wav`;
+      if (appState.customUrls[id] && appState.customNames[id]) {
+        const parts = appState.customNames[id].split(`.`);
+        if (parts.length > 1) ext = `.` + parts[parts.length - 1];
+      }
+      if (!url) {
+        buildAudioForSong(id);
+        url = appState.wavUrls[id];
+      }
+      if (!url) return;
+
+      const link = document.createElement(`a`);
+      link.href = url;
+      link.download = safeName + ext;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showSaveStatus(`Arxiu descarregat: ` + safeName + ext);
+    }
+
+    function downloadActiveWav() {
+      downloadSongWav(appState.activeId);
+    }
+
+    function setFilter(mode) {
+      appState.filter = mode;
+      const ids = [`all`, `named`, `capture`, `custom`];
+      for (let i = 0; i < ids.length; i++) {
+        const btn = document.getElementById(`filter-` + ids[i]);
+        if (btn) {
+          if (ids[i] === mode) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      }
+      applyFilters();
+    }
+
+    function clearAllFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) searchEl.value = ``;
+      appState.searchQuery = ``;
+      setFilter(`all`);
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      appState.searchQuery = q;
+
+      let visibleCount = 0;
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const song = DEFAULT_SONGS[i];
+        const cardEl = document.getElementById(`card-` + song.id);
+        if (!cardEl) continue;
+
+        let matchesFilter = true;
+        if (appState.filter === `named`) matchesFilter = song.category === `named`;
+        else if (appState.filter === `capture`) matchesFilter = song.category === `capture`;
+        else if (appState.filter === `custom`) matchesFilter = Boolean(appState.customUrls[song.id]);
+
+        const titleText = getSongTitle(song.id).toLowerCase();
+        const notesText = getSongNotes(song.id).toLowerCase();
+        const fileText = song.filename.toLowerCase();
+        const matchesQuery = !q || titleText.indexOf(q) !== -1 || notesText.indexOf(q) !== -1 || fileText.indexOf(q) !== -1;
+
+        const wrapEl = cardEl.parentElement;
+        if (matchesFilter && matchesQuery) {
+          cardEl.classList.remove(`is-hidden`);
+          if (wrapEl) wrapEl.style.display = ``;
+          visibleCount++;
+        } else {
+          cardEl.classList.add(`is-hidden`);
+          if (wrapEl) wrapEl.style.display = `none`;
+        }
+      }
+
+      const countLabel = document.getElementById(`visible-count-label`);
+      if (countLabel) {
+        countLabel.textContent = `Mostrant ` + visibleCount + ` de ` + DEFAULT_SONGS.length + ` cançons`;
+      }
+      const emptyEl = document.getElementById(`empty-state`);
+      if (emptyEl) {
+        if (visibleCount === 0) emptyEl.classList.add(`is-visible`);
+        else emptyEl.classList.remove(`is-visible`);
+      }
+    }
+
+    function updateKPIs() {
+      const playedEl = document.getElementById(`kpi-played`);
+      const customEl = document.getElementById(`kpi-custom`);
+      const customFilterCount = document.getElementById(`filter-custom-count`);
+      const customCount = Object.keys(appState.customUrls).length;
+      if (playedEl) playedEl.textContent = String(appState.playedIds.length);
+      if (customEl) customEl.textContent = String(customCount);
+      if (customFilterCount) customFilterCount.textContent = String(customCount);
+    }
+
+    function handleResetEdits(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica de nou per confirmar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Restablir canvis`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Restablir canvis`;
+
+      appState.edits = {};
+      appState.playedIds = [];
+      appState.instrument = `xylophone`;
+      appState.bpm = 108;
+      appState.autoAdvance = false;
+
+      const instSel = document.getElementById(`instrument-select`);
+      const tempoSel = document.getElementById(`tempo-select`);
+      const autoToggle = document.getElementById(`auto-advance-toggle`);
+      if (instSel) instSel.value = `xylophone`;
+      if (tempoSel) tempoSel.value = `108`;
+      if (autoToggle) autoToggle.checked = false;
+
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const id = DEFAULT_SONGS[i].id;
+        refreshCardText(id);
+        if (!appState.customUrls[id]) {
+          buildAudioForSong(id);
+        }
+      }
+      updateKPIs();
+      selectSong(1, false);
+      applyFilters();
+      persistState();
+      showSaveStatus(`Títols i preferències restablerts`);
+    }
+
+    let statusTimer = null;
+    function showSaveStatus(msg) {
+      const el = document.getElementById(`save-status`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove(`is-error`);
+      if (statusTimer) clearTimeout(statusTimer);
+      statusTimer = setTimeout(function() {
+        el.textContent = ``;
+      }, 3200);
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          activeId: appState.activeId,
+          instrument: appState.instrument,
+          bpm: appState.bpm,
+          autoAdvance: appState.autoAdvance,
+          edits: appState.edits,
+          playedIds: appState.playedIds
+        });
+      } catch (e) {
+        // Silent fallback if outside host
+      }
+    }
+
+    async function restoreState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (!saved || typeof saved !== `object`) return;
+
+        if (typeof saved.activeId === `number` && saved.activeId >= 1 && saved.activeId <= DEFAULT_SONGS.length) {
+          appState.activeId = saved.activeId;
+        }
+        if (typeof saved.instrument === `string`) {
+          appState.instrument = saved.instrument;
+          const instSel = document.getElementById(`instrument-select`);
+          if (instSel) instSel.value = saved.instrument;
+        }
+        if (typeof saved.bpm === `number`) {
+          appState.bpm = saved.bpm;
+          const tempoSel = document.getElementById(`tempo-select`);
+          if (tempoSel) tempoSel.value = String(saved.bpm);
+        }
+        if (typeof saved.autoAdvance === `boolean`) {
+          appState.autoAdvance = saved.autoAdvance;
+          const autoToggle = document.getElementById(`auto-advance-toggle`);
+          if (autoToggle) autoToggle.checked = saved.autoAdvance;
+        }
+        if (saved.edits && typeof saved.edits === `object`) {
+          appState.edits = saved.edits;
+        }
+        if (Array.isArray(saved.playedIds)) {
+          appState.playedIds = saved.playedIds;
+        }
+      } catch (e) {
+        // Ignore restore errors cleanly
+      }
+    }
+
+    async function initApp() {
+      await restoreState();
+
+      for (let i = 0; i < DEFAULT_SONGS.length; i++) {
+        const id = DEFAULT_SONGS[i].id;
+        refreshCardText(id);
+        buildAudioForSong(id);
+      }
+
+      wireAudioEvents();
+      updateKPIs();
+      selectSong(appState.activeId, false);
+      applyFilters();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>

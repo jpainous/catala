@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>BIBLIOTECA D'ACTIVITATS ESCOLARS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae3e2;
+      --on-error-container: #7c1f1d;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Shelf palette tokens */
+      --shelf-1: #366948;
+      --shelf-1-bg: #d8efe0;
+      --shelf-1-ink: #1f4d30;
+      --shelf-2: #8f5822;
+      --shelf-2-bg: #f2d4a7;
+      --shelf-2-ink: #6e3f0c;
+      --shelf-3: #a85438;
+      --shelf-3-bg: #f5ddd4;
+      --shelf-3-ink: #722f1a;
+      --shelf-4: #4b6b78;
+      --shelf-4-bg: #dce8ed;
+      --shelf-4-ink: #274450;
+      --shelf-5: #6b5378;
+      --shelf-5-bg: #eae1ef;
+      --shelf-5-ink: #473252;
+      --shelf-6: #5c635c;
+      --shelf-6-bg: #e5e7e4;
+      --shelf-6-ink: #343934;
+
+      /* Architectural floor-plan tokens */
+      --floor-tile-line: rgb(203 197 184 / 0.36);
+      --wall-stroke: #5c635c;
+      --window-glass: #dce8ed;
+      --shelf-cabinet: #e6dccb;
+      --shelf-cabinet-border: #b8ad99;
+      --rug-fill: #ebe3d5;
+      --rug-border: #c5baa6;
+      --table-wood: #d7c7ad;
+      --backdrop-scrim: rgb(42 48 43 / 0.32);
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --shadow-drawer: -12px 0 36px rgb(42 48 43 / 0.14);
+      --border-soft: 1px solid rgb(203 197 184 / 0.72);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared semantic & interaction tokens */
+      --positive: #2d6a4f;
+      --positive-bg: #d8efe0;
+      --warning: #b06c18;
+      --focus: #366948;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Full-screen workspace shell */
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--background);
+    }
+
+    /* Top architectural header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+      flex: 1 1 320px;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.85rem;
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-glow);
+      outline: none;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-wrap .text-input {
+      padding-left: 2.3rem;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--secondary);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: transparent;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8125rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Filter strip below topbar (hidden in clean fullscreen mode) */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--background);
+      border-bottom: var(--border-soft);
+    }
+
+    .shelf-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 38px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .pill-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: var(--rounded-full);
+      flex-shrink: 0;
+    }
+
+    .strip-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Clean View Floating Toolbar */
+    .clean-floating-bar {
+      display: none;
+      position: fixed;
+      top: var(--space-md);
+      right: var(--space-md);
+      z-index: 30;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .app-shell.is-clean-view .topbar,
+    .app-shell.is-clean-view .filter-strip {
+      display: none;
+    }
+
+    .app-shell.is-clean-view .clean-floating-bar {
+      display: flex;
+    }
+
+    /* Main full-screen library floor plan stage */
+    .library-stage {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      min-height: 0;
+    }
+
+    .floorplan-frame {
+      flex: 1 1 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-container-low);
+      background-image:
+        linear-gradient(to right, var(--floor-tile-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--floor-tile-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      border: 3px solid var(--wall-stroke);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    /* Architectural window bays on North wall */
+    .north-windows {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xl);
+      position: absolute;
+      top: -3px;
+      left: 8%;
+      right: 8%;
+      pointer-events: none;
+    }
+
+    .window-bay {
+      height: 8px;
+      background: var(--window-glass);
+      border-left: 2px solid var(--wall-stroke);
+      border-right: 2px solid var(--wall-stroke);
+      border-bottom: 1px solid var(--wall-stroke);
+    }
+
+    .plan-header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+
+    .plan-scale-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .compass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--background);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+    }
+
+    /* Architectural Floor Plan Grid */
+    .floorplan-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(0, 1.05fr);
+      grid-template-rows: minmax(220px, 1fr) auto minmax(200px, auto);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .floorplan-grid * { min-width: 0; }
+
+    /* Shelf Units */
+    .shelf-unit {
+      container-type: inline-size;
+      display: flex;
+      flex-direction: column;
+      background: var(--background);
+      border: 2px solid var(--shelf-cabinet-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .shelf-unit::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-radius: var(--rounded-lg) var(--rounded-lg) 0 0;
+      background: var(--shelf-accent, var(--primary));
+    }
+
+    .shelf-unit.is-drag-over {
+      box-shadow: 0 0 0 3px var(--primary), var(--shadow-soft-hover);
+      transform: translateY(-2px);
+    }
+
+    .shelf-unit.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .shelf-header {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .shelf-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .shelf-code-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .shelf-code {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      background: var(--shelf-tint, var(--primary-container));
+      color: var(--shelf-ink, var(--on-primary-container));
+    }
+
+    .shelf-count {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+    }
+
+    .shelf-name {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .shelf-zone {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Wooden shelf interior planks */
+    .shelf-planks {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 120px;
+    }
+
+    .shelf-books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    @container (max-width: 340px) {
+      .shelf-books-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Activity Book Card placed on a shelf */
+    .book-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 0.7rem 0.6rem 0.85rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--book-spine, var(--primary));
+      border-radius: 6px 10px 10px 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgb(42 48 43 / 0.05);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .book-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+      background: var(--surface-container-low);
+    }
+
+    .book-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .book-item.is-highlighted {
+      box-shadow: 0 0 0 2px var(--tertiary), var(--shadow-soft);
+    }
+
+    .book-title {
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .book-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-tertiary-container);
+      background: var(--tertiary-container);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .book-domain {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 130px;
+    }
+
+    /* Empty shelf state */
+    .shelf-empty {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-md);
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 105px;
+    }
+
+    .shelf-empty p {
+      margin: 0;
+      font-size: 0.8125rem;
+    }
+
+    /* Central Library Zones (Reading Table, Nooks, Entrance) */
+    .central-hub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--rug-fill);
+      border: 2px dashed var(--rug-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .hub-svg-wrap {
+      width: 100%;
+      max-width: 240px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hub-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .hub-stat-chip {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 84px;
+    }
+
+    .hub-stat-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .hub-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+    }
+
+    .nook-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px dashed var(--outline-variant);
+      background: rgb(250 246 239 / 0.55);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .nook-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+
+    .nook-desc {
+      margin: 0;
+      font-size: 0.8125rem;
+      max-width: 26ch;
+    }
+
+    .entrance-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-md) 0;
+      position: relative;
+    }
+
+    .reception-desk {
+      width: 100%;
+      max-width: 260px;
+      background: var(--shelf-cabinet);
+      border: 2px solid var(--shelf-cabinet-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+
+    .door-threshold {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      margin-bottom: -1.5rem;
+      background: var(--background);
+      padding: 0.2rem 1rem;
+      border: 2px solid var(--wall-stroke);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+    }
+
+    /* Slide-over Configuration Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-in-out);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .config-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 100vw);
+      background: var(--background);
+      border-left: 2px solid var(--outline-variant);
+      box-shadow: var(--shadow-drawer);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .config-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .form-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-feedback.is-error {
+      display: block;
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .form-feedback.is-success {
+      display: block;
+      background: var(--positive-bg);
+      color: var(--on-primary-container);
+    }
+
+    .drawer-section-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .drawer-section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .shelf-config-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .shelf-config-row {
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .shelf-config-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Inspector Modal/Sheet for a clicked activity */
+    .inspector-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-scrim);
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+
+    .inspector-backdrop.is-open {
+      display: flex;
+    }
+
+    .inspector-card {
+      width: min(620px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-soft-hover);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .inspector-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .inspector-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .inspector-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem);
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+
+    .inspector-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .url-box {
+      background: var(--surface-container-low);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .url-text {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--primary);
+      word-break: break-all;
+      flex: 1 1 200px;
+    }
+
+    .source-preview-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .source-preview-title {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .word-chip {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background: var(--background);
+      color: var(--on-surface);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .abc-boards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .abc-board-mini {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 6px;
+      padding: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      display: grid;
+      gap: 2px;
+    }
+
+    .abc-board-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 2px;
+      text-align: center;
+    }
+
+    .abc-cell {
+      background: var(--surface-container-low);
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    /* Toast feedback */
+    .toast-region {
+      position: fixed;
+      bottom: var(--space-lg);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      background: var(--on-surface);
+      color: var(--background);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.875rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-soft-hover);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .toast-pill.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adaptations */
+    @media (max-width: 980px) {
+      .floorplan-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+      }
+      .central-hub {
+        grid-column: 1 / -1;
+      }
+      .entrance-zone {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: var(--space-md);
+      }
+      .library-stage {
+        padding: var(--space-sm);
+      }
+      .floorplan-frame {
+        padding: var(--space-md);
+      }
+      .floorplan-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .north-windows {
+        display: none;
+      }
+      .nook-zone {
+        display: none;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .search-input-wrap .text-input {
+        min-width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Floating controls shown only in Clean Fullscreen View -->
+    <div class="clean-floating-bar" role="toolbar" aria-label="Controls de vista neta">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCleanView()">
+        <i data-lucide="panel-top" aria-hidden="true"></i>
+        <span>Mostra capçalera</span>
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openDrawer('add')">
+        <i data-lucide="plus" aria-hidden="true"></i>
+        <span>Afegir enllaç</span>
+      </button>
+    </div>
+
+    <!-- Top Architectural Header -->
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-kicker">Planta interactiva · Recursos digitals d'aula</span>
+        <h1 class="brand-title">BIBLIOTECA D'ACTIVITATS ESCOLARS</h1>
+        <p class="brand-subtitle">
+          Organitza els enllaços de lectoescriptura, consciència fonològica, bingos i altres matèries directament als prestatges de la biblioteca.
+        </p>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="control-field">
+          <label class="field-label" for="searchInput">Cerca activitats</label>
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <i data-lucide="search" aria-hidden="true"></i>
+            </span>
+            <input
+              type="search"
+              id="searchInput"
+              class="text-input"
+              placeholder="Títol, nivell o paraula clau…"
+              oninput="handleSearchChange(this.value)"
+            >
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="toggleCleanView()" title="Amaga les barres superiors per veure només la planta">
+          <i data-lucide="maximize-2" aria-hidden="true"></i>
+          <span>Vista neta</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="toggleDrawerBtn" aria-expanded="false" onclick="toggleDrawer()">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          <span>Afegir / Configurar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Quick Shelf Filter Strip -->
+    <div class="filter-strip">
+      <div class="shelf-pills" id="shelfFilterPills" role="group" aria-label="Filtra per prestatge"></div>
+      <div class="strip-meta" id="stripMetaSummary">0 activitats col·locades</div>
+    </div>
+
+    <!-- Full-screen Library Floor Plan -->
+    <main class="library-stage">
+      <section class="floorplan-frame" aria-label="Planta de la biblioteca escolar">
+        <div class="north-windows" aria-hidden="true">
+          <div class="window-bay"></div>
+          <div class="window-bay"></div>
+          <div class="window-bay"></div>
+        </div>
+
+        <div class="plan-header-meta">
+          <span class="plan-scale-note">
+            <i data-lucide="map" aria-hidden="true"></i>
+            Planta general · Fes clic en un llibre per consultar l'enllaç o arrossega'l per canviar-lo de prestatge
+          </span>
+          <span class="compass-badge" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="12 2 16 14 12 11 8 14 12 2"></polygon>
+              <line x1="12" y1="14" x2="12" y2="22"></line>
+            </svg>
+            N · Finestrals
+          </span>
+        </div>
+
+        <div class="floorplan-grid" id="floorplanGrid">
+          <!-- Rendered dynamically from state -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-over Configuration & Add Link Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="config-drawer" id="configDrawer" aria-label="Panell per afegir o configurar enllaços" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawerHeading">Afegir i configurar</h2>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeDrawer()" aria-label="Amaga el panell">
+        <i data-lucide="x" aria-hidden="true"></i>
+        <span>Amaga</span>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Opcions del panell">
+      <button type="button" role="tab" class="tab-btn is-active" id="tabBtnAdd" aria-selected="true" onclick="switchDrawerTab('add')">
+        Afegir enllaç
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tabBtnConfig" aria-selected="false" onclick="switchDrawerTab('config')">
+        Prestatges i còpia
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TAB 1: ADD / EDIT LINK -->
+      <div id="drawerPanelAdd">
+        <form class="form-stack" id="activityForm" onsubmit="submitActivityForm(event)" novalidate>
+          <input type="hidden" id="editingActivityId" value="">
+
+          <div class="control-field">
+            <label class="field-label" for="actTitleInput">Títol de l'activitat *</label>
+            <input type="text" id="actTitleInput" class="text-input" required placeholder="Ex: Ruleta de síl·labes directes">
+          </div>
+
+          <div class="control-field">
+            <label class="field-label" for="actUrlInput">Enllaç web (URL) *</label>
+            <input type="url" id="actUrlInput" class="text-input" required placeholder="https://example.com/la-meva-activitat">
+          </div>
+
+          <div class="form-row-2">
+            <div class="control-field">
+              <label class="field-label" for="actShelfSelect">Prestatge on situar-la *</label>
+              <select id="actShelfSelect" class="select-input"></select>
+            </div>
+
+            <div class="control-field">
+              <label class="field-label" for="actTagInput">Nivell o etiqueta</label>
+              <input type="text" id="actTagInput" class="text-input" placeholder="Ex: I5 · 1r Primària">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="field-label" for="actColorSelect">Color del llom al prestatge</label>
+            <select id="actColorSelect" class="select-input">
+              <option value="auto">Automàtic (color del prestatge)</option>
+              <option value="var(--shelf-1)">Verd bosc (Lectoescriptura)</option>
+              <option value="var(--shelf-2)">Ocre collita (Fonologia)</option>
+              <option value="var(--shelf-3)">Terracota (Bingos i jocs)</option>
+              <option value="var(--shelf-4)">Blau pissarra (Altres matèries)</option>
+              <option value="var(--shelf-5)">Pruna suau (Creatiu)</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label class="field-label" for="actDescInput">Descripció o orientació didàctica</label>
+            <textarea id="actDescInput" class="textarea-input" placeholder="Objectiu de l'activitat, instruccions breus o agrupament recomanat…"></textarea>
+          </div>
+
+          <div id="activityFormFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+          <div class="form-row-2">
+            <button type="submit" class="btn btn-primary" id="submitActivityBtn">
+              <i data-lucide="bookmark-plus" aria-hidden="true"></i>
+              <span>Col·loca al prestatge</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancelEditBtn" onclick="resetActivityForm()">
+              Neteja el formulari
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: SHELVES & BACKUP CONFIG -->
+      <div id="drawerPanelConfig" style="display: none;">
+        <div class="form-stack">
+          <section class="drawer-section-card">
+            <h3 class="drawer-section-title">Configuració dels prestatges</h3>
+            <p class="shelf-zone">Personalitza els noms dels prestatges o afegeix-ne fins a 6 a la planta.</p>
+            <div class="shelf-config-list" id="shelfConfigList"></div>
+
+            <form class="form-stack" onsubmit="addCustomShelf(event)" id="newShelfForm">
+              <div class="form-row-2">
+                <div class="control-field">
+                  <label class="field-label" for="newShelfName">Nou prestatge</label>
+                  <input type="text" id="newShelfName" class="text-input" placeholder="Ex: Matemàtiques">
+                </div>
+                <div class="control-field">
+                  <label class="field-label" for="newShelfZone">Subtítol de zona</label>
+                  <input type="text" id="newShelfZone" class="text-input" placeholder="Ex: Càlcul i lògica">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-secondary btn-sm" id="addShelfBtn">
+                <i data-lucide="plus" aria-hidden="true"></i>
+                <span>Afegeix prestatge a la planta</span>
+              </button>
+            </form>
+            <div id="shelfConfigFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </section>
+
+          <section class="drawer-section-card">
+            <h3 class="drawer-section-title">Còpia i restauració</h3>
+            <p class="shelf-zone">Exporta el catàleg en CSV o JSON, o restaura els exemples inicials.</p>
+            <div class="form-row-2">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportLibraryCsv()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>Exporta CSV</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportLibraryJson()">
+                <i data-lucide="file-code" aria-hidden="true"></i>
+                <span>Exporta JSON</span>
+              </button>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="resetLibraryBtn" onclick="resetLibraryToDefault(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Restaura la biblioteca inicial</span>
+            </button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Activity Detail Inspector Dialog -->
+  <div class="inspector-backdrop" id="inspectorBackdrop" onclick="handleInspectorBackdropClick(event)">
+    <article class="inspector-card" id="inspectorCard" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+      <div class="inspector-top">
+        <div>
+          <div class="inspector-badges" id="inspectorBadges"></div>
+          <h2 class="inspector-title" id="inspectorTitle">Títol de l'activitat</h2>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeInspector()" aria-label="Tanca la fitxa">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <p class="inspector-desc" id="inspectorDesc"></p>
+
+      <div class="url-box">
+        <span class="url-text" id="inspectorUrlText"></span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyInspectorUrl()">
+          <i data-lucide="copy" aria-hidden="true"></i>
+          <span>Copia l'enllaç</span>
+        </button>
+      </div>
+
+      <div id="inspectorSourcePreview"></div>
+
+      <div class="inspector-actions">
+        <div class="control-field">
+          <label class="field-label" for="inspectorMoveShelf">Canvia de prestatge</label>
+          <select id="inspectorMoveShelf" class="select-input" onchange="moveInspectedActivity(this.value)"></select>
+        </div>
+
+        <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="editInspectedActivity()">
+            <i data-lucide="pencil" aria-hidden="true"></i>
+            <span>Edita</span>
+          </button>
+          <button type="button" class="btn btn-danger btn-sm" id="inspectorDeleteBtn" onclick="deleteInspectedActivity(this)">
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            <span>Elimina</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast-pill" id="toastPill"></div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SHELF_COLOR_PALETTE = [
+      { accent: `var(--shelf-1)`, bg: `var(--shelf-1-bg)`, ink: `var(--shelf-1-ink)` },
+      { accent: `var(--shelf-2)`, bg: `var(--shelf-2-bg)`, ink: `var(--shelf-2-ink)` },
+      { accent: `var(--shelf-3)`, bg: `var(--shelf-3-bg)`, ink: `var(--shelf-3-ink)` },
+      { accent: `var(--shelf-4)`, bg: `var(--shelf-4-bg)`, ink: `var(--shelf-4-ink)` },
+      { accent: `var(--shelf-5)`, bg: `var(--shelf-5-bg)`, ink: `var(--shelf-5-ink)` },
+      { accent: `var(--shelf-6)`, bg: `var(--shelf-6-bg)`, ink: `var(--shelf-6-ink)` }
+    ];
+
+    function createDefaultState() {
+      return {
+        shelves: [
+          {
+            id: `lectoescriptura`,
+            code: `P-01`,
+            name: `Lectoescriptura`,
+            zone: `Ala oest · Lectura i escriptura inicial`,
+            colorIndex: 0
+          },
+          {
+            id: `fonologica`,
+            code: `P-02`,
+            name: `Consciència fonològica`,
+            zone: `Galeria nord · Sons, síl·labes i lletres`,
+            colorIndex: 1
+          },
+          {
+            id: `bingos`,
+            code: `P-03`,
+            name: `Bingos i jocs`,
+            zone: `Ala est · Jocs de vocabulari en grup`,
+            colorIndex: 2
+          },
+          {
+            id: `altres`,
+            code: `P-04`,
+            name: `Altres matèries`,
+            zone: `Ala sud · Matemàtiques, medi i música`,
+            colorIndex: 3
+          }
+        ],
+        activities: [
+          {
+            id: `act-bingo-lletres`,
+            title: `Bingo de Lletres: Animals i Transports`,
+            url: `https://example.com/activitats/bingo-lletres`,
+            shelfId: `bingos`,
+            tag: `I5 · 1r Primària`,
+            color: `auto`,
+            description: `Joc de bingo per llegir paraules significatives d'animals i transports, completar la fitxa "HE FET BINGO AMB LES PARAULES...", escriure la paraula i fer-ne el dibuix.`,
+            sourceType: `bingo-lletres`
+          },
+          {
+            id: `act-bingo-abc`,
+            title: `Bingo ABC: Taulers d'Estrelles i Lletres`,
+            url: `https://example.com/activitats/bingo-abc`,
+            shelfId: `fonologica`,
+            tag: `I4 · I5`,
+            color: `auto`,
+            description: `Activitat d'identificació de grafies en majúscula i discriminació visual/fonològica amb graelles combinades i caselles estrella (★).`,
+            sourceType: `bingo-abc`
+          }
+        ]
+      };
+    }
+
+    const BINGO_LLETRES_WORDS = {
+      animals: [
+        `ABELLA`, `ARANYA`, `BALENA`, `MUSSOL`, `CAVALL`, `CAMALEÓ`,
+        `MARIETA`, `COCODRIL`, `CONILL`, `GIRAFA`, `GRANOTA`, `PINGÜÍ`,
+        `TAURÓ`, `RATOLÍ`, `TORTUGA`, `GUINEU`, `CAMELL`, `CARGOL`
+      ],
+      transports: [
+        `COTXE`, `AVIÓ`, `VAIXELL`, `CAMIÓ`, `COET`, `SUBMARÍ`,
+        `TREN`, `GLOBUS`, `TAXI`, `AUTOBÚS`, `MOTO`, `BICICLETA`
+      ]
+    };
+
+    const BINGO_ABC_SAMPLES = [
+      [ [`★`, `ASD`], [`·`, `FGJVC`], [`·`, `OEPU`] ],
+      [ [`·`, `ESFPG`, `H`], [`★`, `JLZZ ★`, `K0`], [`WAO`, `BML`, `★`] ],
+      [ [`★`, `BIT`], [`·`, `K`], [`·`, `MR`] ],
+      [ [`★`, `TUE`], [`·`, `DIVSJ`] ]
+    ];
+
+    let libraryState = createDefaultState();
+    let activeShelfFilter = `all`;
+    let searchQuery = ``;
+    let inspectedActivityId = null;
+    let draggedActivityId = null;
+    let toastTimer = null;
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(libraryState);
+        } catch (err) {
+          console.error(`Error desant l'estat:`, err);
+        }
+      }
+    }
+
+    function showToast(message) {
+      const pill = document.getElementById(`toastPill`);
+      if (!pill) return;
+      pill.textContent = message;
+      pill.classList.add(`is-visible`);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        pill.classList.remove(`is-visible`);
+      }, 2600);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function formatDomainLabel(urlStr) {
+      if (!urlStr) return ``;
+      const cleaned = urlStr.replace(/^https?:\/\//i, ``).replace(/^www\./i, ``);
+      return cleaned.split(`/`)[0] || cleaned;
+    }
+
+    function getShelfPalette(shelf) {
+      const idx = Math.abs(Number(shelf.colorIndex) || 0) % SHELF_COLOR_PALETTE.length;
+      return SHELF_COLOR_PALETTE[idx];
+    }
+
+    function matchesFilters(activity) {
+      const matchesShelf = activeShelfFilter === `all` || activity.shelfId === activeShelfFilter;
+      if (!matchesShelf) return false;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      const shelf = libraryState.shelves.find(function (s) { return s.id === activity.shelfId; });
+      const shelfName = shelf ? shelf.name.toLowerCase() : ``;
+      const haystack = `${activity.title} ${activity.tag || ``} ${activity.description || ``} ${activity.url} ${shelfName}`.toLowerCase();
+      return haystack.indexOf(q) !== -1;
+    }
+
+    function renderFilterPills() {
+      const container = document.getElementById(`shelfFilterPills`);
+      const summary = document.getElementById(`stripMetaSummary`);
+      if (!container) return;
+
+      container.innerHTML = ``;
+
+      const allBtn = document.createElement(`button`);
+      allBtn.type = `button`;
+      allBtn.className = `pill-btn${activeShelfFilter === `all` ? ` is-active` : ``}`;
+      allBtn.textContent = `Tots els prestatges (${libraryState.activities.length})`;
+      allBtn.onclick = function () { setShelfFilter(`all`); };
+      container.appendChild(allBtn);
+
+      libraryState.shelves.forEach(function (shelf) {
+        const pal = getShelfPalette(shelf);
+        const count = libraryState.activities.filter(function (a) { return a.shelfId === shelf.id; }).length;
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `pill-btn${activeShelfFilter === shelf.id ? ` is-active` : ``}`;
+        btn.onclick = function () { setShelfFilter(shelf.id); };
+
+        const dot = document.createElement(`span`);
+        dot.className = `pill-dot`;
+        dot.style.background = pal.accent;
+        btn.appendChild(dot);
+
+        const label = document.createElement(`span`);
+        label.textContent = `${shelf.name} (${count})`;
+        btn.appendChild(label);
+
+        container.appendChild(btn);
+      });
+
+      if (summary) {
+        const visibleCount = libraryState.activities.filter(matchesFilters).length;
+        summary.textContent = `${visibleCount} de ${libraryState.activities.length} activitats visibles`;
+      }
+    }
+
+    function buildShelfElement(shelf) {
+      const pal = getShelfPalette(shelf);
+      const isDimmed = activeShelfFilter !== `all` && activeShelfFilter !== shelf.id;
+      const shelfActivities = libraryState.activities.filter(function (a) { return a.shelfId === shelf.id; });
+      const matchingActivities = shelfActivities.filter(function (a) {
+        if (!searchQuery.trim()) return true;
+        return matchesFilters(a);
+      });
+
+      const unit = document.createElement(`article`);
+      unit.className = `shelf-unit${isDimmed ? ` is-dimmed` : ``}`;
+      unit.dataset.shelfId = shelf.id;
+      unit.style.setProperty(`--shelf-accent`, pal.accent);
+      unit.style.setProperty(`--shelf-tint`, pal.bg);
+      unit.style.setProperty(`--shelf-ink`, pal.ink);
+
+      unit.ondragover = function (e) {
+        e.preventDefault();
+        unit.classList.add(`is-drag-over`);
+      };
+      unit.ondragleave = function () {
+        unit.classList.remove(`is-drag-over`);
+      };
+      unit.ondrop = function (e) {
+        e.preventDefault();
+        unit.classList.remove(`is-drag-over`);
+        if (draggedActivityId) {
+          moveActivityToShelf(draggedActivityId, shelf.id);
+          draggedActivityId = null;
+        }
+      };
+
+      const header = document.createElement(`div`);
+      header.className = `shelf-header`;
+
+      const titleGroup = document.createElement(`div`);
+      titleGroup.className = `shelf-title-group`;
+
+      const codeRow = document.createElement(`div`);
+      codeRow.className = `shelf-code-row`;
+
+      const codeBadge = document.createElement(`span`);
+      codeBadge.className = `shelf-code`;
+      codeBadge.textContent = shelf.code;
+      codeRow.appendChild(codeBadge);
+
+      const countSpan = document.createElement(`span`);
+      countSpan.className = `shelf-count`;
+      countSpan.textContent = shelfActivities.length === 1 ? `1 recurs` : `${shelfActivities.length} recursos`;
+      codeRow.appendChild(countSpan);
+
+      const nameEl = document.createElement(`h2`);
+      nameEl.className = `shelf-name`;
+      nameEl.textContent = shelf.name;
+
+      const zoneEl = document.createElement(`p`);
+      zoneEl.className = `shelf-zone`;
+      zoneEl.textContent = shelf.zone || `Prestatge d'aula`;
+
+      titleGroup.appendChild(codeRow);
+      titleGroup.appendChild(nameEl);
+      titleGroup.appendChild(zoneEl);
+
+      const addBtn = document.createElement(`button`);
+      addBtn.type = `button`;
+      addBtn.className = `icon-btn`;
+      addBtn.title = `Afegeix un enllaç a ${shelf.name}`;
+      addBtn.setAttribute(`aria-label`, `Afegeix un enllaç a ${shelf.name}`);
+      addBtn.innerHTML = `<i data-lucide="plus" aria-hidden="true"></i>`;
+      addBtn.onclick = function () { openDrawer(`add`, shelf.id); };
+
+      header.appendChild(titleGroup);
+      header.appendChild(addBtn);
+      unit.appendChild(header);
+
+      const planks = document.createElement(`div`);
+      planks.className = `shelf-planks`;
+
+      if (shelfActivities.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `shelf-empty`;
+        const emptyText = document.createElement(`p`);
+        emptyText.textContent = `Prestatge lliure per a nous enllaços.`;
+        const emptyAction = document.createElement(`button`);
+        emptyAction.type = `button`;
+        emptyAction.className = `btn btn-secondary btn-sm`;
+        emptyAction.textContent = `+ Col·loca activitat`;
+        emptyAction.onclick = function () { openDrawer(`add`, shelf.id); };
+        empty.appendChild(emptyText);
+        empty.appendChild(emptyAction);
+        planks.appendChild(empty);
+      } else if (matchingActivities.length === 0) {
+        const emptySearch = document.createElement(`div`);
+        emptySearch.className = `shelf-empty`;
+        const p = document.createElement(`p`);
+        p.textContent = `Cap coincidència en aquest prestatge.`;
+        emptySearch.appendChild(p);
+        planks.appendChild(emptySearch);
+      } else {
+        const booksGrid = document.createElement(`div`);
+        booksGrid.className = `shelf-books-grid`;
+
+        matchingActivities.forEach(function (act) {
+          const book = document.createElement(`button`);
+          book.type = `button`;
+          book.draggable = true;
+          const isSelected = inspectedActivityId === act.id;
+          const isHighlighted = searchQuery.trim().length > 0 && matchesFilters(act);
+          book.className = `book-item${isSelected ? ` is-selected` : ``}${isHighlighted ? ` is-highlighted` : ``}`;
+          book.style.setProperty(`--book-spine`, act.color && act.color !== `auto` ? act.color : pal.accent);
+
+          book.ondragstart = function () {
+            draggedActivityId = act.id;
+          };
+          book.ondragend = function () {
+            draggedActivityId = null;
+          };
+          book.onclick = function () {
+            openInspector(act.id);
+          };
+
+          const titleSpan = document.createElement(`span`);
+          titleSpan.className = `book-title`;
+          titleSpan.textContent = act.title;
+          book.appendChild(titleSpan);
+
+          const metaRow = document.createElement(`span`);
+          metaRow.className = `book-meta-row`;
+
+          if (act.tag) {
+            const tagSpan = document.createElement(`span`);
+            tagSpan.className = `book-tag`;
+            tagSpan.textContent = act.tag;
+            metaRow.appendChild(tagSpan);
+          }
+
+          const domSpan = document.createElement(`span`);
+          domSpan.className = `book-domain`;
+          domSpan.textContent = formatDomainLabel(act.url);
+          metaRow.appendChild(domSpan);
+
+          book.appendChild(metaRow);
+          booksGrid.appendChild(book);
+        });
+
+        planks.appendChild(booksGrid);
+      }
+
+      unit.appendChild(planks);
+      return unit;
+    }
+
+    function buildCentralReadingHub() {
+      const hub = document.createElement(`div`);
+      hub.className = `central-hub`;
+      hub.setAttribute(`aria-label`, `Zona central de lectura i resum`);
+
+      hub.innerHTML = `
+        <span class="nook-title">Zona central · Taula de lectura</span>
+        <div class="hub-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 220 110" width="210" height="105" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="46" y="24" width="128" height="62" rx="14" fill="var(--table-wood)" stroke="var(--wall-stroke)" stroke-width="2"/>
+            <circle cx="80" cy="14" r="9" fill="var(--background)" stroke="var(--wall-stroke)" stroke-width="1.8"/>
+            <circle cx="140" cy="14" r="9" fill="var(--background)" stroke="var(--wall-stroke)" stroke-width="1.8"/>
+            <circle cx="80" cy="96" r="9" fill="var(--background)" stroke="var(--wall-stroke)" stroke-width="1.8"/>
+            <circle cx="140" cy="96" r="9" fill="var(--background)" stroke="var(--wall-stroke)" stroke-width="1.8"/>
+            <circle cx="32" cy="55" r="9" fill="var(--background)" stroke="var(--wall-stroke)" stroke-width="1.8"/>
+            <circle cx="188" cy="55" r="9" fill="var(--background)" stroke="var(--wall-stroke)" stroke-width="1.8"/>
+            <rect x="76" y="42" width="26" height="18" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.4"/>
+            <rect x="118" y="46" width="22" height="15" rx="3" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div class="hub-stats-row">
+          <div class="hub-stat-chip">
+            <span class="hub-stat-num">${libraryState.shelves.length}</span>
+            <span class="hub-stat-label">Prestatges</span>
+          </div>
+          <div class="hub-stat-chip">
+            <span class="hub-stat-num">${libraryState.activities.length}</span>
+            <span class="hub-stat-label">Activitats</span>
+          </div>
+        </div>
+      `;
+      return hub;
+    }
+
+    function buildReadingNook(title, desc, kind) {
+      const nook = document.createElement(`div`);
+      nook.className = `nook-zone`;
+      const iconSvg = kind === `puff`
+        ? `<svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/><circle cx="24" cy="24" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="1.4"/></svg>`
+        : `<svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.8"/><path d="M24 14v20M16 20l8 4 8-4" stroke="var(--tertiary)" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+      nook.innerHTML = `
+        ${iconSvg}
+        <span class="nook-title">${title}</span>
+        <p class="nook-desc">${desc}</p>
+      `;
+      return nook;
+    }
+
+    function buildEntranceZone() {
+      const zone = document.createElement(`div`);
+      zone.className = `entrance-zone`;
+      zone.innerHTML = `
+        <div class="reception-desk">
+          <span class="nook-title">Taulell de consulta</span>
+          <p class="nook-desc" style="margin: 0.25rem auto 0;">Punt de gestió de la biblioteca escolar</p>
+        </div>
+        <div class="door-threshold" aria-hidden="true">
+          <svg width="88" height="32" viewBox="0 0 88 32" fill="none" aria-hidden="true">
+            <path d="M8 30 A34 30 0 0 1 42 2" stroke="var(--wall-stroke)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="42" y1="2" x2="42" y2="30" stroke="var(--wall-stroke)" stroke-width="2.2"/>
+            <path d="M80 30 A34 30 0 0 0 46 2" stroke="var(--wall-stroke)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="46" y1="2" x2="46" y2="30" stroke="var(--wall-stroke)" stroke-width="2.2"/>
+          </svg>
+          <span class="nook-title" style="font-size: 0.65rem;">Entrada</span>
+        </div>
+      `;
+      return zone;
+    }
+
+    function buildExpansionZone() {
+      const nook = document.createElement(`div`);
+      nook.className = `nook-zone`;
+      const title = document.createElement(`span`);
+      title.className = `nook-title`;
+      title.textContent = `Espai d'ampliació`;
+
+      const desc = document.createElement(`p`);
+      desc.className = `nook-desc`;
+      desc.textContent = `Pots afegir nous enllaços o un prestatge nou per a altres matèries.`;
+
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `btn btn-secondary btn-sm`;
+      btn.innerHTML = `<i data-lucide="plus" aria-hidden="true"></i><span>Afegeix enllaç</span>`;
+      btn.onclick = function () { openDrawer(`add`); };
+
+      nook.appendChild(title);
+      nook.appendChild(desc);
+      nook.appendChild(btn);
+      return nook;
+    }
+
+    function renderFloorPlan() {
+      const grid = document.getElementById(`floorplanGrid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      const shelves = libraryState.shelves;
+
+      // Row 1: Shelves 1, 2, 3
+      for (let i = 0; i < 3; i++) {
+        if (shelves[i]) {
+          grid.appendChild(buildShelfElement(shelves[i]));
+        }
+      }
+
+      // Row 2: Left slot (Shelf 6 or Reading Puff), Center Hub, Right slot (Plant Nook)
+      if (shelves[5]) {
+        grid.appendChild(buildShelfElement(shelves[5]));
+      } else {
+        grid.appendChild(buildReadingNook(`Racó de lectura tranquil·la`, `Coixins i suport visual per a petit grup`, `puff`));
+      }
+
+      grid.appendChild(buildCentralReadingHub());
+      grid.appendChild(buildReadingNook(`Racó de descoberta`, `Espai lluminós vora l'ala de jocs`, `plant`));
+
+      // Row 3: Left (Shelf 4), Center (Entrance), Right (Shelf 5 or Expansion Zone)
+      if (shelves[3]) {
+        grid.appendChild(buildShelfElement(shelves[3]));
+      }
+      grid.appendChild(buildEntranceZone());
+      if (shelves[4]) {
+        grid.appendChild(buildShelfElement(shelves[4]));
+      } else {
+        grid.appendChild(buildExpansionZone());
+      }
+
+      refreshIcons();
+    }
+
+    function populateShelfSelects() {
+      const actSelect = document.getElementById(`actShelfSelect`);
+      const moveSelect = document.getElementById(`inspectorMoveShelf`);
+      [actSelect, moveSelect].forEach(function (sel) {
+        if (!sel) return;
+        const currentVal = sel.value;
+        sel.innerHTML = ``;
+        libraryState.shelves.forEach(function (shelf) {
+          const opt = document.createElement(`option`);
+          opt.value = shelf.id;
+          opt.textContent = `${shelf.code} · ${shelf.name}`;
+          sel.appendChild(opt);
+        });
+        if (currentVal && libraryState.shelves.some(function (s) { return s.id === currentVal; })) {
+          sel.value = currentVal;
+        }
+      });
+    }
+
+    function renderShelfConfigList() {
+      const list = document.getElementById(`shelfConfigList`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      libraryState.shelves.forEach(function (shelf, index) {
+        const row = document.createElement(`div`);
+        row.className = `shelf-config-row`;
+
+        const head = document.createElement(`div`);
+        head.className = `shelf-config-head`;
+
+        const badge = document.createElement(`span`);
+        badge.className = `shelf-code`;
+        const pal = getShelfPalette(shelf);
+        badge.style.background = pal.bg;
+        badge.style.color = pal.ink;
+        badge.textContent = shelf.code;
+        head.appendChild(badge);
+
+        if (index >= 4) {
+          const delBtn = document.createElement(`button`);
+          delBtn.type = `button`;
+          delBtn.className = `btn btn-danger btn-sm`;
+          delBtn.textContent = `Treu prestatge`;
+          delBtn.onclick = function () { removeCustomShelf(shelf.id, delBtn); };
+          head.appendChild(delBtn);
+        }
+
+        const nameField = document.createElement(`div`);
+        nameField.className = `control-field`;
+        const nameLbl = document.createElement(`label`);
+        nameLbl.className = `field-label`;
+        nameLbl.setAttribute(`for`, `cfg-name-${shelf.id}`);
+        nameLbl.textContent = `Nom del prestatge`;
+        const nameInput = document.createElement(`input`);
+        nameInput.type = `text`;
+        nameInput.id = `cfg-name-${shelf.id}`;
+        nameInput.className = `text-input`;
+        nameInput.value = shelf.name;
+        nameInput.onchange = function () { updateShelfField(shelf.id, `name`, this.value); };
+        nameField.appendChild(nameLbl);
+        nameField.appendChild(nameInput);
+
+        const zoneField = document.createElement(`div`);
+        zoneField.className = `control-field`;
+        const zoneLbl = document.createElement(`label`);
+        zoneLbl.className = `field-label`;
+        zoneLbl.setAttribute(`for`, `cfg-zone-${shelf.id}`);
+        zoneLbl.textContent = `Descripció de zona`;
+        const zoneInput = document.createElement(`input`);
+        zoneInput.type = `text`;
+        zoneInput.id = `cfg-zone-${shelf.id}`;
+        zoneInput.className = `text-input`;
+        zoneInput.value = shelf.zone || ``;
+        zoneInput.onchange = function () { updateShelfField(shelf.id, `zone`, this.value); };
+        zoneField.appendChild(zoneLbl);
+        zoneField.appendChild(zoneInput);
+
+        row.appendChild(head);
+        row.appendChild(nameField);
+        row.appendChild(zoneField);
+        list.appendChild(row);
+      });
+
+      const addShelfBtn = document.getElementById(`addShelfBtn`);
+      if (addShelfBtn) {
+        addShelfBtn.disabled = libraryState.shelves.length >= 6;
+        addShelfBtn.textContent = libraryState.shelves.length >= 6
+          ? `Màxim de 6 prestatges assolit`
+          : `+ Afegeix prestatge a la planta`;
+      }
+    }
+
+    function renderAll() {
+      renderFilterPills();
+      renderFloorPlan();
+      populateShelfSelects();
+      renderShelfConfigList();
+    }
+
+    /* Navigation & Drawer Handlers (hoisted function declarations) */
+    function setShelfFilter(shelfId) {
+      activeShelfFilter = shelfId;
+      renderFilterPills();
+      renderFloorPlan();
+    }
+
+    function handleSearchChange(val) {
+      searchQuery = val || ``;
+      renderFilterPills();
+      renderFloorPlan();
+    }
+
+    function toggleCleanView() {
+      const shell = document.getElementById(`appShell`);
+      if (!shell) return;
+      shell.classList.toggle(`is-clean-view`);
+      refreshIcons();
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById(`configDrawer`);
+      if (!drawer) return;
+      if (drawer.classList.contains(`is-open`)) {
+        closeDrawer();
+      } else {
+        openDrawer(`add`);
+      }
+    }
+
+    function openDrawer(tab, preselectedShelfId) {
+      const drawer = document.getElementById(`configDrawer`);
+      const backdrop = document.getElementById(`drawerBackdrop`);
+      const btn = document.getElementById(`toggleDrawerBtn`);
+      if (!drawer || !backdrop) return;
+
+      switchDrawerTab(tab || `add`);
+      if (preselectedShelfId) {
+        const sel = document.getElementById(`actShelfSelect`);
+        if (sel) sel.value = preselectedShelfId;
+      }
+
+      drawer.classList.add(`is-open`);
+      drawer.setAttribute(`aria-hidden`, `false`);
+      backdrop.classList.add(`is-open`);
+      if (btn) btn.setAttribute(`aria-expanded`, `true`);
+      refreshIcons();
+    }
+
+    function closeDrawer() {
+      const drawer = document.getElementById(`configDrawer`);
+      const backdrop = document.getElementById(`drawerBackdrop`);
+      const btn = document.getElementById(`toggleDrawerBtn`);
+      if (!drawer || !backdrop) return;
+
+      drawer.classList.remove(`is-open`);
+      drawer.setAttribute(`aria-hidden`, `true`);
+      backdrop.classList.remove(`is-open`);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function switchDrawerTab(tab) {
+      const addPanel = document.getElementById(`drawerPanelAdd`);
+      const cfgPanel = document.getElementById(`drawerPanelConfig`);
+      const btnAdd = document.getElementById(`tabBtnAdd`);
+      const btnCfg = document.getElementById(`tabBtnConfig`);
+      if (!addPanel || !cfgPanel || !btnAdd || !btnCfg) return;
+
+      const isAdd = tab !== `config`;
+      addPanel.style.display = isAdd ? `block` : `none`;
+      cfgPanel.style.display = isAdd ? `none` : `block`;
+      btnAdd.classList.toggle(`is-active`, isAdd);
+      btnCfg.classList.toggle(`is-active`, !isAdd);
+      btnAdd.setAttribute(`aria-selected`, isAdd ? `true` : `false`);
+      btnCfg.setAttribute(`aria-selected`, !isAdd ? `true` : `false`);
+    }
+
+    function showFormFeedback(elId, msg, isError) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `form-feedback ${isError ? `is-error` : `is-success`}`;
+    }
+
+    function clearFormFeedback(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = ``;
+      el.className = `form-feedback`;
+    }
+
+    function resetActivityForm() {
+      const idEl = document.getElementById(`editingActivityId`);
+      const titleEl = document.getElementById(`actTitleInput`);
+      const urlEl = document.getElementById(`actUrlInput`);
+      const tagEl = document.getElementById(`actTagInput`);
+      const colorEl = document.getElementById(`actColorSelect`);
+      const descEl = document.getElementById(`actDescInput`);
+      const submitBtn = document.getElementById(`submitActivityBtn`);
+
+      if (idEl) idEl.value = ``;
+      if (titleEl) titleEl.value = ``;
+      if (urlEl) urlEl.value = ``;
+      if (tagEl) tagEl.value = ``;
+      if (colorEl) colorEl.value = `auto`;
+      if (descEl) descEl.value = ``;
+      if (submitBtn) {
+        submitBtn.innerHTML = `<i data-lucide="bookmark-plus" aria-hidden="true"></i><span>Col·loca al prestatge</span>`;
+      }
+      clearFormFeedback(`activityFormFeedback`);
+      refreshIcons();
+    }
+
+    function submitActivityForm(event) {
+      event.preventDefault();
+      clearFormFeedback(`activityFormFeedback`);
+
+      const editId = (document.getElementById(`editingActivityId`) || {}).value || ``;
+      const title = ((document.getElementById(`actTitleInput`) || {}).value || ``).trim();
+      const rawUrl = ((document.getElementById(`actUrlInput`) || {}).value || ``).trim();
+      const shelfId = (document.getElementById(`actShelfSelect`) || {}).value || ``;
+      const tag = ((document.getElementById(`actTagInput`) || {}).value || ``).trim();
+      const color = (document.getElementById(`actColorSelect`) || {}).value || `auto`;
+      const description = ((document.getElementById(`actDescInput`) || {}).value || ``).trim();
+
+      if (!title) {
+        showFormFeedback(`activityFormFeedback`, `Cal indicar el títol de l'activitat abans de desar-la.`, true);
+        return;
+      }
+      if (!rawUrl) {
+        showFormFeedback(`activityFormFeedback`, `Cal introduir l'enllaç web (URL) de l'activitat.`, true);
+        return;
+      }
+
+      const normalizedUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+      const targetShelf = libraryState.shelves.find(function (s) { return s.id === shelfId; });
+      const targetShelfName = targetShelf ? targetShelf.name : `prestatge`;
+
+      if (editId) {
+        const existing = libraryState.activities.find(function (a) { return a.id === editId; });
+        if (existing) {
+          existing.title = title;
+          existing.url = normalizedUrl;
+          existing.shelfId = shelfId;
+          existing.tag = tag;
+          existing.color = color;
+          existing.description = description;
+        }
+        persistState();
+        renderAll();
+        resetActivityForm();
+        closeDrawer();
+        showToast(`Activitat actualitzada a "${targetShelfName}"`);
+      } else {
+        const newAct = {
+          id: `act-${Date.now()}`,
+          title: title,
+          url: normalizedUrl,
+          shelfId: shelfId,
+          tag: tag,
+          color: color,
+          description: description,
+          sourceType: ``
+        };
+        libraryState.activities.push(newAct);
+        persistState();
+        renderAll();
+        resetActivityForm();
+        showFormFeedback(`activityFormFeedback`, `Activitat col·locada correctament al prestatge "${targetShelfName}".`, false);
+        showToast(`Col·locada a "${targetShelfName}"`);
+      }
+    }
+
+    function moveActivityToShelf(activityId, newShelfId) {
+      const act = libraryState.activities.find(function (a) { return a.id === activityId; });
+      const shelf = libraryState.shelves.find(function (s) { return s.id === newShelfId; });
+      if (!act || !shelf || act.shelfId === newShelfId) return;
+      act.shelfId = newShelfId;
+      persistState();
+      renderAll();
+      if (inspectedActivityId === activityId) {
+        openInspector(activityId);
+      }
+      showToast(`Moguda a "${shelf.name}"`);
+    }
+
+    /* Inspector Modal */
+    function openInspector(activityId) {
+      const act = libraryState.activities.find(function (a) { return a.id === activityId; });
+      if (!act) return;
+      inspectedActivityId = activityId;
+
+      const backdrop = document.getElementById(`inspectorBackdrop`);
+      const badges = document.getElementById(`inspectorBadges`);
+      const titleEl = document.getElementById(`inspectorTitle`);
+      const descEl = document.getElementById(`inspectorDesc`);
+      const urlEl = document.getElementById(`inspectorUrlText`);
+      const moveSel = document.getElementById(`inspectorMoveShelf`);
+      const previewEl = document.getElementById(`inspectorSourcePreview`);
+      const delBtn = document.getElementById(`inspectorDeleteBtn`);
+
+      const shelf = libraryState.shelves.find(function (s) { return s.id === act.shelfId; });
+      if (badges) {
+        badges.innerHTML = ``;
+        if (shelf) {
+          const pal = getShelfPalette(shelf);
+          const sBadge = document.createElement(`span`);
+          sBadge.className = `shelf-code`;
+          sBadge.style.background = pal.bg;
+          sBadge.style.color = pal.ink;
+          sBadge.textContent = `${shelf.code} · ${shelf.name}`;
+          badges.appendChild(sBadge);
+        }
+        if (act.tag) {
+          const tBadge = document.createElement(`span`);
+          tBadge.className = `book-tag`;
+          tBadge.textContent = act.tag;
+          badges.appendChild(tBadge);
+        }
+      }
+
+      if (titleEl) titleEl.textContent = act.title;
+      if (descEl) {
+        descEl.textContent = act.description || `Recurs web desat en aquest prestatge de la biblioteca escolar.`;
+      }
+      if (urlEl) urlEl.textContent = act.url;
+      if (moveSel) moveSel.value = act.shelfId;
+
+      if (delBtn) {
+        delBtn.dataset.armed = `false`;
+        delBtn.innerHTML = `<i data-lucide="trash-2" aria-hidden="true"></i><span>Elimina</span>`;
+      }
+
+      if (previewEl) {
+        previewEl.innerHTML = ``;
+        if (act.sourceType === `bingo-lletres`) {
+          const box = document.createElement(`div`);
+          box.className = `source-preview-box`;
+          box.innerHTML = `<h3 class="source-preview-title">Vocabulari del material: BINGO DE LLETRES</h3>`;
+
+          const animalsLabel = document.createElement(`div`);
+          animalsLabel.style.fontSize = `0.85rem`;
+          animalsLabel.style.fontWeight = `700`;
+          animalsLabel.textContent = `Animals (${BINGO_LLETRES_WORDS.animals.length}) · ESCRIC LA PARAULA | FAIG EL DIBUIX`;
+          box.appendChild(animalsLabel);
+
+          const chipsA = document.createElement(`div`);
+          chipsA.className = `word-chips`;
+          BINGO_LLETRES_WORDS.animals.forEach(function (w) {
+            const c = document.createElement(`span`);
+            c.className = `word-chip`;
+            c.textContent = w;
+            chipsA.appendChild(c);
+          });
+          box.appendChild(chipsA);
+
+          const transLabel = document.createElement(`div`);
+          transLabel.style.fontSize = `0.85rem`;
+          transLabel.style.fontWeight = `700`;
+          transLabel.textContent = `Transports (${BINGO_LLETRES_WORDS.transports.length}) · HE FET BINGO AMB LES PARAULES...`;
+          box.appendChild(transLabel);
+
+          const chipsT = document.createElement(`div`);
+          chipsT.className = `word-chips`;
+          BINGO_LLETRES_WORDS.transports.forEach(function (w) {
+            const c = document.createElement(`span`);
+            c.className = `word-chip`;
+            c.textContent = w;
+            chipsT.appendChild(c);
+          });
+          box.appendChild(chipsT);
+          previewEl.appendChild(box);
+        } else if (act.sourceType === `bingo-abc`) {
+          const box = document.createElement(`div`);
+          box.className = `source-preview-box`;
+          box.innerHTML = `<h3 class="source-preview-title">Mostra de graelles: BINGO ABC</h3>`;
+
+          const boardsGrid = document.createElement(`div`);
+          boardsGrid.className = `abc-boards-grid`;
+          BINGO_ABC_SAMPLES.forEach(function (board) {
+            const mini = document.createElement(`div`);
+            mini.className = `abc-board-mini`;
+            board.forEach(function (row) {
+              const rowDiv = document.createElement(`div`);
+              rowDiv.className = `abc-board-row`;
+              row.forEach(function (cellText) {
+                const cell = document.createElement(`span`);
+                cell.className = `abc-cell`;
+                cell.textContent = cellText;
+                rowDiv.appendChild(cell);
+              });
+              mini.appendChild(rowDiv);
+            });
+            boardsGrid.appendChild(mini);
+          });
+          box.appendChild(boardsGrid);
+          previewEl.appendChild(box);
+        }
+      }
+
+      if (backdrop) backdrop.classList.add(`is-open`);
+      renderFloorPlan();
+      refreshIcons();
+    }
+
+    function closeInspector() {
+      const backdrop = document.getElementById(`inspectorBackdrop`);
+      if (backdrop) backdrop.classList.remove(`is-open`);
+      inspectedActivityId = null;
+      renderFloorPlan();
+    }
+
+    function handleInspectorBackdropClick(event) {
+      if (event.target && event.target.id === `inspectorBackdrop`) {
+        closeInspector();
+      }
+    }
+
+    function copyInspectorUrl() {
+      const act = libraryState.activities.find(function (a) { return a.id === inspectedActivityId; });
+      if (!act) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(act.url).then(function () {
+          showToast(`Enllaç copiat al porta-retalls`);
+        }).catch(function () {
+          fallbackCopy(act.url);
+        });
+      } else {
+        fallbackCopy(act.url);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        showToast(`Enllaç copiat al porta-retalls`);
+      } catch (e) {
+        showToast(`Selecciona i copia l'adreça manualment`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function moveInspectedActivity(newShelfId) {
+      if (!inspectedActivityId) return;
+      moveActivityToShelf(inspectedActivityId, newShelfId);
+    }
+
+    function editInspectedActivity() {
+      const act = libraryState.activities.find(function (a) { return a.id === inspectedActivityId; });
+      if (!act) return;
+
+      closeInspector();
+      openDrawer(`add`, act.shelfId);
+
+      const idEl = document.getElementById(`editingActivityId`);
+      const titleEl = document.getElementById(`actTitleInput`);
+      const urlEl = document.getElementById(`actUrlInput`);
+      const shelfEl = document.getElementById(`actShelfSelect`);
+      const tagEl = document.getElementById(`actTagInput`);
+      const colorEl = document.getElementById(`actColorSelect`);
+      const descEl = document.getElementById(`actDescInput`);
+      const submitBtn = document.getElementById(`submitActivityBtn`);
+
+      if (idEl) idEl.value = act.id;
+      if (titleEl) titleEl.value = act.title;
+      if (urlEl) urlEl.value = act.url;
+      if (shelfEl) shelfEl.value = act.shelfId;
+      if (tagEl) tagEl.value = act.tag || ``;
+      if (colorEl) colorEl.value = act.color || `auto`;
+      if (descEl) descEl.value = act.description || ``;
+      if (submitBtn) {
+        submitBtn.innerHTML = `<i data-lucide="check" aria-hidden="true"></i><span>Desa els canvis</span>`;
+      }
+      refreshIcons();
+    }
+
+    function deleteInspectedActivity(btn) {
+      if (!inspectedActivityId || !btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma l'eliminació`;
+        return;
+      }
+      libraryState.activities = libraryState.activities.filter(function (a) {
+        return a.id !== inspectedActivityId;
+      });
+      persistState();
+      closeInspector();
+      renderAll();
+      showToast(`Activitat eliminada del prestatge`);
+    }
+
+    /* Shelf Configuration */
+    function updateShelfField(shelfId, field, value) {
+      const shelf = libraryState.shelves.find(function (s) { return s.id === shelfId; });
+      if (!shelf) return;
+      const trimmed = (value || ``).trim();
+      if (field === `name` && !trimmed) return;
+      shelf[field] = trimmed;
+      persistState();
+      renderAll();
+      showToast(`Prestatge actualitzat`);
+    }
+
+    function addCustomShelf(event) {
+      event.preventDefault();
+      clearFormFeedback(`shelfConfigFeedback`);
+      if (libraryState.shelves.length >= 6) {
+        showFormFeedback(`shelfConfigFeedback`, `La planta admet fins a 6 prestatges simultanis.`, true);
+        return;
+      }
+      const nameInput = document.getElementById(`newShelfName`);
+      const zoneInput = document.getElementById(`newShelfZone`);
+      const name = ((nameInput || {}).value || ``).trim();
+      const zone = ((zoneInput || {}).value || ``).trim();
+      if (!name) {
+        showFormFeedback(`shelfConfigFeedback`, `Escriu un nom per al nou prestatge.`, true);
+        return;
+      }
+
+      const nextNum = libraryState.shelves.length + 1;
+      const newShelf = {
+        id: `prestatge-${Date.now()}`,
+        code: `P-0${nextNum}`,
+        name: name,
+        zone: zone || `Prestatge personalitzat`,
+        colorIndex: (nextNum - 1) % SHELF_COLOR_PALETTE.length
+      };
+      libraryState.shelves.push(newShelf);
+      if (nameInput) nameInput.value = ``;
+      if (zoneInput) zoneInput.value = ``;
+      persistState();
+      renderAll();
+      showFormFeedback(`shelfConfigFeedback`, `Prestatge "${name}" afegit a la planta.`, false);
+      showToast(`Prestatge "${name}" afegit`);
+    }
+
+    function removeCustomShelf(shelfId, btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirma treure`;
+        return;
+      }
+      const fallbackShelf = libraryState.shelves[0];
+      libraryState.activities.forEach(function (act) {
+        if (act.shelfId === shelfId && fallbackShelf) {
+          act.shelfId = fallbackShelf.id;
+        }
+      });
+      libraryState.shelves = libraryState.shelves.filter(function (s) { return s.id !== shelfId; });
+      if (activeShelfFilter === shelfId) activeShelfFilter = `all`;
+      persistState();
+      renderAll();
+      showToast(`Prestatge tret de la planta`);
+    }
+
+    function exportLibraryCsv() {
+      const header = `Prestatge;Codi;Títol;URL;Etiqueta;Descripció`;
+      const rows = libraryState.activities.map(function (act) {
+        const shelf = libraryState.shelves.find(function (s) { return s.id === act.shelfId; });
+        const cells = [
+          shelf ? shelf.name : ``,
+          shelf ? shelf.code : ``,
+          act.title,
+          act.url,
+          act.tag || ``,
+          (act.description || ``).replace(/\r?\n/g, ` `)
+        ].map(function (v) { return `"${String(v).replace(/"/g, `""`)}"`; });
+        return cells.join(`;`);
+      });
+      const csv = [header].concat(rows).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `biblioteca-activitats-escolars.csv`
+        });
+      }
+      showToast(`Catàleg CSV exportat`);
+    }
+
+    function exportLibraryJson() {
+      const jsonStr = JSON.stringify(libraryState, null, 2);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: jsonStr,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `biblioteca-activitats-escolars.json`
+        });
+      }
+      showToast(`Còpia JSON exportada`);
+    }
+
+    function resetLibraryToDefault(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Fes clic de nou per restaurar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Restaura la biblioteca inicial</span>`;
+      libraryState = createDefaultState();
+      activeShelfFilter = `all`;
+      searchQuery = ``;
+      const searchInput = document.getElementById(`searchInput`);
+      if (searchInput) searchInput.value = ``;
+      persistState();
+      renderAll();
+      refreshIcons();
+      showToast(`Biblioteca restaurada als valors inicials`);
+    }
+
+    /* Keyboard shortcuts */
+    document.addEventListener(`keydown`, function (e) {
+      if (e.key === `Escape`) {
+        const inspector = document.getElementById(`inspectorBackdrop`);
+        if (inspector && inspector.classList.contains(`is-open`)) {
+          closeInspector();
+          return;
+        }
+        const drawer = document.getElementById(`configDrawer`);
+        if (drawer && drawer.classList.contains(`is-open`)) {
+          closeDrawer();
+        }
+      }
+    });
+
+    /* App Boot */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.shelves) && Array.isArray(saved.activities) && saved.shelves.length > 0) {
+            libraryState = cloneState(saved);
+          }
+        }
+      } catch (err) {
+        console.error(`Error carregant l'estat:`, err);
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
