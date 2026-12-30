@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Singular · plural · pràctica interactiva</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-grad-1: #f7f0e6; --bg-grad-2: #e8dfd1;
+      --ink: #2e2b28; --ink-soft: #6b5d4e; --ink-title: #3d352e;
+      --accent: #b48c6c; --accent-dark: #9e7a5c;
+      --accent-light: #e9e0d4; --accent-pale: #f3ede5;
+      --accent-border: #cbbfae; --panel-bg: #ffffffcc;
+      --card-bg: #fefcf9; --card-border: #e0d6ca;
+      --correct-bg: #cfe8cf; --correct-border: #5f8b5f; --correct-ink: #1e4b1e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #6b8e6b; --listen-border: #5a7a5a;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+      --rule-bg: #eaf2f9; --rule-border: #a8c4dc; --rule-ink: #1e3a52;
+    }
+    body[data-theme="2"] {
+      --bg-grad-1: #e8f1f8; --bg-grad-2: #cfe0ee;
+      --ink: #1e2b38; --ink-soft: #4e6478; --ink-title: #1e3a52;
+      --accent: #5a8fb8; --accent-dark: #45749a;
+      --accent-light: #dbe7f2; --accent-pale: #eaf2f9;
+      --accent-border: #a8c4dc; --panel-bg: #ffffffcc;
+      --card-bg: #f8fcff; --card-border: #c8dcec;
+      --correct-bg: #cfe8d8; --correct-border: #4e8b6b; --correct-ink: #1a4b2e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #4e8b6b; --listen-border: #3d7054;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+    body[data-theme="3"] {
+      --bg-grad-1: #eaf4e6; --bg-grad-2: #d3e6cc;
+      --ink: #23301e; --ink-soft: #52694a; --ink-title: #1e3a1a;
+      --accent: #6b9a5a; --accent-dark: #547c45;
+      --accent-light: #dfeddb; --accent-pale: #eff6ec;
+      --accent-border: #b4ccab; --panel-bg: #ffffffcc;
+      --card-bg: #f9fdf8; --card-border: #c8dcc2;
+      --correct-bg: #cfe8cf; --correct-border: #4e8b4e; --correct-ink: #1a4b1a;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #5a9a6b; --listen-border: #497d56;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+    body[data-theme="4"] {
+      --bg-grad-1: #f2eaf7; --bg-grad-2: #e0d0ea;
+      --ink: #2d1e38; --ink-soft: #6a4e78; --ink-title: #3a1e52;
+      --accent: #9a6bb8; --accent-dark: #7c4f99;
+      --accent-light: #e7dbf0; --accent-pale: #f3ecf7;
+      --accent-border: #c4a8d8; --panel-bg: #ffffffcc;
+      --card-bg: #fcf8ff; --card-border: #d8c8e6;
+      --correct-bg: #cfe8d8; --correct-border: #4e8b6b; --correct-ink: #1a4b2e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #6b8e6b; --listen-border: #5a7a5a;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+    body[data-theme="5"] {
+      --bg-grad-1: #fbece2; --bg-grad-2: #f0d4c0;
+      --ink: #3a2418; --ink-soft: #7a5a44; --ink-title: #4e2c1a;
+      --accent: #d68a5a; --accent-dark: #b86e40;
+      --accent-light: #f2dfd2; --accent-pale: #fbf2ec;
+      --accent-border: #e0c0a8; --panel-bg: #ffffffcc;
+      --card-bg: #fffaf7; --card-border: #ead6c8;
+      --correct-bg: #cfe8d8; --correct-border: #4e8b6b; --correct-ink: #1a4b2e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #6b8e6b; --listen-border: #5a7a5a;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: linear-gradient(145deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+      min-height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      padding: 1rem; color: var(--ink);
+      transition: background 0.6s ease, color 0.4s ease;
+    }
+    .app-container {
+      width: 100%; max-width: 1300px; height: 95vh;
+      background: var(--panel-bg); backdrop-filter: blur(4px);
+      border-radius: 3rem;
+      box-shadow: 0 25px 40px -15px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.6);
+      display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+      border: 1px solid var(--accent-border);
+      transition: background 0.6s ease, border-color 0.4s ease;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.8rem 2rem;
+      background: var(--panel-bg); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--accent-border);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .top-bar h1 {
+      font-size: 1.6rem; font-weight: 600; color: var(--ink-title);
+      letter-spacing: -0.5px; display: flex; align-items: center; gap: 0.6rem;
+      transition: color 0.4s ease;
+    }
+    .top-bar h1 span {
+      background: var(--accent); color: white;
+      padding: 0.2rem 0.8rem; border-radius: 40px;
+      font-size: 0.9rem; font-weight: 500;
+      transition: background 0.4s ease;
+    }
+    .top-bar-right { display: flex; align-items: center; gap: 0.8rem; }
+    .theme-mode-btn {
+      background: var(--accent-light); border: 1px solid var(--accent);
+      color: var(--ink-title); padding: 0.5rem 1rem;
+      border-radius: 30px; cursor: pointer; font-weight: 600;
+      font-size: 0.85rem; transition: 0.2s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .theme-mode-btn:hover { background: var(--accent-border); }
+    .theme-mode-btn.auto { background: var(--accent); color: white; }
+    .config-toggle {
+      background: none; border: none; font-size: 1.8rem;
+      cursor: pointer; width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-light); color: var(--ink-title);
+      transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .config-toggle:hover { background: var(--accent-border); transform: rotate(15deg); }
+    .config-panel {
+      background: var(--accent-pale); border-bottom: 2px solid var(--accent-border);
+      padding: 1.5rem 2rem; display: none;
+      flex-wrap: wrap; gap: 2rem; align-items: flex-start;
+      max-height: 50vh; overflow-y: auto;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .config-panel.visible { display: flex; }
+    .config-section {
+      flex: 1 1 280px;
+      background: var(--panel-bg); border-radius: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      transition: background 0.4s ease;
+    }
+    .config-section h3 {
+      font-size: 1.2rem; margin-bottom: 1rem; color: var(--ink-title);
+      border-left: 6px solid var(--accent); padding-left: 0.8rem;
+      transition: color 0.4s ease, border-color 0.4s ease;
+    }
+    .config-section textarea {
+      width: 100%; height: 100px; padding: 0.7rem;
+      border-radius: 1rem; border: 1px solid var(--accent-border);
+      background: var(--card-bg); font-family: inherit; font-size: 0.9rem;
+      resize: vertical; margin-bottom: 0.8rem;
+      color: var(--ink);
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+    }
+    .config-section button, .btn {
+      background: var(--accent); border: none; color: white;
+      padding: 0.6rem 1.4rem; border-radius: 40px;
+      font-weight: 600; cursor: pointer; transition: 0.2s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      font-size: 0.9rem; border: 1px solid var(--accent-dark);
+    }
+    .config-section button:hover, .btn:hover {
+      background: var(--accent-dark); transform: scale(0.97);
+    }
+    .config-section button.secondary, .btn.secondary {
+      background: var(--accent-light); border-color: var(--accent-border);
+      color: var(--ink-title);
+    }
+    .config-section button.secondary:hover, .btn.secondary:hover {
+      background: var(--accent-border);
+    }
+    .group-controls {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;
+    }
+    .group-controls select, .group-controls input {
+      padding: 0.5rem 1rem; border-radius: 40px;
+      border: 1px solid var(--accent-border); background: white; font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .word-counter {
+      font-size: 0.85rem; color: var(--ink-soft);
+      margin-top: 0.5rem; font-style: italic;
+    }
+    .toggle-option {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin: 0.6rem 0; font-size: 0.95rem; color: var(--ink-title);
+    }
+    .toggle-option input[type="checkbox"] {
+      width: 20px; height: 20px; cursor: pointer; accent-color: var(--accent);
+    }
+    .main-area {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 1rem 1.5rem 1.5rem;
+      overflow: hidden; gap: 1rem;
+    }
+    .activity-selector {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+    }
+    .activity-btn {
+      background: var(--panel-bg); border: 2px solid var(--accent-border);
+      padding: 0.7rem 1.4rem; border-radius: 60px;
+      font-weight: 600; color: var(--ink-title); cursor: pointer;
+      transition: 0.2s; font-size: 0.95rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.03);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .activity-btn.active {
+      background: var(--accent); border-color: var(--accent-dark);
+      color: white; box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .activity-btn:hover { background: var(--accent-light); transform: translateY(-2px); }
+    .activity-screen {
+      flex: 1; background: var(--panel-bg); backdrop-filter: blur(4px);
+      border-radius: 2rem; padding: 1.5rem 2rem;
+      box-shadow: inset 0 0 0 1px #ffffff, 0 12px 24px -12px rgba(0,0,0,0.2);
+      display: flex; flex-direction: column; overflow: hidden; position: relative;
+      transition: background 0.4s ease;
+    }
+    .screen-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .screen-header h2 {
+      font-size: 1.4rem; font-weight: 500; color: var(--ink-title);
+      background: var(--accent-light); padding: 0.3rem 1.2rem;
+      border-radius: 40px; display: inline-block;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    .fullscreen-btn {
+      background: transparent; border: 1px solid var(--accent);
+      color: var(--accent); padding: 0.4rem 1rem;
+      border-radius: 30px; cursor: pointer; font-weight: 500;
+      transition: 0.2s;
+    }
+    .fullscreen-btn:hover { background: var(--accent); color: white; }
+    .activity-content {
+      flex: 1; overflow-y: auto; padding: 0.5rem 0.2rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .mode-bar {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+      justify-content: center; align-items: center;
+      margin-bottom: 0.8rem;
+      padding: 0.5rem 1rem;
+      background: var(--accent-pale);
+      border-radius: 50px;
+      width: 100%;
+      max-width: 700px;
+    }
+    .mode-bar-label {
+      font-size: 0.85rem; color: var(--ink-soft);
+      font-weight: 600; margin-right: 0.3rem;
+    }
+    .mode-btn {
+      background: var(--panel-bg); border: 1px solid var(--accent-border);
+      padding: 0.4rem 1rem; border-radius: 30px;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--ink-title); cursor: pointer;
+      transition: 0.2s;
+    }
+    .mode-btn:hover { background: var(--accent-light); }
+    .mode-btn.active {
+      background: var(--accent); color: white;
+      border-color: var(--accent-dark);
+    }
+    .word-card {
+      background: var(--card-bg); border: 2px solid var(--card-border);
+      padding: 0.8rem 1.4rem; border-radius: 30px;
+      font-size: 1.3rem; font-weight: 500;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer; transition: 0.15s;
+      user-select: none; color: var(--ink);
+    }
+    .word-card:hover {
+      background: var(--accent-pale); border-color: var(--accent); transform: scale(1.03);
+    }
+    .word-card.correct {
+      background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-ink);
+    }
+    .word-card.incorrect {
+      background: var(--incorrect-bg); border-color: var(--incorrect-border); color: var(--incorrect-ink);
+    }
+    .word-grid {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      justify-content: center; margin: 1rem 0;
+    }
+    .big-choice {
+      font-size: 1.5rem; padding: 1rem 2rem; min-width: 140px;
+      text-align: center;
+    }
+    .prompt-word {
+      font-size: 2rem; letter-spacing: 2px;
+      margin: 0.6rem 0;
+      background: var(--accent-pale);
+      padding: 1rem 2.5rem;
+      border-radius: 2rem;
+      display: inline-block;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      color: var(--ink);
+    }
+    .prompt-word.sing { background: #d5e4f5; color: #1e3a52; }
+    .prompt-word.plur { background: #e5e8d5; color: #3a4520; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+    .tag.sing { background: #5a8fb8; }
+    .tag.plur { background: #7a8a4a; }
+    .rule-box {
+      background: var(--rule-bg);
+      border-left: 5px solid var(--rule-border);
+      padding: 0.8rem 1.2rem;
+      border-radius: 0.8rem;
+      font-size: 0.95rem;
+      color: var(--rule-ink);
+      margin: 0.6rem 0;
+      max-width: 600px;
+      animation: fadeIn 0.3s ease;
+      line-height: 1.4;
+    }
+    .rule-box strong { color: var(--ink-title); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    .hint-toggle-btn {
+      background: var(--accent-light); border: 1px solid var(--accent);
+      color: var(--ink-title); padding: 0.4rem 1rem;
+      border-radius: 30px; cursor: pointer;
+      font-weight: 500; font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .hint-toggle-btn:hover { background: var(--accent-border); }
+    .hint-toggle-btn.active {
+      background: #f5c542; border-color: #d4a84b; color: #5a3a00;
+    }
+    .action-row {
+      display: flex; gap: 1rem; margin-top: 1rem;
+      flex-wrap: wrap; justify-content: center;
+      align-items: center;
+    }
+    .feedback {
+      margin-top: 1rem; font-size: 1.2rem; font-weight: 500;
+      min-height: 2.5rem; color: var(--ink-title); text-align: center;
+      max-width: 700px;
+    }
+    .write-input {
+      font-size: 1.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 1.2rem;
+      border: 2px solid var(--accent-border);
+      background: var(--card-bg);
+      color: var(--ink);
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      letter-spacing: 2px;
+      width: 100%;
+      max-width: 400px;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    .write-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+    .write-input.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-ink);
+    }
+    .write-input.incorrect {
+      background: var(--incorrect-bg);
+      border-color: var(--incorrect-border);
+      color: var(--incorrect-ink);
+    }
+    .classify-columns {
+      display: flex; gap: 2rem; justify-content: center;
+      width: 100%; flex-wrap: wrap;
+    }
+    .classify-col {
+      flex: 1 1 200px; min-width: 180px;
+      background: var(--accent-pale); border-radius: 2rem; padding: 1.2rem;
+      display: flex; flex-direction: column; align-items: center;
+      transition: background 0.4s ease;
+    }
+    .classify-col h3 {
+      background: var(--accent); color: white;
+      padding: 0.4rem 1.5rem; border-radius: 30px;
+      font-size: 1.1rem; margin-bottom: 1.2rem;
+      transition: background 0.4s ease;
+      text-align: center;
+    }
+    .dropzone {
+      width: 100%; min-height: 120px;
+      background: var(--panel-bg); border-radius: 1.5rem;
+      padding: 1rem; display: flex; flex-wrap: wrap; gap: 0.7rem;
+      justify-content: center; align-items: flex-start;
+      border: 2px dashed var(--accent-border);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .word-pill {
+      background: var(--accent-light); padding: 0.4rem 1rem;
+      border-radius: 30px; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: 0.1s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      border: 1px solid var(--accent-border); color: var(--ink);
+    }
+    .word-pill.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-ink); }
+    .classify-item {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--accent-pale); padding: 0.3rem 0.6rem;
+      border-radius: 40px; margin: 0.2rem;
+      transition: background 0.4s ease;
+    }
+    .classify-item span {
+      font-weight: 500; font-size: 1.05rem;
+      letter-spacing: 0.5px; color: var(--ink);
+    }
+    .classify-item button {
+      padding: 0.2rem 0.7rem; font-size: 0.85rem;
+      border-radius: 30px; border: none; color: white;
+      background: var(--accent); cursor: pointer;
+      font-weight: 600;
+    }
+    .classify-item button:hover { background: var(--accent-dark); }
+    .fullscreen-active .app-container {
+      max-width: 100vw; max-height: 100vh;
+      height: 100vh; border-radius: 0; padding: 0;
+    }
+    .fullscreen-active .top-bar { display: none; }
+    .fullscreen-active .config-panel { display: none !important; }
+    .fullscreen-active .main-area { padding: 0.5rem; }
+    .fullscreen-active .activity-screen { border-radius: 0.5rem; }
+    .small-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.5rem; }
+    .listen-button { background: var(--listen-bg); color: white; border: 1px solid var(--listen-border); }
+    .listen-button:hover { background: var(--listen-border); }
+    @media (max-width: 600px) {
+      .big-choice { font-size: 1.2rem; padding: 0.7rem 1.2rem; min-width: 100px; }
+      .screen-header h2 { font-size: 1.1rem; }
+      .activity-btn { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
+      .theme-mode-btn { font-size: 0.7rem; padding: 0.4rem 0.7rem; }
+      .prompt-word { font-size: 1.4rem; padding: 0.8rem 1.5rem; }
+      .write-input { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body data-theme="1">
+<div class="app-container" id="appContainer">
+  <div class="top-bar">
+    <h1>🔤 Singular <span>· plural</span></h1>
+    <div class="top-bar-right">
+      <button class="theme-mode-btn" id="themeModeBtn">🎨 Color automàtic</button>
+      <button class="config-toggle" id="configToggle" aria-label="Configuració">⚙️</button>
+    </div>
+  </div>
+
+  <div class="config-panel" id="configPanel">
+    <div class="config-section">
+      <h3>📝 Afegir parelles</h3>
+      <textarea id="newWordsInput" placeholder="Enganxa parelles separades per tabulador o comes: SINGULAR, PLURAL (una per línia). Ex: MARE, MARES"></textarea>
+      <button id="addWordsBtn">Afegir parelles</button>
+      <div class="word-counter" id="wordCounter">Parelles totals: 0</div>
+    </div>
+    <div class="config-section">
+      <h3>👥 Sessions i grups</h3>
+      <div class="group-controls">
+        <input type="text" id="groupNameInput" placeholder="Nom del grup" value="Grup A">
+        <select id="groupSelect">
+          <option value="all">Totes les parelles</option>
+        </select>
+        <button id="saveGroupBtn" class="secondary">Guardar grup</button>
+        <button id="loadGroupBtn" class="secondary">Carregar</button>
+      </div>
+      <p class="small-note">Les parelles afegides s'incorporen al grup actiu.</p>
+    </div>
+    <div class="config-section">
+      <h3>💡 Pistes</h3>
+      <label class="toggle-option">
+        <input type="checkbox" id="hintEnabledCheckbox" checked>
+        Mostrar botó de pista
+      </label>
+      <p class="small-note">Quan està activada, apareix un botó "Pista" amb la regla que s'aplica a la paraula.</p>
+    </div>
+    <div class="config-section">
+      <h3>⚡ Accions ràpides</h3>
+      <button id="resetWordsBtn" class="secondary">Restaurar llista original</button>
+      <button id="clearGroupsBtn" class="secondary">Esborrar tots els grups</button>
+    </div>
+  </div>
+
+  <div class="main-area">
+    <div class="activity-selector">
+      <button class="activity-btn active" data-activity="identify">🔍 Tria la forma correcta</button>
+      <button class="activity-btn" data-activity="write">✏️ Escriu la forma</button>
+      <button class="activity-btn" data-activity="listen">🔊 Escolta i tria</button>
+      <button class="activity-btn" data-activity="classify">📋 Classifica la terminació</button>
+    </div>
+
+    <div class="activity-screen" id="activityScreen">
+      <div class="screen-header">
+        <h2 id="activityTitle">Tria la forma correcta</h2>
+        <button class="fullscreen-btn" id="fullscreenBtn">⛶ Pantalla completa</button>
+      </div>
+      <div class="activity-content" id="activityContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ---------- LLISTA DE PARELLES ----------
+  // Format: [singular, plural, regla]
+  const ORIGINAL_PAIRS = [
+    ["MARE","MARES","Els mots acabats en vocal fan el plural amb -s."],
+    ["PARE","PARES","Els mots acabats en vocal fan el plural amb -s."],
+    ["LLIBRE","LLIBRES","Els mots acabats en -e àtona fan el plural amb -s."],
+    ["COTXE","COTXES","Els mots acabats en -e àtona fan el plural amb -s."],
+    ["FLOR","FLORS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["GAT","GATS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["CARTELL","CARTELLS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["COR","CORS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ÀNEC","ÀNECS","Els mots acabats en -c fan el plural amb -s: ànec → ànecs."],
+    ["PIRÀMIDE","PIRÀMIDES","Els mots acabats en -e àtona fan el plural amb -s."],
+    ["PATINET","PATINETS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["REGAL","REGALS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["HIPOPÒTAM","HIPOPÒTAMS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["PROFESSOR","PROFESSORS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["BOLET","BOLETS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["CARGOL","CARGOLS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["MOCADOR","MOCADORS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["CIUTAT","CIUTATS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ROSA","ROSES","Els mots acabats en -a fan el plural amb -es."],
+    ["CASA","CASES","Els mots acabats en -a fan el plural amb -es."],
+    ["PALA","PALES","Els mots acabats en -a fan el plural amb -es."],
+    ["SABATA","SABATES","Els mots acabats en -a fan el plural amb -es."],
+    ["BRUIXA","BRUIXES","Els mots acabats en -a fan el plural amb -es."],
+    ["NOIA","NOIES","Els mots acabats en -a fan el plural amb -es (noia → noies)."],
+    ["MÀQUINA","MÀQUINES","Els mots acabats en -a fan el plural amb -es."],
+    ["CARTA","CARTES","Els mots acabats en -a fan el plural amb -es."],
+    ["COMPANYA","COMPANYES","Els mots acabats en -a fan el plural amb -es."],
+    ["CADIRA","CADIRES","Els mots acabats en -a fan el plural amb -es."],
+    ["GIRAFA","GIRAFES","Els mots acabats en -a fan el plural amb -es."],
+    ["XEMENEIA","XEMENEIES","Els mots acabats en -a fan el plural amb -es (xemeneia → xemeneies)."],
+    ["PROFESSORA","PROFESSORES","Els mots acabats en -a fan el plural amb -es."],
+    ["GROSSA","GROSSES","Els mots acabats en -a fan el plural amb -es."],
+    ["GALETA","GALETES","Els mots acabats en -a fan el plural amb -es."],
+    ["VERMELLA","VERMELLES","Els mots acabats en -a fan el plural amb -es."],
+    ["PRIMERA","PRIMERES","Els mots acabats en -a fan el plural amb -es."],
+    ["LLIBRETA","LLIBRETES","Els mots acabats en -a fan el plural amb -es."],
+    ["MÀ","MANS","Alguns mots acabats en -à fan el plural amb -ns: mà → mans."],
+    ["CAMIÓ","CAMIONS","Els mots aguts acabats en -ó fan el plural amb -ons: camió → camions."],
+    ["AVIÓ","AVIONS","Els mots aguts acabats en -ó fan el plural amb -ons: avió → avions."],
+    ["CORDÓ","CORDONS","Els mots aguts acabats en -ó fan el plural amb -ons: cordó → cordons."],
+    ["MARRÓ","MARRONS","Els mots aguts acabats en -ó fan el plural amb -ons: marró → marrons."],
+    ["ENTREPÀ","ENTREPANS","Els mots aguts acabats en -à fan el plural amb -ans: entrepà → entrepans."],
+    ["MACARRÓ","MACARRONS","Els mots aguts acabats en -ó fan el plural amb -ons: macarró → macarrons."],
+    ["CAPITÀ","CAPITANS","Els mots aguts acabats en -à fan el plural amb -ans: capità → capitans."],
+    ["BALLARÍ","BALLARINS","Els mots aguts acabats en -í fan el plural amb -ins: ballarí → ballarins."],
+    ["LLEÓ","LLEONS","Els mots aguts acabats en -ó fan el plural amb -ons: lleó → lleons."],
+    ["RACÓ","RACONS","Els mots aguts acabats en -ó fan el plural amb -ons: racó → racons."],
+    ["SA","SANS","Els adjectius acabats en -à fan el plural amb -ans: sa → sans."],
+    ["CAMÍ","CAMINS","Els mots aguts acabats en -í fan el plural amb -ins: camí → camins."],
+    ["BO","BONS","Els adjectius acabats en -ó fan el plural amb -ons: bo → bons."],
+    ["GERMÀ","GERMANS","Els mots aguts acabats en -à fan el plural amb -ans: germà → germans."],
+    ["COSÍ","COSINS","Els mots aguts acabats en -í fan el plural amb -ins: cosí → cosins."],
+    ["CAMPIÓ","CAMPIONS","Els mots aguts acabats en -ó fan el plural amb -ons: campió → campions."],
+    ["PATÍ","PATINS","Els mots aguts acabats en -í fan el plural amb -ins: patí → patins."],
+    ["BRAÇ","BRAÇOS","Els mots acabats en -ç fan el plural amb -os: braç → braços."],
+    ["PEIX","PEIXOS","Els mots acabats en -x fan el plural amb -os: peix → peixos."],
+    ["GRIS","GRISOS","Els mots acabats en -s fan el plural amb -os: gris → grisos."],
+    ["CALAIX","CALAIXOS","Els mots acabats en -x fan el plural amb -os: calaix → calaixos."],
+    ["PAGÈS","PAGESOS","Els mots acabats en -ès fan el plural amb -esos: pagès → pagesos."],
+    ["PIS","PISOS","Els mots acabats en -s fan el plural amb -os: pis → pisos."],
+    ["CARTUTX","CARTUTXOS","Els mots acabats en -x fan el plural amb -os: cartutx → cartutxos."],
+    ["DOLÇ","DOLÇOS","Els mots acabats en -ç fan el plural amb -os: dolç → dolços."],
+    ["FLUIX","FLUIXOS","Els mots acabats en -x fan el plural amb -os: fluix → fluixos."],
+    ["LLAÇ","LLAÇOS","Els mots acabats en -ç fan el plural amb -os: llaç → llaços."],
+    ["COMERÇ","COMERÇOS","Els mots acabats en -ç fan el plural amb -os: comerç → comerços."],
+    ["CONCURS","CONCURSOS","Els mots acabats en -s fan el plural amb -os: concurs → concursos."],
+    ["FAMÓS","FAMOSOS","Els mots acabats en -ós fan el plural amb -osos: famós → famosos."],
+    ["ESFORÇ","ESFORÇOS","Els mots acabats en -ç fan el plural amb -os: esforç → esforços."],
+    ["LLUÇ","LLUÇOS","Els mots acabats en -ç fan el plural amb -os: lluç → lluços."],
+    ["ANNEX","ANNEXOS","Els mots acabats en -x fan el plural amb -os: annex → annexos."],
+    ["ESGUINÇ","ESGUINÇOS","Els mots acabats en -ç fan el plural amb -os: esguinç → esguinços."],
+    ["VACA","VAQUES","Els mots acabats en -ca fan el plural amb -ques: vaca → vaques."],
+    ["ROCA","ROQUES","Els mots acabats en -ca fan el plural amb -ques: roca → roques."],
+    ["COCA","COQUES","Els mots acabats en -ca fan el plural amb -ques: coca → coques."],
+    ["BUTXACA","BUTXAQUES","Els mots acabats en -ca fan el plural amb -ques: butxaca → butxaques."],
+    ["OCA","OQUES","Els mots acabats en -ca fan el plural amb -ques: oca → oques."],
+    ["FOCA","FOQUES","Els mots acabats en -ca fan el plural amb -ques: foca → foques."],
+    ["MOSCA","MOSQUES","Els mots acabats en -ca fan el plural amb -ques: mosca → mosques."],
+    ["FORCA","FORQUES","Els mots acabats en -ca fan el plural amb -ques: forca → forques."],
+    ["BOCA","BOQUES","Els mots acabats en -ca fan el plural amb -ques: boca → boques."],
+    ["BARCA","BARQUES","Els mots acabats en -ca fan el plural amb -ques: barca → barques."],
+    ["POCA","POQUES","Els mots acabats en -ca fan el plural amb -ques: poca → poques."],
+    ["LLESCA","LLESQUES","Els mots acabats en -ca fan el plural amb -ques: llesca → llesques."],
+    ["BLANCA","BLANQUES","Els mots acabats en -ca fan el plural amb -ques: blanca → blanques."],
+    ["MARCA","MARQUES","Els mots acabats en -ca fan el plural amb -ques: marca → marques."],
+    ["ÚNICA","ÚNIQUES","Els mots acabats en -ca fan el plural amb -ques: única → úniques."],
+    ["SECA","SEQUES","Els mots acabats en -ca fan el plural amb -ques: seca → seques."],
+    ["TACA","TAQUES","Els mots acabats en -ca fan el plural amb -ques: taca → taques."],
+    ["BONICA","BONIQUES","Els mots acabats en -ca fan el plural amb -ques: bonica → boniques."],
+    ["GROGA","GROGUES","Els mots acabats en -ga fan el plural amb -gues: groga → grogues."],
+    ["TORTUGA","TORTUGUES","Els mots acabats en -ga fan el plural amb -gues: tortuga → tortugues."],
+    ["FIGA","FIGUES","Els mots acabats en -ga fan el plural amb -gues: figa → figues."],
+    ["AMIGA","AMIGUES","Els mots acabats en -ga fan el plural amb -gues: amiga → amigues."],
+    ["ORTIGA","ORTIGUES","Els mots acabats en -ga fan el plural amb -gues: ortiga → ortigues."],
+    ["PASTANAGA","PASTANAGUES","Els mots acabats en -ga fan el plural amb -gues: pastanaga → pastanagues."],
+    ["PLAGA","PLAGUES","Els mots acabats en -ga fan el plural amb -gues: plaga → plagues."],
+    ["FORMIGA","FORMIGUES","Els mots acabats en -ga fan el plural amb -gues: formiga → formigues."],
+    ["ANTIGA","ANTIGUES","Els mots acabats en -ga fan el plural amb -gues: antiga → antigues."],
+    ["CEGA","CEGUES","Els mots acabats en -ga fan el plural amb -gues: cega → cegues."],
+    ["BERRUGA","BERRUGUES","Els mots acabats en -ga fan el plural amb -gues: berruga → berrugues."],
+    ["PEGA","PEGUES","Els mots acabats en -ga fan el plural amb -gues: pega → pegues."],
+    ["MAGA","MAGUES","Els mots acabats en -ga fan el plural amb -gues: maga → magues."],
+    ["ESPIGA","ESPIGUES","Els mots acabats en -ga fan el plural amb -gues: espiga → espigues."],
+    ["XERINGA","XERINGUES","Els mots acabats en -ga fan el plural amb -gues: xeringa → xeringues."],
+    ["MÀNEGA","MÀNEGUES","Els mots acabats en -ga fan el plural amb -gues: mànega → mànegues."],
+    ["ORUGA","ORUGUES","Els mots acabats en -ga fan el plural amb -gues: oruga → orugues."],
+    ["PIGA","PIGUES","Els mots acabats en -ga fan el plural amb -gues: piga → pigues."],
+    ["PLUJA","PLUGES","Els mots acabats en -ja fan el plural amb -ges: pluja → pluges."],
+    ["TARONJA","TARONGES","Els mots acabats en -ja fan el plural amb -ges: taronja → taronges."],
+    ["PLATJA","PLATGES","Els mots acabats en -ja fan el plural amb -ges: platja → platges."],
+    ["ROJA","ROGES","Els mots acabats en -ja fan el plural amb -ges: roja → roges."],
+    ["BARREJA","BARREGES","Els mots acabats en -ja fan el plural amb -ges: barreja → barreges."],
+    ["LLETJA","LLETGES","Els mots acabats en -ja fan el plural amb -ges: lletja → lletges."],
+    ["ESPONJA","ESPONGES","Els mots acabats en -ja fan el plural amb -ges: esponja → esponges."],
+    ["MONJA","MONGES","Els mots acabats en -ja fan el plural amb -ges: monja → monges."],
+    ["ENVEJA","ENVEGES","Els mots acabats en -ja fan el plural amb -ges: enveja → enveges."],
+    ["TRUJA","TRUGES","Els mots acabats en -ja fan el plural amb -ges: truja → truges."],
+    ["MITJA","MITGES","Els mots acabats en -ja fan el plural amb -ges: mitja → mitges."],
+    ["REVENJA","REVENGES","Els mots acabats en -ja fan el plural amb -ges: revenja → revenges."],
+    ["FORJA","FORGES","Els mots acabats en -ja fan el plural amb -ges: forja → forges."],
+    ["GRANJA","GRANGES","Els mots acabats en -ja fan el plural amb -ges: granja → granges."],
+    ["BOJA","BOGES","Els mots acabats en -ja fan el plural amb -ges: boja → boges."],
+    ["POLITJA","POLITGES","Els mots acabats en -ja fan el plural amb -ges: politja → politges."],
+    ["TARJA","TARGES","Els mots acabats en -ja fan el plural amb -ges: tarja → targes."],
+    ["TIJA","TIGES","Els mots acabats en -ja fan el plural amb -ges: tija → tiges."],
+    ["MACA","MAQUES","Els mots acabats en -ca fan el plural amb -ques: maca → maques."],
+    ["INJECCIÓ","INJECCIONS","Els mots aguts acabats en -ó fan el plural amb -ons: injecció → injeccions."],
+    ["PERA","PERES","Els mots acabats en -a fan el plural amb -es."],
+    ["BOTIFARRA","BOTIFARRES","Els mots acabats en -a fan el plural amb -es."],
+    ["LLIMONA","LLIMONES","Els mots acabats en -a fan el plural amb -es."],
+    ["DOLÇA","DOLCES","Els mots acabats en -ça fan el plural amb -ces: dolça → dolces."],
+    ["OCELL","OCELLS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["DOFÍ","DOFINS","Els mots aguts acabats en -í fan el plural amb -ins: dofí → dofins."],
+    ["PARET","PARETS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["HISTÒRIA","HISTÒRIES","Els mots acabats en -a fan el plural amb -es."],
+    ["TRAÇ","TRAÇOS","Els mots acabats en -ç fan el plural amb -os: traç → traços."],
+    ["MONGETA","MONGETES","Els mots acabats en -a fan el plural amb -es."],
+    ["ESCOLA","ESCOLES","Els mots acabats en -a fan el plural amb -es."],
+    ["ENEMIGA","ENEMIGUES","Els mots acabats en -ga fan el plural amb -gues: enemiga → enemigues."],
+    ["PI","PINS","Els mots acabats en -i fan el plural amb -ns: pi → pins."],
+    ["BLAVA","BLAVES","Els mots acabats en -va fan el plural amb -ves: blava → blaves."],
+    ["HOMÒLOGA","HOMÒLOGUES","Els mots acabats en -ga fan el plural amb -gues: homòloga → homòlogues."],
+    ["ABSTRACTA","ABSTRACTES","Els mots acabats en -cta fan el plural amb -ctes: abstracta → abstractes."],
+    ["ANGLESA","ANGLESES","Els mots acabats en -esa fan el plural amb -eses: anglesa → angleses."],
+    ["BONA","BONES","Els mots acabats en -a fan el plural amb -es."],
+    ["AUDAÇ","AUDACES","Els adjectius acabats en -aç fan el plural amb -aces: audaç → audaces."],
+    ["JOLIUA","JOLIUES","Els mots acabats en -ua fan el plural amb -ues: joliua → joliues."],
+    ["SERIOSA","SERIOSES","Els mots acabats en -a fan el plural amb -es."],
+    ["VAGA","VAGUES","Els mots acabats en -ga fan el plural amb -gues: vaga → vagues."],
+    ["FLONJA","FLONGES","Els mots acabats en -ja fan el plural amb -ges: flonja → flonges."],
+    ["SANA","SANES","Els mots acabats en -a fan el plural amb -es."],
+    ["ANÀLOGA","ANÀLOGUES","Els mots acabats en -ga fan el plural amb -gues: anàloga → anàlogues."],
+    ["OBLIQUA","OBLIQUES","Els mots acabats en -qua fan el plural amb -ques: obliqua → obliques."],
+    ["ESQUERPA","ESQUERPES","Els mots acabats en -a fan el plural amb -es."],
+    ["INGÈNUA","INGÈNUES","Els mots acabats en -ua fan el plural amb -ues: ingènua → ingènues."],
+    ["ALTA","ALTES","Els mots acabats en -a fan el plural amb -es."],
+    ["INNÒCUA","INNÒCUES","Els mots acabats en -ua fan el plural amb -ues: innòcua → innòcues."],
+    ["DOLÇA","DOLCES","Els mots acabats en -ça fan el plural amb -ces: dolça → dolces."],
+    ["LLARGA","LLARGUES","Els mots acabats en -ga fan el plural amb -gues: llarga → llargues."],
+    ["ATEA","ATEES","Els mots acabats en -ea fan el plural amb -ees: atea → atees."],
+    ["SANTA","SANTES","Els mots acabats en -a fan el plural amb -es."],
+    ["FIXA","FIXES","Els mots acabats en -xa fan el plural amb -xes: fixa → fixes."],
+    ["TÈBIA","TÈBIES","Els mots acabats en -a fan el plural amb -es."],
+    ["CORBA","CORBES","Els mots acabats en -a fan el plural amb -es."],
+    ["ESVELTA","ESVELTES","Els mots acabats en -a fan el plural amb -es."],
+    ["ADEQUADA","ADEQUADES","Els mots acabats en -a fan el plural amb -es."],
+    ["FEROÇ","FEROCES","Els adjectius acabats en -oç fan el plural amb -oces: feroç → feroces."],
+    ["PREGONA","PREGONES","Els mots acabats en -a fan el plural amb -es."],
+    ["PROFUNDA","PROFUNDES","Els mots acabats en -a fan el plural amb -es."],
+    ["AMBÍGUA","AMBIGÜES","Els mots acabats en -gua fan el plural amb -gües: ambigua → ambigües (amb dièresi)."],
+    ["EFICAÇ","EFICACES","Els adjectius acabats en -aç fan el plural amb -aces: eficaç → eficaces."],
+    ["MANYAGA","MANYAGUES","Els mots acabats en -ga fan el plural amb -gues: manyaga → manyagues."],
+    ["FELIÇ","FELIÇOS","Els adjectius acabats en -iç fan el plural amb -iços: feliç → feliços."],
+    ["MENGÍVOLA","MENGÍVOLES","Els mots acabats en -a fan el plural amb -es."],
+    ["SUÏSSA","SUÏSSES","Els mots acabats en -a fan el plural amb -es."],
+    ["DURADORA","DURADORES","Els mots acabats en -a fan el plural amb -es."],
+    ["CALENTA","CALENTES","Els mots acabats en -a fan el plural amb -es."],
+    ["SERENA","SERENES","Els mots acabats en -a fan el plural amb -es."],
+    ["AMPLA","AMPLES","Els mots acabats en -a fan el plural amb -es."],
+    ["FINA","FINES","Els mots acabats en -a fan el plural amb -es."],
+    ["CONVEXA","CONVEXES","Els mots acabats en -xa fan el plural amb -xes: convexa → convexes."],
+    ["ESPESSA","ESPESSES","Els mots acabats en -a fan el plural amb -es."],
+    ["FALSA","FALSES","Els mots acabats en -a fan el plural amb -es."],
+    ["GRASSA","GRASSES","Els mots acabats en -a fan el plural amb -es."],
+    ["JUEVA","JUEVES","Els mots acabats en -a fan el plural amb -es."],
+    ["TOVA","TOVES","Els mots acabats en -a fan el plural amb -es."],
+    ["EIXERIDA","EIXERIDES","Els mots acabats en -a fan el plural amb -es."],
+    ["EUROPEA","EUROPEES","Els mots acabats en -ea fan el plural amb -ees: europea → europees."],
+    ["LIMÍTROFA","LIMÍTROFES","Els mots acabats en -a fan el plural amb -es."],
+    ["PRIMA","PRIMES","Els mots acabats en -a fan el plural amb -es."],
+    ["ÀCIDA","ÀCIDES","Els mots acabats en -a fan el plural amb -es."],
+    ["CLARA","CLARES","Els mots acabats en -a fan el plural amb -es."],
+    ["COVARDA","COVARDES","Els mots acabats en -a fan el plural amb -es."],
+    ["INIQUA","INIQUES","Els mots acabats en -a fan el plural amb -es."],
+    ["VIVA","VIVES","Els mots acabats en -a fan el plural amb -es."],
+    ["XOPA","XOPES","Els mots acabats en -a fan el plural amb -es."],
+    ["PRECOÇ","PRECOCES","Els adjectius acabats en -oç fan el plural amb -oces: precoç → precoces."],
+    ["CONVEX","CONVEXOS","Els mots acabats en -x fan el plural amb -os: convex → convexos."],
+    ["CORB","CORBS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["SANT","SANTS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ANTIC","ANTICS","Els mots acabats en -c fan el plural amb -s: antic → antics."],
+    ["PRIM","PRIMS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ROIG","ROIGS","Els mots acabats en -g fan el plural amb -s: roig → roigs."],
+    ["HOMÒLEG","HOMÒLEGS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ANÀLEG","ANÀLEGS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["CEC","CECS","Els mots acabats en -c fan el plural amb -s: cec → cecs."],
+    ["COVARD","COVARDS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ADEQUAT","ADEQUATS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["SERÉ","SERENS","Els adjectius acabats en -è fan el plural amb -ens: serè → serens."],
+    ["SERIÓS","SERIOSOS","Els mots acabats en -ós fan el plural amb -osos: seriós → seriosos."],
+    ["XOP","XOPS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ESPÉS","ESPESSOS","Els mots acabats en -ès fan el plural amb -essos: espès → espessos."],
+    ["FIX","FIXOS","Els mots acabats en -x fan el plural amb -os: fix → fixos."],
+    ["TOU","TOUS","Els mots acabats en -ou fan el plural amb -ous: tou → tous."],
+    ["ESVELT","ESVELTS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["EUROPEU","EUROPEUS","Els mots acabats en -eu fan el plural amb -eus: europeu → europeus."],
+    ["LIMÍTROF","LIMÍTROFS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ÀCID","ÀCIDS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["BONIC","BONICS","Els mots acabats en -c fan el plural amb -s: bonic → bonics."],
+    ["LLARG","LLARGS","Els mots acabats en -g fan el plural amb -s: llarg → llargs."],
+    ["TEBI","TEBIS","Els mots acabats en -i fan el plural amb -s: tebi → tebis."],
+    ["BOIG","BOIGS","Els mots acabats en -g fan el plural amb -s: boig → boigs."],
+    ["VIU","VIUS","Els mots acabats en -u fan el plural amb -s: viu → vius."],
+    ["ANGLÉS","ANGLESOS","Els mots acabats en -ès fan el plural amb -esos: anglès → anglesos."],
+    ["ALT","ALTS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["AMBIGU","AMBIGUS","Els mots acabats en -u fan el plural amb -s: ambigu → ambigus."],
+    ["MENGÍVOL","MENGÍVOLS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["EIXERIT","EIXERITS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ESQUERP","ESQUERPS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["INGENU","INGENUS","Els mots acabats en -u fan el plural amb -s: ingenu → ingenus."],
+    ["OBLIC","OBLICS","Els mots acabats en -c fan el plural amb -s: oblic → oblics."],
+    ["BLAU","BLAUS","Els mots acabats en -au fan el plural amb -aus: blau → blaus."],
+    ["INIC","INICS","Els mots acabats en -c fan el plural amb -s: inic → inics."],
+    ["INNOCU","INNOCUS","Els mots acabats en -u fan el plural amb -s: innocu → innocos."],
+    ["GRAS","GRASSOS","Els mots acabats en -s fan el plural amb -os: gras → grassos."],
+    ["CALENT","CALENTS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["DURADOR","DURADORS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["FALS","FALSOS","Els mots acabats en -s fan el plural amb -os: fals → falsos."],
+    ["FI","FINS","Els mots acabats en -i fan el plural amb -ns: fi → fins."],
+    ["SUÍS","SUÏSSOS","Els mots acabats en -ís fan el plural amb -ïssos: suís → suïssos."],
+    ["PREGON","PREGONS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["VAGUE","VAGUES","Els mots acabats en -e àtona fan el plural amb -s."],
+    ["FLONJO","FLONJOS","Els mots acabats en -o fan el plural amb -s: flonjo → flonjos."],
+    ["PROFUND","PROFUNDS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ABSTRACTE","ABSTRACTES","Els mots acabats en -e àtona fan el plural amb -s."],
+    ["ATEU","ATEUS","Els mots acabats en -eu fan el plural amb -eus: ateu → ateus."],
+    ["MANYAC","MANYACS","Els mots acabats en -c fan el plural amb -s: manyac → manyacs."],
+    ["JUEU","JUEUS","Els mots acabats en -eu fan el plural amb -eus: jueu → jueus."],
+    ["AMPLE","AMPLES","Els mots acabats en -e àtona fan el plural amb -s."],
+    ["CLAR","CLARS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["JOLIU","JOLIUS","Els mots acabats en -u fan el plural amb -s: joliu → jolius."],
+    ["LLEIG","LLEIGS","Els mots acabats en -g fan el plural amb -s: lleig → lleigs."],
+    ["CONGRÉS","CONGRESSOS","Els mots acabats en -és fan el plural amb -essos: congrés → congressos."],
+    ["TRIOMF","TRIOMFS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["RITU","RITUS","Els mots acabats en -u fan el plural amb -s: ritu → ritus."],
+    ["RISC","RISCS","Els mots acabats en -c fan el plural amb -s: risc → riscs."],
+    ["PUÇA","PUCES","Els mots acabats en -ça fan el plural amb -ces: puça → puces."],
+    ["EL DIJOUS","ELS DIJOUS","Els noms dels dies de la setmana són invariables en plural: el dijous → els dijous."],
+    ["EMBÚS","EMBUSSOS","Els mots acabats en -ús fan el plural amb -ussos: embús → embussos."],
+    ["FRED","FREDS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["ESQUEIX","ESQUEIXOS","Els mots acabats en -x fan el plural amb -os: esqueix → esqueixos."],
+    ["EL FONS","ELS FONS","El mot «fons» és invariable en plural: el fons → els fons."],
+    ["MANIQUÍ","MANIQUINS","Els mots aguts acabats en -í fan el plural amb -ins: maniquí → maniquins."],
+    ["DROGA","DROGUES","Els mots acabats en -ga fan el plural amb -gues: droga → drogues."],
+    ["EL LLAPIS","ELS LLAPIS","Els mots acabats en -s són invariables en plural: el llapis → els llapis."],
+    ["TROS","TROSSOS","Els mots acabats en -s fan el plural amb -os: tros → trossos."],
+    ["EL CACTUS","ELS CACTUS","Els manlleus acabats en -us són invariables en plural: el cactus → els cactus."],
+    ["ADOB","ADOBS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["TAPÍS","TAPISSOS","Els mots acabats en -ís fan el plural amb -issos: tapís → tapissos."],
+    ["INTERÉS","INTERESSOS","Els mots acabats en -és fan el plural amb -essos: interès → interessos."],
+    ["EL DILLUNS","ELS DILLUNS","Els noms dels dies de la setmana són invariables en plural: el dilluns → els dilluns."],
+    ["COMPLEX","COMPLEXOS","Els mots acabats en -x fan el plural amb -os: complex → complexos."],
+    ["L'ALFERES","ELS ALFERES","Els mots acabats en -s són invariables en plural: l'alfères → els alfères."],
+    ["EXCÉS","EXCESSOS","Els mots acabats en -és fan el plural amb -essos: excés → excessos."],
+    ["EL TEMPS","ELS TEMPS","El mot «temps» és invariable en plural: el temps → els temps."],
+    ["MAS","MASOS","Els mots acabats en -s fan el plural amb -os: mas → masos."],
+    ["CANÓ","CANONS","Els mots aguts acabats en -ó fan el plural amb -ons: canó → canons."],
+    ["TRES","TRES","Els numerals són invariables en plural: tres → tres."],
+    ["DESPATX","DESPATXOS","Els mots acabats en -x fan el plural amb -os: despatx → despatxos."],
+    ["LLENGUA","LLENGÜES","Els mots acabats en -gua fan el plural amb -gües: llengua → llengües (amb dièresi)."],
+    ["ARRÒS","ARROSSOS","Els mots acabats en -òs fan el plural amb -ossos: arròs → arrossos."],
+    ["PAÍS","PAÏSOS","Els mots acabats en -ís fan el plural amb -ïsos: país → països."],
+    ["RAM","RAMS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["CARRO","CARROS","Els mots acabats en -o fan el plural amb -s: carro → carros."],
+    ["PASTÍS","PASTISSOS","Els mots acabats en -ís fan el plural amb -issos: pastís → pastissos."],
+    ["PA","PANS","Els mots acabats en -à fan el plural amb -ans: pa → pans."],
+    ["ROBÍ","ROBINS","Els mots aguts acabats en -í fan el plural amb -ins: robí → robins."],
+    ["COMPROMÍS","COMPROMISOS","Els mots acabats en -ís fan el plural amb -isos: compromís → compromisos."],
+    ["TRASPÀS","TRASPASSOS","Els mots acabats en -às fan el plural amb -assos: traspàs → traspasos."],
+    ["DISCURS","DISCURSOS","Els mots acabats en -s fan el plural amb -os: discurs → discursos."],
+    ["NUS","NUSOS","Els mots acabats en -s fan el plural amb -os: nus → nusos."],
+    ["TRO","TRONS","Els mots acabats en -o fan el plural amb -ns: tro → trons."],
+    ["GOS","GOSSOS","Els mots acabats en -s fan el plural amb -os: gos → gossos."],
+    ["AVI","AVIS","Els mots acabats en -i fan el plural amb -s: avi → avis."],
+    ["TOMB","TOMBS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["CATÀLEG","CATÀLEGS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["L'URBS","LES URBS","El mot «urbs» és femení i invariable en plural: l'urbs → les urbs."],
+    ["REMEI","REMEIS","Els mots acabats en -ei fan el plural amb -eis: remei → remeis."],
+    ["BEC","BECS","Els mots acabats en -c fan el plural amb -s: bec → becs."],
+    ["PRETEXT","PRETEXTOS","Els mots acabats en -xt fan el plural amb -xtos: pretext → pretextos."],
+    ["QUIOSC","QUIOSCS","Els mots acabats en -sc fan el plural amb -scs: quiosc → quioscs."],
+    ["LA ICS","LES ICS","Les sigles són invariables en plural: la ICS → les ICS."],
+    ["ARBUST","ARBUSTS","Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s."],
+    ["PEU","PEUS","Els mots acabats en -eu fan el plural amb -eus: peu → peus."]
+  ];
+
+  function buildPair(raw) {
+    const [sing, plur, rule] = raw;
+    return { sing, plur, rule };
+  }
+
+  let pairObjects = ORIGINAL_PAIRS.map(buildPair);
+  let currentActivity = 'identify';
+  let currentMode = 'mixt';
+  let groups = { "Grup A": [...ORIGINAL_PAIRS] };
+  let currentGroup = "Grup A";
+  let hintEnabled = true;
+
+  const THEMES = [1, 2, 3, 4, 5];
+  let currentThemeIndex = 0;
+  let autoColor = true;
+  let lastPairIndexForTheme = -1;
+
+  function applyTheme(themeNum) { document.body.setAttribute('data-theme', String(themeNum)); }
+  function nextTheme() { currentThemeIndex = (currentThemeIndex + 1) % THEMES.length; applyTheme(THEMES[currentThemeIndex]); }
+  function maybeChangeThemeForNewWord() { if (autoColor) nextTheme(); }
+
+  const configToggle = document.getElementById('configToggle');
+  const configPanel = document.getElementById('configPanel');
+  const activityContent = document.getElementById('activityContent');
+  const activityTitle = document.getElementById('activityTitle');
+  const activityBtns = document.querySelectorAll('.activity-btn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const appContainer = document.getElementById('appContainer');
+  const wordCounter = document.getElementById('wordCounter');
+  const newWordsInput = document.getElementById('newWordsInput');
+  const addWordsBtn = document.getElementById('addWordsBtn');
+  const resetWordsBtn = document.getElementById('resetWordsBtn');
+  const groupNameInput = document.getElementById('groupNameInput');
+  const groupSelect = document.getElementById('groupSelect');
+  const saveGroupBtn = document.getElementById('saveGroupBtn');
+  const loadGroupBtn = document.getElementById('loadGroupBtn');
+  const clearGroupsBtn = document.getElementById('clearGroupsBtn');
+  const hintEnabledCheckbox = document.getElementById('hintEnabledCheckbox');
+  const themeModeBtn = document.getElementById('themeModeBtn');
+
+  function updateWordCounter() { wordCounter.textContent = `Parelles totals: ${pairObjects.length}`; }
+
+  function speakWord(word) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = 'ca-ES';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function buildExercise(pair) {
+    let given, givenLabel, givenClass, asked, askedLabel, askedClass, correct;
+    if (currentMode === 'sing') {
+      given = pair.plur; givenLabel = 'PLURAL'; givenClass = 'plur';
+      asked = 'sing'; askedLabel = 'SINGULAR'; askedClass = 'sing';
+      correct = pair.sing;
+    } else if (currentMode === 'plur') {
+      given = pair.sing; givenLabel = 'SINGULAR'; givenClass = 'sing';
+      asked = 'plur'; askedLabel = 'PLURAL'; askedClass = 'plur';
+      correct = pair.plur;
+    } else {
+      if (Math.random() < 0.5) {
+        given = pair.plur; givenLabel = 'PLURAL'; givenClass = 'plur';
+        asked = 'sing'; askedLabel = 'SINGULAR'; askedClass = 'sing';
+        correct = pair.sing;
+      } else {
+        given = pair.sing; givenLabel = 'SINGULAR'; givenClass = 'sing';
+        asked = 'plur'; askedLabel = 'PLURAL'; askedClass = 'plur';
+        correct = pair.plur;
+      }
+    }
+    return { given, givenLabel, givenClass, asked, askedLabel, askedClass, correct, pair };
+  }
+
+  function getDistractor(correct, askedKey, excludeIdx) {
+    for (let i = 0; i < 50; i++) {
+      const otherIdx = Math.floor(Math.random() * pairObjects.length);
+      if (otherIdx === excludeIdx) continue;
+      const candidate = pairObjects[otherIdx][askedKey];
+      if (candidate !== correct) return candidate;
+    }
+    return correct + 'X';
+  }
+
+  function renderActivity() {
+    activityBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.activity === currentActivity));
+    if (currentActivity === 'identify') {
+      activityTitle.textContent = '🔍 Tria la forma correcta';
+      renderIdentifyActivity();
+    } else if (currentActivity === 'write') {
+      activityTitle.textContent = '✏️ Escriu la forma correcta';
+      renderWriteActivity();
+    } else if (currentActivity === 'listen') {
+      activityTitle.textContent = '🔊 Escolta i tria';
+      renderListenActivity();
+    } else if (currentActivity === 'classify') {
+      activityTitle.textContent = '📋 Classifica la terminació';
+      renderClassifyActivity();
+    }
+  }
+
+  function renderModeBar() {
+    const modes = [
+      { key: 'sing', label: 'Del plural → singular' },
+      { key: 'plur', label: 'Del singular → plural' },
+      { key: 'mixt', label: 'Mixt' }
+    ];
+    return `
+      <div class="mode-bar">
+        <span class="mode-bar-label">Practica:</span>
+        ${modes.map(m => `<button class="mode-btn ${currentMode === m.key ? 'active' : ''}" data-mode="${m.key}">${m.label}</button>`).join('')}
+      </div>
+    `;
+  }
+
+  function attachModeBarEvents() {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        renderActivity();
+      });
+    });
+  }
+
+  function renderIdentifyActivity() {
+    if (pairObjects.length === 0) { activityContent.innerHTML = '<p>No hi ha parelles.</p>'; return; }
+    const randomIndex = Math.floor(Math.random() * pairObjects.length);
+    if (randomIndex !== lastPairIndexForTheme) {
+      maybeChangeThemeForNewWord();
+      lastPairIndexForTheme = randomIndex;
+    }
+    const ex = buildExercise(pairObjects[randomIndex]);
+    const distractor = getDistractor(ex.correct, ex.asked, randomIndex);
+    const options = [ex.correct, distractor].sort(() => Math.random() - 0.5);
+
+    let html = `
+      ${renderModeBar()}
+      <div style="text-align:center; width:100%;">
+        <p style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink-soft);">
+          Donada aquesta forma, quin és el <strong>${ex.askedLabel.toLowerCase()}</strong>?
+        </p>
+        <span class="tag ${ex.givenClass}">${ex.givenLabel}</span>
+        <div class="prompt-word ${ex.givenClass}">${ex.given}</div>
+        <div class="word-grid">
+          ${options.map((opt, i) => `<div class="word-card big-choice" data-option="${opt}" id="option${i}">${opt}</div>`).join('')}
+        </div>
+        <div class="action-row">
+          <button id="speakBtn" class="btn listen-button">🔊 Escoltar</button>
+          ${hintEnabled ? '<button id="hintBtn" class="hint-toggle-btn">💡 Pista</button>' : ''}
+          <button id="nextWordBtn" class="btn secondary">Següent →</button>
+        </div>
+        <div class="feedback" id="identifyFeedback"></div>
+      </div>
+    `;
+    activityContent.innerHTML = html;
+    attachModeBarEvents();
+
+    document.getElementById('speakBtn').addEventListener('click', () => speakWord(ex.given));
+
+    if (hintEnabled) {
+      const hintBtn = document.getElementById('hintBtn');
+      hintBtn.addEventListener('click', () => {
+        hintBtn.classList.toggle('active');
+        const fb = document.getElementById('identifyFeedback');
+        if (hintBtn.classList.contains('active')) {
+          fb.innerHTML = `<div class="rule-box">📘 <strong>Regla:</strong> ${ex.pair.rule}</div>`;
+          fb.style.color = '';
+        } else {
+          fb.textContent = '';
+        }
+      });
+    }
+
+    options.forEach((opt, i) => {
+      const el = document.getElementById('option' + i);
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.big-choice').forEach(b => b.style.pointerEvents = 'none');
+        const fb = document.getElementById('identifyFeedback');
+        if (opt === ex.correct) {
+          el.classList.add('correct');
+          fb.innerHTML = `<div class="rule-box">✅ <strong>Correcte!</strong> ${ex.givenLabel} «${ex.given}» → ${ex.askedLabel} «${ex.correct}».<br>${ex.pair.rule}</div>`;
+        } else {
+          el.classList.add('incorrect');
+          document.querySelectorAll('.big-choice').forEach(b => { if (b.dataset.option === ex.correct) b.classList.add('correct'); });
+          fb.innerHTML = `<div class="rule-box">❌ <strong>Incorrecte.</strong> El ${ex.askedLabel.toLowerCase()} és «${ex.correct}».<br>${ex.pair.rule}</div>`;
+        }
+      });
+    });
+
+    document.getElementById('nextWordBtn').addEventListener('click', () => renderIdentifyActivity());
+  }
+
+  function renderWriteActivity() {
+    if (pairObjects.length === 0) { activityContent.innerHTML = '<p>No hi ha parelles.</p>'; return; }
+    const randomIndex = Math.floor(Math.random() * pairObjects.length);
+    if (randomIndex !== lastPairIndexForTheme) {
+      maybeChangeThemeForNewWord();
+      lastPairIndexForTheme = randomIndex;
+    }
+    const ex = buildExercise(pairObjects[randomIndex]);
+
+    let html = `
+      ${renderModeBar()}
+      <div style="text-align:center; width:100%;">
+        <p style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink-soft);">
+          Escriu el <strong>${ex.askedLabel.toLowerCase()}</strong> d'aquesta forma.
+        </p>
+        <span class="tag ${ex.givenClass}">${ex.givenLabel}</span>
+        <div class="prompt-word ${ex.givenClass}">${ex.given}</div>
+        <div style="margin:1rem 0;">
+          <input type="text" class="write-input" id="writeInput" placeholder="Escriu aquí" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+        </div>
+        <div class="action-row">
+          <button id="speakBtn" class="btn listen-button">🔊 Escoltar</button>
+          ${hintEnabled ? '<button id="hintBtn" class="hint-toggle-btn">💡 Pista</button>' : ''}
+          <button id="checkWriteBtn" class="btn">Comprovar</button>
+          <button id="nextWriteBtn" class="btn secondary">Següent →</button>
+        </div>
+        <div class="feedback" id="writeFeedback"></div>
+      </div>
+    `;
+    activityContent.innerHTML = html;
+    attachModeBarEvents();
+
+    const input = document.getElementById('writeInput');
+    const fb = document.getElementById('writeFeedback');
+
+    document.getElementById('speakBtn').addEventListener('click', () => speakWord(ex.given));
+
+    if (hintEnabled) {
+      const hintBtn = document.getElementById('hintBtn');
+      hintBtn.addEventListener('click', () => {
+        hintBtn.classList.toggle('active');
+        if (hintBtn.classList.contains('active')) {
+          fb.innerHTML = `<div class="rule-box">📘 <strong>Regla:</strong> ${ex.pair.rule}</div>`;
+        } else {
+          fb.textContent = '';
+        }
+      });
+    }
+
+    function checkAnswer() {
+      const userAnswer = input.value.trim().toUpperCase();
+      if (!userAnswer) {
+        fb.textContent = '✏️ Escriu alguna cosa primer.';
+        fb.style.color = 'var(--ink-soft)';
+        return;
+      }
+      input.classList.remove('correct', 'incorrect');
+      input.disabled = true;
+      document.getElementById('checkWriteBtn').disabled = true;
+      document.getElementById('checkWriteBtn').style.opacity = 0.5;
+      const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      if (norm(userAnswer) === norm(ex.correct)) {
+        input.classList.add('correct');
+        fb.innerHTML = `<div class="rule-box">✅ <strong>Correcte!</strong> ${ex.givenLabel} «${ex.given}» → ${ex.askedLabel} «${ex.correct}».<br>${ex.pair.rule}</div>`;
+      } else {
+        input.classList.add('incorrect');
+        fb.innerHTML = `<div class="rule-box">❌ <strong>Incorrecte.</strong> El ${ex.askedLabel.toLowerCase()} és «${ex.correct}».<br>${ex.pair.rule}</div>`;
+      }
+    }
+
+    document.getElementById('checkWriteBtn').addEventListener('click', checkAnswer);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkAnswer(); });
+    setTimeout(() => input.focus(), 100);
+
+    document.getElementById('nextWriteBtn').addEventListener('click', () => renderWriteActivity());
+  }
+
+  function renderListenActivity() {
+    if (pairObjects.length === 0) { activityContent.innerHTML = '<p>No hi ha parelles.</p>'; return; }
+    const randomIndex = Math.floor(Math.random() * pairObjects.length);
+    if (randomIndex !== lastPairIndexForTheme) {
+      maybeChangeThemeForNewWord();
+      lastPairIndexForTheme = randomIndex;
+    }
+    const ex = buildExercise(pairObjects[randomIndex]);
+    const distractor = getDistractor(ex.correct, ex.asked, randomIndex);
+    const options = [ex.correct, distractor].sort(() => Math.random() - 0.5);
+
+    let html = `
+      ${renderModeBar()}
+      <div style="text-align:center; width:100%;">
+        <p style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink-soft);">
+          Escolta la forma <strong>${ex.givenLabel.toLowerCase()}</strong> i tria el <strong>${ex.askedLabel.toLowerCase()}</strong>.
+        </p>
+        <div class="word-grid">
+          ${options.map((opt, i) => `<div class="word-card big-choice" data-option="${opt}" id="option${i}">${opt}</div>`).join('')}
+        </div>
+        <div class="action-row">
+          <button id="speakBtn" class="btn listen-button">🔊 Escoltar</button>
+          <button id="nextWordBtn" class="btn secondary">Següent →</button>
+        </div>
+        <div class="feedback" id="listenFeedback"></div>
+      </div>
+    `;
+    activityContent.innerHTML = html;
+    attachModeBarEvents();
+
+    setTimeout(() => speakWord(ex.given), 200);
+    document.getElementById('speakBtn').addEventListener('click', () => speakWord(ex.given));
+
+    options.forEach((opt, i) => {
+      const el = document.getElementById('option' + i);
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.big-choice').forEach(b => b.style.pointerEvents = 'none');
+        const fb = document.getElementById('listenFeedback');
+        if (opt === ex.correct) {
+          el.classList.add('correct');
+          fb.innerHTML = `<div class="rule-box">✅ <strong>Correcte!</strong> ${ex.givenLabel} «${ex.given}» → ${ex.askedLabel} «${ex.correct}».<br>${ex.pair.rule}</div>`;
+        } else {
+          el.classList.add('incorrect');
+          document.querySelectorAll('.big-choice').forEach(b => { if (b.dataset.option === ex.correct) b.classList.add('correct'); });
+          fb.innerHTML = `<div class="rule-box">❌ <strong>Incorrecte.</strong> El ${ex.askedLabel.toLowerCase()} és «${ex.correct}».<br>${ex.pair.rule}</div>`;
+        }
+      });
+    });
+
+    document.getElementById('nextWordBtn').addEventListener('click', () => renderListenActivity());
+  }
+
+  function renderClassifyActivity() {
+    maybeChangeThemeForNewWord();
+    const shuffled = [...pairObjects].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, Math.min(8, pairObjects.length));
+
+    function getCategory(sing) {
+      const upper = sing.toUpperCase();
+      if (upper.endsWith('A')) return 'vocal-a';
+      if (upper.endsWith('E')) return 'vocal-e';
+      if (upper.endsWith('Í') || upper.endsWith('Ó') || upper.endsWith('À')) return 'aguda-accent';
+      if (upper.endsWith('S') || upper.endsWith('Ç') || upper.endsWith('X')) return 'sibilant';
+      return 'consonant';
+    }
+
+    const categories = [
+      { key: 'vocal-a', label: 'Acaba en -a' },
+      { key: 'vocal-e', label: 'Acaba en -e' },
+      { key: 'aguda-accent', label: 'Aguda accentuada' },
+      { key: 'sibilant', label: 'Acaba en -s/-ç/-x' },
+      { key: 'consonant', label: 'Altres consonants' }
+    ];
+
+    const items = selected.map(p => ({ word: p.sing, plur: p.plur, cat: getCategory(p.sing) }));
+    items.sort(() => Math.random() - 0.5);
+
+    let html = `
+      <div class="mode-bar" style="background:var(--accent-pale);">
+        <span class="mode-bar-label">📋 Classifica els singulars segons la seva terminació</span>
+      </div>
+      <p style="margin-bottom:0.5rem; color:var(--ink-soft); text-align:center;">
+        Classifica cada paraula segons com acaba el singular.
+      </p>
+      <div class="classify-columns" style="flex-wrap:wrap;">
+        ${categories.map(c => `
+          <div class="classify-col" style="flex:1 1 150px;">
+            <h3>${c.label}</h3>
+            <div class="dropzone" id="drop_${c.key}"></div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="word-grid" id="wordsToClassify" style="margin-top:1rem;"></div>
+      <div class="feedback" id="classifyFeedback"></div>
+      <div class="action-row">
+        <button id="resetClassifyBtn" class="btn secondary">Reiniciar</button>
+      </div>
+    `;
+    activityContent.innerHTML = html;
+
+    const wordsContainer = document.getElementById('wordsToClassify');
+    const feedback = document.getElementById('classifyFeedback');
+
+    items.forEach(item => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'classify-item';
+
+      const label = document.createElement('span');
+      label.textContent = item.word;
+
+      const btnListen = document.createElement('button');
+      btnListen.textContent = '🔊';
+      btnListen.style.background = 'var(--listen-bg)';
+      btnListen.style.padding = '0.2rem 0.5rem';
+      btnListen.addEventListener('click', (e) => { e.stopPropagation(); speakWord(item.word); });
+
+      const select = document.createElement('select');
+      select.style.cssText = 'padding:0.3rem 0.5rem; border-radius:20px; border:1px solid var(--accent-border); font-size:0.85rem;';
+      select.innerHTML = '<option value="">Classifica...</option>' +
+        categories.map(c => `<option value="${c.key}">${c.label}</option>`).join('');
+      select.addEventListener('change', (e) => {
+        e.stopPropagation();
+        if (select.value === item.cat) {
+          wrapper.style.background = 'var(--correct-bg)';
+          select.disabled = true;
+          btnListen.disabled = true;
+          const clone = document.createElement('span');
+          clone.className = 'word-pill correct';
+          clone.textContent = `${item.word} → ${item.plur}`;
+          document.getElementById('drop_' + item.cat).appendChild(clone);
+          wrapper.remove();
+          updateClassifyFeedback();
+        } else if (select.value !== '') {
+          wrapper.style.background = 'var(--incorrect-bg)';
+          setTimeout(() => wrapper.style.background = 'var(--accent-pale)', 600);
+          select.value = '';
+          feedback.textContent = `❌ «${item.word}» no correspon a aquesta categoria.`;
+          feedback.style.color = 'var(--incorrect-ink)';
+        }
+      });
+
+      wrapper.appendChild(label);
+      wrapper.appendChild(btnListen);
+      wrapper.appendChild(select);
+      wordsContainer.appendChild(wrapper);
+    });
+
+    document.getElementById('resetClassifyBtn').addEventListener('click', () => renderClassifyActivity());
+  }
+
+  function updateClassifyFeedback() {
+    const zones = document.querySelectorAll('.dropzone');
+    let total = 0;
+    zones.forEach(z => total += z.children.length);
+    if (total > 0) {
+      document.getElementById('classifyFeedback').textContent = '✔️ Molt bé! Continua classificant.';
+      document.getElementById('classifyFeedback').style.color = 'var(--correct-ink)';
+    }
+  }
+
+  function updateGroupSelect() {
+    groupSelect.innerHTML = '';
+    const allOption = document.createElement('option');
+    allOption.value = 'all';
+    allOption.textContent = 'Totes les parelles';
+    groupSelect.appendChild(allOption);
+    for (const groupName in groups) {
+      const option = document.createElement('option');
+      option.value = groupName;
+      option.textContent = groupName;
+      groupSelect.appendChild(option);
+    }
+    groupSelect.value = currentGroup === 'all' ? 'all' : currentGroup;
+  }
+
+  function loadGroup(groupName) {
+    if (groupName === 'all') {
+      pairObjects = ORIGINAL_PAIRS.map(buildPair);
+      currentGroup = 'all';
+    } else if (groups[groupName]) {
+      pairObjects = groups[groupName].map(buildPair);
+      currentGroup = groupName;
+    }
+    updateWordCounter();
+    renderActivity();
+  }
+
+  configToggle.addEventListener('click', () => configPanel.classList.toggle('visible'));
+  activityBtns.forEach(btn => {
+    btn.addEventListener('click', () => { currentActivity = btn.dataset.activity; renderActivity(); });
+  });
+  fullscreenBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      appContainer.requestFullscreen().catch(err => alert('No s\'ha pogut activar la pantalla completa: ' + err.message));
+      appContainer.classList.add('fullscreen-active');
+    } else {
+      document.exitFullscreen();
+      appContainer.classList.remove('fullscreen-active');
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) appContainer.classList.remove('fullscreen-active');
+  });
+  addWordsBtn.addEventListener('click', () => {
+    const raw = newWordsInput.value.trim();
+    if (!raw) return;
+    const lines = raw.split(/\n/).filter(l => l.trim().length > 0);
+    let added = 0;
+    lines.forEach(line => {
+      const parts = line.split(/[,;\t]+/).map(s => s.trim().toUpperCase()).filter(s => s.length > 0);
+      if (parts.length >= 2) {
+        const sing = parts[0];
+        const plur = parts[1];
+        let rule = 'Formació del plural segons les regles generals.';
+        if (sing.endsWith('A')) rule = 'Els mots acabats en -a fan el plural amb -es.';
+        else if (sing.endsWith('E')) rule = 'Els mots acabats en -e àtona fan el plural amb -s.';
+        else if (sing.endsWith('S') || sing.endsWith('Ç') || sing.endsWith('X')) rule = 'Els mots acabats en -s, -ç o -x fan el plural amb -os.';
+        else rule = 'Els mots acabats en consonant (excepte -s, -ç, -x) fan el plural amb -s.';
+        pairObjects.push({ sing, plur, rule });
+        added++;
+      }
+    });
+    if (added === 0) {
+      alert('No s\'han pogut llegir parelles. Format: SINGULAR, PLURAL (una per línia).');
+      return;
+    }
+    if (currentGroup !== 'all') groups[currentGroup] = pairObjects.map(p => [p.sing, p.plur, p.rule]);
+    updateWordCounter();
+    newWordsInput.value = '';
+    renderActivity();
+  });
+  resetWordsBtn.addEventListener('click', () => {
+    pairObjects = ORIGINAL_PAIRS.map(buildPair);
+    currentGroup = 'all';
+    updateWordCounter();
+    updateGroupSelect();
+    renderActivity();
+  });
+  saveGroupBtn.addEventListener('click', () => {
+    const name = groupNameInput.value.trim() || 'Grup sense nom';
+    groups[name] = pairObjects.map(p => [p.sing, p.plur, p.rule]);
+    currentGroup = name;
+    updateGroupSelect();
+    groupSelect.value = name;
+  });
+  loadGroupBtn.addEventListener('click', () => loadGroup(groupSelect.value));
+  clearGroupsBtn.addEventListener('click', () => {
+    groups = { "Grup A": [...ORIGINAL_PAIRS] };
+    currentGroup = 'Grup A';
+    updateGroupSelect();
+    loadGroup('Grup A');
+  });
+  hintEnabledCheckbox.addEventListener('change', (e) => {
+    hintEnabled = e.target.checked;
+    renderActivity();
+  });
+  themeModeBtn.addEventListener('click', () => {
+    autoColor = !autoColor;
+    if (autoColor) {
+      themeModeBtn.textContent = '🎨 Color automàtic';
+      themeModeBtn.classList.add('auto');
+    } else {
+      themeModeBtn.textContent = '📌 Mantenir color';
+      themeModeBtn.classList.remove('auto');
+    }
+  });
+
+  function init() {
+    updateWordCounter();
+    updateGroupSelect();
+    themeModeBtn.classList.add('auto');
+    applyTheme(THEMES[0]);
+    renderActivity();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
