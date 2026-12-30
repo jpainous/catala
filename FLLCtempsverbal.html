@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verbs i persona · pràctica interactiva</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-grad-1: #f7f0e6; --bg-grad-2: #e8dfd1;
+      --ink: #2e2b28; --ink-soft: #6b5d4e; --ink-title: #3d352e;
+      --accent: #b48c6c; --accent-dark: #9e7a5c;
+      --accent-light: #e9e0d4; --accent-pale: #f3ede5;
+      --accent-border: #cbbfae; --panel-bg: #ffffffcc;
+      --card-bg: #fefcf9; --card-border: #e0d6ca;
+      --correct-bg: #cfe8cf; --correct-border: #5f8b5f; --correct-ink: #1e4b1e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #6b8e6b; --listen-border: #5a7a5a;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+      --rule-bg: #eaf2f9; --rule-border: #a8c4dc; --rule-ink: #1e3a52;
+    }
+    body[data-theme="2"] {
+      --bg-grad-1: #e8f1f8; --bg-grad-2: #cfe0ee;
+      --ink: #1e2b38; --ink-soft: #4e6478; --ink-title: #1e3a52;
+      --accent: #5a8fb8; --accent-dark: #45749a;
+      --accent-light: #dbe7f2; --accent-pale: #eaf2f9;
+      --accent-border: #a8c4dc; --panel-bg: #ffffffcc;
+      --card-bg: #f8fcff; --card-border: #c8dcec;
+      --correct-bg: #cfe8d8; --correct-border: #4e8b6b; --correct-ink: #1a4b2e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #4e8b6b; --listen-border: #3d7054;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+    body[data-theme="3"] {
+      --bg-grad-1: #eaf4e6; --bg-grad-2: #d3e6cc;
+      --ink: #23301e; --ink-soft: #52694a; --ink-title: #1e3a1a;
+      --accent: #6b9a5a; --accent-dark: #547c45;
+      --accent-light: #dfeddb; --accent-pale: #eff6ec;
+      --accent-border: #b4ccab; --panel-bg: #ffffffcc;
+      --card-bg: #f9fdf8; --card-border: #c8dcc2;
+      --correct-bg: #cfe8cf; --correct-border: #4e8b4e; --correct-ink: #1a4b1a;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #5a9a6b; --listen-border: #497d56;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+    body[data-theme="4"] {
+      --bg-grad-1: #f2eaf7; --bg-grad-2: #e0d0ea;
+      --ink: #2d1e38; --ink-soft: #6a4e78; --ink-title: #3a1e52;
+      --accent: #9a6bb8; --accent-dark: #7c4f99;
+      --accent-light: #e7dbf0; --accent-pale: #f3ecf7;
+      --accent-border: #c4a8d8; --panel-bg: #ffffffcc;
+      --card-bg: #fcf8ff; --card-border: #d8c8e6;
+      --correct-bg: #cfe8d8; --correct-border: #4e8b6b; --correct-ink: #1a4b2e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #6b8e6b; --listen-border: #5a7a5a;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+    body[data-theme="5"] {
+      --bg-grad-1: #fbece2; --bg-grad-2: #f0d4c0;
+      --ink: #3a2418; --ink-soft: #7a5a44; --ink-title: #4e2c1a;
+      --accent: #d68a5a; --accent-dark: #b86e40;
+      --accent-light: #f2dfd2; --accent-pale: #fbf2ec;
+      --accent-border: #e0c0a8; --panel-bg: #ffffffcc;
+      --card-bg: #fffaf7; --card-border: #ead6c8;
+      --correct-bg: #cfe8d8; --correct-border: #4e8b6b; --correct-ink: #1a4b2e;
+      --incorrect-bg: #f8d7d7; --incorrect-border: #b35e5e; --incorrect-ink: #7a2e2e;
+      --listen-bg: #6b8e6b; --listen-border: #5a7a5a;
+      --hint-bg: #fff4d6; --hint-border: #d4a84b; --hint-ink: #7a5a1a;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: linear-gradient(145deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+      min-height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      padding: 1rem; color: var(--ink);
+      transition: background 0.6s ease, color 0.4s ease;
+    }
+    .app-container {
+      width: 100%; max-width: 1300px; height: 95vh;
+      background: var(--panel-bg); backdrop-filter: blur(4px);
+      border-radius: 3rem;
+      box-shadow: 0 25px 40px -15px rgba(0,0,0,0.3), inset 0 0 0 1px rgba(255,255,255,0.6);
+      display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+      border: 1px solid var(--accent-border);
+      transition: background 0.6s ease, border-color 0.4s ease;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.8rem 2rem;
+      background: var(--panel-bg); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--accent-border);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .top-bar h1 {
+      font-size: 1.6rem; font-weight: 600; color: var(--ink-title);
+      letter-spacing: -0.5px; display: flex; align-items: center; gap: 0.6rem;
+      transition: color 0.4s ease;
+    }
+    .top-bar h1 span {
+      background: var(--accent); color: white;
+      padding: 0.2rem 0.8rem; border-radius: 40px;
+      font-size: 0.9rem; font-weight: 500;
+      transition: background 0.4s ease;
+    }
+    .top-bar-right { display: flex; align-items: center; gap: 0.8rem; }
+    .theme-mode-btn {
+      background: var(--accent-light); border: 1px solid var(--accent);
+      color: var(--ink-title); padding: 0.5rem 1rem;
+      border-radius: 30px; cursor: pointer; font-weight: 600;
+      font-size: 0.85rem; transition: 0.2s;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .theme-mode-btn:hover { background: var(--accent-border); }
+    .theme-mode-btn.auto { background: var(--accent); color: white; }
+    .config-toggle {
+      background: none; border: none; font-size: 1.8rem;
+      cursor: pointer; width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-light); color: var(--ink-title);
+      transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .config-toggle:hover { background: var(--accent-border); transform: rotate(15deg); }
+    .config-panel {
+      background: var(--accent-pale); border-bottom: 2px solid var(--accent-border);
+      padding: 1.5rem 2rem; display: none;
+      flex-wrap: wrap; gap: 2rem; align-items: flex-start;
+      max-height: 50vh; overflow-y: auto;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .config-panel.visible { display: flex; }
+    .config-section {
+      flex: 1 1 280px;
+      background: var(--panel-bg); border-radius: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      transition: background 0.4s ease;
+    }
+    .config-section h3 {
+      font-size: 1.2rem; margin-bottom: 1rem; color: var(--ink-title);
+      border-left: 6px solid var(--accent); padding-left: 0.8rem;
+      transition: color 0.4s ease, border-color 0.4s ease;
+    }
+    .config-section textarea {
+      width: 100%; height: 100px; padding: 0.7rem;
+      border-radius: 1rem; border: 1px solid var(--accent-border);
+      background: var(--card-bg); font-family: inherit; font-size: 0.9rem;
+      resize: vertical; margin-bottom: 0.8rem;
+      color: var(--ink);
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+    }
+    .config-section button, .btn {
+      background: var(--accent); border: none; color: white;
+      padding: 0.6rem 1.4rem; border-radius: 40px;
+      font-weight: 600; cursor: pointer; transition: 0.2s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      font-size: 0.9rem; border: 1px solid var(--accent-dark);
+    }
+    .config-section button:hover, .btn:hover {
+      background: var(--accent-dark); transform: scale(0.97);
+    }
+    .config-section button.secondary, .btn.secondary {
+      background: var(--accent-light); border-color: var(--accent-border);
+      color: var(--ink-title);
+    }
+    .config-section button.secondary:hover, .btn.secondary:hover {
+      background: var(--accent-border);
+    }
+    .group-controls {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;
+    }
+    .group-controls select, .group-controls input {
+      padding: 0.5rem 1rem; border-radius: 40px;
+      border: 1px solid var(--accent-border); background: white; font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .word-counter {
+      font-size: 0.85rem; color: var(--ink-soft);
+      margin-top: 0.5rem; font-style: italic;
+    }
+    .toggle-option {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin: 0.6rem 0; font-size: 0.95rem; color: var(--ink-title);
+    }
+    .toggle-option input[type="checkbox"] {
+      width: 20px; height: 20px; cursor: pointer; accent-color: var(--accent);
+    }
+    .main-area {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 1rem 1.5rem 1.5rem;
+      overflow: hidden; gap: 1rem;
+    }
+    .activity-selector {
+      display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+    }
+    .activity-btn {
+      background: var(--panel-bg); border: 2px solid var(--accent-border);
+      padding: 0.7rem 1.4rem; border-radius: 60px;
+      font-weight: 600; color: var(--ink-title); cursor: pointer;
+      transition: 0.2s; font-size: 0.95rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.03);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .activity-btn.active {
+      background: var(--accent); border-color: var(--accent-dark);
+      color: white; box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .activity-btn:hover { background: var(--accent-light); transform: translateY(-2px); }
+    .activity-screen {
+      flex: 1; background: var(--panel-bg); backdrop-filter: blur(4px);
+      border-radius: 2rem; padding: 1.5rem 2rem;
+      box-shadow: inset 0 0 0 1px #ffffff, 0 12px 24px -12px rgba(0,0,0,0.2);
+      display: flex; flex-direction: column; overflow: hidden; position: relative;
+      transition: background 0.4s ease;
+    }
+    .screen-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .screen-header h2 {
+      font-size: 1.4rem; font-weight: 500; color: var(--ink-title);
+      background: var(--accent-light); padding: 0.3rem 1.2rem;
+      border-radius: 40px; display: inline-block;
+      transition: color 0.4s ease, background 0.4s ease;
+    }
+    .fullscreen-btn {
+      background: transparent; border: 1px solid var(--accent);
+      color: var(--accent); padding: 0.4rem 1rem;
+      border-radius: 30px; cursor: pointer; font-weight: 500;
+      transition: 0.2s;
+    }
+    .fullscreen-btn:hover { background: var(--accent); color: white; }
+    .activity-content {
+      flex: 1; overflow-y: auto; padding: 0.5rem 0.2rem;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    /* Barra de mode */
+    .mode-bar {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+      justify-content: center; align-items: center;
+      margin-bottom: 0.8rem;
+      padding: 0.5rem 1rem;
+      background: var(--accent-pale);
+      border-radius: 50px;
+      width: 100%;
+      max-width: 800px;
+    }
+    .mode-bar-label {
+      font-size: 0.85rem; color: var(--ink-soft);
+      font-weight: 600; margin-right: 0.3rem;
+    }
+    .mode-btn {
+      background: var(--panel-bg); border: 1px solid var(--accent-border);
+      padding: 0.4rem 1rem; border-radius: 30px;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--ink-title); cursor: pointer;
+      transition: 0.2s;
+    }
+    .mode-btn:hover { background: var(--accent-light); }
+    .mode-btn.active {
+      background: var(--accent); color: white;
+      border-color: var(--accent-dark);
+    }
+    .word-card {
+      background: var(--card-bg); border: 2px solid var(--card-border);
+      padding: 0.8rem 1.4rem; border-radius: 30px;
+      font-size: 1.3rem; font-weight: 500;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer; transition: 0.15s;
+      user-select: none; color: var(--ink);
+    }
+    .word-card:hover {
+      background: var(--accent-pale); border-color: var(--accent); transform: scale(1.03);
+    }
+    .word-card.correct {
+      background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-ink);
+    }
+    .word-card.incorrect {
+      background: var(--incorrect-bg); border-color: var(--incorrect-border); color: var(--incorrect-ink);
+    }
+    .word-grid {
+      display: flex; flex-wrap: wrap; gap: 0.8rem;
+      justify-content: center; margin: 1rem 0;
+    }
+    .big-choice {
+      font-size: 1.2rem; padding: 0.9rem 1.5rem; min-width: 140px;
+      text-align: center;
+    }
+    .prompt-word {
+      font-size: 2rem; letter-spacing: 2px;
+      margin: 0.6rem 0;
+      background: var(--accent-pale);
+      padding: 1rem 2.5rem;
+      border-radius: 2rem;
+      display: inline-block;
+      font-family: 'Courier New', monospace;
+      font-weight: 600;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      color: var(--ink);
+    }
+    .prompt-word.persona {
+      background: #f5d5dc; color: #6e2c3a;
+    }
+    .rule-box {
+      background: var(--rule-bg);
+      border-left: 5px solid var(--rule-border);
+      padding: 0.8rem 1.2rem;
+      border-radius: 0.8rem;
+      font-size: 0.95rem;
+      color: var(--rule-ink);
+      margin: 0.6rem 0;
+      max-width: 600px;
+      animation: fadeIn 0.3s ease;
+      line-height: 1.4;
+    }
+    .rule-box strong { color: var(--ink-title); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+    .hint-toggle-btn {
+      background: var(--accent-light); border: 1px solid var(--accent);
+      color: var(--ink-title); padding: 0.4rem 1rem;
+      border-radius: 30px; cursor: pointer;
+      font-weight: 500; font-size: 0.85rem;
+      transition: 0.2s;
+    }
+    .hint-toggle-btn:hover { background: var(--accent-border); }
+    .hint-toggle-btn.active {
+      background: #f5c542; border-color: #d4a84b; color: #5a3a00;
+    }
+    .action-row {
+      display: flex; gap: 1rem; margin-top: 1rem;
+      flex-wrap: wrap; justify-content: center;
+      align-items: center;
+    }
+    .feedback {
+      margin-top: 1rem; font-size: 1.2rem; font-weight: 500;
+      min-height: 2.5rem; color: var(--ink-title); text-align: center;
+      max-width: 700px;
+    }
+    /* Informació de temps de suport */
+    .temps-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      background: var(--rule-bg);
+      border: 1px solid var(--rule-border);
+      color: var(--rule-ink);
+      font-weight: 600;
+      margin: 0.3rem 0;
+    }
+    .persona-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      background: #f5d5dc;
+      color: #6e2c3a;
+      font-weight: 700;
+      margin: 0.3rem 0;
+    }
+    /* Classificació */
+    .classify-columns {
+      display: flex; gap: 1rem; justify-content: center;
+      width: 100%; flex-wrap: wrap;
+    }
+    .classify-col {
+      flex: 1 1 130px; min-width: 120px;
+      background: var(--accent-pale); border-radius: 2rem; padding: 0.9rem;
+      display: flex; flex-direction: column; align-items: center;
+      transition: background 0.4s ease;
+    }
+    .classify-col h3 {
+      background: var(--accent); color: white;
+      padding: 0.4rem 1rem; border-radius: 30px;
+      font-size: 0.85rem; margin-bottom: 0.9rem;
+      transition: background 0.4s ease;
+      text-align: center;
+      width: 100%;
+    }
+    .dropzone {
+      width: 100%; min-height: 90px;
+      background: var(--panel-bg); border-radius: 1.5rem;
+      padding: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.5rem;
+      justify-content: center; align-items: flex-start;
+      border: 2px dashed var(--accent-border);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .word-pill {
+      background: var(--accent-light); padding: 0.4rem 0.9rem;
+      border-radius: 30px; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: 0.1s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      border: 1px solid var(--accent-border); color: var(--ink);
+    }
+    .word-pill.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-ink); }
+    .classify-item {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--accent-pale); padding: 0.3rem 0.6rem;
+      border-radius: 40px; margin: 0.2rem;
+      transition: background 0.4s ease;
+    }
+    .classify-item span {
+      font-weight: 500; font-size: 1rem;
+      letter-spacing: 0.5px; color: var(--ink);
+    }
+    .classify-item button {
+      padding: 0.2rem 0.7rem; font-size: 0.85rem;
+      border-radius: 30px; border: none; color: white;
+      background: var(--accent); cursor: pointer;
+      font-weight: 600;
+    }
+    .classify-item button:hover { background: var(--accent-dark); }
+    .classify-item select {
+      padding: 0.3rem 0.5rem; border-radius: 20px;
+      border: 1px solid var(--accent-border);
+      font-size: 0.85rem; background: white;
+      color: var(--ink);
+    }
+    .fullscreen-active .app-container {
+      max-width: 100vw; max-height: 100vh;
+      height: 100vh; border-radius: 0; padding: 0;
+    }
+    .fullscreen-active .top-bar { display: none; }
+    .fullscreen-active .config-panel { display: none !important; }
+    .fullscreen-active .main-area { padding: 0.5rem; }
+    .fullscreen-active .activity-screen { border-radius: 0.5rem; }
+    .small-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.5rem; }
+    .listen-button { background: var(--listen-bg); color: white; border: 1px solid var(--listen-border); }
+    .listen-button:hover { background: var(--listen-border); }
+    @media (max-width: 600px) {
+      .big-choice { font-size: 1rem; padding: 0.7rem 1rem; min-width: 110px; }
+      .screen-header h2 { font-size: 1.1rem; }
+      .activity-btn { font-size: 0.8rem; padding: 0.5rem 0.9rem; }
+      .theme-mode-btn { font-size: 0.7rem; padding: 0.4rem 0.7rem; }
+      .prompt-word { font-size: 1.5rem; padding: 0.8rem 1.5rem; }
+      .mode-btn { font-size: 0.75rem; padding: 0.35rem 0.8rem; }
+    }
+  </style>
+</head>
+<body data-theme="1">
+<div class="app-container" id="appContainer">
+  <div class="top-bar">
+    <h1>🔤 Verbs <span>i persona</span></h1>
+    <div class="top-bar-right">
+      <button class="theme-mode-btn" id="themeModeBtn">🎨 Color automàtic</button>
+      <button class="config-toggle" id="configToggle" aria-label="Configuració">⚙️</button>
+    </div>
+  </div>
+
+  <div class="config-panel" id="configPanel">
+    <div class="config-section">
+      <h3>📝 Afegir verbs</h3>
+      <textarea id="newWordsInput" placeholder="Enganxa línies amb VERB i PERSONA separats per tabulador (opcionalment TEMPS). Ex: CANTO → 1a persona singular → present d'indicatiu"></textarea>
+      <button id="addWordsBtn">Afegir verbs</button>
+      <div class="word-counter" id="wordCounter">Verbs totals: 0</div>
+    </div>
+    <div class="config-section">
+      <h3>👥 Sessions i grups</h3>
+      <div class="group-controls">
+        <input type="text" id="groupNameInput" placeholder="Nom del grup" value="Grup A">
+        <select id="groupSelect">
+          <option value="all">Tots els verbs</option>
+        </select>
+        <button id="saveGroupBtn" class="secondary">Guardar grup</button>
+        <button id="loadGroupBtn" class="secondary">Carregar</button>
+      </div>
+      <p class="small-note">Els verbs afegits s'incorporen al grup actiu.</p>
+    </div>
+    <div class="config-section">
+      <h3>💡 Pistes</h3>
+      <label class="toggle-option">
+        <input type="checkbox" id="hintEnabledCheckbox" checked>
+        Mostrar botó de pista
+      </label>
+      <p class="small-note">Quan està activada, apareix un botó "Pista" amb la regla per identificar la persona o el verb.</p>
+    </div>
+    <div class="config-section">
+      <h3>⚡ Accions ràpides</h3>
+      <button id="resetWordsBtn" class="secondary">Restaurar llista original</button>
+      <button id="clearGroupsBtn" class="secondary">Esborrar tots els grups</button>
+    </div>
+  </div>
+
+  <div class="main-area">
+    <div class="activity-selector">
+      <button class="activity-btn active" data-activity="identify">🔍 Tria la resposta</button>
+      <button class="activity-btn" data-activity="listen">🔊 Escolta i tria</button>
+      <button class="activity-btn" data-activity="classify">📋 Classifica per persona</button>
+    </div>
+
+    <div class="activity-screen" id="activityScreen">
+      <div class="screen-header">
+        <h2 id="activityTitle">Tria la resposta</h2>
+        <button class="fullscreen-btn" id="fullscreenBtn">⛶ Pantalla completa</button>
+      </div>
+      <div class="activity-content" id="activityContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ---------- LLISTA DE VERBS ----------
+  // Format: [verb, persona, temps]
+  const ORIGINAL_ITEMS = [
+    ["FAN", "3a persona plural", "present d'indicatiu"],
+    ["BEURÍEM", "1a persona plural", "condicional simple"],
+    ["FARÀS", "2a persona singular", "futur simple"],
+    ["COMPREU", "2a persona plural", "present d'indicatiu"],
+    ["HAURÍEU BALLAT", "2a persona plural", "condicional perfet"],
+    ["PESAVA", "1a persona singular", "imperfet d'indicatiu"],
+    ["ESQUIEM", "1a persona plural", "present d'indicatiu"],
+    ["FINGIRIA", "3a persona singular", "condicional simple"],
+    ["ESCOLTAVA", "3a persona singular", "imperfet d'indicatiu"],
+    ["ENGANXAVES", "2a persona singular", "imperfet d'indicatiu"],
+    ["TROBA", "3a persona singular", "present d'indicatiu"],
+    ["SABIEN", "3a persona plural", "imperfet d'indicatiu"],
+    ["APRENÍEM", "1a persona plural", "imperfet d'indicatiu"],
+    ["BUSQUES", "2a persona singular", "present d'indicatiu"],
+    ["PRODUÏU", "2a persona plural", "present d'indicatiu"],
+    ["VENDRÀ", "3a persona singular", "futur simple"],
+    ["SERVEIXEN", "3a persona plural", "present d'indicatiu"],
+    ["SALTÀVEU", "2a persona plural", "imperfet d'indicatiu"],
+    ["LLEGÍEM", "1a persona plural", "imperfet d'indicatiu"],
+    ["ESCRIURAN", "3a persona plural", "futur simple"],
+    ["LLEGIRÉ", "1a persona singular", "futur simple"],
+    ["JUGAREM", "1a persona plural", "futur simple"],
+    ["HAVIA CANTAT", "3a persona singular", "plusquamperfet d'indicatiu"],
+    ["DIBUIXARÍEU", "2a persona plural", "condicional simple"],
+    ["PATEIXO", "1a persona singular", "present d'indicatiu"],
+    ["VEURAN", "3a persona plural", "futur simple"],
+    ["PARLARIES", "2a persona singular", "condicional simple"],
+    ["ESCRIC", "1a persona singular", "present d'indicatiu"],
+    ["PERSEGUEIXEN", "3a persona plural", "present d'indicatiu"],
+    ["HEM TREBALLAT", "1a persona plural", "pretèrit perfet d'indicatiu"],
+    ["CORRO", "1a persona singular", "present d'indicatiu"],
+    ["DORMIRIES", "2a persona singular", "condicional simple"],
+    ["HAURÀS ESTUDIAT", "2a persona singular", "futur perfet d'indicatiu"]
+  ];
+
+  // Persones possibles
+  const PERSONES = [
+    "1a persona singular",
+    "2a persona singular",
+    "3a persona singular",
+    "1a persona plural",
+    "2a persona plural",
+    "3a persona plural"
+  ];
+
+  // ---------- REGLES PER PERSONA ----------
+  function getPersonaRule(verb, persona) {
+    const v = verb.toUpperCase();
+    if (v.includes(' ')) {
+      const aux = v.split(' ')[0];
+      if (aux === 'HE') return 'El verb auxiliar "he" indica 1a persona del singular.';
+      if (aux === 'HAS') return 'El verb auxiliar "has" indica 2a persona del singular.';
+      if (aux === 'HA' || aux === 'HAVIA') return 'El verb auxiliar "ha/havia" indica 3a persona del singular.';
+      if (aux === 'HEM') return 'El verb auxiliar "hem" indica 1a persona del plural.';
+      if (aux === 'HEU' || aux === 'HAURÍEU') return 'El verb auxiliar "heu/hauríeu" indica 2a persona del plural.';
+      if (aux === 'HAN') return 'El verb auxiliar "han" indica 3a persona del plural.';
+      if (aux === 'HAURÀS') return 'El verb auxiliar "hauràs" indica 2a persona del singular.';
+    }
+    if (v.endsWith('O') || v.endsWith('C')) return 'Les formes acabades en -o o -c solen ser 1a persona del singular.';
+    if (v.endsWith('S')) return 'Les formes acabades en -s solen ser 2a persona del singular.';
+    if (v.endsWith('EN')) return 'Les formes acabades en -en solen ser 3a persona del plural.';
+    if (v.endsWith('EM')) return 'Les formes acabades en -em solen ser 1a persona del plural.';
+    if (v.endsWith('EU')) return 'Les formes acabades en -eu solen ser 2a persona del plural.';
+    if (v.endsWith('À') || v.endsWith('IA')) return 'Les formes acabades en -à o -ia solen ser 3a persona del singular.';
+    if (v.endsWith('IES')) return 'Les formes acabades en -ies solen ser 2a persona del singular.';
+    if (v.endsWith('ÍEU') || v.endsWith('ÀVEU')) return 'Les formes acabades en -íeu o -àveu són 2a persona del plural.';
+    return 'Fixa\'t en la terminació del verb per identificar la persona.';
+  }
+
+  function buildItem(raw) {
+    const [verb, persona, temps] = raw;
+    return { verb, persona, temps: temps || '', rule: getPersonaRule(verb, persona) };
+  }
+
+  let itemObjects = ORIGINAL_ITEMS.map(buildItem);
+  let currentActivity = 'identify';
+  let currentMode = 'mixt'; // 'verb2persona', 'persona2verb', 'mixt'
+  let groups = { "Grup A": [...ORIGINAL_ITEMS] };
+  let currentGroup = "Grup A";
+  let hintEnabled = true;
+
+  const THEMES = [1, 2, 3, 4, 5];
+  let currentThemeIndex = 0;
+  let autoColor = true;
+  let lastItemIndexForTheme = -1;
+
+  function applyTheme(themeNum) { document.body.setAttribute('data-theme', String(themeNum)); }
+  function nextTheme() { currentThemeIndex = (currentThemeIndex + 1) % THEMES.length; applyTheme(THEMES[currentThemeIndex]); }
+  function maybeChangeThemeForNewWord() { if (autoColor) nextTheme(); }
+
+  const configToggle = document.getElementById('configToggle');
+  const configPanel = document.getElementById('configPanel');
+  const activityContent = document.getElementById('activityContent');
+  const activityTitle = document.getElementById('activityTitle');
+  const activityBtns = document.querySelectorAll('.activity-btn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const appContainer = document.getElementById('appContainer');
+  const wordCounter = document.getElementById('wordCounter');
+  const newWordsInput = document.getElementById('newWordsInput');
+  const addWordsBtn = document.getElementById('addWordsBtn');
+  const resetWordsBtn = document.getElementById('resetWordsBtn');
+  const groupNameInput = document.getElementById('groupNameInput');
+  const groupSelect = document.getElementById('groupSelect');
+  const saveGroupBtn = document.getElementById('saveGroupBtn');
+  const loadGroupBtn = document.getElementById('loadGroupBtn');
+  const clearGroupsBtn = document.getElementById('clearGroupsBtn');
+  const hintEnabledCheckbox = document.getElementById('hintEnabledCheckbox');
+  const themeModeBtn = document.getElementById('themeModeBtn');
+
+  function updateWordCounter() { wordCounter.textContent = `Verbs totals: ${itemObjects.length}`; }
+
+  function speakWord(word) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = 'ca-ES';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  // ---------- CONSTRUIR EXERCICI SEGONS MODE ----------
+  // Retorna { tipus, donat, donatEtiqueta, resposta, respostaEtiqueta, opcions, item }
+  function buildExercise(item, index) {
+    let tipus;
+    if (currentMode === 'mixt') {
+      tipus = Math.random() < 0.5 ? 'verb2persona' : 'persona2verb';
+    } else {
+      tipus = currentMode;
+    }
+
+    if (tipus === 'verb2persona') {
+      // Donat el verb, cal triar la persona
+      const correct = item.persona;
+      const others = PERSONES.filter(p => p !== correct).sort(() => Math.random() - 0.5).slice(0, 2);
+      const opcions = [correct, ...others].sort(() => Math.random() - 0.5);
+      return {
+        tipus: 'verb2persona',
+        donat: item.verb,
+        donatEtiqueta: 'VERB',
+        resposta: correct,
+        respostaEtiqueta: 'PERSONA',
+        opcions,
+        item
+      };
+    } else {
+      // Donada la persona, cal triar el verb
+      const correct = item.verb;
+      // Distractors: verbs d'altres items amb la mateixa persona? O simplement altres verbs
+      const others = [];
+      const used = new Set([correct]);
+      for (let i = 0; i < 50 && others.length < 2; i++) {
+        const r = Math.floor(Math.random() * itemObjects.length);
+        if (r === index) continue;
+        const cand = itemObjects[r].verb;
+        if (!used.has(cand)) { used.add(cand); others.push(cand); }
+      }
+      while (others.length < 2) others.push(correct + 'X');
+      const opcions = [correct, ...others].sort(() => Math.random() - 0.5);
+      return {
+        tipus: 'persona2verb',
+        donat: item.persona,
+        donatEtiqueta: 'PERSONA',
+        resposta: correct,
+        respostaEtiqueta: 'VERB',
+        opcions,
+        item
+      };
+    }
+  }
+
+  // ---------- RENDER ----------
+  function renderActivity() {
+    activityBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.activity === currentActivity));
+    if (currentActivity === 'identify') {
+      activityTitle.textContent = '🔍 Tria la resposta';
+      renderIdentifyActivity();
+    } else if (currentActivity === 'listen') {
+      activityTitle.textContent = '🔊 Escolta i tria';
+      renderListenActivity();
+    } else if (currentActivity === 'classify') {
+      activityTitle.textContent = '📋 Classifica per persona';
+      renderClassifyActivity();
+    }
+  }
+
+  function renderModeBar() {
+    const modes = [
+      { key: 'verb2persona', label: 'Donat el verb → persona' },
+      { key: 'persona2verb', label: 'Donada la persona → verb' },
+      { key: 'mixt', label: 'Mixt' }
+    ];
+    return `
+      <div class="mode-bar">
+        <span class="mode-bar-label">Practica:</span>
+        ${modes.map(m => `<button class="mode-btn ${currentMode === m.key ? 'active' : ''}" data-mode="${m.key}">${m.label}</button>`).join('')}
+      </div>
+    `;
+  }
+
+  function attachModeBarEvents() {
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.dataset.mode;
+        renderActivity();
+      });
+    });
+  }
+
+  // ---------- ACTIVITAT 1: TRIA LA RESPOSTA ----------
+  function renderIdentifyActivity() {
+    if (itemObjects.length === 0) { activityContent.innerHTML = '<p>No hi ha verbs.</p>'; return; }
+    const randomIndex = Math.floor(Math.random() * itemObjects.length);
+    if (randomIndex !== lastItemIndexForTheme) {
+      maybeChangeThemeForNewWord();
+      lastItemIndexForTheme = randomIndex;
+    }
+    const item = itemObjects[randomIndex];
+    const ex = buildExercise(item, randomIndex);
+
+    let promptHtml = '';
+    if (ex.tipus === 'verb2persona') {
+      promptHtml = `
+        <p style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink-soft);">
+          A quina <strong>persona</strong> correspon aquesta forma verbal?
+        </p>
+        <div class="prompt-word">${ex.donat}</div>
+        <div class="temps-badge">⏱️ ${item.temps}</div>
+      `;
+    } else {
+      promptHtml = `
+        <p style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink-soft);">
+          Quin <strong>verb</strong> correspon a aquesta persona?
+        </p>
+        <div class="prompt-word persona">${ex.donat}</div>
+        <div class="temps-badge">⏱️ ${item.temps}</div>
+      `;
+    }
+
+    let html = `
+      ${renderModeBar()}
+      <div style="text-align:center; width:100%;">
+        ${promptHtml}
+        <div class="word-grid">
+          ${ex.opcions.map((opt, i) => `<div class="word-card big-choice" data-option="${opt}" id="option${i}">${opt}</div>`).join('')}
+        </div>
+        <div class="action-row">
+          <button id="speakBtn" class="btn listen-button">🔊 Escoltar</button>
+          ${hintEnabled ? '<button id="hintBtn" class="hint-toggle-btn">💡 Pista</button>' : ''}
+          <button id="nextWordBtn" class="btn secondary">Següent →</button>
+        </div>
+        <div class="feedback" id="identifyFeedback"></div>
+      </div>
+    `;
+    activityContent.innerHTML = html;
+    attachModeBarEvents();
+
+    document.getElementById('speakBtn').addEventListener('click', () => speakWord(item.verb));
+
+    if (hintEnabled) {
+      const hintBtn = document.getElementById('hintBtn');
+      hintBtn.addEventListener('click', () => {
+        hintBtn.classList.toggle('active');
+        const fb = document.getElementById('identifyFeedback');
+        if (hintBtn.classList.contains('active')) {
+          if (ex.tipus === 'verb2persona') {
+            fb.innerHTML = `<div class="rule-box">📘 <strong>Pista:</strong> ${item.rule}</div>`;
+          } else {
+            fb.innerHTML = `<div class="rule-box">📘 <strong>Pista:</strong> La persona «${item.persona}» correspon a una forma verbal concreta. Fixa't en les terminacions típiques d'aquesta persona.</div>`;
+          }
+        } else {
+          fb.textContent = '';
+        }
+      });
+    }
+
+    ex.opcions.forEach((opt, i) => {
+      const el = document.getElementById('option' + i);
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.big-choice').forEach(b => b.style.pointerEvents = 'none');
+        const fb = document.getElementById('identifyFeedback');
+        if (opt === ex.resposta) {
+          el.classList.add('correct');
+          fb.innerHTML = `<div class="rule-box">✅ <strong>Correcte!</strong> «${ex.donat}» ↔ ${ex.resposta} (${item.temps}).<br>${item.rule}</div>`;
+        } else {
+          el.classList.add('incorrect');
+          document.querySelectorAll('.big-choice').forEach(b => { if (b.dataset.option === ex.resposta) b.classList.add('correct'); });
+          fb.innerHTML = `<div class="rule-box">❌ <strong>Incorrecte.</strong> «${ex.donat}» correspon a «${ex.resposta}» (${item.temps}).<br>${item.rule}</div>`;
+        }
+      });
+    });
+
+    document.getElementById('nextWordBtn').addEventListener('click', () => renderIdentifyActivity());
+  }
+
+  // ---------- ACTIVITAT 2: ESCOLTA I TRIA ----------
+  function renderListenActivity() {
+    if (itemObjects.length === 0) { activityContent.innerHTML = '<p>No hi ha verbs.</p>'; return; }
+    const randomIndex = Math.floor(Math.random() * itemObjects.length);
+    if (randomIndex !== lastItemIndexForTheme) {
+      maybeChangeThemeForNewWord();
+      lastItemIndexForTheme = randomIndex;
+    }
+    const item = itemObjects[randomIndex];
+    const ex = buildExercise(item, randomIndex);
+
+    let promptHtml = '';
+    if (ex.tipus === 'verb2persona') {
+      promptHtml = `
+        <p style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink-soft);">
+          Escolta el verb i tria la <strong>persona</strong>.
+        </p>
+      `;
+    } else {
+      promptHtml = `
+        <p style="font-size:1.1rem; margin-bottom:0.5rem; color:var(--ink-soft);">
+          Escolta el verb i identifica'l entre les opcions (la pista és la <strong>persona</strong>).
+        </p>
+        <div class="prompt-word persona">${ex.donat}</div>
+      `;
+    }
+
+    let html = `
+      ${renderModeBar()}
+      <div style="text-align:center; width:100%;">
+        ${promptHtml}
+        <div class="word-grid">
+          ${ex.opcions.map((opt, i) => `<div class="word-card big-choice" data-option="${opt}" id="option${i}">${opt}</div>`).join('')}
+        </div>
+        <div class="action-row">
+          <button id="speakBtn" class="btn listen-button">🔊 Escoltar</button>
+          <button id="nextWordBtn" class="btn secondary">Següent →</button>
+        </div>
+        <div class="feedback" id="listenFeedback"></div>
+      </div>
+    `;
+    activityContent.innerHTML = html;
+    attachModeBarEvents();
+
+    setTimeout(() => speakWord(item.verb), 200);
+    document.getElementById('speakBtn').addEventListener('click', () => speakWord(item.verb));
+
+    ex.opcions.forEach((opt, i) => {
+      const el = document.getElementById('option' + i);
+      el.addEventListener('click', () => {
+        document.querySelectorAll('.big-choice').forEach(b => b.style.pointerEvents = 'none');
+        const fb = document.getElementById('listenFeedback');
+        if (opt === ex.resposta) {
+          el.classList.add('correct');
+          fb.innerHTML = `<div class="rule-box">✅ <strong>Correcte!</strong> «${ex.donat}» ↔ ${ex.resposta} (${item.temps}).<br>${item.rule}</div>`;
+        } else {
+          el.classList.add('incorrect');
+          document.querySelectorAll('.big-choice').forEach(b => { if (b.dataset.option === ex.resposta) b.classList.add('correct'); });
+          fb.innerHTML = `<div class="rule-box">❌ <strong>Incorrecte.</strong> «${ex.donat}» correspon a «${ex.resposta}» (${item.temps}).<br>${item.rule}</div>`;
+        }
+      });
+    });
+
+    document.getElementById('nextWordBtn').addEventListener('click', () => renderListenActivity());
+  }
+
+  // ---------- ACTIVITAT 3: CLASSIFICA PER PERSONA ----------
+  function renderClassifyActivity() {
+    maybeChangeThemeForNewWord();
+    const shuffled = [...itemObjects].sort(() => Math.random() - 0.5);
+    const selected = shuffled.slice(0, Math.min(8, itemObjects.length));
+
+    let html = `
+      <p style="margin-bottom:0.5rem; color:var(--ink-soft); text-align:center;">
+        Classifica cada forma verbal segons la seva persona.
+      </p>
+      <div class="classify-columns">
+        ${PERSONES.map(p => `
+          <div class="classify-col">
+            <h3>${p}</h3>
+            <div class="dropzone" id="drop_${p.replace(/[^0-9a-zA-Z]/g, '')}"></div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="word-grid" id="wordsToClassify" style="margin-top:1rem;"></div>
+      <div class="feedback" id="classifyFeedback"></div>
+      <div class="action-row">
+        <button id="resetClassifyBtn" class="btn secondary">Reiniciar</button>
+      </div>
+    `;
+    activityContent.innerHTML = html;
+
+    const wordsContainer = document.getElementById('wordsToClassify');
+    const feedback = document.getElementById('classifyFeedback');
+
+    selected.forEach(item => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'classify-item';
+
+      const label = document.createElement('span');
+      label.textContent = item.verb;
+
+      const btnListen = document.createElement('button');
+      btnListen.textContent = '🔊';
+      btnListen.style.background = 'var(--listen-bg)';
+      btnListen.style.padding = '0.2rem 0.5rem';
+      btnListen.addEventListener('click', (e) => { e.stopPropagation(); speakWord(item.verb); });
+
+      const select = document.createElement('select');
+      select.innerHTML = '<option value="">Tria persona...</option>' +
+        PERSONES.map(p => `<option value="${p}">${p}</option>`).join('');
+      select.addEventListener('change', (e) => {
+        e.stopPropagation();
+        if (select.value === item.persona) {
+          wrapper.style.background = 'var(--correct-bg)';
+          select.disabled = true;
+          btnListen.disabled = true;
+          const clone = document.createElement('span');
+          clone.className = 'word-pill correct';
+          clone.textContent = item.verb;
+          document.getElementById('drop_' + item.persona.replace(/[^0-9a-zA-Z]/g, '')).appendChild(clone);
+          wrapper.remove();
+          updateClassifyFeedback();
+        } else if (select.value !== '') {
+          wrapper.style.background = 'var(--incorrect-bg)';
+          setTimeout(() => wrapper.style.background = 'var(--accent-pale)', 600);
+          select.value = '';
+          feedback.textContent = `❌ «${item.verb}» no correspon a aquesta persona.`;
+          feedback.style.color = 'var(--incorrect-ink)';
+        }
+      });
+
+      wrapper.appendChild(label);
+      wrapper.appendChild(btnListen);
+      wrapper.appendChild(select);
+      wordsContainer.appendChild(wrapper);
+    });
+
+    document.getElementById('resetClassifyBtn').addEventListener('click', () => renderClassifyActivity());
+  }
+
+  function updateClassifyFeedback() {
+    const zones = document.querySelectorAll('.dropzone');
+    let total = 0;
+    zones.forEach(z => total += z.children.length);
+    if (total > 0) {
+      document.getElementById('classifyFeedback').textContent = '✔️ Molt bé! Continua classificant.';
+      document.getElementById('classifyFeedback').style.color = 'var(--correct-ink)';
+    }
+  }
+
+  // ---------- CONFIGURACIÓ ----------
+  function updateGroupSelect() {
+    groupSelect.innerHTML = '';
+    const allOption = document.createElement('option');
+    allOption.value = 'all';
+    allOption.textContent = 'Tots els verbs';
+    groupSelect.appendChild(allOption);
+    for (const groupName in groups) {
+      const option = document.createElement('option');
+      option.value = groupName;
+      option.textContent = groupName;
+      groupSelect.appendChild(option);
+    }
+    groupSelect.value = currentGroup === 'all' ? 'all' : currentGroup;
+  }
+
+  function loadGroup(groupName) {
+    if (groupName === 'all') {
+      itemObjects = ORIGINAL_ITEMS.map(buildItem);
+      currentGroup = 'all';
+    } else if (groups[groupName]) {
+      itemObjects = groups[groupName].map(buildItem);
+      currentGroup = groupName;
+    }
+    updateWordCounter();
+    renderActivity();
+  }
+
+  configToggle.addEventListener('click', () => configPanel.classList.toggle('visible'));
+  activityBtns.forEach(btn => {
+    btn.addEventListener('click', () => { currentActivity = btn.dataset.activity; renderActivity(); });
+  });
+  fullscreenBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      appContainer.requestFullscreen().catch(err => alert('No s\'ha pogut activar la pantalla completa: ' + err.message));
+      appContainer.classList.add('fullscreen-active');
+    } else {
+      document.exitFullscreen();
+      appContainer.classList.remove('fullscreen-active');
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) appContainer.classList.remove('fullscreen-active');
+  });
+  addWordsBtn.addEventListener('click', () => {
+    const raw = newWordsInput.value.trim();
+    if (!raw) return;
+    const lines = raw.split(/\n/).filter(l => l.trim().length > 0);
+    let added = 0;
+    lines.forEach(line => {
+      const parts = line.split(/[,;\t]+/).map(s => s.trim()).filter(s => s.length > 0);
+      if (parts.length >= 3) {
+        itemObjects.push(buildItem([parts[0].toUpperCase(), parts[1], parts[2]]));
+        added++;
+      } else if (parts.length === 2) {
+        itemObjects.push(buildItem([parts[0].toUpperCase(), parts[1], '']));
+        added++;
+      }
+    });
+    if (added === 0) {
+      alert('No s\'han pogut llegir verbs. Format: VERB, PERSONA (i opcionalment TEMPS).');
+      return;
+    }
+    if (currentGroup !== 'all') groups[currentGroup] = itemObjects.map(i => [i.verb, i.persona, i.temps]);
+    updateWordCounter();
+    newWordsInput.value = '';
+    renderActivity();
+  });
+  resetWordsBtn.addEventListener('click', () => {
+    itemObjects = ORIGINAL_ITEMS.map(buildItem);
+    currentGroup = 'all';
+    updateWordCounter();
+    updateGroupSelect();
+    renderActivity();
+  });
+  saveGroupBtn.addEventListener('click', () => {
+    const name = groupNameInput.value.trim() || 'Grup sense nom';
+    groups[name] = itemObjects.map(i => [i.verb, i.persona, i.temps]);
+    currentGroup = name;
+    updateGroupSelect();
+    groupSelect.value = name;
+  });
+  loadGroupBtn.addEventListener('click', () => loadGroup(groupSelect.value));
+  clearGroupsBtn.addEventListener('click', () => {
+    groups = { "Grup A": [...ORIGINAL_ITEMS] };
+    currentGroup = 'Grup A';
+    updateGroupSelect();
+    loadGroup('Grup A');
+  });
+  hintEnabledCheckbox.addEventListener('change', (e) => {
+    hintEnabled = e.target.checked;
+    renderActivity();
+  });
+  themeModeBtn.addEventListener('click', () => {
+    autoColor = !autoColor;
+    if (autoColor) {
+      themeModeBtn.textContent = '🎨 Color automàtic';
+      themeModeBtn.classList.add('auto');
+    } else {
+      themeModeBtn.textContent = '📌 Mantenir color';
+      themeModeBtn.classList.remove('auto');
+    }
+  });
+
+  function init() {
+    updateWordCounter();
+    updateGroupSelect();
+    themeModeBtn.classList.add('auto');
+    applyTheme(THEMES[0]);
+    renderActivity();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
