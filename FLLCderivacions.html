@@ -1,0 +1,3539 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="riso">
+  <title>Taller de Derivació Catalana — Estudi i Jocs Interactius</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Riso) */
+      --background: #f7f3ea;
+      --surface-container-low: #ffffff;
+      --surface-container: #efe8d8;
+      --surface-container-high: #fff8b3;
+
+      /* Ink */
+      --on-surface: #1d2a5a;
+      --on-surface-variant: #3d4775;
+
+      /* Rules */
+      --outline: #1d2a5a;
+      --outline-variant: #c3c6d9;
+
+      /* Accents */
+      --primary: #006aa8;
+      --on-primary: #ffffff;
+      --primary-container: #ffe800;
+      --on-primary-container: #1d2a5a;
+      --secondary: #ff52b4;
+      --tertiary: #d00074;
+      --error: #c0262d;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #0a6642;
+      --on-positive: #ffffff;
+      --positive-surface: #dcfce7;
+      --warning: #854d0e;
+      --warning-surface: #fef3c7;
+      --error-surface: #fee2e2;
+      --focus: #006aa8;
+
+      /* Data series */
+      --data-1: #0078bf;
+      --data-2: #d00074;
+      --data-3: #1d2a5a;
+      --data-4: #d9531e;
+      --data-context: #b4b8cc;
+
+      /* Fonts */
+      --font-headline: 'Archivo', sans-serif;
+      --font-body: 'Work Sans', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --misregister: 3px 2px 0 rgb(255 82 180 / 0.85);
+      --ink-border: 2px solid var(--outline);
+      --ink-border-subtle: 1px solid var(--outline-variant);
+      --offset-pink: 5px 5px 0 var(--secondary);
+      --offset-blue: 5px 5px 0 var(--primary);
+      --offset-navy: 4px 4px 0 var(--outline);
+      --offset-sm: 3px 3px 0 var(--primary);
+      --offset-sm-pink: 3px 3px 0 var(--secondary);
+      --halftone: radial-gradient(rgb(29 42 90 / 0.07) 1px, transparent 1.2px);
+      --halftone-size: 6px 6px;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .misregister {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.03;
+      color: var(--primary);
+      text-shadow: var(--misregister);
+      margin: 0;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+
+    .stamp-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+    }
+
+    .stamp-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--ink-border);
+    }
+
+    .stamp-positive {
+      background: var(--positive-surface);
+      color: var(--positive);
+      border: 2px solid var(--positive);
+    }
+
+    .stamp-magenta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    /* Ink blocks */
+    .ink-block {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .ink-block-blue {
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block-yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-blue);
+    }
+
+    .ink-block-sm {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md);
+    }
+
+    /* Header */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--ink-border);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-blue {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--primary);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--offset-sm);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .input-field {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 500;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .input-field:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--offset-sm);
+    }
+
+    .input-field.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .input-field.is-warning {
+      background: var(--warning-surface);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .input-field.is-error {
+      background: var(--error-surface);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Student Dossier Section */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .dossier-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--ink-border-subtle);
+    }
+
+    .dossier-badge-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .highlight-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.1em 0.4em;
+      font-weight: 600;
+      border-radius: var(--rounded);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-card.is-yellow {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .progress-segments {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-seg {
+      height: 10px;
+      border: 1.5px solid var(--outline);
+      border-radius: 2px;
+      background: var(--surface-container);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .progress-seg.is-done {
+      background: var(--positive);
+    }
+
+    .progress-seg.is-active {
+      background: var(--primary-container);
+    }
+
+    /* Primary Mode Navigation */
+    .mode-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .mode-btn {
+      flex: 1 1 200px;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-btn:hover {
+      background: var(--surface-container-low);
+    }
+
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--outline);
+      box-shadow: var(--offset-sm-pink);
+    }
+
+    /* Stepper Rail (Mode Estudi) */
+    .stepper-rail {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 76px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-node:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--offset-sm);
+    }
+
+    .step-node.is-current {
+      background: var(--primary-container);
+      box-shadow: var(--offset-sm);
+    }
+
+    .step-node.is-completed {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+    }
+
+    .step-node.is-current.is-completed {
+      background: var(--primary-container);
+      border-color: var(--outline);
+    }
+
+    .step-node-top {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+    }
+
+    .step-node-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.84rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    /* Workspace Panel + Fullscreen */
+    .workspace-panel {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-blue);
+      padding: var(--space-lg);
+    }
+
+    .workspace-panel.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow-y: auto;
+      background-color: var(--background);
+      background-image: var(--halftone);
+      background-size: var(--halftone-size);
+      padding: var(--space-lg);
+    }
+
+    .workspace-panel.is-fullscreen .fullscreen-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-pink);
+      padding: var(--space-xl);
+    }
+
+    .workspace-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--ink-border);
+    }
+
+    .workspace-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .workspace-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tables */
+    .riso-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+
+    table.riso-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.riso-table thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    table.riso-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--ink-border-subtle);
+      vertical-align: middle;
+    }
+
+    table.riso-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.riso-table tbody tr.is-highlighted {
+      background: var(--surface-container-high);
+    }
+
+    /* Study Content Layout */
+    .study-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .study-callout {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .chip-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-chip {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Mini Check inside Study */
+    .mini-check-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .mini-check-item {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .study-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-border);
+    }
+
+    /* Game Selector Grid */
+    .game-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .game-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .game-card.is-selected {
+      background: var(--surface-container-high);
+      box-shadow: var(--offset-pink);
+    }
+
+    .game-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .game-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Active Game Arena */
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+    }
+
+    .feedback-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--ink-border);
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .feedback-banner.is-success {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .feedback-banner.is-warning {
+      background: var(--warning-surface);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .feedback-banner.is-error {
+      background: var(--error-surface);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Series Matrix in Game 1 */
+    .series-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .series-cell-card {
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .series-cell-given {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+    }
+
+    /* Word anatomy breakdown */
+    .anatomy-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+    }
+
+    .part-root {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    .part-change {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--on-primary-container);
+    }
+
+    .part-suffix {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+      color: var(--on-primary);
+    }
+
+    /* Classifier Bins (Game 3) */
+    .prompt-word-stage {
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .prompt-big-word {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+      color: var(--primary);
+      line-height: 1.05;
+    }
+
+    .bins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .bin-btn {
+      min-height: 82px;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--offset-sm);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .bin-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      transform: translate(-1px, -1px);
+    }
+
+    .bin-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--on-surface);
+    }
+
+    .bin-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Sentence Cloze (Game 4) */
+    .cloze-sentence {
+      font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+      line-height: 1.75;
+      padding: var(--space-lg);
+      background: var(--surface-container-high);
+      border: var(--ink-border);
+      border-radius: var(--rounded);
+    }
+
+    .cloze-verb {
+      background: var(--primary-container);
+      border-bottom: 3px solid var(--outline);
+      padding: 0 0.25rem;
+      font-weight: 800;
+    }
+
+    .cloze-blank {
+      display: inline-block;
+      min-width: 150px;
+      border-bottom: 3px solid var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      padding: 0 var(--space-sm);
+    }
+
+    /* Gentilicis badge grid */
+    .mastery-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .mini-place-pill {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .mini-place-pill.is-mastered {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    /* Reference View */
+    .ref-search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--ink-border);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .dossier-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stepper-rail {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .study-columns {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .dossier-grid {
+        grid-template-columns: 1fr;
+      }
+      .stepper-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ref-search-row {
+        grid-template-columns: 1fr;
+      }
+      .workspace-panel.is-fullscreen {
+        padding: var(--space-sm);
+      }
+      .workspace-panel.is-fullscreen .fullscreen-shell {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- CAPÇALERA -->
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <span class="stamp">Itineraris d'aprenentatge · Suficiència</span>
+        <span class="stamp-magenta" id="save-status-indicator">Progrés llest</span>
+      </div>
+      <h1 class="misregister">Taller de Derivació Catalana</h1>
+      <p class="hero-lede">
+        Recorregut guiat pas a pas i cinc jocs interactius per dominar les categories gramaticals, els canvis del radical, els sufixos d'oficis, llocs i objectes, els matisos expressius i els gentilicis.
+      </p>
+    </header>
+
+    <!-- 1. FITXA DE L'ALUMNE -->
+    <section class="ink-block" aria-labelledby="dossier-heading">
+      <div class="hero-top-row" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="stamp-magenta">Dades de l'alumne</span>
+          <h2 id="dossier-heading">Fitxa de seguiment personal</h2>
+        </div>
+        <div class="dossier-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudentReport()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            Exporta l'informe
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            Reinicia progrés
+          </button>
+        </div>
+      </div>
+
+      <div class="dossier-grid">
+        <div class="field-group">
+          <label class="field-label" for="student-name">Nom de l'alumne</label>
+          <input class="input-field" type="text" id="student-name" placeholder="Escriu el teu nom i cognoms" oninput="onStudentFieldChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-start">Data d'inici</label>
+          <input class="input-field" type="date" id="student-start" onchange="onStudentFieldChange()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-end">Data final</label>
+          <input class="input-field" type="date" id="student-end" onchange="onStudentFieldChange()">
+        </div>
+        <div class="field-group">
+          <button type="button" class="btn btn-blue" onclick="setTodayStart()">
+            <i data-lucide="calendar" aria-hidden="true"></i>
+            Avui com a inici
+          </button>
+        </div>
+      </div>
+
+      <div class="dossier-summary-bar" id="dossier-summary-bar">
+        <div class="dossier-badge-text" id="dossier-summary-text">
+          Introdueix el teu nom i les dates de treball per personalitzar el quadern.
+        </div>
+        <span class="stamp stamp-outline" id="dossier-duration-pill">Sense període definit</span>
+      </div>
+    </section>
+
+    <!-- INDICADORS GLOBALS DE PROGRÉS -->
+    <section class="kpi-grid" aria-label="Indicadors de progrés">
+      <div class="kpi-card">
+        <span class="kpi-label">Recorregut d'estudi</span>
+        <div class="kpi-value" id="kpi-study-count">0 / 6</div>
+        <span class="kpi-note" id="kpi-study-note">Passos completats</span>
+        <div class="progress-segments" id="kpi-study-segments" aria-hidden="true"></div>
+      </div>
+      <div class="kpi-card is-yellow">
+        <span class="kpi-label">Jocs practicats</span>
+        <div class="kpi-value" id="kpi-games-count">0 / 5</div>
+        <span class="kpi-note" id="kpi-games-note">Reptes amb encerts registrats</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Puntuació acumulada</span>
+        <div class="kpi-value" id="kpi-total-points">0 pts</div>
+        <span class="kpi-note" id="kpi-best-streak">Ratxa màxima: 0</span>
+      </div>
+    </section>
+
+    <!-- SELECTOR DE MODE PRINCIPAL -->
+    <nav class="mode-nav" aria-label="Modes de l'aplicació">
+      <button type="button" class="mode-btn is-active" id="tab-study" onclick="switchMode('study')">
+        <i data-lucide="book-open" aria-hidden="true"></i>
+        Mode Estudi (Pas a pas)
+      </button>
+      <button type="button" class="mode-btn" id="tab-games" onclick="switchMode('games')">
+        <i data-lucide="gamepad-2" aria-hidden="true"></i>
+        Jocs Interactius (5 reptes)
+      </button>
+      <button type="button" class="mode-btn" id="tab-reference" onclick="switchMode('reference')">
+        <i data-lucide="table-2" aria-hidden="true"></i>
+        Quadre de Sufixos i Regles
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         MODE 1: ESTUDI PAS A PAS
+         ========================================================= -->
+    <section id="view-study" aria-label="Mode estudi pas a pas">
+      <div style="margin-bottom: var(--space-md);">
+        <div class="hero-top-row" style="margin-bottom: var(--space-sm);">
+          <div>
+            <span class="stamp-magenta">Itinerari guiat</span>
+            <h2>Progrés per unitats temàtiques</h2>
+          </div>
+          <span class="stamp stamp-outline" id="study-progress-pill">0% completat</span>
+        </div>
+        <div class="stepper-rail" id="study-stepper-rail" role="tablist" aria-label="Passos de l'estudi"></div>
+      </div>
+
+      <div class="workspace-panel" id="study-workspace">
+        <div class="fullscreen-shell">
+          <div class="workspace-toolbar">
+            <div class="workspace-title-wrap">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+                <span class="stamp" id="study-step-badge">Pas 1 de 6</span>
+                <span class="stamp stamp-outline" id="study-step-status">Pendent</span>
+              </div>
+              <h2 id="study-step-title">Categories gramaticals i sèries</h2>
+            </div>
+            <div class="workspace-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-fs-study" onclick="toggleFullscreen('study-workspace', 'btn-fs-study')">
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+                <span>Pantalla completa</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="study-step-body"></div>
+
+          <div class="study-footer-nav">
+            <button type="button" class="btn btn-ghost" id="btn-study-prev" onclick="navigateStudyStep(-1)">
+              <i data-lucide="arrow-left" aria-hidden="true"></i>
+              Pas anterior
+            </button>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-positive" id="btn-study-complete" onclick="toggleCurrentStepCompleted()">
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                Marca com a completat
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-study-next" onclick="completeAndNextStep()">
+                Següent pas
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 2: JOCS INTERACTIUS
+         ========================================================= -->
+    <section id="view-games" class="is-hidden" aria-label="Jocs interactius">
+      <div style="margin-bottom: var(--space-lg);">
+        <div class="hero-top-row" style="margin-bottom: var(--space-md);">
+          <div>
+            <span class="stamp-magenta">Pràctica activa</span>
+            <h2>Tria un joc o obre'l en pantalla completa</h2>
+          </div>
+        </div>
+        <div class="game-cards-grid" id="game-selector-grid"></div>
+      </div>
+
+      <div class="workspace-panel" id="game-workspace">
+        <div class="fullscreen-shell">
+          <div class="workspace-toolbar">
+            <div class="workspace-title-wrap">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm);">
+                <span class="stamp" id="game-active-badge">Joc 1 de 5</span>
+                <span class="stamp stamp-yellow" id="game-active-score-pill">0 encerts</span>
+              </div>
+              <h2 id="game-active-title">Fàbrica de Sèries Lèxiques</h2>
+            </div>
+            <div class="workspace-actions">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="restartActiveGame()">
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                Nova partida
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-fs-game" onclick="toggleFullscreen('game-workspace', 'btn-fs-game')">
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+                <span>Pantalla completa</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="game-arena-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MODE 3: QUADRE DE REFERÈNCIA
+         ========================================================= -->
+    <section id="view-reference" class="is-hidden" aria-label="Quadre de sufixos i regles">
+      <div class="workspace-panel" id="reference-workspace">
+        <div class="fullscreen-shell">
+          <div class="workspace-toolbar">
+            <div class="workspace-title-wrap">
+              <span class="stamp-magenta">Consulta ràpida</span>
+              <h2>Quadre complet de sufixos, radicals i gentilicis</h2>
+            </div>
+            <div class="workspace-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-fs-ref" onclick="toggleFullscreen('reference-workspace', 'btn-fs-ref')">
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+                <span>Pantalla completa</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ref-search-row">
+            <div class="field-group">
+              <label class="field-label" for="ref-search-input">Cerca un mot, sufix o topònim</label>
+              <input class="input-field" type="text" id="ref-search-input" placeholder="Ex.: -dor, foc, carnisseria, Berga, covard..." oninput="renderReferenceTable()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ref-cat-select">Filtra per bloc</label>
+              <select class="input-field" id="ref-cat-select" onchange="renderReferenceTable()">
+                <option value="tots">Tots els blocs (6)</option>
+                <option value="categories">1. Categories gramaticals</option>
+                <option value="radical">2. Canvis del radical</option>
+                <option value="oficis">3. Oficis i professions</option>
+                <option value="llocs">4. Llocs, objectes i eines</option>
+                <option value="matisos">5. Diminutius, augmentatius i pejoratius</option>
+                <option value="gentilicis">6. Gentilicis</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="reference-table-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Contingut lingüístic adaptat dels quaderns d'Itineraris d'aprenentatge (Nivell de Suficiència · Derivació catalana).</span>
+      <span>Prem <strong>Esc</strong> en qualsevol moment per sortir de la pantalla completa.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       BASE DE DADES DEL QUADERN (100% fidel a les 7 fonts)
+       ========================================================================= */
+    const DATA_ACT9 = [
+      { n: [`covardia`], adj: [`covard`, `covarda`, `covard/covarda`, `covard/a`], v: [`acovardir`], adv: [`covardament`] },
+      { n: [`pobresa`], adj: [`pobre`, `pobra`, `pobre/pobra`, `pobre/a`], v: [`empobrir`], adv: [`pobrament`] },
+      { n: [`violència`], adj: [`violent`, `violenta`, `violent/a`, `violent/violenta`], v: [`violentar`], adv: [`violentament`] },
+      { n: [`riquesa`], adj: [`ric`, `rica`, `ric/a`, `ric/rica`], v: [`enriquir`], adv: [`ricament`] },
+      { n: [`fredor`], adj: [`fred`, `freda`, `fred/a`, `fred/freda`], v: [`refredar`], adv: [`fredament`] },
+      { n: [`novetat`], adj: [`nou`, `nova`, `nou/va`, `nou/nova`], v: [`innovar`], adv: [`novament`] },
+      { n: [`estretor`], adj: [`estret`, `estreta`, `estret/a`, `estret/estreta`], v: [`estrènyer`], adv: [`estretament`] },
+      { n: [`quietud`], adj: [`quiet`, `quieta`, `quiet/a`, `quiet/quieta`], v: [`aquietar`], adv: [`quietament`] },
+      { n: [`fortalesa`], adj: [`fort`, `forta`, `fort/a`, `fort/forta`], v: [`enfortir`], adv: [`fortament`] },
+      { n: [`secada`, `sequedat`], adj: [`sec`, `seca`, `sec/a`, `sec/seca`], v: [`assecar`], adv: [`secament`] },
+      { n: [`tristesa`], adj: [`trist`, `trista`, `trist/a`, `trist/trista`], v: [`entristir`], adv: [`tristament`] },
+      { n: [`valentia`], adj: [`valent`, `valenta`, `valent/a`, `valent/valenta`], v: [`envalentir`], adv: [`valentament`] },
+      { n: [`vivor`], adj: [`viu`, `viva`, `viu/va`, `viu/viva`], v: [`avivar`], adv: [`vivament`] },
+      { n: [`cansament`], adj: [`cansat`, `cansada`, `cansat/da`, `cansat/cansada`], v: [`cansar`], adv: [`cansadament`] }
+    ];
+
+    const DATA_ACT10 = [
+      { primitiu: `raspall`, tipusPrim: `nom`, v: [`raspallar`], adj: [`—`], n: [`raspall`] },
+      { primitiu: `igual`, tipusPrim: `adjectiu`, v: [`igualar`], adj: [`igual`], n: [`igualtat`] },
+      { primitiu: `aire`, tipusPrim: `nom`, v: [`airejar`], adj: [`—`], n: [`aire`] },
+      { primitiu: `pur`, tipusPrim: `adjectiu`, v: [`purificar`], adj: [`pur`], n: [`puresa`] },
+      { primitiu: `gota`, tipusPrim: `nom`, v: [`gotejar`], adj: [`—`], n: [`gota`] },
+      { primitiu: `fàcil`, tipusPrim: `adjectiu`, v: [`facilitar`], adj: [`fàcil`], n: [`facilitat`] },
+      { primitiu: `fosc`, tipusPrim: `adjectiu`, v: [`fosquejar`, `enfosquir-se`, `enfosquir`], adj: [`fosc`], n: [`foscor`] },
+      { primitiu: `escàs`, tipusPrim: `adjectiu`, v: [`escassejar`], adj: [`escàs`], n: [`escassetat`, `escassedat`] },
+      { primitiu: `arrel`, tipusPrim: `nom`, v: [`arrelar`], adj: [`—`], n: [`arrel`] },
+      { primitiu: `simple`, tipusPrim: `adjectiu`, v: [`simplificar`], adj: [`simple`], n: [`simplicitat`] },
+      { primitiu: `hospital`, tipusPrim: `nom`, v: [`hospitalitzar`], adj: [`—`], n: [`hospital`] },
+      { primitiu: `espès`, tipusPrim: `adjectiu`, v: [`espessir`, `espesseir`], adj: [`espès`], n: [`espessor`, `espessiment`] },
+      { primitiu: `sal`, tipusPrim: `nom`, v: [`salar`], adj: [`salat`, `salada`], n: [`sal`] },
+      { primitiu: `buit`, tipusPrim: `adjectiu`, v: [`buidar`], adj: [`buit`], n: [`buidor`] },
+      { primitiu: `verd`, tipusPrim: `adjectiu`, v: [`verdejar`, `enverdir`], adj: [`verd`], n: [`verdor`] }
+    ];
+
+    const DATA_ACT11 = [
+      {
+        primitiu: `blau`,
+        derivats: `blauet, blavor, blavenc`,
+        canviLabel: `u → v`,
+        canviExacte: `v`,
+        explicacio: `La -u final darrere vocal sovint passa a v davant sufixos vocàlics (blavor, blavenc).`,
+        reptePista: `Color tirant a blau (sufix -enc)`,
+        repteRespostes: [`blavenc`],
+        descomposicio: [`bla`, `v`, `-enc`]
+      },
+      {
+        primitiu: `llop`,
+        derivats: `lloba, llobatera, llopada, llobató`,
+        canviLabel: `p → b`,
+        canviExacte: `b`,
+        explicacio: `La -p final ensordida es sonoritza en b en derivats com lloba, llobatera i llobató.`,
+        reptePista: `Femella del llop`,
+        repteRespostes: [`lloba`],
+        descomposicio: [`llo`, `b`, `-a`]
+      },
+      {
+        primitiu: `foc`,
+        derivats: `foquet, foguera, fogó`,
+        canviLabel: `c → qu, gu, g`,
+        canviExacte: `qu, gu, g`,
+        explicacio: `La -c final alterna amb qu (foquet), gu (foguera) o g sonor (fogó).`,
+        reptePista: `Foc gran fet a l'aire lliure (sufix -era)`,
+        repteRespostes: [`foguera`],
+        descomposicio: [`fo`, `gu`, `-era`]
+      },
+      {
+        primitiu: `lleig`,
+        derivats: `lletgesa, lletjor, lletgíssim`,
+        canviLabel: `ig → tg, tj`,
+        canviExacte: `tg, tj`,
+        explicacio: `El dígraf final -ig es transforma en tg davant e/i (lletgesa, lletgíssim) i en tj davant a/o/u (lletjor).`,
+        reptePista: `Qualitat del que és lleig (sufix -esa)`,
+        repteRespostes: [`lletgesa`],
+        descomposicio: [`lle`, `tg`, `-esa`]
+      },
+      {
+        primitiu: `carbó`,
+        derivats: `carboner, carbonitzar`,
+        canviLabel: `Ø → n (recupera n)`,
+        canviExacte: `n`,
+        explicacio: `Mots aguts acabats en vocal tònica recuperen la -n històrica en els derivats (carbó → carboner).`,
+        reptePista: `Persona que fa o ven carbó (sufix -er)`,
+        repteRespostes: [`carboner`],
+        descomposicio: [`carbo`, `n`, `-er`]
+      },
+      {
+        primitiu: `antic`,
+        derivats: `antigament, antiguitat, antigor`,
+        canviLabel: `c → g, gu`,
+        canviExacte: `g, gu`,
+        explicacio: `La -c final alterna amb g davant a/o (antigament, antigor) i gu davant i/e (antiguitat).`,
+        reptePista: `Temps antic o caràcter d'antic (sufix -itat)`,
+        repteRespostes: [`antiguitat`],
+        descomposicio: [`anti`, `gu`, `-itat`]
+      },
+      {
+        primitiu: `cafè`,
+        derivats: `cafetera, cafeïna, cafetar, cafetó`,
+        canviLabel: `Ø → t (recupera t)`,
+        canviExacte: `t`,
+        explicacio: `Cafè afegeix una t epentètica en derivats com cafetera, cafetar i cafetó.`,
+        reptePista: `Recipient per fer o servir cafè (sufix -era)`,
+        repteRespostes: [`cafetera`],
+        descomposicio: [`cafe`, `t`, `-era`]
+      },
+      {
+        primitiu: `buit`,
+        derivats: `buidar, buidor, buidada`,
+        canviLabel: `t → d`,
+        canviExacte: `d`,
+        explicacio: `La -t final ensordida es sonoritza en d quan apareix un sufix vocàlic (buidar, buidor).`,
+        reptePista: `Acció de deixar buit un recipient (verb)`,
+        repteRespostes: [`buidar`],
+        descomposicio: [`bui`, `d`, `-ar`]
+      },
+      {
+        primitiu: `roig`,
+        derivats: `rogenc, rojor`,
+        canviLabel: `ig → g, j`,
+        canviExacte: `g, j`,
+        explicacio: `En roig, el dígraf -ig passa a g davant e/i (rogenc) i a j davant a/o/u (rojor).`,
+        reptePista: `De color tirant a roig (sufix -enc)`,
+        repteRespostes: [`rogenc`],
+        descomposicio: [`ro`, `g`, `-enc`]
+      },
+      {
+        primitiu: `home`,
+        derivats: `homenet, homenot`,
+        canviLabel: `Ø → n (recupera n)`,
+        canviExacte: `n`,
+        explicacio: `Home recupera la consonant -n- del radical llatí en derivats (homenet, homenàs, homenot).`,
+        reptePista: `Diminutiu d'home (sufix -et)`,
+        repteRespostes: [`homenet`],
+        descomposicio: [`home`, `n`, `-et`]
+      },
+      {
+        primitiu: `tapís`,
+        derivats: `tapisser, tapisseria`,
+        canviLabel: `s → ss`,
+        canviExacte: `ss`,
+        explicacio: `La s sorda final es duplica en ss entre vocals per mantenir el so sord (tapisser, tapisseria).`,
+        reptePista: `Ofici de qui fa o col·loca tapissos (sufix -er)`,
+        repteRespostes: [`tapisser`],
+        descomposicio: [`tapi`, `ss`, `-er`]
+      },
+      {
+        primitiu: `gran`,
+        derivats: `granment, grandesa, grandiós`,
+        canviLabel: `Ø → d (recupera d)`,
+        canviExacte: `d`,
+        explicacio: `Gran recupera la d etimològica en derivats com grandesa i grandiós.`,
+        reptePista: `Qualitat de gran (sufix -esa)`,
+        repteRespostes: [`grandesa`],
+        descomposicio: [`gran`, `d`, `-esa`]
+      },
+      {
+        primitiu: `feliç`,
+        derivats: `felicitat, feliços, feliçment`,
+        canviLabel: `ç → c`,
+        canviExacte: `c, ç`,
+        explicacio: `La ç passa a c davant e/i (felicitat) i es manté ç davant a/o/u o consonant (feliços, feliçment).`,
+        reptePista: `Estat de la persona feliç (sufix -itat)`,
+        repteRespostes: [`felicitat`],
+        descomposicio: [`feli`, `c`, `-itat`]
+      }
+    ];
+
+    const DATA_OFICIS_TAULA = [
+      { sufix: `-er / -era`, exemples: `enginyera, carter` },
+      { sufix: `-aire`, exemples: `escombriaire` },
+      { sufix: `-à / -ana`, exemples: `cirurgià, degana` },
+      { sufix: `-dor / -dora`, exemples: `jugador, venedora` },
+      { sufix: `-ant / -anta`, exemples: `viatjant` },
+      { sufix: `-ent / -enta`, exemples: `presidenta` },
+      { sufix: `-ista`, exemples: `economista` }
+    ];
+
+    const DATA_ACT12 = [
+      { verb: `acomodar`, sufix: `-dor`, derivat: `acomodador`, explicacio: `De acomodar (1a conj.) en surt acomodador (-dor).` },
+      { verb: `estudiar`, sufix: `-ant`, derivat: `estudiant`, explicacio: `De estudiar en surt estudiant (-ant).` },
+      { verb: `descarregar`, sufix: `-dor`, derivat: `descarregador`, explicacio: `De descarregar en surt descarregador (-dor).` },
+      { verb: `dibuixar`, sufix: `-ant`, derivat: `dibuixant`, explicacio: `De dibuixar en surt dibuixant (-ant).` },
+      { verb: `pescar`, sufix: `-dor`, derivat: `pescador`, explicacio: `De pescar en surt pescador (-dor).` },
+      { verb: `veremar`, sufix: `-dor`, derivat: `veremador`, explicacio: `De veremar en surt veremador (-dor).` },
+      { verb: `aprendre`, sufix: `-ent`, derivat: `aprenent`, explicacio: `De aprendre (2a conj.) en surt aprenent (-ent).` },
+      { verb: `vendre`, sufix: `-dor`, derivat: `venedor`, explicacio: `De vendre en surt venedor (-dor).` },
+      { verb: `cantar`, sufix: `-ant`, derivat: `cantant`, explicacio: `De cantar en surt cantant (-ant).` },
+      { verb: `teixir`, sufix: `-dor`, derivat: `teixidor`, explicacio: `De teixir en surt teixidor (-dor).` },
+      { verb: `presidir`, sufix: `-ent`, derivat: `president`, explicacio: `De presidir en surt president (-ent).` },
+      { verb: `vigilar`, sufix: `-ant`, derivat: `vigilant`, explicacio: `De vigilar en surt vigilant (-ant).` },
+      { verb: `gravar`, sufix: `-dor`, derivat: `gravador`, explicacio: `De gravar en surt gravador (-dor).` }
+    ];
+
+    const DATA_LLOCS_TAULA = [
+      { sufix: `-dor, -dora`, exemples: `assecadora, esborrador, batedora`, tipus: `Aparells, eines i llocs` },
+      { sufix: `-er`, exemples: `paller, cendrer`, tipus: `Recipients i llocs` },
+      { sufix: `-eria`, exemples: `carnisseria`, tipus: `Establiments i locals` },
+      { sufix: `-all`, exemples: `fregall, ventall`, tipus: `Objectes i estris` },
+      { sufix: `-era`, exemples: `peixera`, tipus: `Recipients i contenidors` },
+      { sufix: `-ar`, exemples: `campanar`, tipus: `Llocs o construccions` }
+    ];
+
+    const DATA_ACT13 = [
+      {
+        abans: `Si no trobem l'`,
+        despres: `, no podrem esborrar la pissarra.`,
+        verbPista: `esborrar`,
+        resposta: `esborrador`,
+        opcions: [`esborrador`, `esborradora`, `esborrant`, `esborrall`]
+      },
+      {
+        abans: `El va sortir a rebre el meu pare però no el deixà passar del `,
+        despres: `.`,
+        verbPista: `rebre`,
+        resposta: `rebedor`,
+        opcions: [`rebedor`, `rebuda`, `rebedora`, `rebent`]
+      },
+      {
+        abans: `Si vol emprovar-se aquest vestit, ja pot passar a l'`,
+        despres: `.`,
+        verbPista: `emprovar`,
+        resposta: `emprovador`,
+        opcions: [`emprovador`, `emprovadora`, `emprovaire`, `emprovall`]
+      },
+      {
+        abans: `Per què no encens el cigarret amb l'`,
+        despres: ` que et vaig regalar?`,
+        verbPista: `encendre`,
+        resposta: `encenedor`,
+        opcions: [`encenedor`, `encenedora`, `encenall`, `encenent`]
+      },
+      {
+        abans: `Com que m'empipa molt batre els ous a mà, sempre els passo per la `,
+        despres: `.`,
+        verbPista: `batre`,
+        resposta: `batedora`,
+        opcions: [`batedora`, `batedor`, `batuda`, `batall`]
+      },
+      {
+        abans: `Vol que li assequi els cabells amb l'`,
+        despres: ` de mà?`,
+        verbPista: `assecar`,
+        resposta: `assecador`,
+        opcions: [`assecador`, `assecadora`, `assecall`, `assecant`]
+      },
+      {
+        abans: `Amb aquest `,
+        despres: ` elèctric ja no haurem d'escalfar més l'aigua al foc.`,
+        verbPista: `escalfar`,
+        resposta: `escalfador`,
+        opcions: [`escalfador`, `escalfadora`, `escalfall`, `escalfant`]
+      },
+      {
+        abans: `Si tothom vol estendre la roba al terrat, caldrà posar-hi uns `,
+        despres: ` nous.`,
+        verbPista: `estendre`,
+        resposta: `estenedors`,
+        opcions: [`estenedors`, `estenedor`, `estenedores`, `esteneda`]
+      },
+      {
+        abans: `Pels `,
+        despres: ` del Palau de Justícia es veia molta gent que corria atrafegada.`,
+        verbPista: `córrer`,
+        resposta: `corredors`,
+        opcions: [`corredors`, `corredor`, `corredores`, `corrent`]
+      },
+      {
+        abans: `Amb el que ens agraden les patates fregides, per què no comprem una `,
+        despres: ` elèctrica?`,
+        verbPista: `fregir`,
+        resposta: `fregidora`,
+        opcions: [`fregidora`, `fregidor`, `fregall`, `fregida`]
+      }
+    ];
+
+    const DATA_MATISOS_EXEMPLES = [
+      { mot: `Pauet`, cat: `Diminutiu`, sufix: `-et`, base: `Pau`, nota: `Expressa petitesa o afecte amb -et.` },
+      { mot: `llibret`, cat: `Diminutiu`, sufix: `-et`, base: `llibre`, nota: `Diminutiu en -et.` },
+      { mot: `fillola`, cat: `Diminutiu`, sufix: `-ola`, base: `filla`, nota: `Diminutiu tradicional en -ol, -ola.` },
+      { mot: `bestiola`, cat: `Diminutiu`, sufix: `-ola`, base: `bèstia`, nota: `Diminutiu en -ola.` },
+      { mot: `polsim`, cat: `Diminutiu`, sufix: `-im`, base: `pols`, nota: `Diminutiu que indica quantitat molt petita (-im).` },
+      { mot: `xicotàs`, cat: `Augmentatiu`, sufix: `-às`, base: `xicot`, nota: `Augmentatiu de mida o intensitat (-às, -assa).` },
+      { mot: `veuassa`, cat: `Augmentatiu`, sufix: `-assa`, base: `veu`, nota: `Veu molt potent (-assa).` },
+      { mot: `veuota`, cat: `Augmentatiu`, sufix: `-ota`, base: `veu`, nota: `En aquest cas -ota té valor augmentatiu.` },
+      { mot: `dineral`, cat: `Augmentatiu`, sufix: `-al`, base: `diner`, nota: `Gran quantitat de diners (-al).` },
+      { mot: `gentalla`, cat: `Pejoratiu`, sufix: `-alla`, base: `gent`, nota: `Matís despectiu o pejoratiu (-alla).` },
+      { mot: `noiarro`, cat: `Pejoratiu`, sufix: `-arro`, base: `noi`, nota: `Matís pejoratiu (-arro, -arra).` },
+      { mot: `veuarra`, cat: `Pejoratiu`, sufix: `-arra`, base: `veu`, nota: `Veu desagradable (-arra).` },
+      { mot: `sabatot`, cat: `Pejoratiu`, sufix: `-ot`, base: `sabata`, nota: `Sabata grossa i matussera (-ot).` },
+      { mot: `cadirota`, cat: `Pejoratiu`, sufix: `-ota`, base: `cadira`, nota: `Cadira vella o malmesa (-ota).` },
+      { mot: `petitó`, cat: `Afectuós`, sufix: `-ó`, base: `petit`, nota: `Matís tendre i afectuós (-ó, -ona).` },
+      { mot: `marona`, cat: `Afectuós`, sufix: `-ona`, base: `mare`, nota: `Forma afectuosa de mare (-ona).` }
+    ];
+
+    const DATA_ACT14 = [
+      { primitiu: [`home`], dim: [`homenet`], aug: [`homenàs`], pej: [`homenot`] },
+      { primitiu: [`noia`], dim: [`noieta`], aug: [`noiassa`], pej: [`noiota`] },
+      { primitiu: [`casa`], dim: [`caseta`], aug: [`casassa`], pej: [`casota`] },
+      { primitiu: [`ocell`], dim: [`ocellet`], aug: [`ocellàs`], pej: [`ocellot`] },
+      { primitiu: [`cadira`], dim: [`cadireta`], aug: [`cadirassa`], pej: [`cadirota`] },
+      { primitiu: [`nas`], dim: [`nasset`], aug: [`nassàs`], pej: [`nassot`] },
+      { primitiu: [`mocador`], dim: [`mocadoret`], aug: [`mocadoràs`], pej: [`mocadorot`] },
+      { primitiu: [`botiga`], dim: [`botigueta`], aug: [`botigassa`], pej: [`botigota`] }
+    ];
+
+    const DATA_GENTILICIS = [
+      { lloc: `Malgrat`, sufix: `-enc, -enca`, acceptats: [`malgratencs`, `malgratenc`, `malgratenca`, `malgratenques`], mostra: `malgratencs`, nota: `Malgrat + -enc → malgratencs.` },
+      { lloc: `La Cerdanya`, sufix: `-à, -ana / -ès, -esa`, acceptats: [`cerdans`, `cerdà`, `cerdana`, `cerdanes`, `cerdanyesos`, `cerdanyès`, `cerdanyesa`, `cerdanyeses`], mostra: `cerdans o cerdanyesos`, nota: `Admet dues formes: cerdans (-à) o cerdanyesos (-ès).` },
+      { lloc: `Badalona`, sufix: `-í, -ina`, acceptats: [`badalonins`, `badaloní`, `badalonina`, `badalonines`], mostra: `badalonins`, nota: `Badalona + -í → badalonins.` },
+      { lloc: `L'Empordà`, sufix: `-ès, -esa`, acceptats: [`empordanesos`, `empordanès`, `empordanesa`, `empordaneses`], mostra: `empordanesos`, nota: `L'Empordà recupera la -n- del radical: empordanesos.` },
+      { lloc: `Roses`, sufix: `-inc / -í`, acceptats: [`rosincs`, `rosinc`, `rosinca`, `rosinques`], mostra: `rosincs`, nota: `Roses forma el gentilici rosincs.` },
+      { lloc: `Les Garrigues`, sufix: `-enc / -à`, acceptats: [`garriguencs`, `garriguenc`, `garriguenca`, `garriguenques`, `garrigans`, `garrigà`, `garrigana`, `garriganes`], mostra: `garriguencs o garrigans`, nota: `Dues formes vàlides: garriguencs (-enc) o garrigans (-à).` },
+      { lloc: `Puigcerdà`, sufix: `-enc / -ès`, acceptats: [`puigcerdanencs`, `puigcerdanenc`, `puigcerdanenca`, `puigcerdanesos`, `puigcerdanès`, `puigcerdanesa`], mostra: `puigcerdanencs o puigcerdanesos`, nota: `Recupera la -n- i admet -enc o -ès.` },
+      { lloc: `El Penedès`, sufix: `-enc, -enca`, acceptats: [`penedesencs`, `penedesenc`, `penedesenca`, `penedesenques`], mostra: `penedesencs`, nota: `Penedès + -enc → penedesencs.` },
+      { lloc: `L'Urgell`, sufix: `-enc / -ès`, acceptats: [`urgellencs`, `urgellenc`, `urgellenca`, `urgellesos`, `urgellès`, `urgellesa`], mostra: `urgellencs o urgellesos`, nota: `Admet urgellencs (-enc) o urgellesos (-ès).` },
+      { lloc: `La Vall d'Aran`, sufix: `-ès, -esa`, acceptats: [`aranesos`, `aranès`, `aranesa`, `araneses`], mostra: `aranesos`, nota: `Aran + -ès → aranesos.` },
+      { lloc: `Vallès`, sufix: `-à, -ana`, acceptats: [`vallesans`, `vallesà`, `vallesana`, `vallesanes`], mostra: `vallesans`, nota: `Vallès + -à → vallesans.` },
+      { lloc: `Granollers`, sufix: `-í, -ina`, acceptats: [`granollerins`, `granollerí`, `granollerina`, `granollerines`], mostra: `granollerins`, nota: `Granollers + -í → granollerins.` },
+      { lloc: `Osona`, sufix: `-enc, -enca`, acceptats: [`osonencs`, `osonenc`, `osonenca`, `osonenques`], mostra: `osonencs`, nota: `Osona + -enc → osonencs.` },
+      { lloc: `Ripoll`, sufix: `-ès, -esa`, acceptats: [`ripollesos`, `ripollès`, `ripollesa`, `ripolleses`], mostra: `ripollesos`, nota: `Ripoll + -ès → ripollesos.` },
+      { lloc: `Sant Feliu de Llobregat`, sufix: `-enc, -enca`, acceptats: [`feliuencs`, `feliuenc`, `feliuenca`, `feliuenques`], mostra: `feliuencs`, nota: `De Sant Feliu de Llobregat: feliuencs.` },
+      { lloc: `El Masnou`, sufix: `-í, -ina`, acceptats: [`masnovins`, `masnoví`, `masnovina`, `masnovines`], mostra: `masnovins`, nota: `Masnou transforma la -u en -v-: masnovins.` },
+      { lloc: `Igualada`, sufix: `-í, -ina`, acceptats: [`igualadins`, `igualadí`, `igualadina`, `igualadines`], mostra: `igualadins`, nota: `Igualada + -í → igualadins.` },
+      { lloc: `Vila-seca`, sufix: `-à, -ana`, acceptats: [`vila-secans`, `vila-secà`, `vila-secana`, `vila-secanes`], mostra: `vila-secans`, nota: `Manté el guionet: vila-secans.` },
+      { lloc: `Sant Feliu de Guíxols`, sufix: `-enc / popular`, acceptats: [`guixolencs`, `guixolenc`, `guixolenca`, `ganxons`, `ganxó`, `ganxona`], mostra: `guixolencs o ganxons`, nota: `Guixolencs (derivat de Guíxols) o ganxons (forma tradicional).` },
+      { lloc: `Berga`, sufix: `-à, -ana`, acceptats: [`berguedans`, `berguedà`, `berguedana`, `berguedanes`], mostra: `berguedans`, nota: `Berga + -dà → berguedans.` },
+      { lloc: `Menorca`, sufix: `-í, -ina`, acceptats: [`menorquins`, `menorquí`, `menorquina`], mostra: `menorquí / menorquins`, nota: `Canvi c → qu davant -í: menorquí.` },
+      { lloc: `Brasil`, sufix: `-er, -era`, acceptats: [`brasilers`, `brasiler`, `brasilera`], mostra: `brasiler / brasilera`, nota: `Exemple del quadern amb el sufix -er, -era.` },
+      { lloc: `Terrassa`, sufix: `-enc, -enca`, acceptats: [`terrassencs`, `terrassenc`, `terrassenca`], mostra: `terrassenc / terrassencs`, nota: `Exemple del quadern amb el sufix -enc, -enca.` },
+      { lloc: `Catalunya`, sufix: `-à, -ana`, acceptats: [`catalans`, `català`, `catalana`], mostra: `català / catalans`, nota: `Exemple de la taula: catal+à.` },
+      { lloc: `Mallorca`, sufix: `-í, -ina`, acceptats: [`mallorquins`, `mallorquí`, `mallorquina`], mostra: `mallorquina / mallorquins`, nota: `Exemple de la taula: mallorqu+ina.` },
+      { lloc: `Eivissa`, sufix: `-enc, -enca`, acceptats: [`eivissencs`, `eivissenc`, `eivissenca`], mostra: `eivissenc / eivissencs`, nota: `Exemple de la taula: eiviss+enc.` },
+      { lloc: `Xina`, sufix: `-ès, -esa`, acceptats: [`xinesos`, `xinès`, `xinesa`], mostra: `xinès / xinesos`, nota: `Exemple de la taula: xin+ès.` },
+      { lloc: `Madrid`, sufix: `-eny, -enya`, acceptats: [`madrilenys`, `madrileny`, `madrilenya`], mostra: `madrilenya / madrilenys`, nota: `Exemple de la taula: madril+enya.` }
+    ];
+
+    /* =========================================================================
+       PASSOS D'ESTUDI (6 UNITATS GUIADES)
+       ========================================================================= */
+    const STUDY_STEPS = [
+      {
+        id: 1,
+        shortTitle: `Categories`,
+        title: `Pas 1: Categories gramaticals i sèries`,
+        subtitle: `Com passem d'un mot primitiu a substantiu, adjectiu, verb i adverbi (Activitats 9 i 10).`,
+        explicacio: `A partir d'un mateix mot primitiu podem formar tota una família de paraules de categories diferents afegint-hi sufixos (i de vegades prefixos com en-, em-, a-, re-): noms de qualitat (-esa, -or, -ia, -tud, -ment), verbs (-ar, -ir, -ejar, -ificar, -itzar) i adverbis en -ment formats sobre l'adjectiu femení (covarda → covardament).`,
+        consell: `Recorda que l'adverbi en -ment es construeix sempre a partir de la forma femenina de l'adjectiu: rica → ricament, freda → fredament, cansada → cansadament.`,
+        miniQuiz: [
+          { q: `Quin verb deriva de l'adjectiu «ric / rica»?`, opts: [`riquir`, `enriquir`, `ricar`], ans: 1, exp: `Afegim el prefix en- i la terminació -ir: enriquir.` },
+          { q: `Quin és l'adverbi correcte de «estret / estreta»?`, opts: [`estretment`, `estretament`, `estretorament`], ans: 1, exp: `Es forma sobre el femení estreta + -ment → estretament.` },
+          { q: `Quin nom deriva de «pur» (Activitat 10)?`, opts: [`puresa`, `puror`, `puritat`], ans: 0, exp: `De pur en surt el nom puresa i el verb purificar.` }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: `Radical`,
+        title: `Pas 2: Canvis del radical`,
+        subtitle: `Alteracions fonètiques, morfològiques i ortogràfiques en derivar (Activitat 11).`,
+        explicacio: `Segons quin sigui el sufix de derivació i el mot primitiu, algunes arrels pateixen canvis ortogràfics o recuperen consonants finals que havien caigut. Aquests mateixos canvis també apareixen en conjugar verbs o formar femenins d'adjectius.`,
+        consell: `Fixa't en tres grans grups: sonoritzacions (p→b, t→d, u→v), adaptacions per mantenir el so (c→qu/gu/g, ig→tg/tj, s→ss, ç→c) i recuperació de consonants (n en carbó/home, t en cafè, d en gran).`,
+        miniQuiz: [
+          { q: `Quin canvi pateix el radical de «foc» a «foguera» i «foquet»?`, opts: [`c → qu, gu, g`, `c → ç, c`, `Ø → t`], ans: 0, exp: `Per conservar el so velar davant e/i o sonoritzar-lo: foquet, foguera, fogó.` },
+          { q: `Quina consonant recupera «carbó» en els derivats «carboner» i «carbonitzar»?`, opts: [`d`, `n`, `t`], ans: 1, exp: `Carbó recupera la n històrica del radical.` },
+          { q: `Quin derivat de «lleig» és ortogràficament correcte?`, opts: [`lleigesa`, `lletgesa`, `lletjesa`], ans: 1, exp: `El grup -ig passa a tg davant e/i (lletgesa, lletgíssim) i a tj davant a/o (lletjor).` }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: `Oficis`,
+        title: `Pas 3: Sufixos d'oficis i professions`,
+        subtitle: `Designem feines i activitats professionals amb sufixos específics (Activitat 12).`,
+        explicacio: `Els sufixos aporten un significat precís a l'arrel. Per anomenar oficis, professions i càrrecs fem servir sufixos com -er/-era (carter, enginyera), -aire (escombriaire), -à/-ana (cirurgià, degana), -ista (economista) i, especialment a partir de verbs, -dor/-dora, -ant/-anta i -ent/-enta.`,
+        consell: `Quan parteixes d'un verb, observa la vocal temàtica: de la 1a conjugació solen sortir derivats en -dor (pescador) o -ant (estudiant, cantant); de la 2a i 3a conjugació trobem -dor (venedor, teixidor) o -ent (aprenent, president).`,
+        miniQuiz: [
+          { q: `Quin nom d'ofici o activitat deriva del verb «aprendre»?`, opts: [`aprendedor`, `aprenent`, `aprenant`], ans: 1, exp: `De aprendre en deriva aprenent (-ent).` },
+          { q: `Quin derivat correspon al verb «vigilar»?`, opts: [`vigilador`, `vigilent`, `vigilant`], ans: 2, exp: `De vigilar en surt vigilant (-ant).` },
+          { q: `Quin sufix utilitzem per formar «escombriaire»?`, opts: [`-aire`, `-ista`, `-er`], ans: 0, exp: `Escombriaire es forma amb el sufix -aire.` }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: `Llocs i eines`,
+        title: `Pas 4: Sufixos de llocs, objectes i eines`,
+        subtitle: `Creem noms d'aparells, estris i espais amb -dor/-dora i altres sufixos (Activitat 13).`,
+        explicacio: `Fem servir un ventall ampli de sufixos per anomenar llocs, recipients, aparells i eines: -dor/-dora (assecadora, esborrador), -er (paller, cendrer), -eria (carnisseria), -all (fregall, ventall), -era (peixera) i -ar (campanar).`,
+        consell: `En les frases de l'Activitat 13, busca el verb en negreta (batre, fregir, rebre, esborrar...) i forma el derivat en -dor o -dora vigilant si l'article de la frase demana masculí (l'esborrador), femení (la batedora) o plural (uns estenedors).`,
+        miniQuiz: [
+          { q: `Quin sufix forma noms d'establiments com «carnisseria»?`, opts: [`-era`, `-eria`, `-ar`], ans: 1, exp: `El sufix -eria designa establiments o locals (carnisseria).` },
+          { q: `Si volem «batre» els ous a màquina, fem servir la...`, opts: [`batedor`, `batedora`, `batall`], ans: 1, exp: `L'article «la» indica femení singular: la batedora.` },
+          { q: `Quin derivat de «rebre» designa l'entrada d'una casa?`, opts: [`rebedor`, `rebedora`, `rebent`], ans: 0, exp: `Lloc per on s'entra o es rep la gent: el rebedor.` }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: `Matisos`,
+        title: `Pas 5: Diminutius, augmentatius, pejoratius i afectuosos`,
+        subtitle: `Expressem la mida o la percepció subjectiva sobre objectes i persones (Activitat 14).`,
+        explicacio: `A més d'indicar mida gran o petita (diminutius i augmentatius), els sufixos expressius transmeten afecte o menyspreu (afectuosos i pejoratius o despectius). Un mateix sufix com -ot/-ota pot ser augmentatiu (veuota) o pejoratiu (sabatot, cadirota) segons el context.`,
+        consell: `Distingeix bé les sèries de l'Activitat 14: primitiu (casa) → diminutiu en -et/-eta (caseta) → augmentatiu en -às/-assa (casassa) → augmentatiu/pejoratiu en -ot/-ota (casota).`,
+        miniQuiz: [
+          { q: `Quin valor té el sufix en «petitó» i «marona»?`, opts: [`Pejoratiu`, `Afectuós`, `Augmentatiu`], ans: 1, exp: `Els sufixos -ó, -ona expressen un matís afectuós.` },
+          { q: `Quina sèrie completa correctament «ocell»?`, opts: [`ocellet · ocellàs · ocellot`, `ocellí · ocellot · ocellàs`, `ocellet · ocellarro · ocellal`], ans: 0, exp: `Seguint l'Activitat 14: ocell → ocellet, ocellàs, ocellot.` },
+          { q: `Quins sufixos tenen valor clarament pejoratiu en «gentalla» i «noiarro»?`, opts: [`-alla i -arro`, `-im i -al`, `-et i -ó`], ans: 0, exp: `-alla (gentalla) i -arro/-arra (noiarro, veuarra) són pejoratius.` }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: `Gentilicis`,
+        title: `Pas 6: Gentilicis de comarques i poblacions`,
+        subtitle: `Com anomenem les persones i coses segons la seva procedència (Activitat 15).`,
+        explicacio: `Els gentilicis indiquen el lloc de procedència de les persones o de les coses. Els formem afegint sufixos al nom de la població, comarca o país: -à/-ana (català), -í/-ina (mallorquina), -enc/-enca (eivissenc), -ès/-esa (xinès), -er/-era (brasiler) i -eny/-enya (madrilenya).`,
+        consell: `Algunes comarques i ciutats catalanes admeten dues formes igualment vàlides (cerdans o cerdanyesos; garriguencs o garrigans; guixolencs o ganxons) o presenten canvis al radical (Empordà → empordanesos; Masnou → masnovins; Berga → berguedans).`,
+        miniQuiz: [
+          { q: `Com en diem dels habitants de «Badalona»?`, opts: [`badalonencs`, `badalonins`, `badalonesos`], ans: 1, exp: `Badalona forma badalonins (sufix -í, -ina).` },
+          { q: `Quin és el gentilici de «La Vall d'Aran»?`, opts: [`aranencs`, `aranesos`, `aranins`], ans: 1, exp: `De la Vall d'Aran: aranesos (sufix -ès, -esa).` },
+          { q: `Quina forma popular acompanya «guixolencs» a Sant Feliu de Guíxols?`, opts: [`feliuencs`, `ganxons`, `rosincs`], ans: 1, exp: `Sant Feliu de Guíxols: guixolencs o ganxons.` }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       METADADES DELS 5 JOCS
+       ========================================================================= */
+    const GAMES_META = [
+      {
+        id: 1,
+        title: `Fàbrica de Sèries Lèxiques`,
+        badge: `Act. 9, 10 i 14`,
+        desc: `Completa sèries de quatre categories (substantiu, adjectiu, verb, adverbi o mides) escrivint els derivats corresponents.`,
+        icon: `layers`
+      },
+      {
+        id: 2,
+        title: `Cirurgia del Radical`,
+        badge: `Activitat 11`,
+        desc: `Identifica la mutació ortogràfica del mot primitiu (u/v, c/qu/gu, ig/tg/tj, s/ss…) i construeix el derivat.`,
+        icon: `scissors`
+      },
+      {
+        id: 3,
+        title: `Classificador Llampec`,
+        badge: `Act. 12 i Matisos`,
+        desc: `Assigna a tota velocitat cada verb al sufix d'ofici (-dor, -ant, -ent) o cada mot al seu matís expressiu.`,
+        icon: `zap`
+      },
+      {
+        id: 4,
+        title: `Omple el Buit: Llocs i Eines`,
+        badge: `Activitat 13`,
+        desc: `Deduïx l'estri, aparell o espai en -dor/-dora a partir del verb en negreta dins de frases reals del quadern.`,
+        icon: `wrench`
+      },
+      {
+        id: 5,
+        title: `El Repte dels Gentilicis`,
+        badge: `Activitat 15`,
+        desc: `Posa a prova els gentilicis de les 20 ciutats i comarques catalanes i els sufixos de procedència.`,
+        icon: `map-pin`
+      }
+    ];
+
+    /* =========================================================================
+       ESTAT DE L'APLICACIÓ (PERSISTENT VIA notebookAppApi)
+       ========================================================================= */
+    let appState = {
+      student: {
+        name: ``,
+        startDate: ``,
+        endDate: ``
+      },
+      activeMode: `study`,
+      currentStep: 1,
+      completedSteps: [],
+      stepQuizAnswers: {},
+      activeGame: 1,
+      gameStats: {
+        1: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+        2: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+        3: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+        4: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+        5: { played: 0, correct: 0, streak: 0, bestStreak: 0 }
+      },
+      masteredGentilicis: []
+    };
+
+    // Estat efímer de les partides en curs
+    let runtime = {
+      studyFilter: `tots`,
+      game1Category: `act9`,
+      game1Queue: [],
+      game1Index: 0,
+      game1Checked: false,
+      game1HintLevel: 0,
+
+      game2Queue: [],
+      game2Index: 0,
+      game2Phase: `rule`,
+      game2SelectedRule: null,
+      game2RuleSolved: false,
+      game2WordSolved: false,
+
+      game3Deck: `oficis`,
+      game3Queue: [],
+      game3Index: 0,
+      game3Answered: false,
+
+      game4Queue: [],
+      game4Index: 0,
+      game4Solved: false,
+      game4ShowOptions: false,
+
+      game5Mode: `write`,
+      game5Queue: [],
+      game5Index: 0,
+      game5Solved: false,
+
+      fullscreenId: null,
+      fullscreenBtnId: null
+    };
+
+    /* =========================================================================
+       UTILITATS DE NORMALITZACIÓ I API
+       ========================================================================= */
+    function normText(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/[’`]/g, `'`)
+        .replace(/\s+/g, ` `);
+    }
+
+    function stripAccents(str) {
+      return normText(str).normalize(`NFD`).replace(/[\u0300-\u036f]/g, ``);
+    }
+
+    function checkWordMatch(inputVal, acceptedList) {
+      const val = normText(inputVal);
+      if (!val) return `empty`;
+      const exact = acceptedList.some(function(ans) { return normText(ans) === val; });
+      if (exact) return `exact`;
+      const noAccVal = stripAccents(val);
+      const near = acceptedList.some(function(ans) { return stripAccents(ans) === noAccVal; });
+      if (near) return `accent`;
+      return `wrong`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function saveState() {
+      const indicator = document.getElementById(`save-status-indicator`);
+      if (indicator) indicator.textContent = `Desant…`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (indicator) indicator.textContent = `Progrés desat`;
+        } catch (err) {
+          if (indicator) indicator.textContent = `Error en desar`;
+        }
+      } else {
+        if (indicator) indicator.textContent = `Sessió activa`;
+      }
+    }
+
+    /* =========================================================================
+       FITXA DE L'ALUMNE I KPIs
+       ========================================================================= */
+    function formatDateCa(isoDate) {
+      if (!isoDate) return `—`;
+      const parts = isoDate.split(`-`);
+      if (parts.length !== 3) return isoDate;
+      return parts[2] + `/` + parts[1] + `/` + parts[0];
+    }
+
+    function renderStudentDossier() {
+      const nameInput = document.getElementById(`student-name`);
+      const startInput = document.getElementById(`student-start`);
+      const endInput = document.getElementById(`student-end`);
+      if (nameInput && nameInput.value !== appState.student.name) nameInput.value = appState.student.name || ``;
+      if (startInput && startInput.value !== appState.student.startDate) startInput.value = appState.student.startDate || ``;
+      if (endInput && endInput.value !== appState.student.endDate) endInput.value = appState.student.endDate || ``;
+
+      const summaryText = document.getElementById(`dossier-summary-text`);
+      const durationPill = document.getElementById(`dossier-duration-pill`);
+      if (!summaryText || !durationPill) return;
+
+      const nom = (appState.student.name || ``).trim();
+      const d1 = appState.student.startDate;
+      const d2 = appState.student.endDate;
+
+      if (!nom && !d1 && !d2) {
+        summaryText.innerHTML = `Introdueix el teu nom i les dates de treball per personalitzar el quadern.`;
+        durationPill.textContent = `Sense període definit`;
+        return;
+      }
+
+      const nomText = nom ? `<span class="highlight-yellow">${escapeHtml(nom)}</span>` : `<em>Alumne sense nom</em>`;
+      const iniciText = d1 ? `<strong>${formatDateCa(d1)}</strong>` : `sense data d'inici`;
+      const finalText = d2 ? `<strong>${formatDateCa(d2)}</strong>` : `sense data final`;
+      summaryText.innerHTML = `Alumne: ${nomText} · Inici: ${iniciText} · Final: ${finalText}`;
+
+      if (d1 && d2) {
+        const ms = new Date(d2) - new Date(d1);
+        const days = Math.round(ms / 86400000);
+        if (days < 0) {
+          durationPill.textContent = `Atenció: la data final és anterior a l'inici`;
+        } else {
+          durationPill.textContent = days === 0 ? `Jornada d'1 dia` : `Període de ${days + 1} dies`;
+        }
+      } else if (d1) {
+        durationPill.textContent = `En curs des del ${formatDateCa(d1)}`;
+      } else {
+        durationPill.textContent = `Falta data d'inici`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function onStudentFieldChange() {
+      const nameInput = document.getElementById(`student-name`);
+      const startInput = document.getElementById(`student-start`);
+      const endInput = document.getElementById(`student-end`);
+      appState.student.name = nameInput ? nameInput.value : ``;
+      appState.student.startDate = startInput ? startInput.value : ``;
+      appState.student.endDate = endInput ? endInput.value : ``;
+      renderStudentDossier();
+      saveState();
+    }
+
+    function setTodayStart() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, `0`);
+      const dd = String(now.getDate()).padStart(2, `0`);
+      appState.student.startDate = `${yyyy}-${mm}-${dd}`;
+      renderStudentDossier();
+      saveState();
+    }
+
+    function renderKPIs() {
+      const doneCount = appState.completedSteps.length;
+      const kpiStudy = document.getElementById(`kpi-study-count`);
+      const kpiStudyNote = document.getElementById(`kpi-study-note`);
+      const segWrap = document.getElementById(`kpi-study-segments`);
+
+      if (kpiStudy) kpiStudy.textContent = `${doneCount} / 6`;
+      if (kpiStudyNote) {
+        kpiStudyNote.textContent = doneCount === 6
+          ? `Itinerari completat al 100%!`
+          : `Passos completats (${Math.round((doneCount / 6) * 100)}%)`;
+      }
+      if (segWrap) {
+        let segHtml = ``;
+        for (let i = 1; i <= 6; i++) {
+          const isDone = appState.completedSteps.indexOf(i) !== -1;
+          const isCurrent = appState.currentStep === i;
+          const cls = isDone ? `progress-seg is-done` : (isCurrent ? `progress-seg is-active` : `progress-seg`);
+          segHtml += `<div class="${cls}"></div>`;
+        }
+        segWrap.innerHTML = segHtml;
+      }
+
+      let gamesWithHits = 0;
+      let totalPoints = 0;
+      let bestStreak = 0;
+      for (let g = 1; g <= 5; g++) {
+        const st = appState.gameStats[g] || { played: 0, correct: 0, streak: 0, bestStreak: 0 };
+        if (st.correct > 0) gamesWithHits++;
+        totalPoints += st.correct * 10;
+        if (st.bestStreak > bestStreak) bestStreak = st.bestStreak;
+      }
+
+      const kpiGames = document.getElementById(`kpi-games-count`);
+      const kpiGamesNote = document.getElementById(`kpi-games-note`);
+      const kpiPoints = document.getElementById(`kpi-total-points`);
+      const kpiStreak = document.getElementById(`kpi-best-streak`);
+
+      if (kpiGames) kpiGames.textContent = `${gamesWithHits} / 5`;
+      if (kpiGamesNote) {
+        kpiGamesNote.textContent = gamesWithHits === 5
+          ? `Tots els jocs provats amb encerts!`
+          : `Modalitats amb pràctica superada`;
+      }
+      if (kpiPoints) kpiPoints.textContent = `${totalPoints} pts`;
+      if (kpiStreak) kpiStreak.textContent = `Ratxa màxima: ${bestStreak} · Gentilicis: ${appState.masteredGentilicis.length}/28`;
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-ghost`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i> Confirma el reinici`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-ghost`);
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reinicia progrés`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-ghost`);
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reinicia progrés`;
+
+      appState = {
+        student: { name: ``, startDate: ``, endDate: `` },
+        activeMode: `study`,
+        currentStep: 1,
+        completedSteps: [],
+        stepQuizAnswers: {},
+        activeGame: 1,
+        gameStats: {
+          1: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+          2: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+          3: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+          4: { played: 0, correct: 0, streak: 0, bestStreak: 0 },
+          5: { played: 0, correct: 0, streak: 0, bestStreak: 0 }
+        },
+        masteredGentilicis: []
+      };
+
+      initGamesQueues();
+      renderAll();
+      saveState();
+    }
+
+    function exportStudentReport() {
+      const nom = (appState.student.name || `Alumne sense especificar`).trim();
+      const inici = formatDateCa(appState.student.startDate);
+      const final = formatDateCa(appState.student.endDate);
+      const lines = [
+        `INFORME DE PROGRÉS — TALLER DE DERIVACIÓ CATALANA`,
+        `==================================================`,
+        `Alumne: ${nom}`,
+        `Data d'inici: ${inici}`,
+        `Data final: ${final}`,
+        ``,
+        `1. RECORREGUT D'ESTUDI (${appState.completedSteps.length}/6 passos completats)`,
+        ...STUDY_STEPS.map(function(s) {
+          const done = appState.completedSteps.indexOf(s.id) !== -1 ? `[COMPLETAT]` : `[PENDENT]`;
+          return `  - ${s.title}: ${done}`;
+        }),
+        ``,
+        `2. RESULTATS ALS JOCS INTERACTIUS`,
+        ...GAMES_META.map(function(g) {
+          const st = appState.gameStats[g.id];
+          return `  - ${g.title}: ${st.correct} encerts de ${st.played} intents (ratxa màxima: ${st.bestStreak})`;
+        }),
+        ``,
+        `3. GENTILICIS DOMINATS: ${appState.masteredGentilicis.length} / ${DATA_GENTILICIS.length}`
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `informe_derivacio_catalana.txt`
+        });
+      }
+    }
+
+    /* =========================================================================
+       CANVI DE MODE I PANTALLA COMPLETA
+       ========================================================================= */
+    function switchMode(mode) {
+      if (runtime.fullscreenId) exitFullscreen();
+      appState.activeMode = mode;
+      renderModeTabs();
+      if (mode === `study`) renderStudyStep();
+      if (mode === `games`) {
+        renderGameCards();
+        renderActiveGame();
+      }
+      if (mode === `reference`) renderReferenceTable();
+      saveState();
+    }
+
+    function renderModeTabs() {
+      const modes = [`study`, `games`, `reference`];
+      modes.forEach(function(m) {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        const active = appState.activeMode === m;
+        if (tab) {
+          if (active) tab.classList.add(`is-active`);
+          else tab.classList.remove(`is-active`);
+        }
+        if (view) {
+          if (active) view.classList.remove(`is-hidden`);
+          else view.classList.add(`is-hidden`);
+        }
+      });
+    }
+
+    function toggleFullscreen(panelId, btnId) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+
+      if (panel.classList.contains(`is-fullscreen`)) {
+        exitFullscreen();
+      } else {
+        enterFullscreen(panelId, btnId);
+      }
+    }
+
+    function enterFullscreen(panelId, btnId) {
+      if (runtime.fullscreenId && runtime.fullscreenId !== panelId) {
+        exitFullscreen();
+      }
+      const panel = document.getElementById(panelId);
+      const btn = document.getElementById(btnId);
+      if (!panel) return;
+
+      panel.classList.add(`is-fullscreen`);
+      runtime.fullscreenId = panelId;
+      runtime.fullscreenBtnId = btnId;
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="minimize-2" aria-hidden="true"></i> <span>Surt (Esc)</span>`;
+      }
+      if (panel.requestFullscreen) {
+        try {
+          const p = panel.requestFullscreen();
+          if (p && typeof p.catch === `function`) p.catch(function() {});
+        } catch (e) {}
+      }
+      refreshIcons();
+    }
+
+    function exitFullscreen() {
+      if (runtime.fullscreenId) {
+        const panel = document.getElementById(runtime.fullscreenId);
+        if (panel) panel.classList.remove(`is-fullscreen`);
+      }
+      if (runtime.fullscreenBtnId) {
+        const btn = document.getElementById(runtime.fullscreenBtnId);
+        if (btn) {
+          btn.innerHTML = `<i data-lucide="maximize-2" aria-hidden="true"></i> <span>Pantalla completa</span>`;
+        }
+      }
+      runtime.fullscreenId = null;
+      runtime.fullscreenBtnId = null;
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try {
+          const p = document.exitFullscreen();
+          if (p && typeof p.catch === `function`) p.catch(function() {});
+        } catch (e) {}
+      }
+      refreshIcons();
+    }
+
+    /* =========================================================================
+       MODE 1: ESTUDI PAS A PAS
+       ========================================================================= */
+    function selectStudyStep(stepId) {
+      appState.currentStep = stepId;
+      runtime.studyFilter = `tots`;
+      renderStudyStep();
+      renderKPIs();
+      saveState();
+    }
+
+    function navigateStudyStep(delta) {
+      const next = Math.max(1, Math.min(6, appState.currentStep + delta));
+      selectStudyStep(next);
+    }
+
+    function toggleCurrentStepCompleted() {
+      const id = appState.currentStep;
+      const idx = appState.completedSteps.indexOf(id);
+      if (idx === -1) {
+        appState.completedSteps.push(id);
+      } else {
+        appState.completedSteps.splice(idx, 1);
+      }
+      renderStudyStep();
+      renderKPIs();
+      saveState();
+    }
+
+    function completeAndNextStep() {
+      const id = appState.currentStep;
+      if (appState.completedSteps.indexOf(id) === -1) {
+        appState.completedSteps.push(id);
+      }
+      if (id < 6) {
+        appState.currentStep = id + 1;
+        runtime.studyFilter = `tots`;
+      }
+      renderStudyStep();
+      renderKPIs();
+      saveState();
+    }
+
+    function setStudyFilter(val) {
+      runtime.studyFilter = val;
+      renderStudyStep();
+    }
+
+    function answerMiniQuiz(stepId, qIndex, optIndex) {
+      if (!appState.stepQuizAnswers[stepId]) appState.stepQuizAnswers[stepId] = {};
+      appState.stepQuizAnswers[stepId][qIndex] = optIndex;
+      renderStudyStep();
+      saveState();
+    }
+
+    function renderStudyStep() {
+      const rail = document.getElementById(`study-stepper-rail`);
+      const progressPill = document.getElementById(`study-progress-pill`);
+      if (progressPill) {
+        progressPill.textContent = `${Math.round((appState.completedSteps.length / 6) * 100)}% completat (${appState.completedSteps.length}/6)`;
+      }
+
+      if (rail) {
+        rail.innerHTML = STUDY_STEPS.map(function(s) {
+          const isCurrent = s.id === appState.currentStep;
+          const isDone = appState.completedSteps.indexOf(s.id) !== -1;
+          const cls = `step-node${isCurrent ? ` is-current` : ``}${isDone ? ` is-completed` : ``}`;
+          const icon = isDone ? `check-circle-2` : `circle`;
+          return `
+            <button type="button" class="${cls}" role="tab" aria-selected="${isCurrent}" onclick="selectStudyStep(${s.id})">
+              <div class="step-node-top">
+                <span>Pas ${s.id}</span>
+                <i data-lucide="${icon}" aria-hidden="true"></i>
+              </div>
+              <span class="step-node-title">${s.shortTitle}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const step = STUDY_STEPS.find(function(s) { return s.id === appState.currentStep; }) || STUDY_STEPS[0];
+      const isDone = appState.completedSteps.indexOf(step.id) !== -1;
+
+      const badge = document.getElementById(`study-step-badge`);
+      const status = document.getElementById(`study-step-status`);
+      const title = document.getElementById(`study-step-title`);
+      const body = document.getElementById(`study-step-body`);
+      const btnPrev = document.getElementById(`btn-study-prev`);
+      const btnComplete = document.getElementById(`btn-study-complete`);
+      const btnNext = document.getElementById(`btn-study-next`);
+
+      if (badge) badge.textContent = `Pas ${step.id} de 6`;
+      if (status) {
+        status.textContent = isDone ? `Completat` : `En curs`;
+        status.className = isDone ? `stamp stamp-positive` : `stamp stamp-yellow`;
+      }
+      if (title) title.textContent = step.title;
+      if (btnPrev) btnPrev.disabled = step.id === 1;
+      if (btnComplete) {
+        btnComplete.innerHTML = isDone
+          ? `<i data-lucide="check-circle-2" aria-hidden="true"></i> Pas completat (desmarca)`
+          : `<i data-lucide="check-circle-2" aria-hidden="true"></i> Marca com a completat`;
+      }
+      if (btnNext) {
+        btnNext.innerHTML = step.id < 6
+          ? `Completa i passa al pas ${step.id + 1} <i data-lucide="arrow-right" aria-hidden="true"></i>`
+          : `Completa l'últim pas <i data-lucide="award" aria-hidden="true"></i>`;
+      }
+
+      if (!body) return;
+
+      const interactiveTableHtml = buildStudyInteractiveTable(step.id);
+      const savedAnswers = appState.stepQuizAnswers[step.id] || {};
+      const miniQuizHtml = step.miniQuiz.map(function(item, qIdx) {
+        const chosen = savedAnswers[qIdx];
+        const hasChosen = chosen !== undefined;
+        const isCorrect = chosen === item.ans;
+        return `
+          <div class="mini-check-item">
+            <div><strong>${qIdx + 1}.</strong> ${item.q}</div>
+            <div class="options-row">
+              ${item.opts.map(function(opt, oIdx) {
+                let cls = `option-btn`;
+                if (hasChosen) {
+                  if (oIdx === item.ans) cls += ` is-correct`;
+                  else if (oIdx === chosen) cls += ` is-wrong`;
+                }
+                return `<button type="button" class="${cls}" onclick="answerMiniQuiz(${step.id}, ${qIdx}, ${oIdx})">${opt}</button>`;
+              }).join(``)}
+            </div>
+            ${hasChosen ? `<div style="font-size: 0.875rem; color: ${isCorrect ? `var(--positive)` : `var(--error)`}; font-weight: 600;">${isCorrect ? `Correcte!` : `Revisa-ho:`} ${item.exp}</div>` : ``}
+          </div>
+        `;
+      }).join(``);
+
+      body.innerHTML = `
+        <div class="study-columns">
+          <div>
+            <p style="font-weight: 600; color: var(--primary); margin-bottom: var(--space-sm);">${step.subtitle}</p>
+            <p style="margin-bottom: var(--space-md);">${step.explicacio}</p>
+            <div class="study-callout">
+              <span class="stamp-magenta">Clau pràctica</span>
+              <p>${step.consell}</p>
+            </div>
+          </div>
+          <div>
+            ${interactiveTableHtml}
+          </div>
+        </div>
+
+        <div class="mini-check-box">
+          <div class="hero-top-row">
+            <h3>Comprova-ho abans d'avançar</h3>
+            <span class="stamp stamp-outline">3 preguntes ràpides</span>
+          </div>
+          ${miniQuizHtml}
+        </div>
+      `;
+
+      refreshIcons();
+    }
+
+    function buildStudyInteractiveTable(stepId) {
+      if (stepId === 1) {
+        const rows = DATA_ACT9.slice(0, 7).map(function(r) {
+          return `<tr><td>${r.n[0]}</td><td>${r.adj[2] || r.adj[0]}</td><td><strong>${r.v[0]}</strong></td><td>${r.adv[0]}</td></tr>`;
+        }).join(``);
+        return `
+          <div class="riso-table-wrap">
+            <table class="riso-table">
+              <thead><tr><th>Substantiu</th><th>Adjectiu</th><th>Verb</th><th>Adverbi</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (stepId === 2) {
+        const filters = [`tots`, `consonant`, `recupera`, `digraf`];
+        const labels = { tots: `Tots`, consonant: `Sonorització / Velar`, recupera: `Recupera consonant`, digraf: `ig / ç / s` };
+        const chips = filters.map(function(f) {
+          return `<button type="button" class="filter-chip ${runtime.studyFilter === f ? `is-active` : ``}" onclick="setStudyFilter('${f}')">${labels[f]}</button>`;
+        }).join(``);
+
+        const filtered = DATA_ACT11.filter(function(item) {
+          if (runtime.studyFilter === `tots`) return true;
+          if (runtime.studyFilter === `consonant`) return [`blau`, `llop`, `foc`, `antic`, `buit`].indexOf(item.primitiu) !== -1;
+          if (runtime.studyFilter === `recupera`) return [`carbó`, `cafè`, `home`, `gran`].indexOf(item.primitiu) !== -1;
+          return [`lleig`, `roig`, `tapís`, `feliç`].indexOf(item.primitiu) !== -1;
+        });
+
+        const rows = filtered.map(function(r) {
+          return `<tr><td><strong>${r.primitiu}</strong></td><td>${r.derivats}</td><td><span class="highlight-yellow">${r.canviLabel}</span></td></tr>`;
+        }).join(``);
+        return `
+          <div class="chip-filter-row">${chips}</div>
+          <div class="riso-table-wrap">
+            <table class="riso-table">
+              <thead><tr><th>Primitiu</th><th>Derivats</th><th>Canvi</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (stepId === 3) {
+        const rows = DATA_OFICIS_TAULA.map(function(r) {
+          return `<tr><td><strong>${r.sufix}</strong></td><td>${r.exemples}</td></tr>`;
+        }).join(``);
+        return `
+          <div class="riso-table-wrap">
+            <table class="riso-table">
+              <thead><tr><th>Sufix</th><th>Exemples d'oficis i professions</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (stepId === 4) {
+        const rows = DATA_LLOCS_TAULA.map(function(r) {
+          return `<tr><td><strong>${r.sufix}</strong></td><td>${r.exemples}</td><td>${r.tipus}</td></tr>`;
+        }).join(``);
+        return `
+          <div class="riso-table-wrap">
+            <table class="riso-table">
+              <thead><tr><th>Sufix</th><th>Exemples</th><th>Designa</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (stepId === 5) {
+        const filters = [`tots`, `Diminutiu`, `Augmentatiu`, `Pejoratiu`, `Afectuós`];
+        const chips = filters.map(function(f) {
+          return `<button type="button" class="filter-chip ${runtime.studyFilter === f ? `is-active` : ``}" onclick="setStudyFilter('${f}')">${f === `tots` ? `Tots` : f}</button>`;
+        }).join(``);
+        const filtered = DATA_MATISOS_EXEMPLES.filter(function(item) {
+          return runtime.studyFilter === `tots` || item.cat === runtime.studyFilter;
+        });
+        const rows = filtered.map(function(r) {
+          return `<tr><td><strong>${r.mot}</strong></td><td>${r.sufix}</td><td><span class="highlight-yellow">${r.cat}</span></td></tr>`;
+        }).join(``);
+        return `
+          <div class="chip-filter-row">${chips}</div>
+          <div class="riso-table-wrap">
+            <table class="riso-table">
+              <thead><tr><th>Mot derivat</th><th>Sufix</th><th>Valor</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      // Step 6: Gentilicis
+      const rows = DATA_GENTILICIS.slice(0, 10).map(function(r) {
+        return `<tr><td><strong>${r.lloc}</strong></td><td>${r.mostra}</td><td>${r.sufix}</td></tr>`;
+      }).join(``);
+      return `
+        <div class="riso-table-wrap">
+          <table class="riso-table">
+            <thead><tr><th>Població / Comarca</th><th>Gentilici</th><th>Sufix</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       MODE 2: JOCS INTERACTIUS
+       ========================================================================= */
+    function initGamesQueues() {
+      buildGame1Queue();
+      runtime.game2Queue = shuffleArray(DATA_ACT11);
+      runtime.game2Index = 0;
+      resetGame2Item();
+
+      buildGame3Queue();
+      runtime.game4Queue = shuffleArray(DATA_ACT13);
+      runtime.game4Index = 0;
+      runtime.game4Solved = false;
+      runtime.game4ShowOptions = false;
+
+      runtime.game5Queue = shuffleArray(DATA_GENTILICIS);
+      runtime.game5Index = 0;
+      runtime.game5Solved = false;
+    }
+
+    function renderGameCards() {
+      const grid = document.getElementById(`game-selector-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = GAMES_META.map(function(g) {
+        const isSel = appState.activeGame === g.id;
+        const st = appState.gameStats[g.id];
+        return `
+          <article class="game-card ${isSel ? `is-selected` : ``}">
+            <div>
+              <div class="game-card-header" style="margin-bottom: var(--space-sm);">
+                <span class="stamp">${g.badge}</span>
+                <span class="stamp stamp-outline">${st.correct} encerts</span>
+              </div>
+              <h3 style="margin-bottom: var(--space-xs);">${g.id}. ${g.title}</h3>
+              <p style="font-size: 0.9rem; color: var(--on-surface-variant);">${g.desc}</p>
+            </div>
+            <div class="game-card-actions">
+              <button type="button" class="btn ${isSel ? `btn-blue` : `btn-primary`} btn-sm" onclick="selectGame(${g.id}, false)">
+                <i data-lucide="${g.icon}" aria-hidden="true"></i>
+                ${isSel ? `Actiu` : `Juga`}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectGame(${g.id}, true)">
+                <i data-lucide="maximize-2" aria-hidden="true"></i>
+                Pantalla completa
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function selectGame(gameId, openFullscreen) {
+      appState.activeGame = gameId;
+      renderGameCards();
+      renderActiveGame();
+      saveState();
+      if (openFullscreen) {
+        enterFullscreen(`game-workspace`, `btn-fs-game`);
+      } else {
+        const ws = document.getElementById(`game-workspace`);
+        if (ws && ws.scrollIntoView) ws.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function restartActiveGame() {
+      const g = appState.activeGame;
+      if (g === 1) buildGame1Queue();
+      if (g === 2) {
+        runtime.game2Queue = shuffleArray(DATA_ACT11);
+        runtime.game2Index = 0;
+        resetGame2Item();
+      }
+      if (g === 3) buildGame3Queue();
+      if (g === 4) {
+        runtime.game4Queue = shuffleArray(DATA_ACT13);
+        runtime.game4Index = 0;
+        runtime.game4Solved = false;
+        runtime.game4ShowOptions = false;
+      }
+      if (g === 5) {
+        runtime.game5Queue = shuffleArray(DATA_GENTILICIS);
+        runtime.game5Index = 0;
+        runtime.game5Solved = false;
+      }
+      renderActiveGame();
+    }
+
+    function recordGameAttempt(gameId, isSuccess) {
+      const st = appState.gameStats[gameId];
+      st.played += 1;
+      if (isSuccess) {
+        st.correct += 1;
+        st.streak += 1;
+        if (st.streak > st.bestStreak) st.bestStreak = st.streak;
+      } else {
+        st.streak = 0;
+      }
+      renderKPIs();
+      renderGameCards();
+      updateGameHeaderPills();
+      saveState();
+    }
+
+    function updateGameHeaderPills() {
+      const meta = GAMES_META.find(function(x) { return x.id === appState.activeGame; }) || GAMES_META[0];
+      const st = appState.gameStats[meta.id];
+      const badge = document.getElementById(`game-active-badge`);
+      const pill = document.getElementById(`game-active-score-pill`);
+      const title = document.getElementById(`game-active-title`);
+      if (badge) badge.textContent = `Joc ${meta.id} de 5 · ${meta.badge}`;
+      if (pill) pill.textContent = `${st.correct} encerts · Ratxa ${st.streak}`;
+      if (title) title.textContent = meta.title;
+    }
+
+    function renderActiveGame() {
+      updateGameHeaderPills();
+      const body = document.getElementById(`game-arena-body`);
+      if (!body) return;
+      const g = appState.activeGame;
+      if (g === 1) renderGame1(body);
+      if (g === 2) renderGame2(body);
+      if (g === 3) renderGame3(body);
+      if (g === 4) renderGame4(body);
+      if (g === 5) renderGame5(body);
+      refreshIcons();
+    }
+
+    /* ----- JOC 1: FÀBRICA DE SÈRIES LÈXIQUES ----- */
+    function buildGame1Queue() {
+      let source = [];
+      if (runtime.game1Category === `act9`) {
+        source = DATA_ACT9.map(function(r, idx) {
+          const givenIdx = idx % 4;
+          return {
+            tipus: `Categories gramaticals`,
+            cols: [
+              { label: `Substantiu`, accepted: r.n, display: r.n[0] },
+              { label: `Adjectiu (masc./fem.)`, accepted: r.adj, display: r.adj[0] },
+              { label: `Verb`, accepted: r.v, display: r.v[0] },
+              { label: `Adverbi`, accepted: r.adv, display: r.adv[0] }
+            ],
+            givenIdx: givenIdx
+          };
+        });
+      } else if (runtime.game1Category === `act10`) {
+        source = DATA_ACT10.filter(function(r) { return r.n[0] !== `—` && r.adj[0] !== `—`; }).map(function(r) {
+          return {
+            tipus: `Verb, adjectiu i nom (Act. 10)`,
+            cols: [
+              { label: `Verb derivat`, accepted: r.v, display: r.v[0] },
+              { label: `Adjectiu`, accepted: r.adj, display: r.adj[0] },
+              { label: `Nom derivat`, accepted: r.n, display: r.n[0] }
+            ],
+            givenIdx: 1
+          };
+        });
+      } else {
+        source = DATA_ACT14.map(function(r, idx) {
+          return {
+            tipus: `Diminutiu, augmentatiu i pejoratiu`,
+            cols: [
+              { label: `Mot primitiu`, accepted: r.primitiu, display: r.primitiu[0] },
+              { label: `Diminutiu (-et/-eta)`, accepted: r.dim, display: r.dim[0] },
+              { label: `Augmentatiu (-às/-assa)`, accepted: r.aug, display: r.aug[0] },
+              { label: `Pejoratiu/Augm. (-ot/-ota)`, accepted: r.pej, display: r.pej[0] }
+            ],
+            givenIdx: idx % 2 === 0 ? 0 : 1
+          };
+        });
+      }
+      runtime.game1Queue = shuffleArray(source);
+      runtime.game1Index = 0;
+      runtime.game1Checked = false;
+      runtime.game1HintLevel = 0;
+    }
+
+    function setGame1Category(cat) {
+      runtime.game1Category = cat;
+      buildGame1Queue();
+      renderActiveGame();
+    }
+
+    function renderGame1(container) {
+      const item = runtime.game1Queue[runtime.game1Index];
+      if (!item) return;
+
+      const chips = [
+        { id: `act9`, label: `Sèries de 4 categories (Act. 9)` },
+        { id: `act10`, label: `Verbs i noms (Act. 10)` },
+        { id: `act14`, label: `Mides: -et / -às / -ot (Act. 14)` }
+      ].map(function(c) {
+        return `<button type="button" class="filter-chip ${runtime.game1Category === c.id ? `is-active` : ``}" onclick="setGame1Category('${c.id}')">${c.label}</button>`;
+      }).join(``);
+
+      const cellsHtml = item.cols.map(function(col, idx) {
+        if (idx === item.givenIdx) {
+          return `
+            <div class="series-cell-card" style="background: var(--surface-container-high);">
+              <span class="field-label">${col.label}</span>
+              <div class="series-cell-given">${col.display}</div>
+              <span class="stamp stamp-outline" style="align-self: flex-start;">Mot base</span>
+            </div>
+          `;
+        }
+        let hintText = ``;
+        if (runtime.game1HintLevel > 0) {
+          const w = col.display;
+          hintText = `Pista: comença per «${w.slice(0, 2)}…» i acaba en «…${w.slice(-2)}»`;
+        }
+        return `
+          <div class="series-cell-card">
+            <label class="field-label" for="g1-input-${idx}">${col.label}</label>
+            <input class="input-field" type="text" id="g1-input-${idx}" placeholder="Escriu aquí..." autocomplete="off">
+            <div id="g1-msg-${idx}" style="font-size: 0.85rem; min-height: 1.2em; color: var(--on-surface-variant);">${hintText}</div>
+          </div>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="chip-filter-row">${chips}</div>
+        <div class="game-hud">
+          <div class="hud-stats">
+            <span>Sèrie ${runtime.game1Index + 1} de ${runtime.game1Queue.length}</span>
+            <span>Bloc: ${item.tipus}</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="giveGame1Hint()">
+            <i data-lucide="lightbulb" aria-hidden="true"></i> Pista
+          </button>
+        </div>
+
+        <div class="series-inputs-grid">${cellsHtml}</div>
+
+        <div id="g1-global-feedback" style="margin-top: var(--space-md);"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" id="g1-check-btn" onclick="checkGame1()">
+            <i data-lucide="check" aria-hidden="true"></i> Verifica la sèrie
+          </button>
+          <button type="button" class="btn btn-blue" onclick="nextGame1()">
+            Següent sèrie <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function giveGame1Hint() {
+      runtime.game1HintLevel = 1;
+      const item = runtime.game1Queue[runtime.game1Index];
+      if (!item) return;
+      item.cols.forEach(function(col, idx) {
+        if (idx === item.givenIdx) return;
+        const msg = document.getElementById(`g1-msg-${idx}`);
+        if (msg) {
+          const w = col.display;
+          msg.textContent = `Pista: comença per «${w.slice(0, 2)}…» i acaba en «…${w.slice(-2)}»`;
+        }
+      });
+    }
+
+    function checkGame1() {
+      const item = runtime.game1Queue[runtime.game1Index];
+      if (!item) return;
+      let allOk = true;
+      let anyEmpty = false;
+
+      item.cols.forEach(function(col, idx) {
+        if (idx === item.givenIdx) return;
+        const input = document.getElementById(`g1-input-${idx}`);
+        const msg = document.getElementById(`g1-msg-${idx}`);
+        if (!input || !msg) return;
+
+        input.classList.remove(`is-correct`, `is-warning`, `is-error`);
+        const res = checkWordMatch(input.value, col.accepted);
+        if (res === `empty`) {
+          anyEmpty = true;
+          allOk = false;
+          input.classList.add(`is-error`);
+          msg.innerHTML = `<span style="color: var(--error); font-weight: 600;">Falta omplir. Solució: <strong>${col.accepted.join(` / `)}</strong></span>`;
+        } else if (res === `exact`) {
+          input.classList.add(`is-correct`);
+          msg.innerHTML = `<span style="color: var(--positive); font-weight: 600;">Correcte!</span>`;
+        } else if (res === `accent`) {
+          allOk = false;
+          input.classList.add(`is-warning`);
+          msg.innerHTML = `<span style="color: var(--warning); font-weight: 600;">Vigila l'accent: <strong>${col.display}</strong></span>`;
+        } else {
+          allOk = false;
+          input.classList.add(`is-error`);
+          msg.innerHTML = `<span style="color: var(--error); font-weight: 600;">Solució: <strong>${col.accepted.join(` / `)}</strong></span>`;
+        }
+      });
+
+      const fb = document.getElementById(`g1-global-feedback`);
+      if (fb) {
+        if (allOk) {
+          fb.innerHTML = `<div class="feedback-banner is-success">Excel·lent! Tota la sèrie de derivats és correcta (+10 pts).</div>`;
+        } else if (anyEmpty) {
+          fb.innerHTML = `<div class="feedback-banner is-warning">Has deixat alguna casella buida. Revisa les solucions indicades per assimilar la sèrie.</div>`;
+        } else {
+          fb.innerHTML = `<div class="feedback-banner is-error">Algun derivat no coincideix. Observa les formes correctes destacades a cada casella.</div>`;
+        }
+      }
+
+      if (!runtime.game1Checked) {
+        runtime.game1Checked = true;
+        recordGameAttempt(1, allOk);
+      }
+    }
+
+    function nextGame1() {
+      runtime.game1Index = (runtime.game1Index + 1) % runtime.game1Queue.length;
+      if (runtime.game1Index === 0) runtime.game1Queue = shuffleArray(runtime.game1Queue);
+      runtime.game1Checked = false;
+      runtime.game1HintLevel = 0;
+      renderActiveGame();
+    }
+
+    /* ----- JOC 2: CIRURGIA DEL RADICAL ----- */
+    function resetGame2Item() {
+      runtime.game2Phase = `rule`;
+      runtime.game2SelectedRule = null;
+      runtime.game2RuleSolved = false;
+      runtime.game2WordSolved = false;
+    }
+
+    function renderGame2(container) {
+      const item = runtime.game2Queue[runtime.game2Index];
+      if (!item) return;
+
+      const allRules = [
+        item.canviLabel,
+        ...shuffleArray(DATA_ACT11.filter(function(x) { return x.canviLabel !== item.canviLabel; }).map(function(x) { return x.canviLabel; }))
+          .filter(function(val, idx, self) { return self.indexOf(val) === idx; })
+          .slice(0, 3)
+      ];
+      // Determinista dins de la ronda per no barrejar cada clic
+      if (!item._shuffledOpts) {
+        item._shuffledOpts = shuffleArray(allRules);
+      }
+
+      const ruleBtnsHtml = item._shuffledOpts.map(function(opt, idx) {
+        let cls = `option-btn`;
+        if (runtime.game2SelectedRule === opt) {
+          cls += opt === item.canviLabel ? ` is-correct` : ` is-wrong`;
+        } else if (runtime.game2RuleSolved && opt === item.canviLabel) {
+          cls += ` is-correct`;
+        }
+        return `<button type="button" class="${cls}" onclick="pickGame2Rule(${idx})">${opt}</button>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="game-hud">
+          <div class="hud-stats">
+            <span>Radical ${runtime.game2Index + 1} de ${runtime.game2Queue.length}</span>
+            <span>Activitat 11</span>
+          </div>
+          <span class="stamp stamp-outline">2 fases per mot</span>
+        </div>
+
+        <div class="prompt-word-stage" style="margin-bottom: var(--space-lg);">
+          <span class="stamp-magenta">Mot primitiu i derivats</span>
+          <div class="prompt-big-word">${item.primitiu}</div>
+          <div style="font-size: 1.15rem; font-weight: 600; color: var(--on-surface);">${item.derivats}</div>
+        </div>
+
+        <div class="mini-check-item" style="margin-bottom: var(--space-md);">
+          <div><strong>Fase 1:</strong> Quin canvi fonètic o ortogràfic experimenta el radical?</div>
+          <div class="options-row">${ruleBtnsHtml}</div>
+          <div id="g2-rule-feedback">
+            ${runtime.game2RuleSolved ? `<div class="feedback-banner is-success">${item.explicacio}</div>` : (runtime.game2SelectedRule ? `<div class="feedback-banner is-error">Aquest canvi no correspon a «${item.primitiu}». Torna-ho a provar!</div>` : ``)}
+          </div>
+        </div>
+
+        <div class="mini-check-item">
+          <div class="field-group">
+            <label class="field-label" for="g2-word-input">Fase 2 · Escriu el derivat corresponent: ${item.reptePista}</label>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+              <input class="input-field" style="flex: 1 1 220px;" type="text" id="g2-word-input" placeholder="Escriu el derivat..." autocomplete="off">
+              <button type="button" class="btn btn-primary" onclick="checkGame2Word()">Comprova el mot</button>
+            </div>
+          </div>
+          <div id="g2-word-feedback"></div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-blue" onclick="nextGame2()">
+            Següent radical <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function pickGame2Rule(optIdx) {
+      const item = runtime.game2Queue[runtime.game2Index];
+      if (!item || runtime.game2RuleSolved || !item._shuffledOpts) return;
+      const opt = item._shuffledOpts[optIdx];
+      runtime.game2SelectedRule = opt;
+      const ok = opt === item.canviLabel;
+      if (ok) {
+        runtime.game2RuleSolved = true;
+        recordGameAttempt(2, true);
+      } else {
+        recordGameAttempt(2, false);
+      }
+      renderActiveGame();
+    }
+
+    function checkGame2Word() {
+      const item = runtime.game2Queue[runtime.game2Index];
+      const input = document.getElementById(`g2-word-input`);
+      const fb = document.getElementById(`g2-word-feedback`);
+      if (!item || !input || !fb) return;
+
+      const res = checkWordMatch(input.value, item.repteRespostes);
+      input.classList.remove(`is-correct`, `is-warning`, `is-error`);
+
+      if (res === `exact`) {
+        input.classList.add(`is-correct`);
+        fb.innerHTML = `
+          <div class="feedback-banner is-success">
+            <span>Perfecte! Observa l'anatomia del mot derivat:</span>
+            <div class="anatomy-strip" style="margin-top: var(--space-xs);">
+              <span class="part-root">${item.descomposicio[0]}</span>
+              <span class="part-change">${item.descomposicio[1]}</span>
+              <span class="part-suffix">${item.descomposicio[2]}</span>
+            </div>
+          </div>
+        `;
+        if (!runtime.game2WordSolved) {
+          runtime.game2WordSolved = true;
+          recordGameAttempt(2, true);
+        }
+      } else if (res === `accent`) {
+        input.classList.add(`is-warning`);
+        fb.innerHTML = `<div class="feedback-banner is-warning">Vigila amb l'accent o la dièresi! La forma correcta és <strong>${item.repteRespostes[0]}</strong>.</div>`;
+      } else {
+        input.classList.add(`is-error`);
+        fb.innerHTML = `<div class="feedback-banner is-error">No coincideix. Recorda el canvi (${item.canviLabel}) i prova-ho de nou, o la solució és <strong>${item.repteRespostes[0]}</strong>.</div>`;
+        recordGameAttempt(2, false);
+      }
+    }
+
+    function nextGame2() {
+      runtime.game2Index = (runtime.game2Index + 1) % runtime.game2Queue.length;
+      if (runtime.game2Index === 0) runtime.game2Queue = shuffleArray(DATA_ACT11);
+      resetGame2Item();
+      renderActiveGame();
+    }
+
+    /* ----- JOC 3: CLASSIFICADOR LLAMPEC (OFICIS I MATISOS) ----- */
+    function buildGame3Queue() {
+      if (runtime.game3Deck === `oficis`) {
+        runtime.game3Queue = shuffleArray(DATA_ACT12);
+      } else {
+        runtime.game3Queue = shuffleArray(DATA_MATISOS_EXEMPLES);
+      }
+      runtime.game3Index = 0;
+      runtime.game3Answered = false;
+    }
+
+    function setGame3Deck(deck) {
+      runtime.game3Deck = deck;
+      buildGame3Queue();
+      renderActiveGame();
+    }
+
+    function renderGame3(container) {
+      const item = runtime.game3Queue[runtime.game3Index];
+      if (!item) return;
+
+      const deckChips = `
+        <div class="chip-filter-row">
+          <button type="button" class="filter-chip ${runtime.game3Deck === `oficis` ? `is-active` : ``}" onclick="setGame3Deck('oficis')">Oficis des del verb (-dor / -ant / -ent)</button>
+          <button type="button" class="filter-chip ${runtime.game3Deck === `matisos` ? `is-active` : ``}" onclick="setGame3Deck('matisos')">Matisos (Diminutiu / Augmentatiu / Pejoratiu / Afectuós)</button>
+        </div>
+      `;
+
+      let promptLabel = ``;
+      let promptMain = ``;
+      let promptSub = ``;
+      let bins = [];
+
+      if (runtime.game3Deck === `oficis`) {
+        promptLabel = `Verb d'origen (Activitat 12)`;
+        promptMain = item.verb;
+        promptSub = `Quin sufix forma el nom d'ofici o professió?`;
+        bins = [
+          { key: `-dor`, title: `-dor / -dora`, sub: `Tecla 1` },
+          { key: `-ant`, title: `-ant / -anta`, sub: `Tecla 2` },
+          { key: `-ent`, title: `-ent / -enta`, sub: `Tecla 3` }
+        ];
+      } else {
+        promptLabel = `Mot derivat (Unitat 5)`;
+        promptMain = item.mot;
+        promptSub = `Base: «${item.base}» · Sufix: ${item.sufix}`;
+        bins = [
+          { key: `Diminutiu`, title: `Diminutiu`, sub: `Tecla 1 · mida petita` },
+          { key: `Augmentatiu`, title: `Augmentatiu`, sub: `Tecla 2 · mida gran` },
+          { key: `Pejoratiu`, title: `Pejoratiu`, sub: `Tecla 3 · despectiu` },
+          { key: `Afectuós`, title: `Afectuós`, sub: `Tecla 4 · tendresa` }
+        ];
+      }
+
+      const binsHtml = bins.map(function(b) {
+        return `
+          <button type="button" class="bin-btn" onclick="pickGame3Bin('${b.key}')">
+            <span class="bin-title">${b.title}</span>
+            <span class="bin-sub">${b.sub}</span>
+          </button>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        ${deckChips}
+        <div class="game-hud">
+          <div class="hud-stats">
+            <span>Targeta ${runtime.game3Index + 1} de ${runtime.game3Queue.length}</span>
+            <span>Dreceres: tecles 1–${bins.length}</span>
+          </div>
+          <span class="stamp stamp-outline">Classificació ràpida</span>
+        </div>
+
+        <div class="prompt-word-stage">
+          <span class="stamp-magenta">${promptLabel}</span>
+          <div class="prompt-big-word">${promptMain}</div>
+          <p style="color: var(--on-surface-variant); font-weight: 500;">${promptSub}</p>
+        </div>
+
+        <div class="bins-grid">${binsHtml}</div>
+        <div id="g3-feedback" style="margin-top: var(--space-md);"></div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-blue" onclick="nextGame3()">
+            Següent targeta <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function pickGame3Bin(chosenKey) {
+      const item = runtime.game3Queue[runtime.game3Index];
+      const fb = document.getElementById(`g3-feedback`);
+      if (!item || !fb) return;
+
+      const targetKey = runtime.game3Deck === `oficis` ? item.sufix : item.cat;
+      const isOk = chosenKey === targetKey;
+
+      if (!runtime.game3Answered) {
+        runtime.game3Answered = true;
+        recordGameAttempt(3, isOk);
+      }
+
+      if (runtime.game3Deck === `oficis`) {
+        fb.innerHTML = isOk
+          ? `<div class="feedback-banner is-success">Correcte! ${item.verb} → <strong>${item.derivat}</strong> (${item.sufix}).</div>`
+          : `<div class="feedback-banner is-error">No és ${chosenKey}. ${item.explicacio}</div>`;
+      } else {
+        fb.innerHTML = isOk
+          ? `<div class="feedback-banner is-success">Ben classificat! <strong>${item.mot}</strong> és ${item.cat.toLowerCase()}. ${item.nota}</div>`
+          : `<div class="feedback-banner is-error">Atenció: <strong>${item.mot}</strong> és <strong>${item.cat}</strong>. ${item.nota}</div>`;
+      }
+    }
+
+    function nextGame3() {
+      runtime.game3Index = (runtime.game3Index + 1) % runtime.game3Queue.length;
+      if (runtime.game3Index === 0) buildGame3Queue();
+      runtime.game3Answered = false;
+      renderActiveGame();
+    }
+
+    /* ----- JOC 4: OMPLE EL BUIT: LLOCS I EINES (ACT. 13) ----- */
+    function renderGame4(container) {
+      const item = runtime.game4Queue[runtime.game4Index];
+      if (!item) return;
+
+      const optsHtml = runtime.game4ShowOptions ? `
+        <div class="options-row" style="margin-top: var(--space-md);">
+          ${item.opcions.map(function(op) {
+            return `<button type="button" class="option-btn" onclick="fillGame4Option('${op}')">${op}</button>`;
+          }).join(``)}
+        </div>
+      ` : ``;
+
+      container.innerHTML = `
+        <div class="game-hud">
+          <div class="hud-stats">
+            <span>Frase ${runtime.game4Index + 1} de ${runtime.game4Queue.length}</span>
+            <span>Verb pista: «${item.verbPista}»</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="toggleGame4Options()">
+            <i data-lucide="help-circle" aria-hidden="true"></i>
+            ${runtime.game4ShowOptions ? `Amaga opcions` : `Mostra 4 opcions`}
+          </button>
+        </div>
+
+        <div class="cloze-sentence">
+          ${item.abans}<span class="cloze-blank" id="g4-blank-preview">________</span>${item.despres}
+          <div style="margin-top: var(--space-sm); font-size: 0.9rem; color: var(--on-surface-variant);">
+            Verb d'origen: <span class="cloze-verb">${item.verbPista}</span> · Forma el derivat en <strong>-dor / -dora</strong> (vigila el gènere i el nombre!).
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
+          <div class="field-group" style="flex: 1 1 260px;">
+            <label class="field-label" for="g4-input">Escriu el derivat adequat</label>
+            <input class="input-field" type="text" id="g4-input" placeholder="Escriu la paraula en -dor / -dora..." oninput="updateGame4Preview(this.value)" autocomplete="off">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="checkGame4()">Comprova la frase</button>
+        </div>
+
+        ${optsHtml}
+        <div id="g4-feedback" style="margin-top: var(--space-md);"></div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-blue" onclick="nextGame4()">
+            Següent frase <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function updateGame4Preview(val) {
+      const prev = document.getElementById(`g4-blank-preview`);
+      if (prev) prev.textContent = val.trim() ? val.trim() : `________`;
+    }
+
+    function toggleGame4Options() {
+      runtime.game4ShowOptions = !runtime.game4ShowOptions;
+      renderActiveGame();
+    }
+
+    function fillGame4Option(op) {
+      const input = document.getElementById(`g4-input`);
+      if (input) input.value = op;
+      updateGame4Preview(op);
+      checkGame4();
+    }
+
+    function checkGame4() {
+      const item = runtime.game4Queue[runtime.game4Index];
+      const input = document.getElementById(`g4-input`);
+      const fb = document.getElementById(`g4-feedback`);
+      if (!item || !input || !fb) return;
+
+      const res = checkWordMatch(input.value, [item.resposta]);
+      input.classList.remove(`is-correct`, `is-warning`, `is-error`);
+
+      if (res === `exact`) {
+        input.classList.add(`is-correct`);
+        fb.innerHTML = `<div class="feedback-banner is-success">Molt bé! «${item.abans}<strong>${item.resposta}</strong>${item.despres}»</div>`;
+        if (!runtime.game4Solved) {
+          runtime.game4Solved = true;
+          recordGameAttempt(4, true);
+        }
+      } else if (res === `accent`) {
+        input.classList.add(`is-warning`);
+        fb.innerHTML = `<div class="feedback-banner is-warning">Quasi! Revisa els accents: <strong>${item.resposta}</strong>.</div>`;
+      } else {
+        input.classList.add(`is-error`);
+        fb.innerHTML = `<div class="feedback-banner is-error">Incorrecte. Recorda partir del verb «${item.verbPista}» i revisar el gènere/nombre. La solució és <strong>${item.resposta}</strong>.</div>`;
+        if (!runtime.game4Solved) {
+          runtime.game4Solved = true;
+          recordGameAttempt(4, false);
+        }
+      }
+    }
+
+    function nextGame4() {
+      runtime.game4Index = (runtime.game4Index + 1) % runtime.game4Queue.length;
+      if (runtime.game4Index === 0) runtime.game4Queue = shuffleArray(DATA_ACT13);
+      runtime.game4Solved = false;
+      runtime.game4ShowOptions = false;
+      renderActiveGame();
+    }
+
+    /* ----- JOC 5: EL REPTE DELS GENTILICIS (ACT. 15) ----- */
+    function setGame5Mode(mode) {
+      runtime.game5Mode = mode;
+      runtime.game5Solved = false;
+      renderActiveGame();
+    }
+
+    function renderGame5(container) {
+      const item = runtime.game5Queue[runtime.game5Index];
+      if (!item) return;
+
+      const modeChips = `
+        <div class="chip-filter-row">
+          <button type="button" class="filter-chip ${runtime.game5Mode === `write` ? `is-active` : ``}" onclick="setGame5Mode('write')">Mode escriptura (escriu el gentilici)</button>
+          <button type="button" class="filter-chip ${runtime.game5Mode === `suffix` ? `is-active` : ``}" onclick="setGame5Mode('suffix')">Mode selecció (tria el gentilici)</button>
+        </div>
+      `;
+
+      let challengeHtml = ``;
+      if (runtime.game5Mode === `write`) {
+        challengeHtml = `
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: end;">
+            <div class="field-group" style="flex: 1 1 260px;">
+              <label class="field-label" for="g5-input">Gentilici de ${item.lloc} (singular o plural)</label>
+              <input class="input-field" type="text" id="g5-input" placeholder="Ex.: badalonins o badaloní" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkGame5Write()">Comprova</button>
+          </div>
+        `;
+      } else {
+        if (!item._opts5) {
+          const distractors = shuffleArray(
+            DATA_GENTILICIS.filter(function(x) { return x.lloc !== item.lloc; }).map(function(x) { return x.mostra; })
+          ).slice(0, 3);
+          item._opts5 = shuffleArray([item.mostra, ...distractors]);
+        }
+        challengeHtml = `
+          <div style="margin-bottom: var(--space-sm); font-weight: 600;">Quin gentilici correspon a <strong>${item.lloc}</strong>?</div>
+          <div class="options-row">
+            ${item._opts5.map(function(op) {
+              return `<button type="button" class="option-btn" onclick="checkGame5Choice('${escapeHtml(op)}')">${op}</button>`;
+            }).join(``)}
+          </div>
+        `;
+      }
+
+      const pillsHtml = DATA_GENTILICIS.map(function(g) {
+        const ok = appState.masteredGentilicis.indexOf(g.lloc) !== -1;
+        return `<span class="mini-place-pill ${ok ? `is-mastered` : ``}">${g.lloc}</span>`;
+      }).join(``);
+
+      container.innerHTML = `
+        ${modeChips}
+        <div class="game-hud">
+          <div class="hud-stats">
+            <span>Topònim ${runtime.game5Index + 1} de ${runtime.game5Queue.length}</span>
+            <span>Dominats: ${appState.masteredGentilicis.length} / ${DATA_GENTILICIS.length}</span>
+          </div>
+          <span class="stamp stamp-outline">Sufix guia: ${item.sufix}</span>
+        </div>
+
+        <div class="prompt-word-stage" style="margin-bottom: var(--space-lg);">
+          <span class="stamp-magenta">Comarca, ciutat o país</span>
+          <div class="prompt-big-word">${item.lloc}</div>
+        </div>
+
+        ${challengeHtml}
+        <div id="g5-feedback" style="margin-top: var(--space-md);"></div>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-blue" onclick="nextGame5()">
+            Següent població <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--ink-border-subtle);">
+          <span class="field-label">Mapa de topònims dominats</span>
+          <div class="mastery-pills">${pillsHtml}</div>
+        </div>
+      `;
+    }
+
+    function markGentiliciMastered(lloc) {
+      if (appState.masteredGentilicis.indexOf(lloc) === -1) {
+        appState.masteredGentilicis.push(lloc);
+      }
+    }
+
+    function checkGame5Write() {
+      const item = runtime.game5Queue[runtime.game5Index];
+      const input = document.getElementById(`g5-input`);
+      const fb = document.getElementById(`g5-feedback`);
+      if (!item || !input || !fb) return;
+
+      const res = checkWordMatch(input.value, item.acceptats);
+      input.classList.remove(`is-correct`, `is-warning`, `is-error`);
+
+      if (res === `exact`) {
+        input.classList.add(`is-correct`);
+        markGentiliciMastered(item.lloc);
+        fb.innerHTML = `<div class="feedback-banner is-success">Correcte! ${item.nota}</div>`;
+        if (!runtime.game5Solved) {
+          runtime.game5Solved = true;
+          recordGameAttempt(5, true);
+        }
+      } else if (res === `accent`) {
+        input.classList.add(`is-warning`);
+        fb.innerHTML = `<div class="feedback-banner is-warning">Vigila els accents! Forma esperada: <strong>${item.mostra}</strong>. ${item.nota}</div>`;
+      } else {
+        input.classList.add(`is-error`);
+        fb.innerHTML = `<div class="feedback-banner is-error">No coincideix. De ${item.lloc} en diem: <strong>${item.mostra}</strong>. ${item.nota}</div>`;
+        if (!runtime.game5Solved) {
+          runtime.game5Solved = true;
+          recordGameAttempt(5, false);
+        }
+      }
+    }
+
+    function checkGame5Choice(op) {
+      const item = runtime.game5Queue[runtime.game5Index];
+      const fb = document.getElementById(`g5-feedback`);
+      if (!item || !fb) return;
+
+      const isOk = op === item.mostra;
+      if (isOk) {
+        markGentiliciMastered(item.lloc);
+        fb.innerHTML = `<div class="feedback-banner is-success">Exacte! ${item.lloc} → <strong>${item.mostra}</strong>. ${item.nota}</div>`;
+      } else {
+        fb.innerHTML = `<div class="feedback-banner is-error">No és ${op}. De ${item.lloc} en diem <strong>${item.mostra}</strong>. ${item.nota}</div>`;
+      }
+
+      if (!runtime.game5Solved) {
+        runtime.game5Solved = true;
+        recordGameAttempt(5, isOk);
+      }
+    }
+
+    function nextGame5() {
+      runtime.game5Index = (runtime.game5Index + 1) % runtime.game5Queue.length;
+      if (runtime.game5Index === 0) runtime.game5Queue = shuffleArray(DATA_GENTILICIS);
+      runtime.game5Solved = false;
+      renderActiveGame();
+    }
+
+    /* =========================================================================
+       MODE 3: QUADRE DE REFERÈNCIA COMPLET
+       ========================================================================= */
+    function buildMasterReferenceRows() {
+      const rows = [];
+      DATA_ACT9.forEach(function(r) {
+        rows.push({ bloc: `categories`, nomBloc: `1. Categories`, base: r.n[0], detall: `${r.adj[2] || r.adj[0]} · ${r.v[0]} · ${r.adv[0]}`, regla: `Sèrie de 4 categories` });
+      });
+      DATA_ACT10.forEach(function(r) {
+        rows.push({ bloc: `categories`, nomBloc: `1. Categories`, base: r.primitiu, detall: `Verb: ${r.v.join(` / `)} · Nom: ${r.n.join(` / `)}`, regla: `Derivació des de ${r.tipusPrim}` });
+      });
+      DATA_ACT11.forEach(function(r) {
+        rows.push({ bloc: `radical`, nomBloc: `2. Radical`, base: r.primitiu, detall: r.derivats, regla: `Canvi: ${r.canviLabel}` });
+      });
+      DATA_ACT12.forEach(function(r) {
+        rows.push({ bloc: `oficis`, nomBloc: `3. Oficis`, base: r.verb, detall: r.derivat, regla: `Sufix ${r.sufix}` });
+      });
+      DATA_ACT13.forEach(function(r) {
+        rows.push({ bloc: `llocs`, nomBloc: `4. Llocs i eines`, base: r.verbPista, detall: r.resposta, regla: `Derivat en -dor / -dora` });
+      });
+      DATA_MATISOS_EXEMPLES.forEach(function(r) {
+        rows.push({ bloc: `matisos`, nomBloc: `5. Matisos`, base: r.base, detall: r.mot, regla: `${r.cat} (${r.sufix})` });
+      });
+      DATA_GENTILICIS.forEach(function(r) {
+        rows.push({ bloc: `gentilicis`, nomBloc: `6. Gentilicis`, base: r.lloc, detall: r.mostra, regla: `Sufix ${r.sufix}` });
+      });
+      return rows;
+    }
+
+    function renderReferenceTable() {
+      const container = document.getElementById(`reference-table-container`);
+      const searchEl = document.getElementById(`ref-search-input`);
+      const catEl = document.getElementById(`ref-cat-select`);
+      if (!container) return;
+
+      const q = stripAccents(searchEl ? searchEl.value : ``);
+      const cat = catEl ? catEl.value : `tots`;
+      const allRows = buildMasterReferenceRows();
+
+      const filtered = allRows.filter(function(r) {
+        if (cat !== `tots` && r.bloc !== cat) return false;
+        if (!q) return true;
+        const hay = stripAccents(`${r.nomBloc} ${r.base} ${r.detall} ${r.regla}`);
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="feedback-banner is-warning">Cap resultat per a «${escapeHtml(searchEl ? searchEl.value : ``)}». Prova amb un altre mot o sufix.</div>`;
+        return;
+      }
+
+      const trs = filtered.map(function(r) {
+        return `<tr><td><span class="stamp stamp-outline">${r.nomBloc}</span></td><td><strong>${r.base}</strong></td><td>${r.detall}</td><td>${r.regla}</td></tr>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <p style="margin-bottom: var(--space-sm); font-size: 0.875rem; color: var(--on-surface-variant);">Mostrant <strong>${filtered.length}</strong> entrades del quadern.</p>
+        <div class="riso-table-wrap">
+          <table class="riso-table">
+            <thead><tr><th>Bloc</th><th>Mot base / topònim</th><th>Derivats</th><th>Sufix o regla</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       ESDEVENIMENTS GLOBALS I ARRANJAMENT INICIAL
+       ========================================================================= */
+    function renderAll() {
+      renderStudentDossier();
+      renderKPIs();
+      renderModeTabs();
+      renderStudyStep();
+      renderGameCards();
+      renderActiveGame();
+      renderReferenceTable();
+      refreshIcons();
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (e.key === `Escape` && runtime.fullscreenId) {
+        exitFullscreen();
+        return;
+      }
+      // Tecles ràpides 1-4 al Joc 3 (Classificador Llampec)
+      if (appState.activeMode === `games` && appState.activeGame === 3 && !e.target.matches(`input, textarea, select`)) {
+        if (runtime.game3Deck === `oficis`) {
+          if (e.key === `1`) pickGame3Bin(`-dor`);
+          if (e.key === `2`) pickGame3Bin(`-ant`);
+          if (e.key === `3`) pickGame3Bin(`-ent`);
+        } else {
+          if (e.key === `1`) pickGame3Bin(`Diminutiu`);
+          if (e.key === `2`) pickGame3Bin(`Augmentatiu`);
+          if (e.key === `3`) pickGame3Bin(`Pejoratiu`);
+          if (e.key === `4`) pickGame3Bin(`Afectuós`);
+        }
+      }
+    });
+
+    document.addEventListener(`fullscreenchange`, function() {
+      if (!document.fullscreenElement && runtime.fullscreenId) {
+        exitFullscreen();
+      }
+    });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.student) appState.student = Object.assign({}, appState.student, saved.student);
+            if (saved.activeMode) appState.activeMode = saved.activeMode;
+            if (typeof saved.currentStep === `number`) appState.currentStep = saved.currentStep;
+            if (Array.isArray(saved.completedSteps)) appState.completedSteps = saved.completedSteps;
+            if (saved.stepQuizAnswers) appState.stepQuizAnswers = saved.stepQuizAnswers;
+            if (typeof saved.activeGame === `number`) appState.activeGame = saved.activeGame;
+            if (saved.gameStats) appState.gameStats = Object.assign({}, appState.gameStats, saved.gameStats);
+            if (Array.isArray(saved.masteredGentilicis)) appState.masteredGentilicis = saved.masteredGentilicis;
+          }
+        } catch (err) {
+          // Segueix amb l'estat per defecte
+        }
+      }
+
+      initGamesQueues();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
